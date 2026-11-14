@@ -5,6 +5,11 @@ inventory, and reproducible engineering calculations. It does **not** demonstrat
 a new protocol decoder, radar image, satellite reception, or continuous sampling.
 Earlier working observatory tools remain in [PRACTICAL_USE_CASES.md](PRACTICAL_USE_CASES.md).
 
+Subsequent hardware experiments are recorded in [TUNING_PROBES.md](TUNING_PROBES.md):
+21 trials tested synthesizer settings beyond the normal channel table, including
+nominal BLE advertising centers. Those trials do not establish a new RF band or
+BLE decoding; they add a separate experimental tuning path to this earlier plan.
+
 The RT3290 has a credible role in experiments beyond network diagnostics. The
 strongest paths are its dormant Bluetooth function, calibrated in-band waveform
 reception, and receiving purpose-built Wi-Fi backscatter tags. General 3D imaging
