@@ -1,0 +1,90 @@
+{
+  "upstream_ref": "v6.8",
+  "note": "Upstream review sources; not asserted to be the exact Ubuntu-patched source of the running kernel. Optional downloads excluded from version control.",
+  "vendor_driver": {
+    "url": "https://github.com/pkeeper/rt3290sta",
+    "commit": "25f97eddb95d1412693b9546cb27149fb9fb934d",
+    "bundled": false,
+    "firmware_byte_identical_to_manifest": true
+  },
+  "files": [
+    {
+      "name": "rt2800.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800.h",
+      "bytes": 100176,
+      "sha256": "0bfa388062c60ccce45ff7b4e59486af915cfc8d37135af5f3a12c2e5d62dd3c"
+    },
+    {
+      "name": "rt2800lib.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800lib.c",
+      "bytes": 391308,
+      "sha256": "9da4e7acda4ffccc0a975d0775277baa09d440abc05089b3205a067d664e97af"
+    },
+    {
+      "name": "rt2800lib.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800lib.h",
+      "bytes": 9255,
+      "sha256": "5f13421ce96c734669384cdc00d52a2e841cd24d3913f62c344672c15363ea9f"
+    },
+    {
+      "name": "rt2800mmio.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800mmio.c",
+      "bytes": 25405,
+      "sha256": "7a471914d1ac33957eac66505ed1c42ba6d378ced1eafe1862779199d8187073"
+    },
+    {
+      "name": "rt2800pci.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800pci.c",
+      "bytes": 13299,
+      "sha256": "b62f1d9a99a3b9c1a27cf13aa8dc72a3ae96230dbb199aa2a4724f44b1aeef9a"
+    },
+    {
+      "name": "rt2x00.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2x00.h",
+      "bytes": 38337,
+      "sha256": "85be7d6f5041ea41a82a0b1a16a76c6c3fec06503fb5f356e26b328bc31240d6"
+    },
+    {
+      "name": "rt2x00dev.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2x00dev.c",
+      "bytes": 41759,
+      "sha256": "78f0219215dcf32714bdd72f8ce38043f1cac86fed29d24afae19cf37c6d1c2d"
+    },
+    {
+      "name": "rt2x00link.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2x00link.c",
+      "bytes": 11425,
+      "sha256": "a1614230a2db52a2072b63c2919d28ea01b3bdec5fee2b91ab1043228d4e1570"
+    },
+    {
+      "name": "rt2x00mmio.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2x00mmio.c",
+      "bytes": 4372,
+      "sha256": "43409a337a73e2d96a0efc42246b1e60b5a1a88fb8ef99b9e0243c46f84000ce"
+    },
+    {
+      "name": "rt2x00pci.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2x00pci.c",
+      "bytes": 4239,
+      "sha256": "d2c6f6b6edaaed5f73b21d6928e535b59bcbaff6e688693291a6d4fa1ee9c367"
+    },
+    {
+      "name": "rt2x00queue.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2x00queue.c",
+      "bytes": 33771,
+      "sha256": "c94590beec75b61e97f6cb78373189e7e92e3d1f6eab02fe70d07e8cdf8a345e"
+    },
+    {
+      "name": "mac80211-driver-ops.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/net/mac80211/driver-ops.h",
+      "bytes": 44832,
+      "sha256": "effe4774a7849ce66c6a26c2a3c18438e728fb69e2dd4df75ea597a7f02799cc"
+    },
+    {
+      "name": "mac80211-iface.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/net/mac80211/iface.c",
+      "bytes": 62833,
+      "sha256": "28aca80da378b3fb1cbb32be6ecad0d401712b2e55901b38acad1efd64a5236d"
+    }
+  ]
+}

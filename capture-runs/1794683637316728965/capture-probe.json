@@ -1,0 +1,40 @@
+{
+  "experimental": true,
+  "interpretation": "related-chip hypothesis; buffer is NOT validated IQ",
+  "channel": 1,
+  "receiver_enabled": true,
+  "captures": [
+    {
+      "source_hypothesis": "adc",
+      "polls": [
+        "0x41400000",
+        "0x14008c7"
+      ],
+      "start_bit_cleared": true,
+      "start_address_bits": 2247,
+      "after_sha256": "d3e4d240b684a2ac165a18c60a9a45eb76eff870f2e3b61d67d34424129a05d6",
+      "changed_bytes": 32562,
+      "after_unique_bytes": 99
+    }
+  ],
+  "run_directory": "capture-runs/1794683637316728965",
+  "saved": {
+    "0x208": "0x65",
+    "0x400": "0xe80",
+    "0x440": "0x1400000",
+    "0x1004": "0xc"
+  },
+  "capture_mode_readback": "0x4e80",
+  "before_sha256": "e7b5e131332baf61053204fd8b1d352142319907a4029ab63d3a3de90df61d16",
+  "before_stable_without_trigger": true,
+  "armed_readback": "0x41400000",
+  "after_stable_without_trigger": true,
+  "restored": {
+    "0x208": "0x65",
+    "0x400": "0xe80",
+    "0x440": "0x14008c7",
+    "0x1004": "0xc"
+  },
+  "monitor_removed": true,
+  "management_restored": true
+}

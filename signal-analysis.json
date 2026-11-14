@@ -1,0 +1,474 @@
+[
+  {
+    "run": "1794683637316728965",
+    "channel": 1,
+    "driver_quiesced_capture": false,
+    "source_path": "capture-runs/1794683637316728965/capture-buffer-after.bin",
+    "center_frequency_hz": 2412000000,
+    "source_hypothesis": "adc",
+    "receiver_enabled": true,
+    "capture_completed": true,
+    "sample_rate_hz": null,
+    "encoding": "HYPOTHESIS: consecutive signed bytes are interleaved complex components; orientation unverified",
+    "byte_count": 32768,
+    "hypothesized_complex_count": 16384,
+    "lane_stddev": [
+      65.87529219636319,
+      65.34275541821106,
+      65.91739257379842,
+      65.28285017695632
+    ],
+    "fraction_abs_byte_at_least_120": 0.145965576171875,
+    "repetition_hypotheses": [
+      {
+        "lag": 8,
+        "window": 64,
+        "maximum": 0.5236576471728979,
+        "median": 0.14222763197175747,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 16,
+        "window": 128,
+        "maximum": 0.3361947568122994,
+        "median": 0.10042253442625264,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 32,
+        "window": 256,
+        "maximum": 0.21771731062702027,
+        "median": 0.07970297700415574,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 64,
+        "window": 512,
+        "maximum": 0.18009613239795066,
+        "median": 0.04974247672643351,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 128,
+        "window": 1024,
+        "maximum": 0.11447098312494232,
+        "median": 0.03649970327063849,
+        "fraction_over_0_8": 0.0
+      }
+    ],
+    "protocol_decoded": false
+  },
+  {
+    "run": "1794683643352913488",
+    "channel": 11,
+    "driver_quiesced_capture": false,
+    "source_path": "capture-runs/1794683643352913488/capture-buffer-after.bin",
+    "center_frequency_hz": 2462000000,
+    "source_hypothesis": "adc",
+    "receiver_enabled": true,
+    "capture_completed": true,
+    "sample_rate_hz": null,
+    "encoding": "HYPOTHESIS: consecutive signed bytes are interleaved complex components; orientation unverified",
+    "byte_count": 32768,
+    "hypothesized_complex_count": 16384,
+    "lane_stddev": [
+      14.569671567672476,
+      14.354994146066161,
+      14.548673262522806,
+      14.293760200099866
+    ],
+    "fraction_abs_byte_at_least_120": 0.0006103515625,
+    "repetition_hypotheses": [
+      {
+        "lag": 8,
+        "window": 64,
+        "maximum": 0.5496417265785265,
+        "median": 0.14874297654337024,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 16,
+        "window": 128,
+        "maximum": 0.3732293725180918,
+        "median": 0.1149889048864219,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 32,
+        "window": 256,
+        "maximum": 0.2613273777601836,
+        "median": 0.08561169975828226,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 64,
+        "window": 512,
+        "maximum": 0.21932246182824036,
+        "median": 0.07825828647195344,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 128,
+        "window": 1024,
+        "maximum": 0.15576916789979287,
+        "median": 0.043932216394071376,
+        "fraction_over_0_8": 0.0
+      }
+    ],
+    "protocol_decoded": false
+  },
+  {
+    "run": "1794683648463241194",
+    "channel": 1,
+    "driver_quiesced_capture": false,
+    "source_path": "capture-runs/1794683648463241194/capture-buffer-after.bin",
+    "center_frequency_hz": 2412000000,
+    "source_hypothesis": "adc",
+    "receiver_enabled": false,
+    "capture_completed": false,
+    "sample_rate_hz": null,
+    "encoding": "HYPOTHESIS: consecutive signed bytes are interleaved complex components; orientation unverified",
+    "byte_count": 32768,
+    "hypothesized_complex_count": 16384,
+    "lane_stddev": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fraction_abs_byte_at_least_120": 0.0,
+    "repetition_hypotheses": [
+      {
+        "lag": 8,
+        "window": 64,
+        "maximum": 1.0,
+        "median": 1.0,
+        "fraction_over_0_8": 1.0
+      },
+      {
+        "lag": 16,
+        "window": 128,
+        "maximum": 1.0,
+        "median": 1.0,
+        "fraction_over_0_8": 1.0
+      },
+      {
+        "lag": 32,
+        "window": 256,
+        "maximum": 1.0,
+        "median": 1.0,
+        "fraction_over_0_8": 1.0
+      },
+      {
+        "lag": 64,
+        "window": 512,
+        "maximum": 1.0,
+        "median": 1.0,
+        "fraction_over_0_8": 1.0
+      },
+      {
+        "lag": 128,
+        "window": 1024,
+        "maximum": 1.0,
+        "median": 1.0,
+        "fraction_over_0_8": 1.0
+      }
+    ],
+    "protocol_decoded": false
+  },
+  {
+    "run": "1794683654225517155",
+    "channel": 1,
+    "driver_quiesced_capture": false,
+    "source_path": "capture-runs/1794683654225517155/capture-buffer-after.bin",
+    "center_frequency_hz": 2412000000,
+    "source_hypothesis": "feq",
+    "receiver_enabled": true,
+    "capture_completed": false,
+    "sample_rate_hz": null,
+    "encoding": "HYPOTHESIS: consecutive signed bytes are interleaved complex components; orientation unverified",
+    "byte_count": 32768,
+    "hypothesized_complex_count": 16384,
+    "lane_stddev": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fraction_abs_byte_at_least_120": 0.0,
+    "repetition_hypotheses": [
+      {
+        "lag": 8,
+        "window": 64,
+        "maximum": 1.0,
+        "median": 1.0,
+        "fraction_over_0_8": 1.0
+      },
+      {
+        "lag": 16,
+        "window": 128,
+        "maximum": 1.0,
+        "median": 1.0,
+        "fraction_over_0_8": 1.0
+      },
+      {
+        "lag": 32,
+        "window": 256,
+        "maximum": 1.0,
+        "median": 1.0,
+        "fraction_over_0_8": 1.0
+      },
+      {
+        "lag": 64,
+        "window": 512,
+        "maximum": 1.0,
+        "median": 1.0,
+        "fraction_over_0_8": 1.0
+      },
+      {
+        "lag": 128,
+        "window": 1024,
+        "maximum": 1.0,
+        "median": 1.0,
+        "fraction_over_0_8": 1.0
+      }
+    ],
+    "protocol_decoded": false
+  },
+  {
+    "run": "1794685132364204016",
+    "channel": 11,
+    "driver_quiesced_capture": true,
+    "source_path": "locked-capture/runs/1794685132364204016/after.bin",
+    "center_frequency_hz": 2462000000,
+    "source_hypothesis": "adc",
+    "receiver_enabled": true,
+    "capture_completed": true,
+    "sample_rate_hz": null,
+    "encoding": "HYPOTHESIS: consecutive signed bytes are interleaved complex components; orientation unverified",
+    "byte_count": 32768,
+    "hypothesized_complex_count": 16384,
+    "lane_stddev": [
+      37.92214940572636,
+      38.45518232078915,
+      37.954619452436035,
+      38.15136016330854
+    ],
+    "fraction_abs_byte_at_least_120": 0.022796630859375,
+    "repetition_hypotheses": [
+      {
+        "lag": 8,
+        "window": 64,
+        "maximum": 0.49433482834407466,
+        "median": 0.15066058828554763,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 16,
+        "window": 128,
+        "maximum": 0.3517438263129708,
+        "median": 0.10792167104268864,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 32,
+        "window": 256,
+        "maximum": 0.321952035970415,
+        "median": 0.08165841471129051,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 64,
+        "window": 512,
+        "maximum": 0.19570321541560512,
+        "median": 0.06678225733290895,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 128,
+        "window": 1024,
+        "maximum": 0.23111802499551068,
+        "median": 0.045825642835819476,
+        "fraction_over_0_8": 0.0
+      }
+    ],
+    "protocol_decoded": false
+  },
+  {
+    "run": "1794685290527834891",
+    "channel": 6,
+    "driver_quiesced_capture": true,
+    "source_path": "locked-capture/runs/1794685290527834891/after.bin",
+    "center_frequency_hz": 2437000000,
+    "source_hypothesis": "adc",
+    "receiver_enabled": true,
+    "capture_completed": true,
+    "sample_rate_hz": null,
+    "encoding": "HYPOTHESIS: consecutive signed bytes are interleaved complex components; orientation unverified",
+    "byte_count": 32768,
+    "hypothesized_complex_count": 16384,
+    "lane_stddev": [
+      43.84546434527001,
+      44.10854933125052,
+      44.529403573288214,
+      43.7925701332478
+    ],
+    "fraction_abs_byte_at_least_120": 0.035736083984375,
+    "repetition_hypotheses": [
+      {
+        "lag": 8,
+        "window": 64,
+        "maximum": 0.5019920604138057,
+        "median": 0.13636853915321137,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 16,
+        "window": 128,
+        "maximum": 0.27059164499297783,
+        "median": 0.09729173627990546,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 32,
+        "window": 256,
+        "maximum": 0.26053325762914264,
+        "median": 0.06271048640483655,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 64,
+        "window": 512,
+        "maximum": 0.14345381699559542,
+        "median": 0.050182737984388,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 128,
+        "window": 1024,
+        "maximum": 0.10962826894980907,
+        "median": 0.02962026818365312,
+        "fraction_over_0_8": 0.0
+      }
+    ],
+    "protocol_decoded": false
+  },
+  {
+    "run": "1794685309672415476",
+    "channel": 1,
+    "driver_quiesced_capture": true,
+    "source_path": "locked-capture/runs/1794685309672415476/after.bin",
+    "center_frequency_hz": 2412000000,
+    "source_hypothesis": "adc",
+    "receiver_enabled": true,
+    "capture_completed": true,
+    "sample_rate_hz": null,
+    "encoding": "HYPOTHESIS: consecutive signed bytes are interleaved complex components; orientation unverified",
+    "byte_count": 32768,
+    "hypothesized_complex_count": 16384,
+    "lane_stddev": [
+      51.706650116620914,
+      51.23331472888345,
+      52.19691066296518,
+      51.53005593271475
+    ],
+    "fraction_abs_byte_at_least_120": 0.125213623046875,
+    "repetition_hypotheses": [
+      {
+        "lag": 8,
+        "window": 64,
+        "maximum": 0.5164205066658847,
+        "median": 0.12550931625598793,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 16,
+        "window": 128,
+        "maximum": 0.3505355518613996,
+        "median": 0.08573438984268995,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 32,
+        "window": 256,
+        "maximum": 0.2559227080767792,
+        "median": 0.07325825657118686,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 64,
+        "window": 512,
+        "maximum": 0.20422319562040625,
+        "median": 0.047430604800349795,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 128,
+        "window": 1024,
+        "maximum": 0.10120616400180725,
+        "median": 0.03556478640983067,
+        "fraction_over_0_8": 0.0
+      }
+    ],
+    "protocol_decoded": false
+  },
+  {
+    "run": "1794685310412376725",
+    "channel": 11,
+    "driver_quiesced_capture": true,
+    "source_path": "locked-capture/runs/1794685310412376725/after.bin",
+    "center_frequency_hz": 2462000000,
+    "source_hypothesis": "adc",
+    "receiver_enabled": true,
+    "capture_completed": true,
+    "sample_rate_hz": null,
+    "encoding": "HYPOTHESIS: consecutive signed bytes are interleaved complex components; orientation unverified",
+    "byte_count": 32768,
+    "hypothesized_complex_count": 16384,
+    "lane_stddev": [
+      33.554174417074584,
+      33.07506138052691,
+      33.75250590875957,
+      33.38076006728543
+    ],
+    "fraction_abs_byte_at_least_120": 0.007659912109375,
+    "repetition_hypotheses": [
+      {
+        "lag": 8,
+        "window": 64,
+        "maximum": 0.5979619325904728,
+        "median": 0.16914014814921982,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 16,
+        "window": 128,
+        "maximum": 0.3628447559955095,
+        "median": 0.11070955747872663,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 32,
+        "window": 256,
+        "maximum": 0.3276724130048837,
+        "median": 0.0827028375694362,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 64,
+        "window": 512,
+        "maximum": 0.33355645996258465,
+        "median": 0.06743490482423897,
+        "fraction_over_0_8": 0.0
+      },
+      {
+        "lag": 128,
+        "window": 1024,
+        "maximum": 0.19871257622302865,
+        "median": 0.04697429272302386,
+        "fraction_over_0_8": 0.0
+      }
+    ],
+    "protocol_decoded": false
+  }
+]

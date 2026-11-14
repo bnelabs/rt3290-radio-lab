@@ -1,0 +1,13 @@
+{
+  "hw": 24,
+  "chip": 2032,
+  "csr": 2120,
+  "csr_mutex": 2128,
+  "conf_mutex": 2160,
+  "intf_ap_count": 2196,
+  "intf_sta_count": 2200,
+  "intf_associated": 2204,
+  "ops": 8,
+  "flags": 2000,
+  "ops_hw": 56
+}

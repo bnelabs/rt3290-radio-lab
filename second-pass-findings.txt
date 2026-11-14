@@ -1,0 +1,75 @@
+RT3290 second-pass firmware and hardware findings — 2026-11-14
+
+WHAT CHANGED
+Decoded inline 8051 switch tables that the initial generic disassembly incorrectly treated as fall-through instructions. The original listing is preliminary; prefer rt3290-expanded-listing.asm, where inline tables are explicitly marked. Expanded targets were supplied to dis51; indirect-control-flow recovery remains incomplete.
+
+HOST COMMAND TABLE (at firmware 0x0035)
+0x30 -> 0x00c8: Power-save-related state flag (arg1 == 0x5a has special behavior)
+0x31 -> 0x009f: Wake-related state transition; behavior depends on internal state
+0x35 -> 0x0081: Radio-off/power-related handler; state dependent
+0x36 -> 0x0078: Copies mailbox arg1 to internal RAM 0x3c
+0x40 -> 0x00d5: Sets bits in XDATA registers 0x010c and 0x010d; state gated
+0x41 -> 0x00ec: Clears those bits; state gated
+0x50 -> 0x0103: LED/control state handler
+0x51 -> 0x0148: LED strength/control argument handling
+0x52 -> 0x0151: Shared LED configuration handler
+0x53 -> 0x0151: Shared LED configuration handler
+0x54 -> 0x0151: Shared LED configuration handler
+0x55 -> 0x018d: LED-related internal state update
+0x56 -> 0x01ea: Masked GPIO update via 0x0228/0x0229
+0x70 -> 0x023d: Internal RAM byte read: address = arg1; returns byte through completion status
+0x71 -> 0x0263: XDATA byte read: address = (arg0 << 8) | arg1; returns byte through completion status
+0x72 -> 0x028c: Boot/hardware initialization, chip identification and internal state reset
+0x73 -> 0x0337: Sets MCU port P1.3 based on arg0 (driver calls this antenna select)
+0x74 -> 0x035b: Stepped RF frequency-offset register update, not arbitrary RF tuning
+0x80 -> 0x0405: Requests baseband-register access-agent work
+0x83 -> 0x0475: Power/configuration state update
+0x91 -> 0x042c: Band/LED-associated configuration path; not proof of 5 GHz RT3290 support
+
+Default handler: 0x0491 (RET). These are implemented table entries, not proof of runtime reachability in every power/interrupt state. A second interrupt fast path at 0x0b55 recognizes 0x30, 0x31, 0x32, 0x50 and 0x51; the arithmetic branch mapping was exhaustively checked over all 256 command bytes by analyze_firmware.py. No live mailbox commands were injected.
+
+MEMORY READ HANDLERS — STATIC RECONSTRUCTION
+0x70 at 0x023d: read arg0 into R6 (unused by the subsequent load); R0 = arg1; value = internal_RAM[R0]; completion(token, value).
+0x71 at 0x0263: R6 = arg0; R5 = arg1; DPTR = (R6 << 8) | R5; value = XDATA[DPTR]; completion(token, value).
+Both have a state gate: when internal_RAM[0x25] >= 2 and internal_RAM[0x55] != 0, branch to completion status 3 instead of reading. Other paths depend on power/interrupt state.
+Completion helper at 0x0deb ignores token 0xff; otherwise searches four slots at XDATA 0x7014–0x7017 for a free 0xff slot and writes the byte to the corresponding 0x701c–0x701f status slot. No free slot means it returns without storing a result.
+Internal RAM is a different address space from MCU special-function registers. Indirect reads above 0x7f depend on implemented upper internal RAM; do not interpret them as SFR reads.
+These handlers return one byte per command. They are not continuous ADC sampling, and the existence of memory access does not identify any raw sample buffer. MMIO reads can also have side effects; they were not attempted here.
+
+BASEBAND ACCESS AGENT
+At 0x0c7f, code checks mailbox agent flag at XDATA 0x702a, transfers bytes 0x7028–0x702a to BBP control 0x101c–0x101e, polls the busy bit, and returns bytes through the mailbox. This supports a register-control bridge, not a demonstrated sample stream.
+
+VENDOR SOURCE COMPARISON
+Read-only source checkout: https://github.com/pkeeper/rt3290sta
+Commit: 25f97eddb95d1412693b9546cb27149fb9fb934d
+Its common/rt3290.bin is byte-for-byte identical to the locally installed, decompressed firmware (same 4096 bytes and SHA256). No vendor driver was compiled or installed.
+RT3290-specific initialization gives one spatial stream, RF register IDs through 63 and baseband register IDs through 255. These are driver-reported capabilities, not a complete silicon register map.
+Shared include/chip/rtmp_mac.h describes PBF_SYS_CTRL.CAP_MODE (bit 14) as packet-buffer capture mode; include/rtmp.h has a generic 32-bit capture buffer union. No uses of CAP_MODE in C implementations or an ADC/IQ capture implementation were found in this checkout. Shared-family header definitions alone cannot establish RT3290 support, buffer format, sample rate or a working capture sequence.
+RT3290-specific BBP register 31 is labeled ADC/DAC control. Having ADC/DAC circuitry is expected in a digital radio and is not evidence that samples are host-accessible.
+Linux channel programming for RF3290 writes RF registers 8, 9 and 11 and adjusts calibration. Firmware frequency-offset command 0x74 is oscillator trimming, not evidence that arbitrary bands can be tuned.
+
+HARDWARE OBSERVATIONS
+PCIe function 02:00.0 has a 64 KiB BAR and an x1 2.5 GT/s link; bus bandwidth alone does not establish an ADC streaming path.
+The separate Bluetooth function 02:00.1 is present but has no bound driver in lspci output. No Bluetooth HCI controller was listed. The Wi-Fi firmware analysis does not characterize the separate Bluetooth firmware.
+Normal debugfs exposes mac80211 state/statistics but no rt2x00 per-register debug directory in this running configuration.
+
+PASSIVE CHANNEL-OCCUPANCY EXPERIMENT
+Temporarily released only the idle internal adapter, created a monitor interface, and tuned channels 1, 6 and 11 sequentially. No active scanning, probe packets, packet injection or payload capture. Used ordinary iw survey counters.
+Channel 1 (2412 MHz): active delta 2006 ms; busy delta 142 ms; busy 7.08% over approximately two seconds; valid delta = True.
+Channel 6 (2437 MHz): active delta 2004 ms; busy delta 221 ms; busy 11.03% over approximately two seconds; valid delta = True.
+Channel 11 (2462 MHz): active delta 2005 ms; busy delta 367 ms; busy 18.3% over approximately two seconds; valid delta = True.
+These are short, sequential CCA occupancy samples, not a spectrum analyzer or calibrated RF power measurement. They cannot identify Wi-Fi versus non-Wi-Fi sources. The capability works without a known transmitter.
+Monitor cleanup succeeded: True; NetworkManager management restored: True.
+
+CONCLUSION
+New evidence establishes firmware memory-read primitives and register-control agents plus usable live CCA measurements. Still no identified raw-IQ buffer, sample export path, arbitrary-modulation receiver, FM receiver or cellular receiver. CAP_MODE is a documentation lead rather than a validated feature. No firmware/EEPROM changes or unvalidated capture-mode writes were made.
+
+REPRODUCE
+python3 analyze_firmware.py (static analysis only; reads local files and runs dis51)
+sudo python3 passive_survey.py (temporarily controls only disconnected wlo1; restores management)
+
+ARTIFACTS
+dispatch-map.json: extracted tables and interrupt branch mapping
+rt3290-expanded-listing.asm: expanded disassembly with inline-data warning markers
+passive-survey.json: actual measurement deltas and cleanup results
+vendor-driver/: old source checkout, not installed

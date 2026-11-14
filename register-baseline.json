@@ -1,0 +1,9 @@
+{
+  "method": "read-only mmap, 32-bit reads, fixed register allowlist",
+  "runtime_status": "active",
+  "registers": {
+    "0x0400": "0x00000e80",
+    "0x0440": "0x01400000",
+    "0x1000": "0x32900200"
+  }
+}

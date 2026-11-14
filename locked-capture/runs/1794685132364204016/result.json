@@ -1,0 +1,27 @@
+{
+  "channel": 11,
+  "pci": "0000:02:00.0",
+  "running_btf_validated": true,
+  "started": "2026-11-14T22:38:52+03:00",
+  "module_sha256": "0be7c73ce404263f416ea9535ac39f01be39d7a404c138857ea9120315b7f22a",
+  "recovery": {
+    "helper_unloaded": true,
+    "driver_rebound": true,
+    "management_restored": true,
+    "capture_module_present": false
+  },
+  "capture": {
+    "completed": true,
+    "stop_verified": true,
+    "wake_response_status": 1,
+    "pci_command_during_capture": "0x3",
+    "mandatory_rebind": true,
+    "driver_flags_while_capturing": "0x802",
+    "trigger_to_readout_microseconds": 11041,
+    "capture_before": "0x1400000",
+    "capture_final": "0x1401593",
+    "changed_bytes": 32592,
+    "after_sha256": "a8b585278c0a950636938607251c6f44f62baab8d951f31405b014afe9fc7f7f"
+  },
+  "finished": "2026-11-14T22:38:52+03:00"
+}

@@ -1,0 +1,59 @@
+RT3290 third-pass findings: receiver-dependent capture snapshots
+Date: 2026-11-14
+
+RESULT
+Experimental evidence now supports a functioning short receiver/baseband capture mechanism. Completed ADC-selected snapshots returned changing, quantized, correlated data. Exact I/Q layout, true bit depth, chronological order, sample rate and calibrated RF response remain unverified. This is not a demonstrated continuous SDR, a non-Wi-Fi decoder or a cellular receiver.
+
+REGISTER EVIDENCE
+Read-only PCI BAR0 access verified MAC_CSR0 at 0x1000 = 0x32900200, PBF_SYS_CTRL at 0x0400 = 0x00000e80, candidate CAP_CTRL at 0x0440 = 0x01400000.
+The legacy RT3290 source defines PBF_CAP_CTRL at 0x0440. Original Ralink RT5370 datasheet pages 14 and 18 (PDF zero-based) document PBF capture-mode bit 14 and CAP_CTRL ADC/FEQ selector, start, manual-trigger and capture-position bits. That is related-chip documentation, not an RT3290 programming manual.
+Reference: https://www.acmesystems.it/old/WIFI-2/RT5370N_datasheet.pdf
+
+EXPERIMENT
+Temporarily used the disconnected RT3290 in monitor mode on channels 1 and 11. Saved register values; disabled MAC TX and ordinary TX/RX DMA; waited for DMA idle; selected BBP capture mode without changing the memory bank, clock, firmware, EEPROM or reset bits. Enabled receive only, armed the ADC-selected capture, issued the documented-family manual trigger and polled for at most 250 ms. Stopped RX before buffer inspection and restored the saved configuration.
+Read 32768 bytes from the existing 0x8000–0xffff packet-memory window using 32-bit accesses. Bulk mmap slice reads were invalid for this MMIO region (all 0xff) and the initial attempt was superseded.
+Control comparisons used identical memory-map configuration before and after capture. Buffers were stable across two untriggered reads before capture and across two reads after RX was stopped.
+Every controlled run has its own capture-runs/<timestamp>/ directory, register backup, before/after buffers and JSON log. Earlier exploratory root-level capture-buffer files are preliminary; use the timestamped controlled runs.
+
+CONTROLLED RESULTS
+Run 1794683637316728965: channel 1, receiver enabled=True, selector=adc
+  Start cleared=True; changed bytes=32562; stable before=True, stable after=True.
+  Byte diversity=99; low-three-bits-zero fraction=0.996246; signed-byte lane standard deviations=[65.875, 65.343, 65.917, 65.283]
+  Lane0/lane2 correlation=0.6630781894468988; lane0/lane1 correlation=-0.002830168693625349.
+Run 1794683643352913488: channel 11, receiver enabled=True, selector=adc
+  Start cleared=True; changed bytes=32030; stable before=True, stable after=True.
+  Byte diversity=31; low-three-bits-zero fraction=1.000000; signed-byte lane standard deviations=[14.57, 14.355, 14.549, 14.294]
+  Lane0/lane2 correlation=0.7135778407399516; lane0/lane1 correlation=0.021642855924358825.
+Run 1794683648463241194: channel 1, receiver enabled=False, selector=adc
+  Start cleared=False; changed bytes=32612; stable before=True, stable after=True.
+  Byte diversity=2; low-three-bits-zero fraction=1.000000; signed-byte lane standard deviations=[0.0, 0.0, 0.0, 0.0]
+  Lane0/lane2 correlation=None; lane0/lane1 correlation=None.
+Run 1794683654225517155: channel 1, receiver enabled=True, selector=feq
+  Start cleared=False; changed bytes=32674; stable before=True, stable after=True.
+  Byte diversity=4; low-three-bits-zero fraction=0.000000; signed-byte lane standard deviations=[0.0, 0.0, 0.0, 0.0]
+  Lane0/lane2 correlation=None; lane0/lane1 correlation=None.
+
+INTERPRETATION
+Both receiver-enabled ADC-selected runs completed, changed over 32000 bytes and returned varying data. The channel-11 capture uses 31 distinct byte levels, all with their low three bits zero. Lane0/lane2 correlation around 0.71 and near-zero lane0/lane1 correlation are consistent with paired/interleaved baseband components, but do not establish which lane is I or Q, time ordering, or the true ADC precision. The channel-1 capture has a small set of bytes outside that quantization pattern; the source/meaning of those exceptions is unresolved.
+The receiver-disabled control never completed in 250 ms and returned constant per-lane patterns. Although its buffer changed, that change is NOT evidence of a valid signal capture. It demonstrates why byte changes alone are insufficient.
+The FEQ-selected control also did not complete in 250 ms and returned constant per-lane patterns; the capture position moved partially. This does not prove FEQ is unsupported: it may require detected OFDM traffic or additional configuration.
+Different amplitudes between channel-1 and channel-11 snapshots are observations, not calibrated channel-power measurements. Time-varying traffic, automatic gain and unknown scaling prevent direct RF-strength inference.
+No known transmitter was necessary to establish receiver-dependent memory activity. A known reference signal is still needed for reliable modulation, frequency, amplitude, layout and sample-clock calibration.
+
+OBSERVED DRIVER CONFLICT AND RECOVERY
+Kernel log recorded one rt2x00mmio_regbusy_read indirect-register failure at offset 0x7010 with value 0xf8e81828 during the capture experiments (2026-11-14 22:12:58 local). This is concrete evidence that direct capture-mode access can conflict with the running rt2800pci driver. Saving/restoring register bits alone is not a sufficient isolation strategy.
+Capture tests were stopped. Only PCI device 0000:02:00.0 was unbound and rebound to its existing rt2800pci driver. Kernel log confirmed RT3290/RF3290 detection and loading stock firmware version 0.37. Rebinding changed its wiphy from phy1 to phy2. NetworkManager control was restored after interface creation completed.
+Post-rebind: PBF_SYS_CTRL=0x00000e80; CAP_CTRL=0x01400000; MAC_CSR0=0x32900200; mailbox=0x00ff0000. wlo1 is managed and disconnected as before; the USB Wi-Fi link remains connected. recovery.json records the operation. No firmware or EEPROM files were altered.
+capture_probe.py is a research prototype, NOT a production-safe capture tool. Future work should isolate capture operations from the driver (e.g. a dedicated kernel capture path with proper locks and recovery) before more sampling. Its per-register finally-block restoration does not address every driver race or guarantee recovery on process crash.
+
+WHAT IS STILL MISSING
+Validated sample encoding, circular-buffer pointer units and ordering, sample clock, gain/calibration metadata, a continuous streaming mechanism, repeatable trigger behavior, a safe exclusive driver interface, and validation against a known waveform.
+The RF remains tuned through normal 2.4 GHz Wi-Fi channel programming. No experiment established FM-band, sub-GHz, GSM or 5G cellular coverage. Reading ADC-like samples does not remove analog front-end limits.
+
+FILES
+analyze_captures.py: offline statistics and integrity checks; no hardware access
+capture-analysis.json: reproducible metrics
+capture_probe.py: experimental hardware prototype; observed concurrency limitation above
+capture-runs/: controlled raw candidate memory snapshots and complete per-run logs
+register-baseline.json: initial read-only identity/register check
+recovery.json: driver reinitialization and post-rebind state

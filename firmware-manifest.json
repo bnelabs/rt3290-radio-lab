@@ -1,0 +1,10 @@
+{
+  "name": "rt3290.bin",
+  "bytes": 4096,
+  "sha256": "9e8e2b0228dac355af7002048d4706b562979d208b11389bcf6ac28f83f676c2",
+  "version_trailer_hex": "0025",
+  "crc_stored_hex": "1366",
+  "crc_algorithm": "Reflected CRC-CCITT polynomial 0x8408, initial 0xffff, final byte swap, excluding last two bytes",
+  "source": "Locally installed /lib/firmware/rt3290.bin.zst, decompressed for analysis",
+  "bundled": false
+}

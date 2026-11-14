@@ -1,0 +1,43 @@
+RT3290 firmware and hardware investigation — 2026-11-14
+
+Scope: initial static firmware analysis, Linux driver review, and reversible radio-control test. This is not a complete firmware reconstruction.
+
+HARDWARE VERIFIED
+Internal PCIe Wi-Fi: Ralink RT3290, 1814:3290, driver rt2800pci, wlo1 / phy1 during this session. Separate PCI function 1814:3298 is identified as Bluetooth; this does not prove working Bluetooth support under Linux.
+USB Wi-Fi: TP-Link Archer T2U Nano, 2357:011e, currently provides the 5 GHz connection. The internal RT3290 is disconnected.
+RT3290 advertises 2.4 GHz channels 1–13, channel 14 disabled, 802.11b/g/n, one stream, HT20/HT40, managed/AP/mesh/IBSS/monitor modes. Advertised modes are not all experimentally verified.
+
+FIRMWARE VERIFIED
+Source: decompressed copy of /lib/firmware/rt3290.bin.zst; original was not changed.
+Size: 4096 bytes. SHA256: 9e8e2b0228dac355af7002048d4706b562979d208b11389bcf6ac28f83f676c2
+Final four bytes: 00 25 13 66. Version field 0x0025 is consistent with the boot log version 0.37. Stored CRC 0x1366 matches reflected CRC-CCITT seeded with 0xffff, with final byte swap, over the first 4094 bytes.
+Architecture: strong evidence for 8051-family MCU code. Reset vector at 0x0000 is LJMP 0x0f1c. At 0x0f1c, MOV R0,#0x7f; CLR A; MOV @R0,A; DJNZ R0 clears internal RAM; MOV SP,#0x5f initializes the stack. Other interrupt-vector entry points decode coherently.
+Generated Intel HEX, control-flow-following assembly, and an address/byte listing using dis51. Unreached DB directives are not proof of data: indirect jumps and undiscovered entry points limit coverage. Assembly labels are generated, not original vendor symbols.
+
+HOST CONTROL PATH
+Upstream Linux v6.8 rt2800pci_write_firmware enables host RAM writing, copies the image to device program memory and starts the MCU. This is a runtime program-RAM load, not evidence of a persistent flash update.
+rt2800_mcu_request writes token and arguments to H2M_MAILBOX_CSR, then command to HOST_CMD_CSR.
+Shared driver definitions include sleep 0x30, wakeup 0x31, radio-off 0x35, current 0x36, LED controls 0x50–0x54, boot signal 0x72 and frequency offset 0x74. These are shared-family definitions, not proof that RT3290 implements each command.
+Shared header mentions radar, 5 GHz and IQ calibration for other supported chips. These names do not establish RT3290 radar capture, 5 GHz operation or raw IQ streaming.
+The sources saved here are upstream v6.8, not the exact Ubuntu-patched running-kernel source.
+
+REVERSIBLE HARDWARE TEST
+Created and brought up a monitor interface. Initial channel setting was busy while NetworkManager managed wlo1. Temporarily released only the disconnected internal adapter, recreated the interface, and selected channel 1/HT20 successfully.
+A three-second passive receive test counted zero frames; therefore monitor packet reception has NOT been validated. No frame contents were saved.
+Survey access succeeded and returned per-channel active/busy counters. These counters are cumulative; they are not an instantaneous spectrum plot and do not identify the source of interference.
+Temporary monitor interface deleted and NetworkManager control restored. USB Internet connection remained up. See monitor-test.json for actual results.
+
+CAPABILITY CONCLUSION
+Confirmed: normal 2.4 GHz Wi-Fi driver interface, monitor-interface creation and channel selection, channel-busy statistics, firmware extraction/checksum verification and coherent 8051 disassembly.
+Not established: raw IQ samples, arbitrary modulation decoding, non-Wi-Fi packet decoding, CSI, FM reception, GSM/5G reception, or arbitrary-frequency tuning. Absence in the reviewed paths is not proof of silicon impossibility. Firmware alone cannot characterize the analog front-end frequency range.
+No firmware replacement, EEPROM changes, out-of-band transmission or persistent radio modifications were performed. Installed dis51 from the configured Ubuntu repository.
+
+NEXT INVESTIGATION
+Map the 8051 interrupt handlers and host-mailbox dispatcher to the exact RT3290 register map; obtain vendor programming documentation and matching Ubuntu kernel sources; validate monitor reception with a known owned 2.4 GHz AP and a longer controlled test. Raw-IQ feasibility needs an identified sampling buffer and a host-access path before any claim or experimental firmware patch is justified.
+
+SOURCES
+https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800pci.c
+https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800mmio.c
+https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800.h
+Local evidence: rt3290-phy.txt, monitor-test.json, rt3290.bin, rt3290-listing.asm.

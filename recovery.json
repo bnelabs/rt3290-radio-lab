@@ -1,0 +1,16 @@
+{
+  "pci": "0000:02:00.0",
+  "operation": "unbind/rebind existing rt2800pci driver after experimental capture",
+  "started": "2026-11-14T22:16:55+03:00",
+  "unbind_ok": true,
+  "bind_ok": true,
+  "driver_bound": true,
+  "networkmanager_restore": 0,
+  "post_rebind_phy": "phy2",
+  "post_rebind_registers": {
+    "0x400": "0xe80",
+    "0x440": "0x1400000",
+    "0x1000": "0x32900200",
+    "0x7010": "0xff0000"
+  }
+}

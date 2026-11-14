@@ -1,0 +1,186 @@
+[
+  {
+    "run": "1794683637316728965",
+    "channel": 1,
+    "receiver_enabled": true,
+    "source_hypothesis": "adc",
+    "capture_completed": true,
+    "changed_bytes": 32562,
+    "stable_before_trigger": true,
+    "stable_after_stop": true,
+    "unique_bytes": 99,
+    "fraction_low_three_bits_zero": 0.996246337890625,
+    "signed_byte_lane_stddev": [
+      65.87529219636319,
+      65.34275541821106,
+      65.91739257379842,
+      65.28285017695632
+    ],
+    "lane_0_2_correlation": 0.6630781894468988,
+    "lane_0_1_correlation": -0.002830168693625349,
+    "most_common_bytes": [
+      [
+        136,
+        2452
+      ],
+      [
+        120,
+        2331
+      ],
+      [
+        248,
+        1958
+      ],
+      [
+        8,
+        1863
+      ],
+      [
+        0,
+        1784
+      ],
+      [
+        240,
+        1583
+      ],
+      [
+        232,
+        1582
+      ],
+      [
+        24,
+        1572
+      ]
+    ],
+    "monitor_removed": true,
+    "management_restored": true
+  },
+  {
+    "run": "1794683643352913488",
+    "channel": 11,
+    "receiver_enabled": true,
+    "source_hypothesis": "adc",
+    "capture_completed": true,
+    "changed_bytes": 32030,
+    "stable_before_trigger": true,
+    "stable_after_stop": true,
+    "unique_bytes": 31,
+    "fraction_low_three_bits_zero": 1.0,
+    "signed_byte_lane_stddev": [
+      14.569671567672476,
+      14.354994146066161,
+      14.548673262522806,
+      14.293760200099866
+    ],
+    "lane_0_2_correlation": 0.7135778407399516,
+    "lane_0_1_correlation": 0.021642855924358825,
+    "most_common_bytes": [
+      [
+        0,
+        13666
+      ],
+      [
+        248,
+        7452
+      ],
+      [
+        8,
+        5274
+      ],
+      [
+        240,
+        1722
+      ],
+      [
+        16,
+        1303
+      ],
+      [
+        232,
+        827
+      ],
+      [
+        24,
+        693
+      ],
+      [
+        224,
+        361
+      ]
+    ],
+    "monitor_removed": true,
+    "management_restored": true
+  },
+  {
+    "run": "1794683648463241194",
+    "channel": 1,
+    "receiver_enabled": false,
+    "source_hypothesis": "adc",
+    "capture_completed": false,
+    "changed_bytes": 32612,
+    "stable_before_trigger": true,
+    "stable_after_stop": true,
+    "unique_bytes": 2,
+    "fraction_low_three_bits_zero": 1.0,
+    "signed_byte_lane_stddev": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lane_0_2_correlation": null,
+    "lane_0_1_correlation": null,
+    "most_common_bytes": [
+      [
+        48,
+        16384
+      ],
+      [
+        56,
+        16384
+      ]
+    ],
+    "monitor_removed": true,
+    "management_restored": true
+  },
+  {
+    "run": "1794683654225517155",
+    "channel": 1,
+    "receiver_enabled": true,
+    "source_hypothesis": "feq",
+    "capture_completed": false,
+    "changed_bytes": 32674,
+    "stable_before_trigger": true,
+    "stable_after_stop": true,
+    "unique_bytes": 4,
+    "fraction_low_three_bits_zero": 0.0,
+    "signed_byte_lane_stddev": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lane_0_2_correlation": null,
+    "lane_0_1_correlation": null,
+    "most_common_bytes": [
+      [
+        115,
+        8192
+      ],
+      [
+        234,
+        8192
+      ],
+      [
+        46,
+        8192
+      ],
+      [
+        214,
+        8192
+      ]
+    ],
+    "monitor_removed": true,
+    "management_restored": true
+  }
+]

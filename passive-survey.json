@@ -1,0 +1,66 @@
+{
+  "interface": "wlo1",
+  "phy": "phy1",
+  "measurements": [
+    {
+      "channel": 1,
+      "frequency_mhz": 2412,
+      "elapsed_seconds": 2.005,
+      "before": {
+        "active_ms": 7477398,
+        "busy_ms": 904880
+      },
+      "after": {
+        "active_ms": 7479404,
+        "busy_ms": 905022
+      },
+      "delta": {
+        "active_ms": 2006,
+        "busy_ms": 142
+      },
+      "valid": true,
+      "busy_percent": 7.08
+    },
+    {
+      "channel": 6,
+      "frequency_mhz": 2437,
+      "elapsed_seconds": 2.004,
+      "before": {
+        "active_ms": 40851,
+        "busy_ms": 5246
+      },
+      "after": {
+        "active_ms": 42855,
+        "busy_ms": 5467
+      },
+      "delta": {
+        "active_ms": 2004,
+        "busy_ms": 221
+      },
+      "valid": true,
+      "busy_percent": 11.03
+    },
+    {
+      "channel": 11,
+      "frequency_mhz": 2462,
+      "elapsed_seconds": 2.004,
+      "before": {
+        "active_ms": 5752,
+        "busy_ms": 1693
+      },
+      "after": {
+        "active_ms": 7757,
+        "busy_ms": 2060
+      },
+      "delta": {
+        "active_ms": 2005,
+        "busy_ms": 367
+      },
+      "valid": true,
+      "busy_percent": 18.3
+    }
+  ],
+  "note": "CCA busy counters, not raw samples or protocol identification. Channels overlap; these are sequential observations.",
+  "monitor_cleanup_ok": true,
+  "management_restore_ok": true
+}

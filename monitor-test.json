@@ -1,0 +1,42 @@
+{
+  "release_idle_adapter": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "create": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "up": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "channel": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "receive": {
+    "duration_seconds": 3,
+    "frames": 0,
+    "payloads_saved": false
+  },
+  "survey": {
+    "returncode": 0,
+    "stdout": "Survey data from rt3290test\n\tfrequency:\t\t\t2412 MHz [in use]\n\tchannel active time:\t\t7073623 ms\n\tchannel busy time:\t\t885450 ms\n\textension channel busy time:\t0 ms\nSurvey data from rt3290test\n\tfrequency:\t\t\t2417 MHz [in use]\n\tchannel active time:\t\t5217 ms\n\tchannel busy time:\t\t597 ms\n\textension channel busy time:\t0 ms\nSurvey data from rt3290test\n\tfrequency:\t\t\t2422 MHz [in use]\n\tchannel active time:\t\t4814 ms\n\tchannel busy time:\t\t348 ms\n\textension channel busy time:\t0 ms\nSurvey data from rt3290test\n\tfrequency:\t\t\t2427 MHz [in use]\n\tchannel active time:\t\t5241 ms\n\tchannel busy time:\t\t525 ms\n\textension channel busy time:\t0 ms\nSurvey data from rt3290test\n\tfrequency:\t\t\t2432 MHz [in use]\n\tchannel active time:\t\t4821 ms\n\tchannel busy time:\t\t532 ms\n\textension channel busy time:\t0 ms\nSurvey data from rt3290test\n\tfrequency:\t\t\t2437 MHz [in use]\n\tchannel active time:\t\t39905 ms\n\tchannel busy time:\t\t5026 ms\n\textension channel busy time:\t0 ms\nSurvey data from rt3290test\n\tfrequency:\t\t\t2442 MHz [in use]\n\tchannel active time:\t\t4855 ms\n\tchannel busy time:\t\t1327 ms\n\textension channel busy time:\t0 ms\nSurvey data from rt3290test\n\tfrequency:\t\t\t2447 MHz [in use]\n\tchannel active time:\t\t5199 ms\n\tchannel busy time:\t\t725 ms\n\textension channel busy time:\t0 ms\nSurvey data from rt3290test\n\tfrequency:\t\t\t2452 MHz [in use]\n\tchannel active time:\t\t4865 ms\n\tchannel busy time:\t\t271 ms\n\textension channel busy time:\t0 ms\nSurvey data from rt3290test\n\tfrequency:\t\t\t2457 MHz [in use]\n\tchannel active time:\t\t5247 ms\n\tchannel busy time:\t\t613 ms\n\textension channel busy time:\t0 ms\nSurvey data from rt3290test\n\tfrequency:\t\t\t2462 MHz [in use]\n\tchannel active time:\t\t4806 ms\n\tchannel busy time:\t\t1381 ms\n\textension channel busy time:\t0 ms\nSurvey data from rt3290test\n\tfrequency:\t\t\t2467 MHz [in use]\n\tchannel active time:\t\t5252 ms\n\tchannel busy time:\t\t921 ms\n\textension channel busy time:\t0 ms\nSurvey data from rt3290test\n\tfrequency:\t\t\t2472 MHz [in use]\n\tchannel active time:\t\t4863 ms\n\tchannel busy time:\t\t451 ms\n\textension channel busy time:\t0 ms\n",
+    "stderr": ""
+  },
+  "delete_monitor": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "restore_management": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

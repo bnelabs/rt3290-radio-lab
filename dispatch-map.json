@@ -1,0 +1,128 @@
+{
+  "host_switch": [
+    {
+      "value": 48,
+      "target": 200
+    },
+    {
+      "value": 49,
+      "target": 159
+    },
+    {
+      "value": 53,
+      "target": 129
+    },
+    {
+      "value": 54,
+      "target": 120
+    },
+    {
+      "value": 64,
+      "target": 213
+    },
+    {
+      "value": 65,
+      "target": 236
+    },
+    {
+      "value": 80,
+      "target": 259
+    },
+    {
+      "value": 81,
+      "target": 328
+    },
+    {
+      "value": 82,
+      "target": 337
+    },
+    {
+      "value": 83,
+      "target": 337
+    },
+    {
+      "value": 84,
+      "target": 337
+    },
+    {
+      "value": 85,
+      "target": 397
+    },
+    {
+      "value": 86,
+      "target": 490
+    },
+    {
+      "value": 112,
+      "target": 573
+    },
+    {
+      "value": 113,
+      "target": 611
+    },
+    {
+      "value": 114,
+      "target": 652
+    },
+    {
+      "value": 115,
+      "target": 823
+    },
+    {
+      "value": 116,
+      "target": 859
+    },
+    {
+      "value": 128,
+      "target": 1029
+    },
+    {
+      "value": 131,
+      "target": 1141
+    },
+    {
+      "value": 145,
+      "target": 1068
+    }
+  ],
+  "host_default": 1169,
+  "led_argument_switch": [
+    {
+      "value": 0,
+      "target": 2688
+    },
+    {
+      "value": 4,
+      "target": 2830
+    },
+    {
+      "value": 8,
+      "target": 2826
+    },
+    {
+      "value": 16,
+      "target": 2794
+    },
+    {
+      "value": 32,
+      "target": 2708
+    },
+    {
+      "value": 96,
+      "target": 2740
+    },
+    {
+      "value": 160,
+      "target": 2757
+    }
+  ],
+  "led_default": 2832,
+  "interrupt_fast_dispatch": {
+    "0x30": "0x0b6b",
+    "0x31": "0x0b8d",
+    "0x32": "0x0ba2",
+    "0x50": "0x0bab",
+    "0x51": "0x0bbc"
+  },
+  "caution": "Host table and interrupt fast path are distinct paths; reachability/state gating must be accounted for. Targets are static, not live command tests."
+}

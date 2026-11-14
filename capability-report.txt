@@ -1,0 +1,75 @@
+RT3290 signal exploration: consolidated capability report
+2026-11-14 — fourth pass
+
+OUTCOME
+The internal RT3290 has a tested one-shot receiver capture path beyond normal Wi-Fi packet APIs. Four captures using a temporary kernel helper completed and returned 32768-byte device-memory snapshots. The helper was unloaded and the stock driver reloaded after every run. The analog signal path and sample representation are not fully calibrated, so these remain ADC/baseband candidates rather than validated general-purpose SDR samples.
+
+WHAT IS NOW TESTED
+The normal network core closes the monitor interface; native driver suspend quiesces IRQs/work and frees the old queues only after host DMA is disabled and PCI bus mastering is cleared. The helper wakes the MCU with a checked token/status response, keeps normal driver state suspended and host bus mastering off, and reads the capture buffer. Normal driver activity is never resumed in-place: a supervising process unbinds/rebinds the RT3290 and unloads the helper.
+The supervisor checks live driver BTF against the offsets used to build the helper, card identity, disconnected state and absence of another active RT3290 interface. This is specific to this kernel/driver build, not a generic capture driver.
+
+ISOLATED HARDWARE RESULTS
+Channel 11: completed=True, bytes changed=32592, PCI command while capturing=0x3, stock-driver recovery verified.
+Channel 6: completed=True, bytes changed=32610, PCI command while capturing=0x3, stock-driver recovery verified.
+  RF8/RF9/RF11 packed before=0x4a07f3, after wake=0x4a07f3; preserved=True; new PCI status bits=0x0.
+Channel 1: completed=True, bytes changed=32393, PCI command while capturing=0x3, stock-driver recovery verified.
+  RF8/RF9/RF11 packed before=0x4a02f1, after wake=0x4a02f1; preserved=True; new PCI status bits=0x0.
+Channel 11: completed=True, bytes changed=29067, PCI command while capturing=0x3, stock-driver recovery verified.
+  RF8/RF9/RF11 packed before=0x4a02f6, after wake=0x4a02f6; preserved=True; new PCI status bits=0x0.
+
+FREQUENCY AND DEVICE BOUNDARIES
+Internal RT3290: Linux advertises Wi-Fi channel centers 2412–2472 MHz (channels 1–13); channel 14 is disabled. Actual isolated captures in this session tested channel 1=2412, channel 6=2437 and channel 11=2462 MHz in HT20 mode. RF register readback on the final three captures confirmed the selected tuning values survived shutdown/wake. Other channels and HT40 raw capture were not tested.
+This does not measure the analog passband or establish arbitrary tuning outside normal 2.4 GHz operation. The global regulatory table listing other bands does not give this chip those bands.
+The USB TP-Link Archer T2U Nano uses rtw_8821au and provides the active 5 GHz network connection. It advertises managed/AP/monitor modes and 2.4/5 GHz Wi-Fi bands, but its raw-sample path has not been identified or tested. RT3290 register recipes must not be applied to that different chip.
+The separate RT3290 Bluetooth PCI function exists without a bound Linux driver in this session. Its firmware/protocol access is separate from the Wi-Fi MCU.
+
+OFFLINE ANALYSIS
+Created signal_analysis.py, waveform-spectrum.png, signal-analysis.json and candidate-spectrum.csv in an isolated Python environment with NumPy and Matplotlib. They operate on saved data and do not need root or hardware access.
+The plots explicitly assume consecutive signed bytes are paired complex components. The I/Q identity, orientation, circular ordering, sampling clock, physical ADC precision and gain scaling are unverified. Frequency is shown in cycles per hypothesized sample; no Hz scale is invented.
+The channel-11 candidate had 31 byte levels, all with the lower three bits zero; this is a capture-output quantization observation, not proof that the physical ADC has five bits. Some other captures contain exceptions to that byte pattern.
+Searching lagged repetition over eight repetitions at lags 8, 16, 32, 64 and 128 found no convincing repeated training sequence (maximum correlation below 0.8 in valid captures). No Wi-Fi, BLE, Zigbee or other protocol was decoded. Constant failed-capture controls score artificially high; they are explicitly excluded from the plotted valid-capture comparison.
+
+PRACTICAL USE CASES / EVIDENCE LEVEL
+Usable now: read Wi-Fi channel occupancy counters; inspect repeatable receiver-dependent snapshots; compare byte distributions and normalized spectra; study the MCU firmware and register-control paths; reproduce isolated one-shot snapshots on this exact setup. These are useful radio/PHY experiments, not a calibrated spectrum analyzer.
+Plausible after calibration: burst detection, interference characterization and offline demodulation research for signals inside the 2.4 GHz receiver passband. Need a known waveform to establish sample rate, I/Q mapping, frequency orientation, gain and filter response.
+BLE: its 40 channels cover 2402–2480 MHz. Advertising channel 38 is 2426 MHz, near an ordinary Wi-Fi channel center, so it is an in-band research target once capture bandwidth/encoding and GFSK demodulation are verified. No Bluetooth packet capture/decoding has been demonstrated. A single short snapshot cannot follow the whole hopping band.
+Zigbee/Thread: 2.4 GHz IEEE 802.15.4 channels 11–26 have centers 2405–2480 MHz. Parts overlap the Wi-Fi radio range, making O-QPSK signal research plausible after calibration; no packets have been decoded and some band edges may be filtered.
+Proprietary 2.4 GHz sensors/remotes: potentially useful for burst/spectral characterization if their signal falls in the actual passband. Frequency overlap alone is not proof of protocol support.
+Not demonstrated/exposed by this setup: sub-GHz 433/868/915 MHz reception, FM broadcast, TV, GSM/5G cellular reception, arbitrary-frequency scanning, calibrated dBm measurements, CSI extraction, full Bluetooth hopping capture or continuous raw-sample streaming. No software-only result here establishes those capabilities.
+
+LIMITATIONS AND HEALTH
+One mailbox error was observed during the earlier unsynchronized userspace experiments. The temporary helper was redesigned around native shutdown/suspend; no new mailbox failure, kernel BUG or WARNING appeared in the four isolated-trial log interval.
+PCI status 0x0810 (including an already-set target-abort flag) was present before the final three trials and unchanged afterward. It was not cleared or attributed to a new trial.
+The helper is a hardware research prototype, not a maintained driver. It has bounded hardware polls and supervised recovery, but cannot guarantee recovery from an arbitrary kernel deadlock, power loss or process termination. No claim of production safety is made. It is not configured to load at boot.
+The final three trigger-completion polls took approximately 0.8–4.6 ms; host readout took additional time. Poll timings are NOT the signal sample period or calibrated snapshot duration. Rebinding between captures creates gaps, so this is not continuous capture.
+Firmware and EEPROM files were not replaced or patched. Only volatile controls, PCI bus-master state and driver bindings were changed for each experiment. The original driver restored bus mastering and normal management on rebind; the USB network link stayed connected.
+
+HOW TO USE THE SAVED WORK
+Offline analysis (no sudo):
+  ./.venv/bin/python signal_analysis.py
+Build helper for the CURRENT kernel after checking/regenerating live BTF offsets:
+  make -j2 -C locked-capture
+One-shot hardware experiment on the disconnected RT3290 (research prototype):
+  sudo python3 locked-capture/supervise_capture.py --channel 11
+Channel choices currently implemented: 1, 6, 11. Use the supervisor rather than directly loading/reading the module: the supervisor is responsible for validating BTF and mandatory driver rebind.
+After a kernel/driver update, the cached offsets may no longer match; the supervisor refuses mismatches. Matching offsets alone do not establish compatibility with every future implementation.
+
+FILES
+locked-capture/rt3290_capture.c: kernel one-shot implementation
+locked-capture/supervise_capture.py: validation, capture and recovery
+locked-capture/runs/<timestamp>/: before.bin, after.bin, complete snapshot.bin and result.json
+signal_analysis.py: offline hypotheses and scientific plotting
+waveform-spectrum.png: latest isolated captures on channels 1, 6 and 11
+signal-analysis.json and candidate-spectrum.csv: inspectable outputs
+requirements-signal.txt: versions installed in signal-env
+Earlier first/second/third-pass files are historical; this report supersedes their capability conclusions.
+
+PRIMARY REFERENCES
+Original Ralink RT5370 datasheet (related-chip capture register interpretation, not an RT3290 register guarantee): https://www.acmesystems.it/old/WIFI-2/RT5370N_datasheet.pdf
+RT3290 FCC test report submitted by MediaTek: https://fccid.io/VQF-RT3290/Test-Report/Test-Report-1456136
+Bluetooth SIG LE physical layer: https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v6.3/out/en/low-energy-controller/radio-physical-layer-specification.html
+Bluetooth SIG LE link layer / advertising frequencies: https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v6.3/out/en/low-energy-controller/link-layer-specification.html
+Nordic IEEE 802.15.4 radio documentation: https://docs.nordicsemi.com/r/bundle/ps_nrf52811/page/radio.html
+Linux PCI sysfs: https://docs.kernel.org/PCI/sysfs-pci.html
+Linux mac80211 lifecycle source: https://github.com/torvalds/linux/tree/v6.8/net/mac80211
+Legacy vendor-driver source (firmware byte-identical to installed copy): https://github.com/pkeeper/rt3290sta

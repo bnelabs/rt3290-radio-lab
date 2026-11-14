@@ -1,0 +1,42 @@
+# Python environments and generated interpreter files
+.venv/
+signal-env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mplconfig/
+
+# Rebuild the hardware helper for the local kernel; never ship a stale module.
+*.ko
+*.o
+*.mod
+*.mod.c
+.*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
+
+# Locally supplied proprietary firmware and generated disassembly
+/rt3290.bin
+/rt3290.hex
+/rt3290-disassembly.asm
+/rt3290-listing.asm
+/rt3290-expanded-listing.asm
+
+# Optional upstream reference checkouts/downloads
+/vendor-driver/
+/references/
+/rt2800*.c
+/rt2800*.h
+/rt2x00.h
+/rt2x00*.c
+/mac80211-driver-ops.h
+/mac80211-iface.c
+
+# Local identity, connection metadata, and credentials
+/interfaces.txt
+.env
+.env.*
+!.env.example
+*.pem
+*.key
