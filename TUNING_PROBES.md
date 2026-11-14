@@ -65,8 +65,8 @@ unloaded, and the stock PCI driver is rebound after each attempt. The external
 USB adapter remains the Internet connection.
 
 The first 2500 attempt and the 2300 attempt failed before the diagnostic sidecar
-was added. Their JSON error records, empty snapshot files, and filtered kernel
-messages are preserved. Four later failures preserve a `last-status.bin` header
+was added. Their JSON error records and filtered kernel messages are preserved;
+no snapshot was returned. Four later failures preserve a `last-status.bin` header
 even though opening the snapshot returned `EIO`. At 978, 1090, 1575, and 2550:
 
 - The requested N/K tuple read back correctly.
