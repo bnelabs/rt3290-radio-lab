@@ -3,7 +3,9 @@
  * Native driver stop+suspend quiesces the radio before hardware-only wake.
  * Driver is NEVER resumed. Supervisor MUST rebind the PCI function afterward.
  * Offsets obtained from the RUNNING module's BTF, not guessed structs.
- * No flash, firmware, EEPROM, efuse, RF tuning or TX programming.
+ * No flash, firmware, EEPROM, efuse, test-tone or TX-enable programming.
+ * Opt-in probes change only RF8/RF9 under the stock R=2 divider, with TX
+ * disabled. Nominal MHz is a table extrapolation, not measured reception.
  */
 #include <linux/capability.h>
 #include <linux/debugfs.h>
@@ -28,18 +30,43 @@
 #define PBF_CTRL 0x0400
 #define CAP_CTRL 0x0440
 #define MAC_CTRL 0x1004
+#define TX_PIN_CFG 0x1328
+#define PA_DISABLE_MASK 0xfcfffff0
 #define BYTES 32768
 
 struct snapshot {
-	__le32 header[32];
+	__le32 header[48];
 	__le32 before[BYTES / 4];
 	__le32 after[BYTES / 4];
 };
 static struct dentry *directory;
 static DEFINE_MUTEX(snapshot_lock);
+static struct {
+	__le32 failure_code;
+	__le32 header[48];
+} last_status;
+static struct debugfs_blob_wrapper last_status_blob = {
+	.data = &last_status,
+	.size = sizeof(last_status),
+};
 static int adc_bits;
 module_param(adc_bits, int, 0400);
 MODULE_PARM_DESC(adc_bits, "0: native receive precision; 8: experimental forced eight-bit acquisition");
+static int probe_mhz;
+module_param(probe_mhz, int, 0400);
+MODULE_PARM_DESC(probe_mhz, "0: stock; selected nominal MHz hypotheses using RF8/RF9, not verified RF frequencies");
+
+static bool allowed_probe(int mhz)
+{
+	switch (mhz) {
+	case 0: case 100: case 433: case 868: case 978: case 1090:
+	case 1575: case 1800: case 2200: case 2300: case 2390:
+	case 2402: case 2426: case 2437: case 2480: case 2500: case 2550:
+		return true;
+	default:
+		return false;
+	}
+}
 
 struct rt2x00_dev;
 extern int rt2x00lib_suspend(struct rt2x00_dev *);
@@ -92,6 +119,44 @@ static int read_bbp_byte(void __iomem *base, u8 reg, u32 *value)
 	return ret;
 }
 
+/* Narrow write allowlist: synthesizer N/K, its normal calibration request,
+ * and disabling/restoring the one transmit chain. Never change RF11 divider. */
+static int write_probe_rf_byte(void __iomem *base, u8 reg, u8 byte)
+{
+	u32 value;
+	int ret;
+	if (reg != 1 && reg != 3 && reg != 8 && reg != 9)
+		return -EINVAL;
+	ret = readl_poll_timeout(base + 0x0500, value, !(value & BIT(17)), 50, 10000);
+	if (ret)
+		return ret;
+	write_reg(base, 0x0500, BIT(17) | BIT(16) | (reg << 8) | byte);
+	return readl_poll_timeout(base + 0x0500, value, !(value & BIT(17)), 50, 10000);
+}
+
+static int calibrate_probe(void __iomem *base, u32 *last, u32 *elapsed)
+{
+	ktime_t start = ktime_get();
+	int ret, i;
+	ret = read_rf_byte(base, 3, last);
+	if (ret)
+		return ret;
+	ret = write_probe_rf_byte(base, 3, *last | BIT(7));
+	if (ret)
+		return ret;
+	/* Stock calibration waits at least 1 ms. The self-clearing request bit
+	 * is NOT documented here as an RF PLL lock or frequency measurement. */
+	usleep_range(1000, 2000);
+	for (i = 0; i < 100; i++) {
+		ret = read_rf_byte(base, 3, last);
+		if (ret || !(*last & BIT(7)))
+			break;
+		usleep_range(100, 200);
+	}
+	*elapsed = ktime_us_delta(ktime_get(), start);
+	return ret;
+}
+
 static int write_bbp3_precision(void __iomem *base, u32 value)
 {
 	u32 status;
@@ -114,9 +179,11 @@ static int take_snapshot(struct snapshot *s)
 	u16 pci_command, pci_status_before, pci_status_after;
 	void __iomem *base;
 	u32 dma, irq, pbf, mac, cap, value, wake_status = 0xff, rf_before, rf_after, bbp3;
+	u32 rf1_saved = 0, tx_pin_saved = 0, rf3, elapsed, restored;
 	ktime_t start;
-	int ret = 0, i;
+	int ret = 0, i, restore_ret = 0;
 	bool complete, quiesced = false, network_locked = false, wireless_locked = false;
+	bool probe_applied = false;
 
 	pdev = pci_get_domain_bus_and_slot(0, 2, PCI_DEVFN(0, 0));
 	if (!pdev)
@@ -262,6 +329,62 @@ static int take_snapshot(struct snapshot *s)
 	ret = read_tuning(base, &rf_after);
 	if (ret)
 		goto leave_stopped;
+	if (probe_mhz) {
+		/* Require the exact stock channel-six tuple. Far-frequency labels
+		 * are hypotheses extrapolated from f=10*N+K in the 2.4 GHz table. */
+		if (rf_before != rf_after || (rf_after & 0xffff) != 0x07f3 ||
+		    ((rf_after >> 16) & 3) != 2) {
+			ret = -EINVAL;
+			goto leave_stopped;
+		}
+		ret = read_rf_byte(base, 1, &rf1_saved);
+		if (ret)
+			goto leave_stopped;
+		ret = read_rf_byte(base, 3, &rf3);
+		if (ret)
+			goto leave_stopped;
+		tx_pin_saved = readl(base + TX_PIN_CFG);
+		s->header[32] = cpu_to_le32(probe_mhz);
+		s->header[34] = cpu_to_le32(rf3);
+		s->header[37] = cpu_to_le32(rf1_saved);
+		s->header[39] = cpu_to_le32(tx_pin_saved);
+		probe_applied = true; /* All subsequent exits must restore. */
+		write_reg(base, MAC_CTRL, mac & ~0x0c);
+		write_reg(base, TX_PIN_CFG, tx_pin_saved & PA_DISABLE_MASK);
+		ret = write_probe_rf_byte(base, 1, rf1_saved & ~BIT(3));
+		if (ret)
+			goto leave_stopped;
+		ret = read_rf_byte(base, 1, &value);
+		if (ret)
+			goto leave_stopped;
+		s->header[38] = cpu_to_le32(value);
+		s->header[40] = cpu_to_le32(readl(base + TX_PIN_CFG));
+		if (value != (rf1_saved & ~BIT(3)) ||
+		    readl(base + TX_PIN_CFG) != (tx_pin_saved & PA_DISABLE_MASK) ||
+		    (readl(base + MAC_CTRL) & BIT(2))) {
+			ret = -EIO;
+			goto leave_stopped;
+		}
+		ret = write_probe_rf_byte(base, 8, probe_mhz / 10);
+		if (ret)
+			goto leave_stopped;
+		ret = write_probe_rf_byte(base, 9, probe_mhz % 10);
+		if (ret)
+			goto leave_stopped;
+		ret = calibrate_probe(base, &rf3, &elapsed);
+		if (ret)
+			goto leave_stopped;
+		s->header[35] = cpu_to_le32(rf3);
+		s->header[36] = cpu_to_le32(elapsed);
+		ret = read_tuning(base, &value);
+		if (ret)
+			goto leave_stopped;
+		s->header[33] = cpu_to_le32(value);
+		if (value != ((rf_after & 0xff0000) | ((probe_mhz % 10) << 8) | (probe_mhz / 10))) {
+			ret = -EIO;
+			goto leave_stopped;
+		}
+	}
 	s->header[21] = cpu_to_le32(readl(base + 0x0540));
 	s->header[22] = cpu_to_le32(readl(base + 0x0544));
 	s->header[23] = cpu_to_le32(readl(base + 0x0508));
@@ -299,6 +422,8 @@ static int take_snapshot(struct snapshot *s)
 	for (i = 0; i < BYTES / 4; i++)
 		s->before[i] = cpu_to_le32(readl(base + 0x8000 + i * 4));
 	write_reg(base, MAC_CTRL, (mac & ~0x0c) | BIT(3));
+	s->header[46] = cpu_to_le32(readl(base + MAC_CTRL));
+	s->header[47] = cpu_to_le32(readl(base + DMA_CFG));
 	write_reg(base, CAP_CTRL, (cap & 0x1fff0000) | BIT(30));
 	udelay(20);
 	start = ktime_get();
@@ -310,7 +435,7 @@ static int take_snapshot(struct snapshot *s)
 	for (i = 0; i < BYTES / 4; i++)
 		s->after[i] = cpu_to_le32(readl(base + 0x8000 + i * 4));
 	s->header[0] = cpu_to_le32(0x52333239);
-	s->header[1] = cpu_to_le32(3);
+	s->header[1] = cpu_to_le32(4);
 	s->header[2] = cpu_to_le32(BYTES);
 	s->header[3] = cpu_to_le32(wake_status);
 	s->header[4] = cpu_to_le32(cap);
@@ -330,6 +455,17 @@ static int take_snapshot(struct snapshot *s)
 	ret = 0; /* Timeout is explicitly marked completed=0. */
 leave_stopped:
 	write_reg(base, MAC_CTRL, mac & ~0x0c);
+	if (probe_applied) {
+		/* A target tuple may remove the clock needed for CAP_CTRL's stop
+		 * handshake. Restore the stock synthesizer FIRST, keeping MAC TX/RX
+		 * and RF TX/PA gates off, then stop the capture engine below. */
+		restore_ret |= write_probe_rf_byte(base, 8, rf_after & 0xff);
+		restore_ret |= write_probe_rf_byte(base, 9, (rf_after >> 8) & 0xff);
+		restore_ret |= calibrate_probe(base, &rf3, &elapsed);
+		s->header[43] = cpu_to_le32(rf3);
+		restore_ret |= read_tuning(base, &restored);
+		s->header[41] = cpu_to_le32(restored);
+	}
 	write_reg(base, CAP_CTRL, cap & 0x9fff0000);
 	if (readl_poll_timeout(base + CAP_CTRL, value, !(value & BIT(30)), 50, 100000)) {
 		pr_err("rt3290_capture_lab: capture stop failed; adapter requires rebind\n");
@@ -337,6 +473,22 @@ leave_stopped:
 	} else {
 		s->header[12] = cpu_to_le32(1);
 		write_reg(base, PBF_CTRL, pbf);
+	}
+	if (probe_applied) {
+		/* RF11 was never written. Restore gate states after stopping the
+		 * capture engine, then still require the stock-driver rebind. */
+		restore_ret |= write_probe_rf_byte(base, 1, rf1_saved);
+		restore_ret |= read_rf_byte(base, 1, &value);
+		s->header[44] = cpu_to_le32(value);
+		write_reg(base, TX_PIN_CFG, tx_pin_saved);
+		s->header[45] = cpu_to_le32(readl(base + TX_PIN_CFG));
+		if (!restore_ret && restored == rf_after && value == rf1_saved &&
+		    readl(base + TX_PIN_CFG) == tx_pin_saved) {
+			s->header[42] = cpu_to_le32(1);
+		} else {
+			pr_err("rt3290_capture_lab: probe restore verification failed; rebind required\n");
+			ret = -EIO;
+		}
 	}
 	write_reg(base, DMA_CFG, readl(base + DMA_CFG) & ~0x05);
 	write_reg(base, IRQ_MASK, 0);
@@ -371,6 +523,8 @@ static int capture_open(struct inode *inode, struct file *file)
 		return -EINTR;
 	}
 	ret = take_snapshot(s);
+	last_status.failure_code = cpu_to_le32(ret < 0 ? -ret : ret);
+	memcpy(last_status.header, s->header, sizeof(s->header));
 	mutex_unlock(&snapshot_lock);
 	if (ret) {
 		kvfree(s);
@@ -400,10 +554,16 @@ static int __init capture_init(void)
 {
 	if (adc_bits != 0 && adc_bits != 8)
 		return -EINVAL;
+	if (!allowed_probe(probe_mhz))
+		return -EINVAL;
 	directory = debugfs_create_dir("rt3290_capture_lab", NULL);
 	if (IS_ERR(directory))
 		return PTR_ERR(directory);
 	if (IS_ERR(debugfs_create_file("snapshot", 0400, directory, NULL, &capture_fops))) {
+		debugfs_remove_recursive(directory);
+		return -ENOMEM;
+	}
+	if (IS_ERR(debugfs_create_blob("last_status", 0400, directory, &last_status_blob))) {
 		debugfs_remove_recursive(directory);
 		return -ENOMEM;
 	}

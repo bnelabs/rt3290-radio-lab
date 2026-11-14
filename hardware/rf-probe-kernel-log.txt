@@ -1,0 +1,91 @@
+Filtered kernel messages for the tuning experiment. Includes capture stop failures; records are not claims of RF lock.
+2026-11-14T23:46:09,884385+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:46:09,926995+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:46:09,938986+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:46:10,010348+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:47:09,464777+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:47:09,516439+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:47:09,529888+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:47:09,620697+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:47:10,837158+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:47:10,898445+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:47:10,922790+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:47:11,009660+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:47:12,233766+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:47:12,298418+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:47:12,322677+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:47:12,477948+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:47:13,357315+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:47:13,397493+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:47:13,410047+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:47:13,462495+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:47:14,176939+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:47:14,226500+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:47:14,238716+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:47:14,303784+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:47:14,974778+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:47:15,209211+03:00 rt3290_capture_lab: capture stop failed; adapter requires rebind
+2026-11-14T23:47:15,210375+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:47:15,216893+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:47:15,265770+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:48:13,601779+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:48:13,650922+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:48:13,664465+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:48:13,738822+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:49:43,051303+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:49:43,126340+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:49:43,141984+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:49:43,240312+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:49:52,472684+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:49:52,516174+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:49:52,528407+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:49:52,589363+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:49:53,233094+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:49:53,473267+03:00 rt3290_capture_lab: capture stop failed; adapter requires rebind
+2026-11-14T23:49:53,473301+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:49:53,478251+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:49:53,576262+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:52:14,944570+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:52:15,005970+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:52:15,033026+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:52:15,133749+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:52:36,566824+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:52:36,616889+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:52:36,628374+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:52:36,717661+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:52:37,623664+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:52:37,857803+03:00 rt3290_capture_lab: capture stop failed; adapter requires rebind
+2026-11-14T23:52:37,857839+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:52:37,866471+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:52:37,964371+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:52:50,461829+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:52:50,498859+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:52:50,510512+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:52:50,572575+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:52:51,220948+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:52:51,454856+03:00 rt3290_capture_lab: capture stop failed; adapter requires rebind
+2026-11-14T23:52:51,454894+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:52:51,460821+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:52:51,526705+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:53:17,487965+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:53:17,533457+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:53:17,545336+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:53:17,622040+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:53:18,309042+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:53:18,541456+03:00 rt3290_capture_lab: capture stop failed; adapter requires rebind
+2026-11-14T23:53:18,541503+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:53:18,546808+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:53:18,602292+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:53:44,453609+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:53:44,499337+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:53:44,511431+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:53:44,583968+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:53:45,257567+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:53:45,494371+03:00 rt3290_capture_lab: capture stop failed; adapter requires rebind
+2026-11-14T23:53:45,494402+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:53:45,499280+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:53:45,558402+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-14T23:54:12,994870+03:00 rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-14T23:54:13,038014+03:00 rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-14T23:54:13,048923+03:00 rt3290_capture_lab: helper unloaded
+2026-11-14T23:54:13,116067+03:00 rt2800pci 0000:02:00.0 wlo1: renamed from wlan0

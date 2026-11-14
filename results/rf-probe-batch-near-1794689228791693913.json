@@ -1,0 +1,57 @@
+{
+  "stage": "near",
+  "started_utc": "2026-11-14T20:47:08.791602+00:00",
+  "meaning": "Register-setting hypotheses; no actual RF frequency or reception established.",
+  "trials": [
+    {
+      "nominal_probe_mhz": 2437,
+      "exit_code": 0,
+      "result_path": "rf-probe-runs/1794689229234002927/result.json",
+      "capture_completed": true,
+      "calibration_request_self_cleared": true,
+      "restore_verified": true
+    },
+    {
+      "nominal_probe_mhz": 2390,
+      "exit_code": 0,
+      "result_path": "rf-probe-runs/1794689230599053706/result.json",
+      "capture_completed": true,
+      "calibration_request_self_cleared": true,
+      "restore_verified": true
+    },
+    {
+      "nominal_probe_mhz": 2402,
+      "exit_code": 0,
+      "result_path": "rf-probe-runs/1794689232025283645/result.json",
+      "capture_completed": true,
+      "calibration_request_self_cleared": true,
+      "restore_verified": true
+    },
+    {
+      "nominal_probe_mhz": 2426,
+      "exit_code": 0,
+      "result_path": "rf-probe-runs/1794689233223493496/result.json",
+      "capture_completed": true,
+      "calibration_request_self_cleared": true,
+      "restore_verified": true
+    },
+    {
+      "nominal_probe_mhz": 2480,
+      "exit_code": 0,
+      "result_path": "rf-probe-runs/1794689234071926273/result.json",
+      "capture_completed": true,
+      "calibration_request_self_cleared": true,
+      "restore_verified": true
+    },
+    {
+      "nominal_probe_mhz": 2500,
+      "exit_code": 1,
+      "result_path": "rf-probe-runs/1794689234866754181/result.json",
+      "capture_completed": false,
+      "calibration_request_self_cleared": null,
+      "restore_verified": false,
+      "supervisor_error": ""
+    }
+  ],
+  "stopped_after_failure": true
+}

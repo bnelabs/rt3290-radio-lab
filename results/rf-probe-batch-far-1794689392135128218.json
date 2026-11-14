@@ -1,0 +1,25 @@
+{
+  "stage": "far",
+  "started_utc": "2026-11-14T20:49:52.135075+00:00",
+  "meaning": "Register-setting hypotheses; no actual RF frequency or reception established.",
+  "trials": [
+    {
+      "nominal_probe_mhz": 2437,
+      "exit_code": 0,
+      "result_path": "rf-probe-runs/1794689392379437083/result.json",
+      "capture_completed": true,
+      "calibration_request_self_cleared": true,
+      "restore_verified": true
+    },
+    {
+      "nominal_probe_mhz": 2300,
+      "exit_code": 1,
+      "result_path": "rf-probe-runs/1794689393131402244/result.json",
+      "capture_completed": false,
+      "calibration_request_self_cleared": null,
+      "restore_verified": false,
+      "supervisor_error": ""
+    }
+  ],
+  "stopped_after_failure": true
+}

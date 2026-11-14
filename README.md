@@ -5,6 +5,11 @@ Ralink RT3290. This repository contains the research notes, original tooling,
 recorded device-memory snapshots, recovery records, and offline signal analysis
 from a Linux Mint laptop investigation.
 
+**Hardware update:** [21 tuning-probe trials](TUNING_PROBES.md) tested RF8/RF9
+settings beyond the Wi-Fi channel table. Fifteen snapshots completed, six trials
+failed, and all trials recovered through stock-driver rebind. Nominal frequency
+labels are extrapolations; no new-band reception or protocol decode is proven.
+
 **Research focus:** [frontier radio assessment](FRONTIER_RESEARCH.md) covers native
 BLE clues in the separate Bluetooth function, Zigbee/proprietary reception,
 3D sensing limits, beamforming feedback, backscatter, aircraft, and satellites.
@@ -124,6 +129,7 @@ verification or offline analysis.
 | --- | --- |
 | `locked-capture/` | Kernel helper source, build recipe, BTF offsets, and capture supervisor |
 | `locked-capture/runs/` | Nine isolated trials with before/after buffers, complete snapshots, and recovery metadata |
+| `rf-probe-runs/`, `TUNING_PROBES.md` | Separate tuning hypotheses, successful snapshots, failed-trial evidence, and conclusions |
 | `capture-runs/` | Earlier controlled userspace experiments, including receiver-off and FEQ controls |
 | `hardware/rt2x00lib-btf.txt` | Running-module type layout used in the investigation |
 | `dispatch-map.json` | Extracted firmware command tables |

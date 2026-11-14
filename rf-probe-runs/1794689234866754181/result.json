@@ -1,0 +1,20 @@
+{
+  "channel": 6,
+  "adc_bits_requested": 8,
+  "pci": "0000:02:00.0",
+  "running_btf_validated": true,
+  "started": "2026-11-14T23:47:14+03:00",
+  "module_sha256": "64ae5087d8307704f5836c6b567d5c3643f736c9e4aabd6979858977415d0a0a",
+  "recovery": {
+    "helper_unloaded": true,
+    "driver_rebound": true,
+    "management_restored": true,
+    "capture_module_present": false
+  },
+  "nominal_probe_mhz": 2500,
+  "frequency_model": "HYPOTHESIS: 10*RF8+RF9 under retained R=2; extrapolated from the 2.4 GHz channel table",
+  "actual_receive_frequency_hz": null,
+  "out_of_band_reception_demonstrated": false,
+  "error": "Command '('dd', 'if=/sys/kernel/debug/rt3290_capture_lab/snapshot', 'of=/home/komedihp/Downloads/rt3290-radio-lab/rf-probe-runs/1794689234866754181/snapshot.bin', 'bs=65536', 'status=none')' returned non-zero exit status 1.",
+  "finished": "2026-11-14T23:47:15+03:00"
+}
