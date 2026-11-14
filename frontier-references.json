@@ -1,0 +1,28 @@
+{
+  "review_date": "2026-11-14",
+  "note": "Primary sources support protocol or published-system facts. Feasibility on this laptop is our inference and requires the stated validation gates.",
+  "sources": [
+    {"id": "bluetooth-primer", "url": "https://www.bluetooth.com/bluetooth-le-primer/", "supports": "BLE band, GFSK, advertising access address, whitening, CRC, channel sounding distinctions"},
+    {"id": "bluetooth-link-layer", "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/low-energy-controller/link-layer-specification.html", "supports": "Advertising channel frequencies and packet field lengths"},
+    {"id": "bt-register-map", "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/include/rt3298_iomap.h#L935", "commit": "dea896a66a21c713d4a0b77a0ebc45a891234f21", "file_git_blob_sha": "4db019fe55cd2989e037956bf50f62d3a8093ecc", "supports": "LE-specific register definitions; not proof of functioning BLE on this machine"},
+    {"id": "bt-driver", "url": "https://github.com/loimu/rtbth-dkms/tree/dea896a66a21c713d4a0b77a0ebc45a891234f21", "supports": "Discontinued out-of-tree RT3290/RT3298LE driver; userspace rtbt binary and separate firmware"},
+    {"id": "bt-firmware", "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/tools/Readme.md", "supports": "Separate 40955-byte Bluetooth firmware and old/new embedded firmware dates"},
+    {"id": "cc2420", "url": "https://www.ti.com/lit/ds/symlink/cc2420.pdf", "supports": "2.4 GHz IEEE 802.15.4 channels, O-QPSK, 2 Mchip/s, 250 kbit/s, framing, maximum 127-byte PSDU"},
+    {"id": "nrf24", "url": "https://docs-be.nordicsemi.com/bundle/nRF24L01P_PS_v1.0/raw/resource/enus/nRF24L01P_PS_v1.0.pdf", "supports": "Example proprietary GFSK radio, selectable channels and 250k/1M/2M data rates"},
+    {"id": "radar-physics", "url": "https://www.ti.com/lit/wp/spyy005a/spyy005a.pdf", "supports": "Ordinary bandwidth/range-resolution and coherent phase/Doppler relationships"},
+    {"id": "witrack", "url": "https://witrack.csail.mit.edu/witrack-paper.pdf", "supports": "Custom FMCW system, three receive antennas, 1.69 GHz sweep; not an ordinary Wi-Fi NIC"},
+    {"id": "wifi-holography", "url": "https://arxiv.org/pdf/1612.03194", "supports": "Moving scanning antenna, stationary coherent reference, external analog/digitizer chain"},
+    {"id": "nexmon-csi", "url": "https://github.com/seemoo-lab/nexmon_csi", "supports": "Supported CSI-extraction chips; RT3290 and RTL8811AU are not listed"},
+    {"id": "bfmsense", "url": "https://www.usenix.org/conference/nsdi24/presentation/yi", "supports": "Published beamforming-feedback sensing and trajectory tracking; not a laptop demonstration"},
+    {"id": "wi-bfi", "url": "https://arxiv.org/abs/2309.04408", "code_url": "https://github.com/kfoysalhaque/Wi-BFI", "supports": "Capturing and decoding compressed beamforming feedback from 802.11ac/ax networks"},
+    {"id": "passive-wifi", "url": "https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/kellogg", "supports": "Purpose-built backscatter tags can generate ordinary 802.11b-decodable packets"},
+    {"id": "webee", "url": "https://www-users.cse.umn.edu/~tianhe/Papers/WEBee.pdf", "supports": "Published Wi-Fi-payload-based Zigbee waveform emulation, tested with Atheros AR2425 and CC2420, not RT3290"},
+    {"id": "freebee", "url": "https://www-users.cse.umn.edu/~tianhe/Papers/FreeBee.pdf", "supports": "Cross-technology messages encoded in beacon timing; requires cooperating endpoints"},
+    {"id": "lego-fi", "url": "https://tns.thss.tsinghua.edu.cn/sun/members/XiuzhenGuo/Lego-Fi_confer.pdf", "supports": "Zigbee-to-Wi-Fi cross-demapping was demonstrated on USRP; not a ready commodity-NIC decoder"},
+    {"id": "adsb", "url": "https://www.faa.gov/air_traffic/technology/equipadsb/installation", "supports": "1090 MHz ADS-B and 978 MHz UAT; outside US almost all ADS-B uses 1090 MHz"},
+    {"id": "gps", "url": "https://gssc.esa.int/navipedia/index.php/GPS_General_Introduction", "supports": "GPS L1/L2 are outside the demonstrated Wi-Fi receive bands"},
+    {"id": "satellite-bands", "url": "https://www.nasa.gov/smallsat-institute/sst-soa/ground-data-systems-and-mission-operations/", "supports": "Examples of satellite S/X/Ka downlink bands; S-band 2200-2290 MHz differs from 2.4 GHz Wi-Fi"},
+    {"id": "satellite-overlap", "url": "https://www.nasa.gov/smallsat-institute/sst-soa/soa-communications/", "supports": "Some satellite transmitter products have 2400-2450 MHz options; not a specific active receivable mission"},
+    {"id": "qo100", "url": "https://amsat-dl.org/en/p4-a-nb-transponder-bandplan-and-operating-guidelines/", "supports": "QO-100 2.4 GHz uplink versus 10.49 GHz downlink"}
+  ]
+}

@@ -1,0 +1,428 @@
+{
+  "schema": "rt3290-frontier-feasibility-v1",
+  "meaning": "Conditional engineering calculations and recorded-corpus inventory; no new RF experiment.",
+  "unknowns": {
+    "sample_rate_hz": null,
+    "iq_encoding_verified": false,
+    "physical_passband_hz": null,
+    "continuous_raw_streaming": false,
+    "phase_coherence_between_captures_verified": false
+  },
+  "assumptions": {
+    "bytes_per_complex_sample": 2,
+    "channel_window": "Ideal rectangular 20 MHz window with an entire nominal 2 MHz target channel inside; not a measured RF filter.",
+    "actual_modulation_sidelobes": "Not bounded by the nominal 2 MHz channel model.",
+    "range_model": "Ordinary monostatic delay resolution c/(2B); not estimation accuracy or a demonstrated radar.",
+    "doppler_model": "Ordinary coherent FFT bin spacing 1/T; not a universal estimator accuracy bound."
+  },
+  "corpus": [
+    {
+      "path": "locked-capture/runs/1794685132364204016/result.json",
+      "buffer_bytes": 32768,
+      "capture_completed": true
+    },
+    {
+      "path": "locked-capture/runs/1794685290527834891/result.json",
+      "buffer_bytes": 32768,
+      "capture_completed": true
+    },
+    {
+      "path": "locked-capture/runs/1794685309672415476/result.json",
+      "buffer_bytes": 32768,
+      "capture_completed": true
+    },
+    {
+      "path": "locked-capture/runs/1794685310412376725/result.json",
+      "buffer_bytes": 32768,
+      "capture_completed": true
+    },
+    {
+      "path": "locked-capture/runs/1794686532351561442/result.json",
+      "buffer_bytes": 32768,
+      "capture_completed": true
+    },
+    {
+      "path": "locked-capture/runs/1794686660564669382/result.json",
+      "buffer_bytes": 32768,
+      "capture_completed": true
+    },
+    {
+      "path": "locked-capture/runs/1794686799108892240/result.json",
+      "buffer_bytes": 32768,
+      "capture_completed": true
+    },
+    {
+      "path": "locked-capture/runs/1794686799839262844/result.json",
+      "buffer_bytes": 32768,
+      "capture_completed": true
+    },
+    {
+      "path": "locked-capture/runs/1794686800580973387/result.json",
+      "buffer_bytes": 32768,
+      "capture_completed": true
+    }
+  ],
+  "snapshot_hypotheses": [
+    {
+      "assumed_sample_rate_hz": 20000000,
+      "hypothetical_duration_us": 819.1999999999999,
+      "ordinary_fft_frequency_bin_hz": 1220.703125,
+      "monostatic_velocity_bin_m_s": 74.68522251674108,
+      "sample_rate_measured": false
+    },
+    {
+      "assumed_sample_rate_hz": 40000000,
+      "hypothetical_duration_us": 409.59999999999997,
+      "ordinary_fft_frequency_bin_hz": 2441.40625,
+      "monostatic_velocity_bin_m_s": 149.37044503348216,
+      "sample_rate_measured": false
+    },
+    {
+      "assumed_sample_rate_hz": 80000000,
+      "hypothetical_duration_us": 204.79999999999998,
+      "ordinary_fft_frequency_bin_hz": 4882.8125,
+      "monostatic_velocity_bin_m_s": 298.7408900669643,
+      "sample_rate_measured": false
+    }
+  ],
+  "protocol_airtime_examples": {
+    "ble_1m_legacy_adv_6byte_payload_us": 128,
+    "ble_1m_legacy_adv_37byte_payload_us": 376,
+    "ieee802154_250k_5byte_ack_psdu_us": 352.0,
+    "ieee802154_250k_127byte_psdu_us": 4256.0
+  },
+  "channel_plan": [
+    {
+      "protocol": "BLE primary advertising",
+      "protocol_channel": 37,
+      "protocol_center_mhz": 2402,
+      "nearest_wifi_center": {
+        "wifi_channel": 1,
+        "wifi_center_mhz": 2412,
+        "protocol_offset_mhz": -10,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": false,
+        "raw_wrapper_accepts_channel": true
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "BLE primary advertising",
+      "protocol_channel": 38,
+      "protocol_center_mhz": 2426,
+      "nearest_wifi_center": {
+        "wifi_channel": 4,
+        "wifi_center_mhz": 2427,
+        "protocol_offset_mhz": -1,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "BLE primary advertising",
+      "protocol_channel": 39,
+      "protocol_center_mhz": 2480,
+      "nearest_wifi_center": {
+        "wifi_channel": 13,
+        "wifi_center_mhz": 2472,
+        "protocol_offset_mhz": 8,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 11,
+      "protocol_center_mhz": 2405,
+      "nearest_wifi_center": {
+        "wifi_channel": 1,
+        "wifi_center_mhz": 2412,
+        "protocol_offset_mhz": -7,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": true
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [
+        1
+      ],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 12,
+      "protocol_center_mhz": 2410,
+      "nearest_wifi_center": {
+        "wifi_channel": 1,
+        "wifi_center_mhz": 2412,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": true
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [
+        1
+      ],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 13,
+      "protocol_center_mhz": 2415,
+      "nearest_wifi_center": {
+        "wifi_channel": 2,
+        "wifi_center_mhz": 2417,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [
+        1
+      ],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 14,
+      "protocol_center_mhz": 2420,
+      "nearest_wifi_center": {
+        "wifi_channel": 3,
+        "wifi_center_mhz": 2422,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [
+        1
+      ],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 15,
+      "protocol_center_mhz": 2425,
+      "nearest_wifi_center": {
+        "wifi_channel": 4,
+        "wifi_center_mhz": 2427,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 16,
+      "protocol_center_mhz": 2430,
+      "nearest_wifi_center": {
+        "wifi_channel": 5,
+        "wifi_center_mhz": 2432,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [
+        6
+      ],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 17,
+      "protocol_center_mhz": 2435,
+      "nearest_wifi_center": {
+        "wifi_channel": 6,
+        "wifi_center_mhz": 2437,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": true
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [
+        6
+      ],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 18,
+      "protocol_center_mhz": 2440,
+      "nearest_wifi_center": {
+        "wifi_channel": 7,
+        "wifi_center_mhz": 2442,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [
+        6
+      ],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 19,
+      "protocol_center_mhz": 2445,
+      "nearest_wifi_center": {
+        "wifi_channel": 8,
+        "wifi_center_mhz": 2447,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [
+        6
+      ],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 20,
+      "protocol_center_mhz": 2450,
+      "nearest_wifi_center": {
+        "wifi_channel": 9,
+        "wifi_center_mhz": 2452,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 21,
+      "protocol_center_mhz": 2455,
+      "nearest_wifi_center": {
+        "wifi_channel": 10,
+        "wifi_center_mhz": 2457,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [
+        11
+      ],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 22,
+      "protocol_center_mhz": 2460,
+      "nearest_wifi_center": {
+        "wifi_channel": 11,
+        "wifi_center_mhz": 2462,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": true
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [
+        11
+      ],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 23,
+      "protocol_center_mhz": 2465,
+      "nearest_wifi_center": {
+        "wifi_channel": 12,
+        "wifi_center_mhz": 2467,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [
+        11
+      ],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 24,
+      "protocol_center_mhz": 2470,
+      "nearest_wifi_center": {
+        "wifi_channel": 13,
+        "wifi_center_mhz": 2472,
+        "protocol_offset_mhz": -2,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [
+        11
+      ],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 25,
+      "protocol_center_mhz": 2475,
+      "nearest_wifi_center": {
+        "wifi_channel": 13,
+        "wifi_center_mhz": 2472,
+        "protocol_offset_mhz": 3,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    },
+    {
+      "protocol": "2.4 GHz IEEE 802.15.4",
+      "protocol_channel": 26,
+      "protocol_center_mhz": 2480,
+      "nearest_wifi_center": {
+        "wifi_channel": 13,
+        "wifi_center_mhz": 2472,
+        "protocol_offset_mhz": 8,
+        "entire_nominal_2mhz_channel_inside_20mhz_window": true,
+        "raw_wrapper_accepts_channel": false
+      },
+      "currently_accepted_raw_channels_with_nominal_fit": [],
+      "physical_passband_verified": false,
+      "protocol_reception_demonstrated": false
+    }
+  ],
+  "radar_models": [
+    {
+      "assumed_effective_bandwidth_hz": 20000000,
+      "monostatic_delay_resolution_m": 7.49481145,
+      "bistatic_total_path_length_resolution_m": 14.9896229,
+      "effective_bandwidth_measured": false
+    },
+    {
+      "assumed_effective_bandwidth_hz": 40000000,
+      "monostatic_delay_resolution_m": 3.747405725,
+      "bistatic_total_path_length_resolution_m": 7.49481145,
+      "effective_bandwidth_measured": false
+    }
+  ],
+  "reference_geometry": {
+    "carrier_hz": 2450000000.0,
+    "wavelength_m": 0.12236426857142857,
+    "half_wavelength_m": 0.061182134285714285,
+    "round_trip_delay_for_10cm_ns": 0.6671281903963041,
+    "monostatic_1m_s_doppler_hz": 16.344640664709452,
+    "one_doppler_cycle_for_1m_s_ms": 61.182134285714284
+  },
+  "references_file": "frontier-references.json"
+}
