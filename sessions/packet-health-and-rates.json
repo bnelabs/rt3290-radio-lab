@@ -1,0 +1,282 @@
+{
+  "schema": "rt3290-observatory-v1",
+  "operation": "watch",
+  "channels": [
+    6
+  ],
+  "rounds": 12,
+  "dwell_seconds": 0.5,
+  "threshold_percent": 20.0,
+  "observations": [
+    {
+      "utc": "2026-11-14T20:08:20.730533+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.5042,
+      "active_ms": 505,
+      "busy_ms": 77,
+      "valid": true,
+      "busy_percent": 15.248,
+      "packet_counts": {
+        "received_records": 15,
+        "bad_fcs": 13,
+        "valid_fcs_records": 2,
+        "management": 1,
+        "retry": 0,
+        "control": 1
+      },
+      "packet_rssi_median_dbm": -72,
+      "valid_legacy_rate_histogram_mbps": {
+        "1.0": 2
+      },
+      "observed_beacon_octet_airtime_lower_bound_us": 0.0
+    },
+    {
+      "utc": "2026-11-14T20:08:21.238687+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.5043,
+      "active_ms": 504,
+      "busy_ms": 64,
+      "valid": true,
+      "busy_percent": 12.698,
+      "packet_counts": {
+        "received_records": 8,
+        "bad_fcs": 6,
+        "valid_fcs_records": 2,
+        "management": 1,
+        "retry": 0,
+        "beacon": 1
+      },
+      "packet_rssi_median_dbm": -72.0,
+      "valid_legacy_rate_histogram_mbps": {
+        "12.0": 1,
+        "1.0": 1
+      },
+      "observed_beacon_octet_airtime_lower_bound_us": 2936.0
+    },
+    {
+      "utc": "2026-11-14T20:08:21.746543+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.504,
+      "active_ms": 504,
+      "busy_ms": 84,
+      "valid": true,
+      "busy_percent": 16.667,
+      "packet_counts": {
+        "received_records": 15,
+        "bad_fcs": 9,
+        "valid_fcs_records": 6,
+        "management": 4,
+        "retry": 0,
+        "control": 1,
+        "beacon": 1
+      },
+      "packet_rssi_median_dbm": -72,
+      "valid_legacy_rate_histogram_mbps": {
+        "1.0": 6
+      },
+      "observed_beacon_octet_airtime_lower_bound_us": 2936.0
+    },
+    {
+      "utc": "2026-11-14T20:08:22.255019+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.5041,
+      "active_ms": 505,
+      "busy_ms": 60,
+      "valid": true,
+      "busy_percent": 11.881,
+      "packet_counts": {
+        "received_records": 9,
+        "bad_fcs": 8,
+        "valid_fcs_records": 1,
+        "management": 1,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -74,
+      "valid_legacy_rate_histogram_mbps": {
+        "12.0": 1
+      },
+      "observed_beacon_octet_airtime_lower_bound_us": 0.0
+    },
+    {
+      "utc": "2026-11-14T20:08:22.763688+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.5043,
+      "active_ms": 504,
+      "busy_ms": 62,
+      "valid": true,
+      "busy_percent": 12.302,
+      "packet_counts": {
+        "received_records": 9,
+        "bad_fcs": 8,
+        "valid_fcs_records": 1,
+        "beacon": 1,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -72,
+      "valid_legacy_rate_histogram_mbps": {
+        "1.0": 1
+      },
+      "observed_beacon_octet_airtime_lower_bound_us": 3040.0
+    },
+    {
+      "utc": "2026-11-14T20:08:23.271973+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.5041,
+      "active_ms": 505,
+      "busy_ms": 60,
+      "valid": true,
+      "busy_percent": 11.881,
+      "packet_counts": {
+        "received_records": 10,
+        "bad_fcs": 6,
+        "valid_fcs_records": 4,
+        "management": 1,
+        "retry": 0,
+        "beacon": 3
+      },
+      "packet_rssi_median_dbm": -74.0,
+      "valid_legacy_rate_histogram_mbps": {
+        "12.0": 1,
+        "1.0": 3
+      },
+      "observed_beacon_octet_airtime_lower_bound_us": 9136.0
+    },
+    {
+      "utc": "2026-11-14T20:08:23.780247+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.5041,
+      "active_ms": 504,
+      "busy_ms": 49,
+      "valid": true,
+      "busy_percent": 9.722,
+      "packet_counts": {
+        "received_records": 3,
+        "bad_fcs": 3
+      },
+      "packet_rssi_median_dbm": -78,
+      "valid_legacy_rate_histogram_mbps": {},
+      "observed_beacon_octet_airtime_lower_bound_us": 0.0
+    },
+    {
+      "utc": "2026-11-14T20:08:24.288068+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.504,
+      "active_ms": 504,
+      "busy_ms": 56,
+      "valid": true,
+      "busy_percent": 11.111,
+      "packet_counts": {
+        "received_records": 4,
+        "bad_fcs": 3,
+        "valid_fcs_records": 1,
+        "management": 1,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -74.0,
+      "valid_legacy_rate_histogram_mbps": {
+        "12.0": 1
+      },
+      "observed_beacon_octet_airtime_lower_bound_us": 0.0
+    },
+    {
+      "utc": "2026-11-14T20:08:24.796657+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.5044,
+      "active_ms": 504,
+      "busy_ms": 54,
+      "valid": true,
+      "busy_percent": 10.714,
+      "packet_counts": {
+        "received_records": 4,
+        "bad_fcs": 4
+      },
+      "packet_rssi_median_dbm": -74.0,
+      "valid_legacy_rate_histogram_mbps": {},
+      "observed_beacon_octet_airtime_lower_bound_us": 0.0
+    },
+    {
+      "utc": "2026-11-14T20:08:25.305205+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.5048,
+      "active_ms": 505,
+      "busy_ms": 57,
+      "valid": true,
+      "busy_percent": 11.287,
+      "packet_counts": {
+        "received_records": 4,
+        "bad_fcs": 4
+      },
+      "packet_rssi_median_dbm": -78.0,
+      "valid_legacy_rate_histogram_mbps": {},
+      "observed_beacon_octet_airtime_lower_bound_us": 0.0
+    },
+    {
+      "utc": "2026-11-14T20:08:25.813318+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.504,
+      "active_ms": 504,
+      "busy_ms": 47,
+      "valid": true,
+      "busy_percent": 9.325,
+      "packet_counts": {
+        "received_records": 3,
+        "bad_fcs": 2,
+        "valid_fcs_records": 1,
+        "beacon": 1,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -72,
+      "valid_legacy_rate_histogram_mbps": {
+        "1.0": 1
+      },
+      "observed_beacon_octet_airtime_lower_bound_us": 2936.0
+    },
+    {
+      "utc": "2026-11-14T20:08:26.321734+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.5048,
+      "active_ms": 504,
+      "busy_ms": 44,
+      "valid": true,
+      "busy_percent": 8.73,
+      "packet_counts": {
+        "received_records": 1,
+        "bad_fcs": 0,
+        "valid_fcs_records": 1,
+        "management": 1,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -49,
+      "valid_legacy_rate_histogram_mbps": {
+        "12.0": 1
+      },
+      "observed_beacon_octet_airtime_lower_bound_us": 0.0
+    }
+  ],
+  "alerts": [],
+  "packet_identity_or_payload_saved": false,
+  "packet_count_policy": "Frame-type and retry counts exclude bad-FCS records; RSSI includes parsed radio records regardless of FCS.",
+  "limitation": "CCA is occupancy, not calibrated RF power. Packet counts cover selected-channel dwell windows only.",
+  "management_restored": true,
+  "summary": [
+    {
+      "channel": 6,
+      "samples": 12,
+      "median_busy_percent": 11.584,
+      "maximum_busy_percent": 16.667,
+      "received_records": 85
+    }
+  ]
+}

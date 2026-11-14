@@ -1,0 +1,150 @@
+{
+  "schema": "rt3290-observatory-v1",
+  "operation": "survey",
+  "channels": [
+    1,
+    6,
+    11
+  ],
+  "rounds": 2,
+  "dwell_seconds": 1.0,
+  "threshold_percent": 40,
+  "observations": [
+    {
+      "utc": "2026-11-14T19:58:43.593153+00:00",
+      "channel": 1,
+      "center_mhz": 2412,
+      "elapsed_seconds": 1.0066,
+      "active_ms": 1005,
+      "busy_ms": 83,
+      "valid": true,
+      "busy_percent": 8.259,
+      "packet_counts": {
+        "received_records": 2,
+        "management": 1,
+        "bad_fcs": 2,
+        "retry": 2,
+        "control": 1
+      },
+      "packet_rssi_median_dbm": -73.0
+    },
+    {
+      "utc": "2026-11-14T19:58:44.688188+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 1.0043,
+      "active_ms": 1004,
+      "busy_ms": 141,
+      "valid": true,
+      "busy_percent": 14.044,
+      "packet_counts": {
+        "received_records": 28,
+        "beacon": 23,
+        "bad_fcs": 15,
+        "retry": 4,
+        "control": 1,
+        "management": 4
+      },
+      "packet_rssi_median_dbm": -72.0
+    },
+    {
+      "utc": "2026-11-14T19:58:45.781676+00:00",
+      "channel": 11,
+      "center_mhz": 2462,
+      "elapsed_seconds": 1.004,
+      "active_ms": 1004,
+      "busy_ms": 155,
+      "valid": true,
+      "busy_percent": 15.438,
+      "packet_counts": {
+        "received_records": 8,
+        "beacon": 7,
+        "bad_fcs": 8,
+        "retry": 1,
+        "management": 1
+      },
+      "packet_rssi_median_dbm": -76.0
+    },
+    {
+      "utc": "2026-11-14T19:58:46.877510+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 1.0043,
+      "active_ms": 1005,
+      "busy_ms": 131,
+      "valid": true,
+      "busy_percent": 13.035,
+      "packet_counts": {
+        "received_records": 23,
+        "beacon": 22,
+        "bad_fcs": 20,
+        "retry": 1,
+        "management": 1
+      },
+      "packet_rssi_median_dbm": -72
+    },
+    {
+      "utc": "2026-11-14T19:58:47.971514+00:00",
+      "channel": 11,
+      "center_mhz": 2462,
+      "elapsed_seconds": 1.0044,
+      "active_ms": 1004,
+      "busy_ms": 130,
+      "valid": true,
+      "busy_percent": 12.948,
+      "packet_counts": {
+        "received_records": 9,
+        "beacon": 9,
+        "bad_fcs": 9,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -76
+    },
+    {
+      "utc": "2026-11-14T19:58:49.067859+00:00",
+      "channel": 1,
+      "center_mhz": 2412,
+      "elapsed_seconds": 1.0046,
+      "active_ms": 1005,
+      "busy_ms": 101,
+      "valid": true,
+      "busy_percent": 10.05,
+      "packet_counts": {
+        "received_records": 3,
+        "control": 2,
+        "bad_fcs": 3,
+        "retry": 2,
+        "extension": 1
+      },
+      "packet_rssi_median_dbm": -76
+    }
+  ],
+  "alerts": [],
+  "packet_identity_or_payload_saved": false,
+  "limitation": "CCA is occupancy, not calibrated RF power. Packet counts cover selected-channel dwell windows only.",
+  "management_restored": true,
+  "summary": [
+    {
+      "channel": 1,
+      "samples": 2,
+      "median_busy_percent": 9.155,
+      "maximum_busy_percent": 10.05,
+      "received_records": 5
+    },
+    {
+      "channel": 6,
+      "samples": 2,
+      "median_busy_percent": 13.54,
+      "maximum_busy_percent": 14.044,
+      "received_records": 51
+    },
+    {
+      "channel": 11,
+      "samples": 2,
+      "median_busy_percent": 14.193,
+      "maximum_busy_percent": 15.438,
+      "received_records": 17
+    }
+  ],
+  "packet_count_policy": "Historical initial pass: type/retry counts include failed-FCS headers. Use occupancy and received_records/bad_fcs only; later sessions exclude failed-FCS types."
+}

@@ -1,0 +1,740 @@
+{
+  "schema": "rt3290-observatory-v1",
+  "operation": "survey",
+  "channels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "rounds": 3,
+  "dwell_seconds": 0.5,
+  "threshold_percent": 40,
+  "observations": [
+    {
+      "utc": "2026-11-14T20:00:45.741573+00:00",
+      "channel": 1,
+      "center_mhz": 2412,
+      "elapsed_seconds": 0.5045,
+      "active_ms": 505,
+      "busy_ms": 20,
+      "valid": true,
+      "busy_percent": 3.96,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:00:46.335888+00:00",
+      "channel": 2,
+      "center_mhz": 2417,
+      "elapsed_seconds": 0.505,
+      "active_ms": 505,
+      "busy_ms": 16,
+      "valid": true,
+      "busy_percent": 3.168,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:00:46.930468+00:00",
+      "channel": 3,
+      "center_mhz": 2422,
+      "elapsed_seconds": 0.5045,
+      "active_ms": 505,
+      "busy_ms": 24,
+      "valid": true,
+      "busy_percent": 4.752,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:00:47.525304+00:00",
+      "channel": 4,
+      "center_mhz": 2427,
+      "elapsed_seconds": 0.5043,
+      "active_ms": 505,
+      "busy_ms": 50,
+      "valid": true,
+      "busy_percent": 9.901,
+      "packet_counts": {
+        "received_records": 2,
+        "control": 1,
+        "bad_fcs": 2,
+        "retry": 0,
+        "beacon": 1
+      },
+      "packet_rssi_median_dbm": -83.0
+    },
+    {
+      "utc": "2026-11-14T20:00:48.119515+00:00",
+      "channel": 5,
+      "center_mhz": 2432,
+      "elapsed_seconds": 0.5043,
+      "active_ms": 504,
+      "busy_ms": 158,
+      "valid": true,
+      "busy_percent": 31.349,
+      "packet_counts": {
+        "received_records": 22,
+        "beacon": 7,
+        "bad_fcs": 22,
+        "retry": 7,
+        "control": 7,
+        "data": 1,
+        "management": 6,
+        "extension": 1
+      },
+      "packet_rssi_median_dbm": -79.0
+    },
+    {
+      "utc": "2026-11-14T20:00:48.713864+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.5039,
+      "active_ms": 504,
+      "busy_ms": 63,
+      "valid": true,
+      "busy_percent": 12.5,
+      "packet_counts": {
+        "received_records": 12,
+        "beacon": 12,
+        "bad_fcs": 3,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -73.0
+    },
+    {
+      "utc": "2026-11-14T20:00:49.311873+00:00",
+      "channel": 7,
+      "center_mhz": 2442,
+      "elapsed_seconds": 0.5083,
+      "active_ms": 506,
+      "busy_ms": 23,
+      "valid": true,
+      "busy_percent": 4.545,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:00:49.907897+00:00",
+      "channel": 8,
+      "center_mhz": 2447,
+      "elapsed_seconds": 0.5049,
+      "active_ms": 505,
+      "busy_ms": 11,
+      "valid": true,
+      "busy_percent": 2.178,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:00:50.503099+00:00",
+      "channel": 9,
+      "center_mhz": 2452,
+      "elapsed_seconds": 0.5043,
+      "active_ms": 505,
+      "busy_ms": 43,
+      "valid": true,
+      "busy_percent": 8.515,
+      "packet_counts": {
+        "received_records": 3,
+        "beacon": 1,
+        "bad_fcs": 3,
+        "retry": 1,
+        "data": 2
+      },
+      "packet_rssi_median_dbm": -78
+    },
+    {
+      "utc": "2026-11-14T20:00:51.098568+00:00",
+      "channel": 10,
+      "center_mhz": 2457,
+      "elapsed_seconds": 0.5047,
+      "active_ms": 505,
+      "busy_ms": 53,
+      "valid": true,
+      "busy_percent": 10.495,
+      "packet_counts": {
+        "received_records": 8,
+        "beacon": 8,
+        "bad_fcs": 5,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -77.0
+    },
+    {
+      "utc": "2026-11-14T20:00:51.694554+00:00",
+      "channel": 11,
+      "center_mhz": 2462,
+      "elapsed_seconds": 0.5041,
+      "active_ms": 505,
+      "busy_ms": 60,
+      "valid": true,
+      "busy_percent": 11.881,
+      "packet_counts": {
+        "received_records": 5,
+        "beacon": 4,
+        "bad_fcs": 5,
+        "retry": 0,
+        "management": 1
+      },
+      "packet_rssi_median_dbm": -78
+    },
+    {
+      "utc": "2026-11-14T20:00:52.289836+00:00",
+      "channel": 12,
+      "center_mhz": 2467,
+      "elapsed_seconds": 0.5042,
+      "active_ms": 504,
+      "busy_ms": 52,
+      "valid": true,
+      "busy_percent": 10.317,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:00:52.885532+00:00",
+      "channel": 13,
+      "center_mhz": 2472,
+      "elapsed_seconds": 0.5043,
+      "active_ms": 505,
+      "busy_ms": 38,
+      "valid": true,
+      "busy_percent": 7.525,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:00:53.481237+00:00",
+      "channel": 2,
+      "center_mhz": 2417,
+      "elapsed_seconds": 0.5055,
+      "active_ms": 505,
+      "busy_ms": 37,
+      "valid": true,
+      "busy_percent": 7.327,
+      "packet_counts": {
+        "received_records": 3,
+        "management": 3,
+        "bad_fcs": 3,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -66
+    },
+    {
+      "utc": "2026-11-14T20:00:54.075502+00:00",
+      "channel": 3,
+      "center_mhz": 2422,
+      "elapsed_seconds": 0.5037,
+      "active_ms": 503,
+      "busy_ms": 45,
+      "valid": true,
+      "busy_percent": 8.946,
+      "packet_counts": {
+        "received_records": 5,
+        "extension": 1,
+        "bad_fcs": 5,
+        "retry": 2,
+        "management": 2,
+        "control": 1,
+        "data": 1
+      },
+      "packet_rssi_median_dbm": -70
+    },
+    {
+      "utc": "2026-11-14T20:00:54.670254+00:00",
+      "channel": 4,
+      "center_mhz": 2427,
+      "elapsed_seconds": 0.5042,
+      "active_ms": 504,
+      "busy_ms": 72,
+      "valid": true,
+      "busy_percent": 14.286,
+      "packet_counts": {
+        "received_records": 2,
+        "extension": 2,
+        "bad_fcs": 2,
+        "retry": 1
+      },
+      "packet_rssi_median_dbm": -84.0
+    },
+    {
+      "utc": "2026-11-14T20:00:55.266946+00:00",
+      "channel": 5,
+      "center_mhz": 2432,
+      "elapsed_seconds": 0.5056,
+      "active_ms": 505,
+      "busy_ms": 99,
+      "valid": true,
+      "busy_percent": 19.604,
+      "packet_counts": {
+        "received_records": 5,
+        "beacon": 5,
+        "bad_fcs": 5,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -68
+    },
+    {
+      "utc": "2026-11-14T20:00:55.860113+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.504,
+      "active_ms": 504,
+      "busy_ms": 85,
+      "valid": true,
+      "busy_percent": 16.865,
+      "packet_counts": {
+        "received_records": 13,
+        "beacon": 9,
+        "bad_fcs": 4,
+        "retry": 1,
+        "management": 2,
+        "extension": 1,
+        "control": 1
+      },
+      "packet_rssi_median_dbm": -70
+    },
+    {
+      "utc": "2026-11-14T20:00:56.457766+00:00",
+      "channel": 7,
+      "center_mhz": 2442,
+      "elapsed_seconds": 0.5038,
+      "active_ms": 507,
+      "busy_ms": 30,
+      "valid": true,
+      "busy_percent": 5.917,
+      "packet_counts": {
+        "received_records": 4,
+        "control": 1,
+        "bad_fcs": 4,
+        "retry": 2,
+        "management": 1,
+        "data": 1,
+        "beacon": 1
+      },
+      "packet_rssi_median_dbm": -80.0
+    },
+    {
+      "utc": "2026-11-14T20:00:57.052706+00:00",
+      "channel": 8,
+      "center_mhz": 2447,
+      "elapsed_seconds": 0.5042,
+      "active_ms": 504,
+      "busy_ms": 10,
+      "valid": true,
+      "busy_percent": 1.984,
+      "packet_counts": {
+        "received_records": 1,
+        "extension": 1,
+        "bad_fcs": 1,
+        "retry": 1
+      },
+      "packet_rssi_median_dbm": -84
+    },
+    {
+      "utc": "2026-11-14T20:00:57.647734+00:00",
+      "channel": 9,
+      "center_mhz": 2452,
+      "elapsed_seconds": 0.5042,
+      "active_ms": 504,
+      "busy_ms": 60,
+      "valid": true,
+      "busy_percent": 11.905,
+      "packet_counts": {
+        "received_records": 6,
+        "beacon": 5,
+        "bad_fcs": 6,
+        "retry": 0,
+        "data": 1
+      },
+      "packet_rssi_median_dbm": -78.0
+    },
+    {
+      "utc": "2026-11-14T20:00:58.243366+00:00",
+      "channel": 10,
+      "center_mhz": 2457,
+      "elapsed_seconds": 0.5045,
+      "active_ms": 504,
+      "busy_ms": 63,
+      "valid": true,
+      "busy_percent": 12.5,
+      "packet_counts": {
+        "received_records": 9,
+        "beacon": 9,
+        "bad_fcs": 8,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -78
+    },
+    {
+      "utc": "2026-11-14T20:00:58.839192+00:00",
+      "channel": 11,
+      "center_mhz": 2462,
+      "elapsed_seconds": 0.5044,
+      "active_ms": 504,
+      "busy_ms": 62,
+      "valid": true,
+      "busy_percent": 12.302,
+      "packet_counts": {
+        "received_records": 2,
+        "beacon": 2,
+        "bad_fcs": 2,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -87.0
+    },
+    {
+      "utc": "2026-11-14T20:00:59.434567+00:00",
+      "channel": 12,
+      "center_mhz": 2467,
+      "elapsed_seconds": 0.5046,
+      "active_ms": 504,
+      "busy_ms": 47,
+      "valid": true,
+      "busy_percent": 9.325,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:01:00.030733+00:00",
+      "channel": 13,
+      "center_mhz": 2472,
+      "elapsed_seconds": 0.5047,
+      "active_ms": 504,
+      "busy_ms": 41,
+      "valid": true,
+      "busy_percent": 8.135,
+      "packet_counts": {
+        "received_records": 1,
+        "beacon": 1,
+        "bad_fcs": 1,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -86
+    },
+    {
+      "utc": "2026-11-14T20:01:00.627102+00:00",
+      "channel": 1,
+      "center_mhz": 2412,
+      "elapsed_seconds": 0.5043,
+      "active_ms": 504,
+      "busy_ms": 60,
+      "valid": true,
+      "busy_percent": 11.905,
+      "packet_counts": {
+        "received_records": 3,
+        "extension": 1,
+        "bad_fcs": 3,
+        "retry": 2,
+        "management": 1,
+        "data": 1
+      },
+      "packet_rssi_median_dbm": -80
+    },
+    {
+      "utc": "2026-11-14T20:01:01.223105+00:00",
+      "channel": 3,
+      "center_mhz": 2422,
+      "elapsed_seconds": 0.5046,
+      "active_ms": 505,
+      "busy_ms": 23,
+      "valid": true,
+      "busy_percent": 4.554,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:01:01.818922+00:00",
+      "channel": 4,
+      "center_mhz": 2427,
+      "elapsed_seconds": 0.5044,
+      "active_ms": 504,
+      "busy_ms": 73,
+      "valid": true,
+      "busy_percent": 14.484,
+      "packet_counts": {
+        "received_records": 5,
+        "beacon": 2,
+        "bad_fcs": 5,
+        "retry": 2,
+        "extension": 1,
+        "management": 1,
+        "data": 1
+      },
+      "packet_rssi_median_dbm": -84
+    },
+    {
+      "utc": "2026-11-14T20:01:02.415549+00:00",
+      "channel": 5,
+      "center_mhz": 2432,
+      "elapsed_seconds": 0.5044,
+      "active_ms": 504,
+      "busy_ms": 114,
+      "valid": true,
+      "busy_percent": 22.619,
+      "packet_counts": {
+        "received_records": 10,
+        "beacon": 8,
+        "bad_fcs": 9,
+        "retry": 0,
+        "control": 2
+      },
+      "packet_rssi_median_dbm": -70.0
+    },
+    {
+      "utc": "2026-11-14T20:01:03.011374+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.504,
+      "active_ms": 504,
+      "busy_ms": 79,
+      "valid": true,
+      "busy_percent": 15.675,
+      "packet_counts": {
+        "received_records": 16,
+        "beacon": 15,
+        "bad_fcs": 4,
+        "retry": 0,
+        "management": 1
+      },
+      "packet_rssi_median_dbm": -70.0
+    },
+    {
+      "utc": "2026-11-14T20:01:03.607658+00:00",
+      "channel": 7,
+      "center_mhz": 2442,
+      "elapsed_seconds": 0.5047,
+      "active_ms": 505,
+      "busy_ms": 18,
+      "valid": true,
+      "busy_percent": 3.564,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:01:04.204521+00:00",
+      "channel": 8,
+      "center_mhz": 2447,
+      "elapsed_seconds": 0.5047,
+      "active_ms": 505,
+      "busy_ms": 11,
+      "valid": true,
+      "busy_percent": 2.178,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:01:04.801302+00:00",
+      "channel": 9,
+      "center_mhz": 2452,
+      "elapsed_seconds": 0.5043,
+      "active_ms": 505,
+      "busy_ms": 56,
+      "valid": true,
+      "busy_percent": 11.089,
+      "packet_counts": {
+        "received_records": 5,
+        "beacon": 5,
+        "bad_fcs": 5,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -78
+    },
+    {
+      "utc": "2026-11-14T20:01:05.397924+00:00",
+      "channel": 10,
+      "center_mhz": 2457,
+      "elapsed_seconds": 0.5045,
+      "active_ms": 504,
+      "busy_ms": 58,
+      "valid": true,
+      "busy_percent": 11.508,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:01:05.993336+00:00",
+      "channel": 11,
+      "center_mhz": 2462,
+      "elapsed_seconds": 0.5037,
+      "active_ms": 503,
+      "busy_ms": 61,
+      "valid": true,
+      "busy_percent": 12.127,
+      "packet_counts": {
+        "received_records": 5,
+        "beacon": 4,
+        "bad_fcs": 5,
+        "retry": 0,
+        "data": 1
+      },
+      "packet_rssi_median_dbm": -80
+    },
+    {
+      "utc": "2026-11-14T20:01:06.589461+00:00",
+      "channel": 12,
+      "center_mhz": 2467,
+      "elapsed_seconds": 0.504,
+      "active_ms": 504,
+      "busy_ms": 56,
+      "valid": true,
+      "busy_percent": 11.111,
+      "packet_counts": {
+        "received_records": 1,
+        "beacon": 1,
+        "bad_fcs": 1,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -88
+    },
+    {
+      "utc": "2026-11-14T20:01:07.185270+00:00",
+      "channel": 13,
+      "center_mhz": 2472,
+      "elapsed_seconds": 0.5046,
+      "active_ms": 504,
+      "busy_ms": 39,
+      "valid": true,
+      "busy_percent": 7.738,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    },
+    {
+      "utc": "2026-11-14T20:01:07.783424+00:00",
+      "channel": 1,
+      "center_mhz": 2412,
+      "elapsed_seconds": 0.5051,
+      "active_ms": 505,
+      "busy_ms": 52,
+      "valid": true,
+      "busy_percent": 10.297,
+      "packet_counts": {
+        "received_records": 1,
+        "management": 1,
+        "bad_fcs": 1,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -74
+    },
+    {
+      "utc": "2026-11-14T20:01:08.379913+00:00",
+      "channel": 2,
+      "center_mhz": 2417,
+      "elapsed_seconds": 0.5045,
+      "active_ms": 505,
+      "busy_ms": 22,
+      "valid": true,
+      "busy_percent": 4.356,
+      "packet_counts": {},
+      "packet_rssi_median_dbm": null
+    }
+  ],
+  "alerts": [],
+  "packet_identity_or_payload_saved": false,
+  "limitation": "CCA is occupancy, not calibrated RF power. Packet counts cover selected-channel dwell windows only.",
+  "management_restored": true,
+  "summary": [
+    {
+      "channel": 1,
+      "samples": 3,
+      "median_busy_percent": 10.297,
+      "maximum_busy_percent": 11.905,
+      "received_records": 4
+    },
+    {
+      "channel": 2,
+      "samples": 3,
+      "median_busy_percent": 4.356,
+      "maximum_busy_percent": 7.327,
+      "received_records": 3
+    },
+    {
+      "channel": 3,
+      "samples": 3,
+      "median_busy_percent": 4.752,
+      "maximum_busy_percent": 8.946,
+      "received_records": 5
+    },
+    {
+      "channel": 4,
+      "samples": 3,
+      "median_busy_percent": 14.286,
+      "maximum_busy_percent": 14.484,
+      "received_records": 9
+    },
+    {
+      "channel": 5,
+      "samples": 3,
+      "median_busy_percent": 22.619,
+      "maximum_busy_percent": 31.349,
+      "received_records": 37
+    },
+    {
+      "channel": 6,
+      "samples": 3,
+      "median_busy_percent": 15.675,
+      "maximum_busy_percent": 16.865,
+      "received_records": 41
+    },
+    {
+      "channel": 7,
+      "samples": 3,
+      "median_busy_percent": 4.545,
+      "maximum_busy_percent": 5.917,
+      "received_records": 4
+    },
+    {
+      "channel": 8,
+      "samples": 3,
+      "median_busy_percent": 2.178,
+      "maximum_busy_percent": 2.178,
+      "received_records": 1
+    },
+    {
+      "channel": 9,
+      "samples": 3,
+      "median_busy_percent": 11.089,
+      "maximum_busy_percent": 11.905,
+      "received_records": 14
+    },
+    {
+      "channel": 10,
+      "samples": 3,
+      "median_busy_percent": 11.508,
+      "maximum_busy_percent": 12.5,
+      "received_records": 17
+    },
+    {
+      "channel": 11,
+      "samples": 3,
+      "median_busy_percent": 12.127,
+      "maximum_busy_percent": 12.302,
+      "received_records": 12
+    },
+    {
+      "channel": 12,
+      "samples": 3,
+      "median_busy_percent": 10.317,
+      "maximum_busy_percent": 11.111,
+      "received_records": 1
+    },
+    {
+      "channel": 13,
+      "samples": 3,
+      "median_busy_percent": 7.738,
+      "maximum_busy_percent": 8.135,
+      "received_records": 1
+    }
+  ],
+  "packet_count_policy": "Historical initial pass: type/retry counts include failed-FCS headers. Use occupancy and received_records/bad_fcs only; later sessions exclude failed-FCS types."
+}

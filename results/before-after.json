@@ -1,0 +1,23 @@
+{
+  "comparison": [
+    {
+      "channel": 1,
+      "before_busy_percent": 9.155,
+      "after_busy_percent": 10.297,
+      "delta_percentage_points": 1.142
+    },
+    {
+      "channel": 6,
+      "before_busy_percent": 13.54,
+      "after_busy_percent": 15.675,
+      "delta_percentage_points": 2.135
+    },
+    {
+      "channel": 11,
+      "before_busy_percent": 14.193,
+      "after_busy_percent": 12.127,
+      "delta_percentage_points": -2.066
+    }
+  ],
+  "limitation": "Temporal comparison; no source attribution or causal inference."
+}

@@ -1,0 +1,1 @@
+{"utc": "2026-11-14T20:04:20.265077+00:00", "channel": 6, "center_mhz": 2437, "elapsed_seconds": 0.2539, "active_ms": 255, "busy_ms": 34, "valid": true, "busy_percent": 13.333, "packet_counts": {"received_records": 5, "bad_fcs": 1, "valid_fcs_records": 4, "beacon": 4, "retry": 0}, "packet_rssi_median_dbm": -72}

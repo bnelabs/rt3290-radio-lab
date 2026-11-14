@@ -1,0 +1,90 @@
+{
+  "schema": "rt3290-observatory-v1",
+  "operation": "watch",
+  "channels": [
+    6
+  ],
+  "rounds": 12,
+  "dwell_seconds": 0.25,
+  "threshold_percent": 10.0,
+  "observations": [
+    {
+      "utc": "2026-11-14T20:04:20.265077+00:00",
+      "channel": 6,
+      "center_mhz": 2437,
+      "elapsed_seconds": 0.2539,
+      "active_ms": 255,
+      "busy_ms": 34,
+      "valid": true,
+      "busy_percent": 13.333,
+      "packet_counts": {
+        "received_records": 5,
+        "bad_fcs": 1,
+        "valid_fcs_records": 4,
+        "beacon": 4,
+        "retry": 0
+      },
+      "packet_rssi_median_dbm": -72
+    }
+  ],
+  "alerts": [
+    {
+      "channel": 6,
+      "busy_percent": 13.333,
+      "threshold_percent": 10.0,
+      "utc": "2026-11-14T20:04:20.265077+00:00",
+      "meaning": "CCA threshold crossed; signal source/protocol not identified"
+    }
+  ],
+  "packet_identity_or_payload_saved": false,
+  "packet_count_policy": "Frame-type and retry counts exclude bad-FCS records; RSSI includes parsed radio records regardless of FCS.",
+  "limitation": "CCA is occupancy, not calibrated RF power. Packet counts cover selected-channel dwell windows only.",
+  "management_restored": true,
+  "summary": [
+    {
+      "channel": 6,
+      "samples": 1,
+      "median_busy_percent": 13.333,
+      "maximum_busy_percent": 13.333,
+      "received_records": 5
+    }
+  ],
+  "alert_to_followup_launch_seconds": 0.082,
+  "followup_capture": {
+    "channel": 6,
+    "pci": "0000:02:00.0",
+    "running_btf_validated": true,
+    "started": "2026-11-14T23:04:20+03:00",
+    "module_sha256": "84dc2e8ad90516431f39b9c5e859043f80b7ff9d9c94c29e92a8d9b5f18de68b",
+    "recovery": {
+      "helper_unloaded": true,
+      "driver_rebound": true,
+      "management_restored": true,
+      "capture_module_present": false
+    },
+    "capture": {
+      "completed": true,
+      "stop_verified": true,
+      "wake_response_status": 1,
+      "pci_command_during_capture": "0x3",
+      "rf8_rf9_rf11_before": "0x4a07f3",
+      "rf8_rf9_rf11_after_wake": "0x4a07f3",
+      "tuning_registers_preserved": true,
+      "pci_status_before": "0x810",
+      "pci_status_after": "0x810",
+      "new_pci_status_bits": "0x0",
+      "trigger_poll_microseconds": 4002,
+      "mandatory_rebind": true,
+      "driver_flags_while_capturing": "0x802",
+      "trigger_to_readout_microseconds": 13269,
+      "capture_before": "0x1400000",
+      "capture_final": "0x1400f09",
+      "changed_bytes": 32525,
+      "after_sha256": "e97c7d9d6b7700a6e012cf9b98e9fb055ce6e15ac6f314a1a70f114c1ca4eb6a"
+    },
+    "finished": "2026-11-14T23:04:21+03:00"
+  },
+  "followup_delay_note": "Monitoring stops on the first alert. Capture follows monitor cleanup and helper setup; no pretrigger/onset recording is claimed.",
+  "followup_capture_elapsed_seconds": 0.69,
+  "pipeline_test_threshold": false
+}

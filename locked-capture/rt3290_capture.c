@@ -31,12 +31,15 @@
 #define BYTES 32768
 
 struct snapshot {
-	__le32 header[24];
+	__le32 header[32];
 	__le32 before[BYTES / 4];
 	__le32 after[BYTES / 4];
 };
 static struct dentry *directory;
 static DEFINE_MUTEX(snapshot_lock);
+static int adc_bits;
+module_param(adc_bits, int, 0400);
+MODULE_PARM_DESC(adc_bits, "0: native receive precision; 8: experimental forced eight-bit acquisition");
 
 struct rt2x00_dev;
 extern int rt2x00lib_suspend(struct rt2x00_dev *);
@@ -67,6 +70,39 @@ static int read_tuning(void __iomem *base, u32 *packed)
 	return 0;
 }
 
+static int read_rf_byte(void __iomem *base, u8 reg, u32 *value)
+{
+	int ret = readl_poll_timeout(base + 0x0500, *value, !(*value & BIT(17)), 50, 10000);
+	if (ret)
+		return ret;
+	write_reg(base, 0x0500, BIT(17) | (reg << 8));
+	ret = readl_poll_timeout(base + 0x0500, *value, !(*value & BIT(17)), 50, 10000);
+	*value &= 0xff;
+	return ret;
+}
+
+static int read_bbp_byte(void __iomem *base, u8 reg, u32 *value)
+{
+	int ret = readl_poll_timeout(base + 0x101c, *value, !(*value & BIT(17)), 50, 10000);
+	if (ret)
+		return ret;
+	write_reg(base, 0x101c, BIT(19) | BIT(17) | BIT(16) | (reg << 8));
+	ret = readl_poll_timeout(base + 0x101c, *value, !(*value & BIT(17)), 50, 10000);
+	*value &= 0xff;
+	return ret;
+}
+
+static int write_bbp3_precision(void __iomem *base, u32 value)
+{
+	u32 status;
+	int ret = readl_poll_timeout(base + 0x101c, status, !(status & BIT(17)), 50, 10000);
+	if (ret)
+		return ret;
+	/* Only BBP3 bits 6/7 change; preserve antenna, bandwidth and RX ADC bits. */
+	write_reg(base, 0x101c, BIT(19) | BIT(17) | (3 << 8) | (value & 0xff));
+	return readl_poll_timeout(base + 0x101c, status, !(status & BIT(17)), 50, 10000);
+}
+
 static int take_snapshot(struct snapshot *s)
 {
 	struct pci_dev *pdev;
@@ -77,7 +113,7 @@ static int take_snapshot(struct snapshot *s)
 	unsigned long *flags;
 	u16 pci_command, pci_status_before, pci_status_after;
 	void __iomem *base;
-	u32 dma, irq, pbf, mac, cap, value, wake_status = 0xff, rf_before, rf_after;
+	u32 dma, irq, pbf, mac, cap, value, wake_status = 0xff, rf_before, rf_after, bbp3;
 	ktime_t start;
 	int ret = 0, i;
 	bool complete, quiesced = false, network_locked = false, wireless_locked = false;
@@ -226,6 +262,39 @@ static int take_snapshot(struct snapshot *s)
 	ret = read_tuning(base, &rf_after);
 	if (ret)
 		goto leave_stopped;
+	s->header[21] = cpu_to_le32(readl(base + 0x0540));
+	s->header[22] = cpu_to_le32(readl(base + 0x0544));
+	s->header[23] = cpu_to_le32(readl(base + 0x0508));
+	s->header[31] = cpu_to_le32(readl(base + 0x0504));
+	ret = read_rf_byte(base, 36, &value);
+	if (ret)
+		goto leave_stopped;
+	s->header[24] = cpu_to_le32(value);
+	ret = read_bbp_byte(base, 3, &bbp3);
+	if (ret)
+		goto leave_stopped;
+	s->header[25] = cpu_to_le32(bbp3);
+	if (adc_bits == 8) {
+		/* Driver documents 0xc0 as switched five-bit acquisition/eight-bit
+		 * data. Test initial eight-bit mode with switching disabled. This is
+		 * receiver configuration only, not a test-tone or loopback command. */
+		ret = write_bbp3_precision(base, bbp3 & ~0xc0);
+		if (ret)
+			goto leave_stopped;
+	}
+	ret = read_bbp_byte(base, 3, &value);
+	if (ret)
+		goto leave_stopped;
+	s->header[26] = cpu_to_le32(value);
+	ret = read_bbp_byte(base, 4, &value);
+	if (ret)
+		goto leave_stopped;
+	s->header[27] = cpu_to_le32(value);
+	ret = read_bbp_byte(base, 31, &value);
+	if (ret)
+		goto leave_stopped;
+	s->header[28] = cpu_to_le32(value);
+	s->header[29] = cpu_to_le32(adc_bits);
 	write_reg(base, PBF_CTRL, pbf | BIT(14));
 	for (i = 0; i < BYTES / 4; i++)
 		s->before[i] = cpu_to_le32(readl(base + 0x8000 + i * 4));
@@ -241,7 +310,7 @@ static int take_snapshot(struct snapshot *s)
 	for (i = 0; i < BYTES / 4; i++)
 		s->after[i] = cpu_to_le32(readl(base + 0x8000 + i * 4));
 	s->header[0] = cpu_to_le32(0x52333239);
-	s->header[1] = cpu_to_le32(2);
+	s->header[1] = cpu_to_le32(3);
 	s->header[2] = cpu_to_le32(BYTES);
 	s->header[3] = cpu_to_le32(wake_status);
 	s->header[4] = cpu_to_le32(cap);
@@ -271,6 +340,7 @@ leave_stopped:
 	}
 	write_reg(base, DMA_CFG, readl(base + DMA_CFG) & ~0x05);
 	write_reg(base, IRQ_MASK, 0);
+	s->header[30] = cpu_to_le32(readl(base + 0x0540));
 	if (!pci_read_config_word(pdev, PCI_STATUS, &pci_status_after))
 		s->header[19] = cpu_to_le32(pci_status_after);
 put_device:
@@ -328,6 +398,8 @@ static const struct file_operations capture_fops = {
 
 static int __init capture_init(void)
 {
+	if (adc_bits != 0 && adc_bits != 8)
+		return -EINVAL;
 	directory = debugfs_create_dir("rt3290_capture_lab", NULL);
 	if (IS_ERR(directory))
 		return PTR_ERR(directory);

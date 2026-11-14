@@ -1,4 +1,5 @@
 # Python environments and generated interpreter files
+.venv
 .venv/
 signal-env/
 __pycache__/

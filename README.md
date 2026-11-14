@@ -5,6 +5,12 @@ Ralink RT3290. This repository contains the research notes, original tooling,
 recorded device-memory snapshots, recovery records, and offline signal analysis
 from a Linux Mint laptop investigation.
 
+**New:** [six tested practical workflows](PRACTICAL_USE_CASES.md): passive band
+surveys, channel ranking, activity logging, receive-health/legacy-rate auditing,
+activity-triggered snapshots, and before/after comparison. A reversible receive
+precision experiment also produced 255 observed byte levels in forced mode,
+returning to 31 in the final native control.
+
 **Status:** a repeatable one-shot capture path has been demonstrated. The data
 appears consistent with ADC/baseband snapshots, but sample rate, I/Q layout,
 gain calibration, and physical passband remain unverified. No non-Wi-Fi protocol
@@ -18,7 +24,7 @@ has been decoded, and this is not a continuous or calibrated SDR.
 | --- | --- |
 | Firmware | 4 KiB image, verified CRC and SHA-256, coherent 8051 startup and command paths |
 | Firmware interface | 21 host-command table entries, including internal-RAM and XDATA byte-read handlers |
-| Receiver capture | Four successful isolated trials; each returned a 32 KiB snapshot |
+| Receiver capture | Successful isolated trials with 32 KiB snapshots; corpus and recovery records verified offline |
 | Tuning | Channels 1, 6, and 11 tested; RF8/RF9/RF11 retained across shutdown/wake in the final three trials |
 | Isolation | Network-core shutdown, native driver suspend, PCI bus mastering disabled during capture, mandatory stock-driver rebind |
 | Recovery | Helper unloaded and normal management restored after every isolated trial |
@@ -47,6 +53,7 @@ python -m pip install -r requirements-signal.txt
 python tools/verify_evidence.py
 python analyze_captures.py
 python signal_analysis.py
+python -m unittest discover -s tests -v
 ```
 
 The last command writes `signal-analysis.json`, `candidate-spectrum.csv`, and
@@ -89,7 +96,8 @@ sudo python3 locked-capture/supervise_capture.py --channel 11
 The supervisor verifies live BTF offsets, PCI identity, and that the internal
 card is disconnected. It creates a temporary monitor, loads the helper, records
 one snapshot, unloads the helper, and rebinds the stock driver on success or
-failure. Channel choices are currently 1, 6, and 11. It does not install a boot
+failure. Raw snapshot channel choices are 1, 6, and 11; passive surveys also
+exercised channels 1–13. It does not install a boot
 module or replace firmware or EEPROM contents.
 
 **This is a hardware research prototype.** Earlier direct userspace capture

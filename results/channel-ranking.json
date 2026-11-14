@@ -1,0 +1,27 @@
+{
+  "ranking": [
+    {
+      "channel": 1,
+      "samples": 3,
+      "median_busy_percent": 10.297,
+      "maximum_busy_percent": 11.905,
+      "received_records": 4
+    },
+    {
+      "channel": 11,
+      "samples": 3,
+      "median_busy_percent": 12.127,
+      "maximum_busy_percent": 12.302,
+      "received_records": 12
+    },
+    {
+      "channel": 6,
+      "samples": 3,
+      "median_busy_percent": 15.675,
+      "maximum_busy_percent": 16.865,
+      "received_records": 41
+    }
+  ],
+  "recommended_channel": 1,
+  "limitation": "Sequential short CCA observations; does not measure link throughput, distance, or future occupancy."
+}

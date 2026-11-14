@@ -21,6 +21,8 @@ MODULE = 'rt3290_capture'
 MON = 'rt3290lab'
 parser = argparse.ArgumentParser()
 parser.add_argument('--channel', type=int, choices=(1, 6, 11), default=11)
+parser.add_argument('--adc-bits', type=int, choices=(0, 8), default=0,
+                    help='0: native; 8: experimental forced eight-bit receive acquisition')
 args = parser.parse_args()
 
 
@@ -57,7 +59,7 @@ for name, value in [('DEVICE_STATE_PRESENT', 0), ('DEVICE_STATE_INITIALIZED', 2)
 
 directory = ROOT / 'runs' / str(time.time_ns())
 directory.mkdir(parents=True)
-record = {'channel': args.channel, 'pci': PCI_ID, 'running_btf_validated': True,
+record = {'channel': args.channel, 'adc_bits_requested': args.adc_bits, 'pci': PCI_ID, 'running_btf_validated': True,
           'started': run('date', '--iso-8601=seconds').strip(),
           'module_sha256': hashlib.sha256((ROOT / (MODULE + '.ko')).read_bytes()).hexdigest(),
           'recovery': {}}
@@ -73,20 +75,20 @@ try:
     for interface in (PCI / 'net').iterdir():
         if interface.name != MON and int((interface / 'flags').read_text().strip(), 16) & 1:
             raise RuntimeError('Another RT3290 interface is up; refusing capture')
-    run('insmod', str(ROOT / (MODULE + '.ko')))
+    run('insmod', str(ROOT / (MODULE + '.ko')), 'adc_bits=' + str(args.adc_bits))
     loaded = True
     read_attempted = True
     # Keep the supervisor outside the capture file's kernel read context.
     run('dd', 'if=/sys/kernel/debug/rt3290_capture_lab/snapshot',
         'of=' + str(directory / 'snapshot.bin'), 'bs=65536', 'status=none', timeout=10)
     raw = (directory / 'snapshot.bin').read_bytes()
-    if len(raw) != 96 + 32768 * 2:
+    if len(raw) != 128 + 32768 * 2:
         raise RuntimeError(f'Unexpected snapshot length {len(raw)}')
-    header = struct.unpack_from('<24I', raw)
-    if header[:3] != (0x52333239, 2, 32768):
+    header = struct.unpack_from('<32I', raw)
+    if header[:3] != (0x52333239, 3, 32768):
         raise RuntimeError('Snapshot header mismatch')
-    (directory / 'before.bin').write_bytes(raw[96:96 + 32768])
-    (directory / 'after.bin').write_bytes(raw[96 + 32768:])
+    (directory / 'before.bin').write_bytes(raw[128:128 + 32768])
+    (directory / 'after.bin').write_bytes(raw[128 + 32768:])
     record['capture'] = {
         'completed': bool(header[10]), 'stop_verified': bool(header[12]),
         'wake_response_status': header[3], 'pci_command_during_capture': hex(header[15]),
@@ -95,11 +97,16 @@ try:
         'pci_status_before': hex(header[18]), 'pci_status_after': hex(header[19]),
         'new_pci_status_bits': hex(header[19] & ~header[18]),
         'trigger_poll_microseconds': header[20],
+        'pattern_control_before': hex(header[21]), 'pattern_write_address': hex(header[22]),
+        'rf_test_control': hex(header[23]), 'rf36_loopback_state': hex(header[24]),
+        'bbp3_before': hex(header[25]), 'bbp3_selected': hex(header[26]),
+        'bbp4': hex(header[27]), 'bbp31': hex(header[28]), 'adc_bits_requested': header[29],
+        'pattern_control_after': hex(header[30]), 'rf_setting': hex(header[31]),
         'mandatory_rebind': bool(header[13]), 'driver_flags_while_capturing': hex(header[14]),
         'trigger_to_readout_microseconds': header[11],
         'capture_before': hex(header[4]), 'capture_final': hex(header[5]),
-        'changed_bytes': sum(a != b for a, b in zip(raw[96:96 + 32768], raw[96 + 32768:])),
-        'after_sha256': hashlib.sha256(raw[96 + 32768:]).hexdigest(),
+        'changed_bytes': sum(a != b for a, b in zip(raw[128:128 + 32768], raw[128 + 32768:])),
+        'after_sha256': hashlib.sha256(raw[128 + 32768:]).hexdigest(),
     }
 except Exception as error:
     record['error'] = str(error)

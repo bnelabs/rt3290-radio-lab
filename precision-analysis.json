@@ -1,0 +1,32 @@
+[
+  {
+    "run": "1794686799108892240",
+    "adc_bits_requested": 0,
+    "bbp3_before": "0xc0",
+    "bbp3_selected": "0xc0",
+    "distinct_byte_values": 98,
+    "fraction_low_three_bits_zero": 0.99615478515625,
+    "sample_clock_hz": null,
+    "physical_iq_encoding_verified": false
+  },
+  {
+    "run": "1794686799839262844",
+    "adc_bits_requested": 8,
+    "bbp3_before": "0xc0",
+    "bbp3_selected": "0x0",
+    "distinct_byte_values": 255,
+    "fraction_low_three_bits_zero": 0.12042236328125,
+    "sample_clock_hz": null,
+    "physical_iq_encoding_verified": false
+  },
+  {
+    "run": "1794686800580973387",
+    "adc_bits_requested": 0,
+    "bbp3_before": "0xc0",
+    "bbp3_selected": "0xc0",
+    "distinct_byte_values": 31,
+    "fraction_low_three_bits_zero": 1.0,
+    "sample_clock_hz": null,
+    "physical_iq_encoding_verified": false
+  }
+]
