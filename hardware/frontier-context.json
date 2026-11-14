@@ -1,0 +1,35 @@
+{
+  "observed_date": "2026-11-14",
+  "wifi_pci_id": "1814:3290",
+  "wifi_interface": "wlo1",
+  "wifi_driver": "rt2800pci",
+  "bluetooth_pci_id": "1814:3298",
+  "bluetooth_driver": null,
+  "hci_controller_names": [],
+  "raw_capture_tested_channels": [
+    1,
+    6,
+    11
+  ],
+  "normal_passive_survey_tested_channels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "iq_encoding_verified": false,
+  "sample_rate_hz": null,
+  "csi_interface_verified": false,
+  "continuous_raw_streaming": false,
+  "native_ble_reception_demonstrated": false,
+  "note": "Read-only sysfs inventory. No kernel module was loaded and no radio configuration was changed for this inventory."
+}

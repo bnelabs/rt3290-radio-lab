@@ -5,6 +5,12 @@ Ralink RT3290. This repository contains the research notes, original tooling,
 recorded device-memory snapshots, recovery records, and offline signal analysis
 from a Linux Mint laptop investigation.
 
+**Research focus:** [frontier radio assessment](FRONTIER_RESEARCH.md) covers native
+BLE clues in the separate Bluetooth function, Zigbee/proprietary reception,
+3D sensing limits, beamforming feedback, backscatter, aircraft, and satellites.
+It includes reproducible calculations and validation gates; these research
+directions have not been demonstrated on this laptop.
+
 **New:** [six tested practical workflows](PRACTICAL_USE_CASES.md): passive band
 surveys, channel ranking, activity logging, receive-health/legacy-rate auditing,
 activity-triggered snapshots, and before/after comparison. A reversible receive
@@ -117,13 +123,14 @@ verification or offline analysis.
 | Path | Contents |
 | --- | --- |
 | `locked-capture/` | Kernel helper source, build recipe, BTF offsets, and capture supervisor |
-| `locked-capture/runs/` | Four isolated trials with before/after buffers, complete snapshots, and recovery metadata |
+| `locked-capture/runs/` | Nine isolated trials with before/after buffers, complete snapshots, and recovery metadata |
 | `capture-runs/` | Earlier controlled userspace experiments, including receiver-off and FEQ controls |
 | `hardware/rt2x00lib-btf.txt` | Running-module type layout used in the investigation |
 | `dispatch-map.json` | Extracted firmware command tables |
 | `evidence-manifest.json` | Byte counts and SHA-256 hashes for preserved evidence |
 | `tools/verify_evidence.py` | Offline hash, snapshot-format, capture-result, and recovery verification |
 | `signal_analysis.py` | Offline signal hypotheses and scientific plots |
+| `FRONTIER_RESEARCH.md`, `frontier_feasibility.py` | Source-backed feasibility assessment and conditional engineering models |
 | `findings.txt`, `second-pass-findings.txt`, `third-pass-findings.txt` | Historical research passes |
 | `capability-report.txt` | Consolidated findings, capabilities, limitations, and references |
 

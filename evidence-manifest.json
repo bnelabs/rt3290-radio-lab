@@ -102,6 +102,11 @@
       "sha256": "65b2c6a944ab759db9e604d4fc2d8bacd08270035407c571bbe97fe910348ba6"
     },
     {
+      "path": "hardware/frontier-context.json",
+      "bytes": 726,
+      "sha256": "5d74cfaf9fec54eade0420339026612604ba1ccf44c7a3ecc3184196ff821c22"
+    },
+    {
       "path": "hardware/rt2x00lib-btf.txt",
       "bytes": 129333,
       "sha256": "2a57bbc05491956faa759749f4b3be31084f0878aca84e0264b4ea9a94f4e0b9"
@@ -315,6 +320,11 @@
       "path": "results/channel-ranking.json",
       "bytes": 640,
       "sha256": "0d8f8bebc6127c418a45e2238ad548816feb2a698632fc82f09a70a106beff5d"
+    },
+    {
+      "path": "results/frontier-feasibility.json",
+      "bytes": 14096,
+      "sha256": "5f0d22c9f1f8e08fe4c20d406e6e07689bd74239f48e5d448d5d7da8a3554b82"
     },
     {
       "path": "rt3290-phy.txt",
