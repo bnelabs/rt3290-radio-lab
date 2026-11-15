@@ -124,12 +124,19 @@ def require_mgmt_ready(info, address):
         raise ValueError('Kernel-managed advertising is active; exclusive raw advertising is required')
 
 
+class HCICommandError(RuntimeError):
+    def __init__(self, opcode, status, event):
+        self.opcode, self.status, self.event = opcode, status, event
+        super().__init__(f'HCI {opcode:#x} {event} status {status:#x}')
+
+
 class HCI:
     def __init__(self, sock, journal, deadline=None):
         self.sock, self.journal = sock, journal
         self.connections, self.disconnected = {}, set()
         self.responses = []
         self.owned_handle = None
+        self.disconnect_status_race_confirmed = False
         self.deadline = deadline
 
     def receive(self, timeout):
@@ -174,13 +181,14 @@ class HCI:
             if frame[1] == 0x0e and len(frame) >= 6 and int.from_bytes(frame[4:6], 'little') == opcode:
                 if len(frame) != 7:
                     raise ValueError('Expected exact status-only command completion')
-                self.responses.append(dict(opcode=hex(opcode), status=frame[6]))
+                self.responses.append(dict(opcode=hex(opcode), status=frame[6], event='command_complete'))
                 if frame[6]:
-                    raise RuntimeError(f'HCI {opcode:#x} status {frame[6]:#x}')
+                    raise HCICommandError(opcode, frame[6], 'command_complete')
                 return
             if frame[1] == 0x0f and len(frame) == 7 and int.from_bytes(frame[5:7], 'little') == opcode:
+                self.responses.append(dict(opcode=hex(opcode), status=frame[3], event='command_status'))
                 if frame[3]:
-                    raise RuntimeError(f'HCI {opcode:#x} rejected {frame[3]:#x}')
+                    raise HCICommandError(opcode, frame[3], 'command_status')
                 if opcode == 0x0406:
                     return
         raise TimeoutError(f'No matching command completion: {opcode:#x}')
@@ -199,9 +207,19 @@ class HCI:
     def disconnect_owned(self):
         if self.owned_handle is None or self.owned_handle in self.disconnected:
             return
-        self.command(0x0406, struct.pack('<HB', self.owned_handle, 0x13))
+        raced_status = False
+        try:
+            self.command(0x0406, struct.pack('<HB', self.owned_handle, 0x13))
+        except HCICommandError as error:
+            if error.opcode != 0x0406 or error.status != 0x02:
+                raise
+            # The peer may close after the caller's event drain. Status 0x02
+            # alone is insufficient: require the successful owned-handle event.
+            raced_status = True
         deadline = min(time.monotonic() + 3, self.deadline) if self.deadline is not None else time.monotonic() + 3
         while self.owned_handle not in self.disconnected:
-            self.receive(deadline - time.monotonic())
-            if time.monotonic() >= deadline and self.owned_handle not in self.disconnected:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
                 raise TimeoutError('Owned LE connection did not disconnect')
+            self.receive(remaining)
+        self.disconnect_status_race_confirmed = raced_status

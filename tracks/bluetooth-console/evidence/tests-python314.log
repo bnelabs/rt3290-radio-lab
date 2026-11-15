@@ -17,15 +17,21 @@ test_failed_enable_still_attempts_disable_and_records_failure (test_console.Runt
 test_kernel_le_off_stops_before_listener_and_advertising (test_console.RuntimeFixtures.test_kernel_le_off_stops_before_listener_and_advertising) ... ok
 test_listen_preflight_never_opens_hci_advertising_socket (test_console.RuntimeFixtures.test_listen_preflight_never_opens_hci_advertising_socket) ... ok
 test_no_client_path_disables_advertising_and_closes_sockets (test_console.RuntimeFixtures.test_no_client_path_disables_advertising_and_closes_sockets) ... ok
+test_already_confirmed_disconnect_sends_no_command (test_console.TransportTests.test_already_confirmed_disconnect_sends_no_command) ... ok
 test_bad_or_oversize_completions_are_stop_conditions (test_console.TransportTests.test_bad_or_oversize_completions_are_stop_conditions) ... ok
 test_bounded_serving_records_nonce_exchange_without_phone_claim (test_console.TransportTests.test_bounded_serving_records_nonce_exchange_without_phone_claim) ... ok
 test_expired_deadline_does_not_send (test_console.TransportTests.test_expired_deadline_does_not_send) ... ok
 test_hci_fixed_command_and_completion (test_console.TransportTests.test_hci_fixed_command_and_completion) ... ok
 test_matching_peripheral_connection_and_owned_disconnect (test_console.TransportTests.test_matching_peripheral_connection_and_owned_disconnect) ... ok
+test_other_command_status_fails_even_with_owned_disconnect_event (test_console.TransportTests.test_other_command_status_fails_even_with_owned_disconnect_event) ... ok
+test_peer_disconnect_before_unknown_connection_status_confirms_race (test_console.TransportTests.test_peer_disconnect_before_unknown_connection_status_confirms_race) ... ok
 test_request_cap_and_private_journal_bound (test_console.TransportTests.test_request_cap_and_private_journal_bound) ... ok
 test_unapproved_hci_commands_rejected_before_send (test_console.TransportTests.test_unapproved_hci_commands_rejected_before_send) ... ok
+test_unknown_connection_status_before_peer_disconnect_confirms_race (test_console.TransportTests.test_unknown_connection_status_before_peer_disconnect_confirms_race) ... ok
+test_unknown_connection_without_disconnect_proof_still_fails (test_console.TransportTests.test_unknown_connection_without_disconnect_proof_still_fails) ... ok
+test_wrong_handle_or_failed_disconnect_event_is_not_proof (test_console.TransportTests.test_wrong_handle_or_failed_disconnect_event_is_not_proof) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 0.084s
+Ran 32 tests in 0.073s
 
 OK

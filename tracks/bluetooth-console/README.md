@@ -2,7 +2,7 @@
 
 This track prepares one owned-phone text exchange through the native RT3290
 helper and the Linux LE fixed ATT channel. The committed evidence is **offline**:
-26 pure or fake-transport tests on each of Python 3.12 and 3.14, an inert native
+32 pure or fake-transport tests on each of Python 3.12 and 3.14, an inert native
 layout probe, and PLAN output. No Bluetooth socket, helper process, controller,
 or phone was used to produce these artifacts. No packages were installed.
 Live results belong to the coordinator's separately archived native trial.
@@ -139,9 +139,19 @@ The server relies on this only after matching the accepted L2CAP peer to a
 successful peripheral-role LE Connection Complete. It then disconnects only that
 owned handle and requires Disconnection Complete; it does not send a redundant
 advertising-disable command for that verified connection. Otherwise, after any
-advertising-enable attempt it explicitly requests disable. Nonzero statuses,
-including `0x0c`, remain failures. This cleanup path is covered with byte fixtures
-but has not been validated on the vendor helper by this track.
+advertising-enable attempt it explicitly requests disable. Command Complete and
+Command Status outcomes are preserved in `hci_command_statuses`.
+
+A phone can disconnect just after the initial queued-event drain. The resulting
+Disconnect command (`0x0406`) may return Unknown Connection Identifier (`0x02`).
+This one status is accepted as a completed cleanup race only when an exact,
+successful Disconnection Complete for the already verified owned handle has
+been observed, before or after that command rejection. The same bounded cleanup
+deadline applies and no second Disconnect command is sent. The summary retains
+status `0x02` and sets `owned_disconnect_status_race_confirmed: true`. A missing,
+failed or other-handle disconnect event, or any other command status including
+`0x0c`, remains an error. Six focused fixtures cover these boundaries. This race
+handling has not been validated on a live connection by this track.
 
 `advertising_enable_succeeded`, `accepted_ATT_channel`, discovery responses,
 `writes_accepted`, and `full_reads_after_write` describe distinct server-side

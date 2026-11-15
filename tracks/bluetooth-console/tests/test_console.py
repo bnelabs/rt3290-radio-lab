@@ -17,7 +17,7 @@ from unittest.mock import patch
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from att import ATT, NAME, SERVICE_UUID, TEXT_UUID, VALUE_HANDLE, u16, uuid_wire
-from linux_bt import (ADV_DATA, ADV_PARAMETERS, ADV_PAYLOAD, HCI, sockaddr_l2, sockaddr_hci,
+from linux_bt import (ADV_DATA, ADV_PARAMETERS, ADV_PAYLOAD, HCI, HCICommandError, sockaddr_l2, sockaddr_hci,
                       parse_mgmt_info, require_mgmt_ready, address_bytes)
 from server import Journal, serve_pdus, main, run
 
@@ -164,6 +164,73 @@ class TransportTests(unittest.TestCase):
         hci.disconnect_owned()
         self.assertIn(0x31, hci.disconnected)
         self.assertEqual(hci.sock.sent, [bytes.fromhex('01060403310013')])
+
+    def owned_hci(self, frames):
+        hci = HCI(FakeSocket(frames), MemoryJournal(), deadline=time.monotonic()+1)
+        hci.owned_handle = 0x31
+        return hci
+
+    def test_already_confirmed_disconnect_sends_no_command(self):
+        hci = self.owned_hci([])
+        hci.disconnected.add(0x31)
+        hci.disconnect_owned()
+        self.assertEqual(hci.sock.sent, [])
+        self.assertFalse(hci.disconnect_status_race_confirmed)
+
+    def test_peer_disconnect_before_unknown_connection_status_confirms_race(self):
+        for status in (bytes.fromhex('040f0402010604'), complete(0x0406, 2)):
+            with self.subTest(event=status[1]):
+                hci = self.owned_hci([bytes.fromhex('04050400310013'), status])
+                hci.disconnect_owned()
+                self.assertTrue(hci.disconnect_status_race_confirmed)
+                self.assertIn(0x31, hci.disconnected)
+                self.assertEqual(hci.responses[-1]['status'], 2)
+                self.assertEqual(hci.responses[-1]['opcode'], '0x406')
+                self.assertEqual(len(hci.sock.sent), 1)
+
+    def test_unknown_connection_status_before_peer_disconnect_confirms_race(self):
+        hci = self.owned_hci([bytes.fromhex('040f0402010604'), bytes.fromhex('04050400310013')])
+        hci.disconnect_owned()
+        self.assertTrue(hci.disconnect_status_race_confirmed)
+        self.assertEqual(hci.responses, [dict(opcode='0x406', status=2, event='command_status')])
+        self.assertEqual(hci.sock.frames, [])
+        self.assertEqual(len(hci.sock.sent), 1)
+
+    def test_unknown_connection_without_disconnect_proof_still_fails(self):
+        hci = self.owned_hci([bytes.fromhex('040f0402010604')])
+        with self.assertRaises(TimeoutError):
+            hci.disconnect_owned()
+        self.assertFalse(hci.disconnect_status_race_confirmed)
+        self.assertNotIn(0x31, hci.disconnected)
+        self.assertEqual(hci.responses[-1]['status'], 2)
+        # Expiry after the rejection must not start another receive or command.
+        hci = self.owned_hci([bytes.fromhex('040f0402010604')])
+        hci.deadline = 1
+        with patch('linux_bt.time.monotonic', side_effect=[0, 0, 0, 0, 0, 2, 2]), self.assertRaises(TimeoutError):
+            hci.disconnect_owned()
+        self.assertEqual(len(hci.sock.sent), 1)
+
+    def test_wrong_handle_or_failed_disconnect_event_is_not_proof(self):
+        for event in (bytes.fromhex('04050400320013'), bytes.fromhex('04050403310013')):
+            with self.subTest(event=event):
+                hci = self.owned_hci([bytes.fromhex('040f0402010604'), event])
+                with self.assertRaises(TimeoutError):
+                    hci.disconnect_owned()
+                self.assertFalse(hci.disconnect_status_race_confirmed)
+                self.assertNotIn(0x31, hci.disconnected)
+
+    def test_other_command_status_fails_even_with_owned_disconnect_event(self):
+        for status in (3, 0x0c):
+            with self.subTest(status=status):
+                hci = self.owned_hci([bytes.fromhex('04050400310013'),
+                                      b'\x04\x0f\x04' + bytes([status]) + b'\x01\x06\x04'])
+                with self.assertRaises(HCICommandError) as error:
+                    hci.disconnect_owned()
+                self.assertEqual((error.exception.opcode, error.exception.status), (0x0406, status))
+                self.assertIn(0x31, hci.disconnected)
+                self.assertFalse(hci.disconnect_status_race_confirmed)
+                self.assertEqual(hci.responses[-1]['status'], status)
+
     def test_bounded_serving_records_nonce_exchange_without_phone_claim(self):
         nonce = b'ios-rt3-7c91'
         sock = FakeSocket([b'\x12' + u16(VALUE_HANDLE) + nonce, b'\x0a' + u16(VALUE_HANDLE), b''])

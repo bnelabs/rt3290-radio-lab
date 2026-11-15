@@ -133,6 +133,7 @@ def run(args):
                   advertising_enable_succeeded=False, accepted_ATT_channel=False,
                   matching_peripheral_connection=False, advertising_ended_by_connection=False,
                   explicit_advertising_disable_succeeded=False, owned_disconnect_confirmed=False,
+                  owned_disconnect_status_race_confirmed=False,
                   phone_confirmed_response=False, payloads_and_peer_identifiers_omitted=True)
     journal = Journal(args.journal)
     att_stats = {}
@@ -214,6 +215,7 @@ def run(args):
                     result['explicit_advertising_disable_succeeded'] = True
             except (OSError, ValueError, RuntimeError) as error:
                 result['cleanup_error'] = str(error)
+            result['owned_disconnect_status_race_confirmed'] = hci.disconnect_status_race_confirmed
             result['hci_command_statuses'] = hci.responses
         for item in (client, listener, raw):
             if item is not None:

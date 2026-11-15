@@ -16,7 +16,7 @@
       "BTPROTO_L2CAP": null
     }
   },
-  "tests_per_runtime": 26,
+  "tests_per_runtime": 32,
   "tests_passed": true,
   "native_layout_probe": {
     "sockaddr_l2_size": 14,
@@ -45,12 +45,21 @@
     "private journal record/byte bounds",
     "PLAN with socket.socket forbidden",
     "Python byte compilation",
-    "inert C layout compilation"
+    "inert C layout compilation",
+    "six owned-disconnect race fixtures: both event orders, no proof, wrong handle/status, other rejection, already closed"
   ],
   "limitations": [
     "No native ABI bind against a controller",
     "No helper transport or HCI commands executed",
     "No owned phone readback",
     "C alignment probe transcribes public field types rather than compiling kernel headers"
-  ]
+  ],
+  "disconnect_status_race": {
+    "command": "0x0406",
+    "accepted_rejection_status_only_with_owned_disconnect_proof": "0x02",
+    "matching_event_status": 0,
+    "fresh_deadline_or_retry_added": false,
+    "all_command_statuses_preserved": true,
+    "live_connection_validation": false
+  }
 }

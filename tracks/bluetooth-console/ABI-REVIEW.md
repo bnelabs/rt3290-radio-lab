@@ -101,3 +101,41 @@ response; and complete native recovery. An HCI success status, discoverability,
 or a server-side send cannot substitute for the phone readback gate. The committed
 [verification record](evidence/verification.json) explicitly leaves these gates
 unproven.
+
+
+## Pinned helper advertiser state (static review)
+
+The original loimu helper ELF has SHA-256
+`3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b`.
+Its symbols and disassembly establish the following adapter-relative host
+fields without executing it:
+
+| Offset | Width | Static meaning |
+| --- | --- | --- |
+| `0x2eb90` | u32 | Activity word; bit 0 advertising, bit 1 scanning |
+| `0x2eb94` | u32 | Pending word; bit 0 advertising enable, bit 2 advertising cancel |
+| `0x2ebd8` | u64 | Advertiser logical-link pointer |
+| `0x2ebe0` | u64 | Scan-link pointer |
+| `0x2eb0a`, `0x2eb0c` | u16 each | Advertising minimum and maximum intervals |
+| `0x2eb0e`, `0x2eb0f` | u8 each | Advertising type and own-address type |
+| `0x2eb11`, `0x2eb12` | u8 each | Advertising channel map and filter policy |
+| `0x2eb13`, `0x2eb14` | u8, byte array | Advertising-data length and bytes |
+
+`LLadv_StateHandler` stores the `LINK_NewLEAdv` result into `+0x2ebd8` at
+`0x43861e`. It marks the pending and active bits after enqueueing the request
+at `0x438694`/`0x43869b`. The advertiser callback is `0x4380e2`; it passes its
+status argument into state-machine event 7. The handler tests that byte at
+`0x43873f`/`0x438742`, maps zero to HCI success and nonzero to HCI `0x03`, emits
+Command Complete at `0x438797`, then clears the pending enable bit. It does not
+ignore the MCU callback status. Upstream `_LCEVHDR_CommandComplete` reads the MCU
+event status byte at `0x429a46` and forwards it unchanged in EDX at `0x42a44b`.
+The internal command `0x30` branch only locates the associated logical link.
+
+Thus an advertising-enable Command Complete status zero establishes successful
+MCU transaction acknowledgement on this path. An activity bit and nonzero link
+pointer alone do not establish that acknowledgement, because those fields are
+set before the callback. Neither establishes an over-air packet, phone
+visibility, or an ATT exchange. Live read-only diagnostics and trial outcomes
+are archived separately by the native coordinator. The local source used for
+this review was `tracks/bluetooth-native/.cache/loimu/tools/rtbt`; the ELF and
+its generated disassembly remain ignored and are not bundled here.
