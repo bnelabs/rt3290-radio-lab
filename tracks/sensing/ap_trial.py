@@ -142,7 +142,7 @@ def local_dns(ip):
                 queried_name='localhost', wireless_client_tested=False)
 
 
-def execute(name, lock_fd):
+def execute(name, lock_fd, client_session=False):
     repo = HERE.parent.parent
     common = Path(subprocess.check_output(['git', '-c', 'safe.directory=' + str(repo), '-C', str(repo),
         'rev-parse', '--path-format=absolute', '--git-common-dir'], text=True).strip())
@@ -164,7 +164,8 @@ def execute(name, lock_fd):
     runtime = Path(tempfile.mkdtemp(prefix='rt3290-ap-', dir='/run'))
     os.chmod(runtime, 0o700)
     password_file = runtime / 'passwords'
-    password_file.write_text('802-11-wireless-security.psk:' + secrets.token_urlsafe(24) + '\n')
+    passphrase = secrets.token_hex(8)
+    password_file.write_text('802-11-wireless-security.psk:' + passphrase + '\n')
     os.chmod(password_file, 0o600)
     result = dict(trial=name, live_AP_activated=False, owned_wireless_client_tested=False,
                   internet_relay_end_to_end_verified=False, commands=[], cleanup_errors=[])
@@ -195,6 +196,28 @@ def execute(name, lock_fd):
                                   temporary_profile=True, protected_USB_retained=True)
         result['file_exchange'] = local_transfer('10.42.113.1', directory)
         result['dns'] = local_dns('10.42.113.1')
+        if client_session:
+            instance = server('10.42.113.1', 8765, directory)
+            service_thread = threading.Thread(target=instance.serve_forever, daemon=True)
+            service_thread.start()
+            try:
+                # Credentials go only to the coordinator's terminal, never result/evidence JSON.
+                print(json.dumps(dict(client_session_ready=True, SSID='RT3290-Lab',
+                                      temporary_passphrase=passphrase, URL='http://10.42.113.1:8765/',
+                                      session_max_seconds=180)), flush=True)
+                success = instance.client_roundtrip.wait(180)
+                result['owned_wireless_client_tested'] = success
+                result['client_transfer_events'] = instance.events
+                result['client_roundtrip_verified'] = success
+                station = subprocess.check_output(['iw', 'dev', 'wlo1', 'station', 'dump'], text=True)
+                (directory / 'client-stations-private.txt').write_text(station)
+                result['associated_station_count'] = len(re.findall(r'^Station ', station, re.M))
+                firewall = subprocess.check_output(['iptables-save', '-c'], text=True)
+                (directory / 'client-forward-counters-private.txt').write_text(firewall)
+                result['NM_forward_rule_counters'] = [line for line in firewall.splitlines() if 'nm-sh-fw-wlo1' in line and line.startswith('[')]
+                time.sleep(3)
+            finally:
+                instance.shutdown(); instance.server_close(); service_thread.join(timeout=2)
         time.sleep(2)
     except BaseException as error:
         result['error'] = type(error).__name__ + ': ' + str(error)
@@ -271,6 +294,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--execute', action='store_true')
     parser.add_argument('--inherited-lock-fd', type=int, default=9)
+    parser.add_argument('--client-session', action='store_true')
     parser.add_argument('trial', nargs='?', default='ap-trial-001')
     args = parser.parse_args()
     if not args.execute:
@@ -283,7 +307,7 @@ def main():
     def interrupted(_signal, _frame):
         raise InterruptedError('Trial interrupted; parent coordinator retains the lock')
     signal.signal(signal.SIGTERM, interrupted)
-    raise SystemExit(execute(args.trial, args.inherited_lock_fd))
+    raise SystemExit(execute(args.trial, args.inherited_lock_fd, args.client_session))
 
 
 if __name__ == '__main__': main()

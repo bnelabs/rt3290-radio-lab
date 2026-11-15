@@ -34,7 +34,7 @@ class TransferTests(unittest.TestCase):
         response = self.client.getresponse()
         result = json.loads(response.read())
         self.assertEqual(response.status, 200)
-        self.assertEqual(result, dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest()))
+        self.assertEqual(result, dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest(), reference_matches=True))
         self.assertEqual((Path(self.directory.name) / 'received.bin').read_bytes(), data)
 
     def test_paths_and_oversize_upload_cannot_select_other_files(self):
