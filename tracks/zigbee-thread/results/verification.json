@@ -1,0 +1,124 @@
+{
+  "schema": "zigbee-thread-verification-v1",
+  "python_version": "3.14.7",
+  "hardware_actions_performed": false,
+  "meaning": "Focused protocol/source/synthetic checks and preservation of existing shared evidence; no live radio validation.",
+  "source_sha256": {
+    "check_sources.py": "4a46bfe8a4de343c3b57bb55bd48b08a89955910a0172926cc564f011ea23df3",
+    "inspect_corpus.py": "c3bead01fc31f9c8dd8414388852c8fe8282c4832baa46ba8b65b7d5c7303ccc",
+    "phy802154.py": "1ae9cb4cbc849a5c635fe19a7245ef9c01812b504bb30a25e8d970a1b8e857f6",
+    "prepare_experiment.py": "13dae4a3dcc521a3fbfbb6efa168ec8de31702464704dcf234d06e383e6b209b",
+    "run_synthetic.py": "0f447083c7db3503cc5c9a828766ea4c9752ce559a21a028a96adf0ded2ecd0d",
+    "test_phy802154.py": "1333e723407a9652293a20918a0a5d2665d937e3fb145632158c563a8ff76747"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tracks/zigbee-thread",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": "test_all_chip_words_at_multiple_assumed_rates (test_phy802154.CoherentSyntheticWaveform.test_all_chip_words_at_multiple_assumed_rates) ... ok\ntest_conjugated_q_not_silently_fixed (test_phy802154.CoherentSyntheticWaveform.test_conjugated_q_not_silently_fixed) ... ok\ntest_half_sine_and_q_delay_independent_initial_samples (test_phy802154.CoherentSyntheticWaveform.test_half_sine_and_q_delay_independent_initial_samples) ... ok\ntest_known_timing_cfo_phase_noise_and_quantization (test_phy802154.CoherentSyntheticWaveform.test_known_timing_cfo_phase_noise_and_quantization) ... ok\ntest_noise_constant_tone_and_truncation (test_phy802154.CoherentSyntheticWaveform.test_noise_constant_tone_and_truncation) ... ok\ntest_chip_alignment_multiple_frames_and_known_content (test_phy802154.CorruptionAndFraming.test_chip_alignment_multiple_frames_and_known_content) ... ok\ntest_chip_and_nibble_reversal_are_rejected (test_phy802154.CorruptionAndFraming.test_chip_and_nibble_reversal_are_rejected) ... ok\ntest_fcs_corruption_with_perfect_chip_words (test_phy802154.CorruptionAndFraming.test_fcs_corruption_with_perfect_chip_words) ... ok\ntest_five_chip_correction_and_six_chip_ambiguity (test_phy802154.CorruptionAndFraming.test_five_chip_correction_and_six_chip_ambiguity) ... ok\ntest_invalid_chip_domains (test_phy802154.CorruptionAndFraming.test_invalid_chip_domains) ... ok\ntest_repetition_and_random_chips_are_not_frames (test_phy802154.CorruptionAndFraming.test_repetition_and_random_chips_are_not_frames) ... ok\ntest_wrong_sfd_preamble_reserved_length_and_truncation (test_phy802154.CorruptionAndFraming.test_wrong_sfd_preamble_reserved_length_and_truncation) ... ok\ntest_all_standard_chip_words_against_ti_table (test_phy802154.ProtocolVectors.test_all_standard_chip_words_against_ti_table) ... ok\ntest_crc_empty_and_independent_check_string (test_phy802154.ProtocolVectors.test_crc_empty_and_independent_check_string) ... ok\ntest_external_packet_fcs_and_end_to_end_chips (test_phy802154.ProtocolVectors.test_external_packet_fcs_and_end_to_end_chips) ... ok\ntest_header_outside_fcs (test_phy802154.ProtocolVectors.test_header_outside_fcs) ... ok\ntest_minimum_and_maximum_supported_lengths (test_phy802154.ProtocolVectors.test_minimum_and_maximum_supported_lengths) ... ok\ntest_nibble_and_c0_order_fixed_sfd_vector (test_phy802154.ProtocolVectors.test_nibble_and_c0_order_fixed_sfd_vector) ... ok\ntest_conditionals_are_not_measurements (test_phy802154.SnapshotDuration.test_conditionals_are_not_measurements) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.667s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/verify_evidence.py"
+      ],
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "stdout": "Verified 165 evidence files, 4 legacy/control runs, and 12 isolated captures.\nVerified 5 passive observatory sessions.\nVerified 21 RF tuning probes (15 completed snapshots); no new-band reception inferred.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "tracks/zigbee-thread/phy802154.py",
+        "chips",
+        "tracks/zigbee-thread/examples/known-packet.chips",
+        "--expected-psdu",
+        "418801cdabffff40e85a3569"
+      ],
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "stdout": "{\n  \"input_sha256\": \"85e3b03ba8e2f1f2655a071138e0545b11934b7cf3572380c06411c65be69e2f\",\n  \"parameters\": {\n    \"command\": \"chips\",\n    \"path\": \"tracks/zigbee-thread/examples/known-packet.chips\",\n    \"max_errors\": 0,\n    \"expected_psdu\": \"418801cdabffff40e85a3569\"\n  },\n  \"valid_frames\": [\n    {\n      \"psdu_hex\": \"418801cdabffff40e85a3569\",\n      \"psdu_length\": 12,\n      \"fcs_air_hex\": \"3569\",\n      \"fcs_valid\": true,\n      \"known_content_matches\": true,\n      \"ppdu_airtime_us\": 576,\n      \"mac_semantics_checked\": false,\n      \"zigbee_or_thread_identified\": false,\n      \"start_chip\": 0,\n      \"stop_chip_exclusive\": 1152,\n      \"corrected_chip_decisions\": 0,\n      \"maximum_errors_in_symbol\": 0,\n      \"input_domain\": \"standard_hard_chips\",\n      \"rf_reception_proven_by_this_tool\": false\n    }\n  ],\n  \"frame_count\": 1,\n  \"assumed_sample_rate_hz\": null,\n  \"sample_rate_hz\": null,\n  \"rf_reception_proven_by_this_tool\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "tracks/zigbee-thread/phy802154.py",
+        "coherent-iq",
+        "tracks/zigbee-thread/.cache/known-packet.cf32le",
+        "--chips",
+        "1152",
+        "--samples-per-chip",
+        "5",
+        "--start-sample",
+        "19",
+        "--phase-radians",
+        "0.58",
+        "--cfo-cycles-per-sample",
+        "0.007",
+        "--expected-psdu",
+        "418801cdabffff40e85a3569"
+      ],
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "stdout": "{\n  \"input_sha256\": \"100ce406dfca506a0ef797484d199068242a45d958e4d495de8c798e77859dff\",\n  \"parameters\": {\n    \"command\": \"coherent-iq\",\n    \"path\": \"tracks/zigbee-thread/.cache/known-packet.cf32le\",\n    \"chips\": 1152,\n    \"samples_per_chip\": 5,\n    \"start_sample\": 19,\n    \"phase_radians\": 0.58,\n    \"cfo_cycles_per_sample\": 0.007,\n    \"expected_psdu\": \"418801cdabffff40e85a3569\"\n  },\n  \"valid_frames\": [\n    {\n      \"psdu_hex\": \"418801cdabffff40e85a3569\",\n      \"psdu_length\": 12,\n      \"fcs_air_hex\": \"3569\",\n      \"fcs_valid\": true,\n      \"known_content_matches\": true,\n      \"ppdu_airtime_us\": 576,\n      \"mac_semantics_checked\": false,\n      \"zigbee_or_thread_identified\": false,\n      \"start_chip\": 0,\n      \"stop_chip_exclusive\": 1152,\n      \"corrected_chip_decisions\": 0,\n      \"maximum_errors_in_symbol\": 0,\n      \"input_domain\": \"standard_hard_chips\",\n      \"rf_reception_proven_by_this_tool\": false\n    }\n  ],\n  \"frame_count\": 1,\n  \"assumed_sample_rate_hz\": 10000000,\n  \"sample_rate_hz\": null,\n  \"rf_reception_proven_by_this_tool\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "tracks/zigbee-thread/phy802154.py",
+        "chips",
+        "tracks/zigbee-thread/examples/known-packet.chips",
+        "--expected-psdu",
+        "0200ffc0ba"
+      ],
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "stdout": "{\n  \"input_sha256\": \"85e3b03ba8e2f1f2655a071138e0545b11934b7cf3572380c06411c65be69e2f\",\n  \"parameters\": {\n    \"command\": \"chips\",\n    \"path\": \"tracks/zigbee-thread/examples/known-packet.chips\",\n    \"max_errors\": 0,\n    \"expected_psdu\": \"0200ffc0ba\"\n  },\n  \"valid_frames\": [],\n  \"frame_count\": 0,\n  \"assumed_sample_rate_hz\": null,\n  \"sample_rate_hz\": null,\n  \"rf_reception_proven_by_this_tool\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "tracks/zigbee-thread/phy802154.py",
+        "ppdu",
+        "00000000a7850200ffc0ba"
+      ],
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "stdout": "",
+      "stderr": "PHR reserved bit must be zero; supported PSDU length 3..127\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tracks/zigbee-thread/check_sources.py",
+        "tracks/zigbee-thread/inspect_corpus.py",
+        "tracks/zigbee-thread/phy802154.py",
+        "tracks/zigbee-thread/prepare_experiment.py",
+        "tracks/zigbee-thread/run_synthetic.py",
+        "tracks/zigbee-thread/test_phy802154.py"
+      ],
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

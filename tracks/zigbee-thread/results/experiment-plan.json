@@ -1,0 +1,121 @@
+{
+  "schema": "zigbee-thread-coordinator-plan-v1",
+  "status": "proposed; no hardware actions executed by this track",
+  "hardware_action_taken": false,
+  "receiver": {
+    "stock_wifi_channel": 6,
+    "nominal_center_hz": 2437000000,
+    "actual_center_hz": null,
+    "actual_passband_hz": null,
+    "capture_command_for_coordinator": "sudo python3 locked-capture/supervise_capture.py --channel 6 --adc-bits 0"
+  },
+  "owned_transmitter": {
+    "protocol_channel": 17,
+    "nominal_center_hz": 2435000000,
+    "nominal_baseband_offset_hz": -2000000,
+    "board_identity_and_firmware_revision": null,
+    "setup_cli": [
+      "diag start",
+      "diag channel 17",
+      "diag power -20",
+      "diag frame -b 0 -r 0 0200ffc0ba"
+    ],
+    "bounded_trigger_cli": "diag send async 64",
+    "cleanup_cli": [
+      "diag repeat stop",
+      "diag radio sleep",
+      "diag stop"
+    ],
+    "requires_conventional_receiver_to_verify_actual_psdu_and_fcs": true
+  },
+  "known_frames": {
+    "first_ack": {
+      "psdu_hex": "0200ffc0ba",
+      "psdu_length": 5,
+      "fcs_air_hex": "c0ba",
+      "fcs_valid": true,
+      "known_content_matches": true,
+      "ppdu_airtime_us": 352,
+      "mac_semantics_checked": false,
+      "zigbee_or_thread_identified": false,
+      "ppdu_hex": "00000000a7050200ffc0ba"
+    },
+    "second_data": {
+      "psdu_hex": "418801cdabffff40e85a3569",
+      "psdu_length": 12,
+      "fcs_air_hex": "3569",
+      "fcs_valid": true,
+      "known_content_matches": true,
+      "ppdu_airtime_us": 576,
+      "mac_semantics_checked": false,
+      "zigbee_or_thread_identified": false,
+      "ppdu_hex": "00000000a70c418801cdabffff40e85a3569"
+    }
+  },
+  "maximum_transmitter_frames_in_initial_burst": 64,
+  "nominal_ack_airtime_sum_us_excluding_gaps": 22528,
+  "gates_before_a_reception_claim": [
+    "Record calibrated clock, I/Q mapping, chronology, carrier orientation and passband with independent known-waveform evidence.",
+    "Demonstrate enough contiguous capture time for SHR, PHR and full PSDU plus guard and half-sine tail.",
+    "Verify actual reference-transmitter packet bytes/FCS and actual timing on a separate conventional receiver.",
+    "Schedule finite TX burst around the capture; current supervisor exposes no external armed trigger. No overlap means inconclusive.",
+    "Require full SHR/SFD/PHR, FCS and exact expected PSDU after calibrated demodulation.",
+    "Check helper unload, stock-driver rebind, managed/disconnected internal NIC and unchanged active USB connection while holding common hardware lock."
+  ],
+  "conditional_budgets": [
+    {
+      "buffer_bytes": 32768,
+      "bytes_per_complex_hypothesis": 2,
+      "hypothesized_complex_count": 16384,
+      "assumed_rate_hz": 20000000,
+      "conditional_duration_us": 819.1999999999999,
+      "conditional_max_psdu_bytes_without_guard": 19,
+      "minimum_ack_ppdu_fits": true,
+      "known_12_byte_psdu_fits_without_guard": true,
+      "actual_sample_rate_hz": null,
+      "actual_capture_duration_us": null
+    },
+    {
+      "buffer_bytes": 32768,
+      "bytes_per_complex_hypothesis": 2,
+      "hypothesized_complex_count": 16384,
+      "assumed_rate_hz": 40000000,
+      "conditional_duration_us": 409.59999999999997,
+      "conditional_max_psdu_bytes_without_guard": 6,
+      "minimum_ack_ppdu_fits": true,
+      "known_12_byte_psdu_fits_without_guard": false,
+      "actual_sample_rate_hz": null,
+      "actual_capture_duration_us": null
+    },
+    {
+      "buffer_bytes": 32768,
+      "bytes_per_complex_hypothesis": 4,
+      "hypothesized_complex_count": 8192,
+      "assumed_rate_hz": 20000000,
+      "conditional_duration_us": 409.59999999999997,
+      "conditional_max_psdu_bytes_without_guard": 6,
+      "minimum_ack_ppdu_fits": true,
+      "known_12_byte_psdu_fits_without_guard": false,
+      "actual_sample_rate_hz": null,
+      "actual_capture_duration_us": null
+    },
+    {
+      "buffer_bytes": 32768,
+      "bytes_per_complex_hypothesis": 4,
+      "hypothesized_complex_count": 8192,
+      "assumed_rate_hz": 40000000,
+      "conditional_duration_us": 204.79999999999998,
+      "conditional_max_psdu_bytes_without_guard": 0,
+      "minimum_ack_ppdu_fits": false,
+      "known_12_byte_psdu_fits_without_guard": false,
+      "actual_sample_rate_hz": null,
+      "actual_capture_duration_us": null
+    }
+  ],
+  "thread_network_created": false,
+  "radio_tuning_or_transmission_performed": false,
+  "source_sha256": {
+    "prepare_experiment.py": "13dae4a3dcc521a3fbfbb6efa168ec8de31702464704dcf234d06e383e6b209b",
+    "phy802154.py": "1ae9cb4cbc849a5c635fe19a7245ef9c01812b504bb30a25e8d970a1b8e857f6"
+  }
+}
