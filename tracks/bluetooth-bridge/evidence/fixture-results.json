@@ -1,0 +1,1060 @@
+{
+  "evidence_class": "inert-native-fixtures-with-no-real-ioctl-backend",
+  "cases": [
+    {
+      "name": "fault-1",
+      "exit_code": 125,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123488,
+          "process_start_ticks": 2802592,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "rejected",
+          "error": "original helper field preimage mismatch",
+          "pid": 123488,
+          "process_start_ticks": 2802592,
+          "imports": 0,
+          "adapter_pointer": "0x74fe8b32e010",
+          "asic_word": "0x32900004",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "original helper field preimage mismatch\n",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "fault-3",
+      "exit_code": 125,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123489,
+          "process_start_ticks": 2802592,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "rejected",
+          "error": "not the reviewed event3 adapter and caller chain",
+          "pid": 123489,
+          "process_start_ticks": 2802592,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "not the reviewed event3 adapter and caller chain\n",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "fault-4",
+      "exit_code": 125,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123490,
+          "process_start_ticks": 2802593,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "rejected",
+          "error": "event3 SYNC without a matching import",
+          "pid": 123490,
+          "process_start_ticks": 2802593,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "event3 SYNC without a matching import\n",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "bad_descriptor",
+      "exit_code": 125,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123491,
+          "process_start_ticks": 2802593,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "before_import",
+          "error": null,
+          "pid": 123491,
+          "process_start_ticks": 2802593,
+          "imports": 0,
+          "adapter_pointer": "0x7c331876e010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "rejected",
+          "error": "inert fixture descriptor mismatch",
+          "pid": 123491,
+          "process_start_ticks": 2802593,
+          "imports": 0,
+          "adapter_pointer": "0x7c331876e010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "inert fixture descriptor mismatch\n",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "bad_lock",
+      "exit_code": 125,
+      "records": [
+        {
+          "phase": "rejected",
+          "error": "inherited common hardware lock required",
+          "pid": 123492,
+          "process_start_ticks": 2802594,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "inherited common hardware lock required\n",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "unsealed",
+      "exit_code": 125,
+      "records": [
+        {
+          "phase": "rejected",
+          "error": "launcher-verified sealed executable identity required",
+          "pid": 123493,
+          "process_start_ticks": 2802594,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "launcher-verified sealed executable identity required\n",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "post-state",
+      "exit_code": 125,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123494,
+          "process_start_ticks": 2802595,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "before_import",
+          "error": null,
+          "pid": 123494,
+          "process_start_ticks": 2802595,
+          "imports": 0,
+          "adapter_pointer": "0x78b1e095e010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "imported_before_capability_selection",
+          "error": null,
+          "pid": 123494,
+          "process_start_ticks": 2802595,
+          "imports": 1,
+          "adapter_pointer": "0x78b1e095e010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "rejected",
+          "error": "post-initialization state mismatch",
+          "pid": 123494,
+          "process_start_ticks": 2802595,
+          "imports": 1,
+          "adapter_pointer": "0x78b1e095e010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 1,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "post-initialization state mismatch\n",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "success",
+      "exit_code": 0,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123495,
+          "process_start_ticks": 2802596,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "before_import",
+          "error": null,
+          "pid": 123495,
+          "process_start_ticks": 2802596,
+          "imports": 0,
+          "adapter_pointer": "0x7b5b233d1010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "imported_before_capability_selection",
+          "error": null,
+          "pid": 123495,
+          "process_start_ticks": 2802596,
+          "imports": 1,
+          "adapter_pointer": "0x7b5b233d1010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "verified_after_initialization_before_SYNC",
+          "error": null,
+          "pid": 123495,
+          "process_start_ticks": 2802596,
+          "imports": 1,
+          "adapter_pointer": "0x7b5b233d1010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": true,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "SYNC_forwarded",
+          "error": null,
+          "pid": 123495,
+          "process_start_ticks": 2802596,
+          "imports": 1,
+          "adapter_pointer": "0x7b5b233d1010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 1,
+          "state_import_verified": true,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "repeat",
+      "exit_code": 0,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123496,
+          "process_start_ticks": 2802596,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "before_import",
+          "error": null,
+          "pid": 123496,
+          "process_start_ticks": 2802596,
+          "imports": 0,
+          "adapter_pointer": "0x7d7c00989010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "imported_before_capability_selection",
+          "error": null,
+          "pid": 123496,
+          "process_start_ticks": 2802596,
+          "imports": 1,
+          "adapter_pointer": "0x7d7c00989010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "verified_after_initialization_before_SYNC",
+          "error": null,
+          "pid": 123496,
+          "process_start_ticks": 2802596,
+          "imports": 1,
+          "adapter_pointer": "0x7d7c00989010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": true,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "SYNC_forwarded",
+          "error": null,
+          "pid": 123496,
+          "process_start_ticks": 2802596,
+          "imports": 1,
+          "adapter_pointer": "0x7d7c00989010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 1,
+          "state_import_verified": true,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "before_import",
+          "error": null,
+          "pid": 123496,
+          "process_start_ticks": 2802596,
+          "imports": 1,
+          "adapter_pointer": "0x7d7c00989010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 1,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "imported_before_capability_selection",
+          "error": null,
+          "pid": 123496,
+          "process_start_ticks": 2802596,
+          "imports": 2,
+          "adapter_pointer": "0x7d7c00989010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 2,
+          "fixture_syncs": 1,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "verified_after_initialization_before_SYNC",
+          "error": null,
+          "pid": 123496,
+          "process_start_ticks": 2802596,
+          "imports": 2,
+          "adapter_pointer": "0x7d7c00989010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 2,
+          "fixture_syncs": 1,
+          "state_import_verified": true,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "SYNC_forwarded",
+          "error": null,
+          "pid": 123496,
+          "process_start_ticks": 2802596,
+          "imports": 2,
+          "adapter_pointer": "0x7d7c00989010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 2,
+          "fixture_syncs": 2,
+          "state_import_verified": true,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "soft-reset",
+      "exit_code": 0,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123497,
+          "process_start_ticks": 2802597,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "before_import",
+          "error": null,
+          "pid": 123497,
+          "process_start_ticks": 2802597,
+          "imports": 0,
+          "adapter_pointer": "0x78e6d545e010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "imported_before_capability_selection",
+          "error": null,
+          "pid": 123497,
+          "process_start_ticks": 2802597,
+          "imports": 1,
+          "adapter_pointer": "0x78e6d545e010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "verified_after_initialization_before_SYNC",
+          "error": null,
+          "pid": 123497,
+          "process_start_ticks": 2802597,
+          "imports": 1,
+          "adapter_pointer": "0x78e6d545e010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": true,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "SYNC_forwarded",
+          "error": null,
+          "pid": 123497,
+          "process_start_ticks": 2802597,
+          "imports": 1,
+          "adapter_pointer": "0x78e6d545e010",
+          "asic_word": "0x32900015",
+          "le_flag": 1,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 1,
+          "state_import_verified": true,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "asic-0",
+      "exit_code": 125,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123498,
+          "process_start_ticks": 2802598,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "before_import",
+          "error": null,
+          "pid": 123498,
+          "process_start_ticks": 2802598,
+          "imports": 0,
+          "adapter_pointer": "0x752244d56010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "rejected",
+          "error": "ASIC READ32 is not the reviewed family and revision",
+          "pid": 123498,
+          "process_start_ticks": 2802598,
+          "imports": 0,
+          "adapter_pointer": "0x752244d56010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "ASIC READ32 is not the reviewed family and revision\n",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "asic-ffffffff",
+      "exit_code": 125,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123499,
+          "process_start_ticks": 2802598,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "before_import",
+          "error": null,
+          "pid": 123499,
+          "process_start_ticks": 2802598,
+          "imports": 0,
+          "adapter_pointer": "0x7eb7f649e010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "rejected",
+          "error": "ASIC READ32 is not the reviewed family and revision",
+          "pid": 123499,
+          "process_start_ticks": 2802598,
+          "imports": 0,
+          "adapter_pointer": "0x7eb7f649e010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "ASIC READ32 is not the reviewed family and revision\n",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "asic-32900003",
+      "exit_code": 125,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123500,
+          "process_start_ticks": 2802599,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "before_import",
+          "error": null,
+          "pid": 123500,
+          "process_start_ticks": 2802599,
+          "imports": 0,
+          "adapter_pointer": "0x7504b2301010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "rejected",
+          "error": "ASIC READ32 is not the reviewed family and revision",
+          "pid": 123500,
+          "process_start_ticks": 2802599,
+          "imports": 0,
+          "adapter_pointer": "0x7504b2301010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "ASIC READ32 is not the reviewed family and revision\n",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "asic-32900011",
+      "exit_code": 125,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123501,
+          "process_start_ticks": 2802599,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "before_import",
+          "error": null,
+          "pid": 123501,
+          "process_start_ticks": 2802599,
+          "imports": 0,
+          "adapter_pointer": "0x70fcd477e010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "rejected",
+          "error": "ASIC READ32 is not the reviewed family and revision",
+          "pid": 123501,
+          "process_start_ticks": 2802599,
+          "imports": 0,
+          "adapter_pointer": "0x70fcd477e010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "ASIC READ32 is not the reviewed family and revision\n",
+      "real_ioctls_available": false
+    },
+    {
+      "name": "asic-12340015",
+      "exit_code": 125,
+      "records": [
+        {
+          "phase": "armed",
+          "error": null,
+          "pid": 123502,
+          "process_start_ticks": 2802600,
+          "imports": 0,
+          "adapter_pointer": "0x0",
+          "asic_word": "0x00000000",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "before_import",
+          "error": null,
+          "pid": 123502,
+          "process_start_ticks": 2802600,
+          "imports": 0,
+          "adapter_pointer": "0x7842cad29010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 0,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        },
+        {
+          "phase": "rejected",
+          "error": "ASIC READ32 is not the reviewed family and revision",
+          "pid": 123502,
+          "process_start_ticks": 2802600,
+          "imports": 0,
+          "adapter_pointer": "0x7842cad29010",
+          "asic_word": "0x32900003",
+          "le_flag": 0,
+          "fixture_build": true,
+          "fixture_reads": 1,
+          "fixture_syncs": 0,
+          "state_import_verified": false,
+          "post_initialization_scan_state": {
+            "activity_flags": 0,
+            "pending_state": 0,
+            "scan_link": "0x0"
+          }
+        }
+      ],
+      "stderr": "ASIC READ32 is not the reviewed family and revision\n",
+      "real_ioctls_available": false
+    }
+  ],
+  "production_helper_executed": false,
+  "hardware_accessed": false,
+  "fixture_image_sha256": "f8c0c0ad94cc6777788fea319def45b799cffca52d198b406e94a9c592cc0de9",
+  "fixture_library_sha256": "8b01fd048870a7a7b89948d96580131880ab6af27f5af5b39acb90a8e87c1b88"
+}

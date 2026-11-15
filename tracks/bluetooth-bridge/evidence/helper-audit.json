@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "native_helper_executed": false,
+  "hardware_accessed": false,
+  "calls": [
+    {
+      "address": "0x4b2244",
+      "target": "0x400b30",
+      "return_address": "0x4b2249",
+      "role": "RtlFillMemory -> memset@plt",
+      "bytes": "e8 e7 e8 f4 ff"
+    },
+    {
+      "address": "0x4a21d7",
+      "target": "0x4b2220",
+      "return_address": "0x4a21dc",
+      "role": "BTCFG configuration clear",
+      "bytes": "e8 44 00 01 00"
+    },
+    {
+      "address": "0x4a3916",
+      "target": "0x4a218c",
+      "return_address": "0x4a391b",
+      "role": "BT_Initialise -> BTCFG_Initialise",
+      "bytes": "e8 71 e8 ff ff"
+    },
+    {
+      "address": "0x4afd3d",
+      "target": "0x4a37be",
+      "return_address": "0x4afd42",
+      "role": "event3 -> BT_Initialise",
+      "bytes": "e8 7c 3a ff ff"
+    },
+    {
+      "address": "0x4afd5c",
+      "target": "0x400b40",
+      "return_address": "0x4afd61",
+      "role": "event3 SYNC ioctl",
+      "bytes": "e8 df 0d f5 ff"
+    },
+    {
+      "address": "0x4a2584",
+      "target": "0x4a9270",
+      "return_address": "0x4a2589",
+      "role": "first BTCFG EEPROM call: too late for selection",
+      "bytes": "e8 e7 6c 00 00"
+    }
+  ],
+  "capability_flag_test": "0x4a24b1",
+  "eeprom_trigger_rejected_as_too_late": true,
+  "import_boundary": "after configuration memset returns at0x4a21dc, before0x4a24b1",
+  "frame_slots": {
+    "BTCFG_Initialise": "rbp-0x28",
+    "BT_Initialise": "rbp-0x18",
+    "RtbtCoreThread": "rbp-0x38"
+  }
+}

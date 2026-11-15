@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#ifndef RTBT_BRIDGE_POLICY_H
+#define RTBT_BRIDGE_POLICY_H
+#ifndef BRIDGE_FIXTURE
+#define RET_FILL 0x4b2249UL
+#define RET_CFG_CLEAR 0x4a21dcUL
+#define RET_BT_CFG 0x4a391bUL
+#define RET_EVENT_INIT 0x4afd42UL
+#define RET_SYNC 0x4afd61UL
+#define RET_SOFT_CFG 0x4a3c99UL
+#endif
+#define ADAPTER_SIZE 0x2ecc0UL
+#define CFG_OFFSET 0x2e828UL
+#define CFG_SIZE 0x258UL
+#define ASIC_OFFSET 0x20UL
+#define FLAG_OFFSET 0x2ec6dUL
+#define FD_OFFSET 0x2ecb8UL
+#define IO_READ32 0xc0046b02UL
+#define IO_SYNC 0xc0046b0cUL
+#define ORIGINAL_SHA256 "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b"
+#endif
