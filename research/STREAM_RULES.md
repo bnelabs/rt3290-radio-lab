@@ -27,10 +27,14 @@ paths, verification, remaining uncertainty, commit, and PR URL. Do not merge.
 The first pass permits read-only hardware inventory, source inspection, offline
 analysis, and driver builds against installed headers. It does not include
 loading modules, binding/unbinding devices, tuning radios, changing interfaces,
-Bluetooth discovery, transmitting, installing packages or drivers, or writing
+Bluetooth discovery, transmitting, installing system packages or drivers, or writing
 PCI/MMIO/EEPROM/flash. Those are coordinated experiments in the main task, not
 independent actions by competing tracks. Produce an executable experiment and
 recovery procedure where a live test is the next evidence gate.
+
+Local virtual environments and development dependencies are allowed. Reuse the
+existing signal-analysis environment read-only if suitable; do not modify a
+shared environment while another track may be using it.
 
 For any subsequently coordinated radio mutation, the coordinator holds the
 shared lock at `<absolute git-common-dir>/rt3290-hardware.lock` for the entire
