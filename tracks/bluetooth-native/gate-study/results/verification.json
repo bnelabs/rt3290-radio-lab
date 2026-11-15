@@ -1,0 +1,86 @@
+{
+  "observed_at": "2026-11-15T16:23:18.532716+03:00",
+  "evidence_class": "offline-checks",
+  "case_count": 40,
+  "test_count": 16,
+  "model_counts": {
+    "conditional_seeded_cases": 36,
+    "zeroed_event_cases": 4
+  },
+  "checks": [
+    {
+      "command": [
+        "tracks/bluetooth-native/gate-study/.cache/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tracks/bluetooth-native/gate-study/tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "tracks/bluetooth-native/gate-study/results/check-0.log",
+      "log_sha256": "680cbc3943e930947c520164174743522442c0fbf4902e362eeeabfcecbb3986"
+    },
+    {
+      "command": [
+        "python3",
+        "tracks/bluetooth-native/gate-study/validate_results.py",
+        "tracks/bluetooth-native/gate-study/results/emulation.json"
+      ],
+      "exit_code": 0,
+      "log": "tracks/bluetooth-native/gate-study/results/check-1.log",
+      "log_sha256": "81077bb2950d9abde14cca71b913c526da216eb1a8b5986e3570252cad7c79f1"
+    },
+    {
+      "command": [
+        "tracks/bluetooth-native/gate-study/.cache/venv/bin/python",
+        "-m",
+        "py_compile",
+        "tracks/bluetooth-native/gate-study/emulate_gate.py",
+        "tracks/bluetooth-native/gate-study/validate_results.py",
+        "tracks/bluetooth-native/gate-study/tests/test_gate.py"
+      ],
+      "exit_code": 0,
+      "log": "tracks/bluetooth-native/gate-study/results/check-2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/verify_evidence.py"
+      ],
+      "exit_code": 0,
+      "log": "tracks/bluetooth-native/gate-study/results/check-3.log",
+      "log_sha256": "6899b848b2095af8055cea28ab141a2eae76b1f412e36faf62dfd051a57dc40d"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "tracks/bluetooth-native/gate-study/results/check-4.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "tool_and_artifact_sha256": {
+    "emulate_gate.py": "8c9e5e8f89975a51a4b34255ce7e1c74e5f6c45ccaad4bb7ba0164b6075c6d4c",
+    "validate_results.py": "a456c1118664758fccaabe753ed77daa14762709ba31c2450678f9827bd9c45c",
+    "tests/test_gate.py": "6c5d4a79277bb0f4e3f4f523085833799b7f7e48705ab159266f72027cf4c4cb",
+    "requirements.txt": "496af3cd94b3b4d462d55ebf869e675fe988851ef8803e595ca35592b849b4c4",
+    "candidate-instructions.json": "3d166b03ccd3f82ebd8d6fff157b0ce780c3ce42a49d016fe4b1b9e601154cbf",
+    "README.md": "f95e78985abacbd53e5b2ff24ad0e5263b6d7da5181d8cd0d5226dd88005a83e",
+    "EVENT_PATH.md": "7c0397de875f7d14c23591c78f2594d8c1d2f0d755807ff399132860d0cfd80a",
+    "LOCAL_QUERY_PROPOSAL.md": "38989760b9c8439a9130f798119a0e647637a08591a9091cdfc835485bcda392",
+    "results/emulation.json": "ad528d47377f15b257be25e79f9c76a47ac557ce2cf1b52c6c8abe76f68e5cc5",
+    "results/matrix.csv": "2c88368b0f029510058c3cd7eac9c191d5442957481feb4067246b317f9c125c",
+    "results/legacy-preservation.json": "c6a785ac2d3c91f67565cf58dc2290792f2b0a3eba52512dff9aa738ce2a808a"
+  },
+  "native_helper_executed": false,
+  "hardware_accessed": false,
+  "firmware_executed": false,
+  "patched_helper_written": false,
+  "coordinator_worktree_modified": false
+}

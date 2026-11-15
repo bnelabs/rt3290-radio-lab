@@ -1,0 +1,21 @@
+test_asic_gate_boundary_is_preserved (test_gate.GateTests.test_asic_gate_boundary_is_preserved) ... ok
+test_changed_helper_bytes_are_firmware_only (test_gate.GateTests.test_changed_helper_bytes_are_firmware_only) ... ok
+test_disabled_le_setup_leaves_old_feature_storage_untouched (test_gate.GateTests.test_disabled_le_setup_leaves_old_feature_storage_untouched) ... ok
+test_enabled_setup_still_attempts_three_register_writes (test_gate.GateTests.test_enabled_setup_still_attempts_three_register_writes) ... ok
+test_event3_direct_call_cannot_inherit_the_kernel_asic_decision (test_gate.GateTests.test_event3_direct_call_cannot_inherit_the_kernel_asic_decision) ... ok
+test_event_branch_stops_before_kernel_sync_and_stubs_allocations (test_gate.GateTests.test_event_branch_stops_before_kernel_sync_and_stubs_allocations) ... ok
+test_event_model_rejects_injected_asic_state_or_flag (test_gate.GateTests.test_event_model_rejects_injected_asic_state_or_flag) ... ok
+test_guest_cannot_access_mock_mmio_directly (test_gate.GateTests.test_guest_cannot_access_mock_mmio_directly) ... ok
+test_independent_table_selection_and_le_response (test_gate.GateTests.test_independent_table_selection_and_le_response) ... ok
+test_length_and_opcode_validation_after_le_gate (test_gate.GateTests.test_length_and_opcode_validation_after_le_gate) ... ok
+test_missing_hardware_stub_fails_closed (test_gate.GateTests.test_missing_hardware_stub_fails_closed) ... ok
+test_no_execution_outside_approved_functions (test_gate.GateTests.test_no_execution_outside_approved_functions) ... ok
+test_original_initialization_erases_both_seeded_flags (test_gate.GateTests.test_original_initialization_erases_both_seeded_flags) ... ok
+test_reject_unpinned_binary (test_gate.GateTests.test_reject_unpinned_binary) ... ok
+test_single_instruction_change_preserves_flag_but_not_asic_word (test_gate.GateTests.test_single_instruction_change_preserves_flag_but_not_asic_word) ... ok
+test_state_preserving_change_does_not_force_le_for_disabled_input (test_gate.GateTests.test_state_preserving_change_does_not_force_le_for_disabled_input) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.943s
+
+OK

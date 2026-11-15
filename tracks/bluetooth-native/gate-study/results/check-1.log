@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "cases": 40,
+  "helpers": 2,
+  "conditional_seeded_cases": 36,
+  "zeroed_event_cases": 4,
+  "native_helper_executed": false,
+  "hardware_accessed": false,
+  "input_sha256": "ad528d47377f15b257be25e79f9c76a47ac557ce2cf1b52c6c8abe76f68e5cc5"
+}
