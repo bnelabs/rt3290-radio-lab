@@ -1,0 +1,24 @@
+2026-11-15T09:36:10+03:00 komedi-HP kernel: rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-15T09:36:10+03:00 komedi-HP kernel: rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-15T09:36:10+03:00 komedi-HP kernel: rt3290_capture_lab: helper unloaded
+2026-11-15T09:36:11+03:00 komedi-HP kernel: ieee80211 phy2: rt2x00_set_rt: Info - RT chipset 3290, rev 0015 detected
+2026-11-15T09:36:11+03:00 komedi-HP kernel: ieee80211 phy2: rt2x00_set_rf: Info - RF chipset 3290 detected
+2026-11-15T09:36:11+03:00 komedi-HP kernel: rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-15T09:36:11+03:00 komedi-HP kernel: ieee80211 phy2: rt2x00lib_request_firmware: Info - Loading firmware file 'rt3290.bin'
+2026-11-15T09:36:11+03:00 komedi-HP kernel: ieee80211 phy2: rt2x00lib_request_firmware: Info - Firmware detected - version: 0.37
+2026-11-15T09:37:04+03:00 komedi-HP kernel: rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-15T09:37:04+03:00 komedi-HP kernel: rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-15T09:37:04+03:00 komedi-HP kernel: rt3290_capture_lab: helper unloaded
+2026-11-15T09:37:04+03:00 komedi-HP kernel: ieee80211 phy3: rt2x00_set_rt: Info - RT chipset 3290, rev 0015 detected
+2026-11-15T09:37:04+03:00 komedi-HP kernel: ieee80211 phy3: rt2x00_set_rf: Info - RF chipset 3290 detected
+2026-11-15T09:37:04+03:00 komedi-HP kernel: rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-15T09:37:04+03:00 komedi-HP kernel: ieee80211 phy3: rt2x00lib_request_firmware: Info - Loading firmware file 'rt3290.bin'
+2026-11-15T09:37:04+03:00 komedi-HP kernel: ieee80211 phy3: rt2x00lib_request_firmware: Info - Firmware detected - version: 0.37
+2026-11-15T09:37:05+03:00 komedi-HP kernel: rt3290_capture_lab: temporary receive-only capture helper loaded
+2026-11-15T09:37:05+03:00 komedi-HP kernel: rt3290_capture_lab: one-shot ended, PCI rebind required
+2026-11-15T09:37:05+03:00 komedi-HP kernel: rt3290_capture_lab: helper unloaded
+2026-11-15T09:37:05+03:00 komedi-HP kernel: ieee80211 phy4: rt2x00_set_rt: Info - RT chipset 3290, rev 0015 detected
+2026-11-15T09:37:05+03:00 komedi-HP kernel: ieee80211 phy4: rt2x00_set_rf: Info - RF chipset 3290 detected
+2026-11-15T09:37:05+03:00 komedi-HP kernel: rt2800pci 0000:02:00.0 wlo1: renamed from wlan0
+2026-11-15T09:37:05+03:00 komedi-HP kernel: ieee80211 phy4: rt2x00lib_request_firmware: Info - Loading firmware file 'rt3290.bin'
+2026-11-15T09:37:05+03:00 komedi-HP kernel: ieee80211 phy4: rt2x00lib_request_firmware: Info - Firmware detected - version: 0.37

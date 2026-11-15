@@ -107,6 +107,21 @@
       "sha256": "5d74cfaf9fec54eade0420339026612604ba1ccf44c7a3ecc3184196ff821c22"
     },
     {
+      "path": "hardware/layout-context.json",
+      "bytes": 1888,
+      "sha256": "e9fcf04286617d8ffdd4a7335a8c9604f0faf1b3b2a4fc3f2704e348428c08a6"
+    },
+    {
+      "path": "hardware/layout-kernel-log.txt",
+      "bytes": 2592,
+      "sha256": "11adb696df9c3d26d15404e1cd5573248d14e342a0bbfd0a8590d629f228dc99"
+    },
+    {
+      "path": "hardware/layout-references.json",
+      "bytes": 1305,
+      "sha256": "190075143a1944ac69b65dc924b266a9f41d38a36a3c70156b59caa4eb3c9f73"
+    },
+    {
       "path": "hardware/rf-probe-kernel-log.txt",
       "bytes": 7784,
       "sha256": "482a183a425364c223a7c85cc1d19b0fa9a46dc9190211527e1c9e746cf7fb4a"
@@ -115,6 +130,11 @@
       "path": "hardware/rt2x00lib-btf.txt",
       "bytes": 129333,
       "sha256": "2a57bbc05491956faa759749f4b3be31084f0878aca84e0264b4ea9a94f4e0b9"
+    },
+    {
+      "path": "layout-results.png",
+      "bytes": 282732,
+      "sha256": "b9b0de0647ba4b1e226062806217213d7f23c42780dfa8a708ce1cee28727d31"
     },
     {
       "path": "locked-capture/runs/1794685132364204016/after.bin",
@@ -297,6 +317,66 @@
       "sha256": "426f39efa559d18938341adaad2e17b648ff6a965b6279c9b68e94be580c303d"
     },
     {
+      "path": "locked-capture/runs/1794724570754474626/after.bin",
+      "bytes": 32768,
+      "sha256": "29ef3f6c75a8ca86d96216fab6b4cbdb73130fcbb410ef0baf9358bf5fd1c2c9"
+    },
+    {
+      "path": "locked-capture/runs/1794724570754474626/before.bin",
+      "bytes": 32768,
+      "sha256": "2d5f1e35096e9a2ac680ebf79c0c2cb920b2576aa6be010e628ef0a6310e7a09"
+    },
+    {
+      "path": "locked-capture/runs/1794724570754474626/result.json",
+      "bytes": 1458,
+      "sha256": "aaa17c1f4c80c3649797ead68082d3cfe30f64204708fcf875b8502edb293da6"
+    },
+    {
+      "path": "locked-capture/runs/1794724570754474626/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "6389783df7cfcf1b8c4c7ceaa3dd6038615b9ea34d99208fa5bd2145360244e1"
+    },
+    {
+      "path": "locked-capture/runs/1794724624306307477/after.bin",
+      "bytes": 32768,
+      "sha256": "7db2d4850d6fc427949fd84182414e7530818c6eb19c751d74bf2d2d706a910b"
+    },
+    {
+      "path": "locked-capture/runs/1794724624306307477/before.bin",
+      "bytes": 32768,
+      "sha256": "9a3ec13537c3d5d7dfdc339b16e83b1e717790f81858fcab3f342d1481772991"
+    },
+    {
+      "path": "locked-capture/runs/1794724624306307477/result.json",
+      "bytes": 1456,
+      "sha256": "4526256d548805763315c6482a851e831af38fa10075a29115945de44632a81d"
+    },
+    {
+      "path": "locked-capture/runs/1794724624306307477/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "c1a7e111604d7a35c847248a222f05ff31450b90d055fc8609335671f917d9c9"
+    },
+    {
+      "path": "locked-capture/runs/1794724625027775764/after.bin",
+      "bytes": 32768,
+      "sha256": "12ce534c6748f7c53684981f0562f6d6ba8f6925fd94d41b77a1fce0f5252fa7"
+    },
+    {
+      "path": "locked-capture/runs/1794724625027775764/before.bin",
+      "bytes": 32768,
+      "sha256": "e8b46e4c2b43302f4dea3d0076c56fc25e639276694b9844c232edc2ba7d8161"
+    },
+    {
+      "path": "locked-capture/runs/1794724625027775764/result.json",
+      "bytes": 1458,
+      "sha256": "c6981bcfdfc0bf7dcb72142c0d4465e3681f7eed8ff1f93f52af5d453d8141df"
+    },
+    {
+      "path": "locked-capture/runs/1794724625027775764/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "4156aa952ff286736c331e2b062ad5f0acfd81acedd9b6fa95171acf40f0a283"
+    },
+    {
       "path": "monitor-test.json",
       "bytes": 2884,
       "sha256": "155f0dec0a67ae8ae492335afa82265232a0fc04874ad11adfb7aba0249c9bf9"
@@ -330,6 +410,11 @@
       "path": "results/frontier-feasibility.json",
       "bytes": 14096,
       "sha256": "5f0d22c9f1f8e08fe4c20d406e6e07689bd74239f48e5d448d5d7da8a3554b82"
+    },
+    {
+      "path": "results/layout-analysis.json",
+      "bytes": 901113,
+      "sha256": "8efa396443f54bd457605692648b4f14cc87464443e0e31f9b2aa60bb359a92f"
     },
     {
       "path": "results/rf-probe-analysis.json",
@@ -739,7 +824,7 @@
   ],
   "corpus_counts": {
     "legacy_control": 4,
-    "isolated": 9,
+    "isolated": 12,
     "observatory_sessions": 5,
     "rf_probe_trials": 21
   }

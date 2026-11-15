@@ -5,6 +5,12 @@ Ralink RT3290. This repository contains the research notes, original tooling,
 recorded device-memory snapshots, recovery records, and offline signal analysis
 from a Linux Mint laptop investigation.
 
+**Latest investigation:** [sample layout and native precision](LAYOUT_RESEARCH.md)
+adds three fresh channel-six controls. Native captures contain small regions
+using additional byte precision, and all 29 completed receiver buffers show
+stronger candidate-pair correlation within words than across word boundaries.
+A controlled offline training-sequence search establishes no packet decode.
+
 **Hardware update:** [21 tuning-probe trials](TUNING_PROBES.md) tested RF8/RF9
 settings beyond the Wi-Fi channel table. Fifteen snapshots completed, six trials
 failed, and all trials recovered through stock-driver rebind. Nominal frequency
@@ -19,8 +25,8 @@ directions have not been demonstrated on this laptop.
 **New:** [six tested practical workflows](PRACTICAL_USE_CASES.md): passive band
 surveys, channel ranking, activity logging, receive-health/legacy-rate auditing,
 activity-triggered snapshots, and before/after comparison. A reversible receive
-precision experiment also produced 255 observed byte levels in forced mode,
-returning to 31 in the final native control.
+precision experiment also produced 255 observed byte levels in forced mode;
+its closing native control had 31. The latest controls show mixed native precision.
 
 **Status:** a repeatable one-shot capture path has been demonstrated. The data
 appears consistent with ADC/baseband snapshots, but sample rate, I/Q layout,
@@ -128,7 +134,7 @@ verification or offline analysis.
 | Path | Contents |
 | --- | --- |
 | `locked-capture/` | Kernel helper source, build recipe, BTF offsets, and capture supervisor |
-| `locked-capture/runs/` | Nine isolated trials with before/after buffers, complete snapshots, and recovery metadata |
+| `locked-capture/runs/` | Twelve isolated trials with before/after buffers, complete snapshots, and recovery metadata |
 | `rf-probe-runs/`, `TUNING_PROBES.md` | Separate tuning hypotheses, successful snapshots, failed-trial evidence, and conclusions |
 | `capture-runs/` | Earlier controlled userspace experiments, including receiver-off and FEQ controls |
 | `hardware/rt2x00lib-btf.txt` | Running-module type layout used in the investigation |
@@ -137,6 +143,7 @@ verification or offline analysis.
 | `tools/verify_evidence.py` | Offline hash, snapshot-format, capture-result, and recovery verification |
 | `signal_analysis.py` | Offline signal hypotheses and scientific plots |
 | `FRONTIER_RESEARCH.md`, `frontier_feasibility.py` | Source-backed feasibility assessment and conditional engineering models |
+| `LAYOUT_RESEARCH.md`, `analyze_layout.py`, `waveform_layout.py` | Byte-layout hypotheses, native precision regions, and controlled legacy OFDM training search |
 | `findings.txt`, `second-pass-findings.txt`, `third-pass-findings.txt` | Historical research passes |
 | `capability-report.txt` | Consolidated findings, capabilities, limitations, and references |
 
