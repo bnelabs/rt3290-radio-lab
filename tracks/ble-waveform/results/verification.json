@@ -1,0 +1,29 @@
+{
+  "focused_tests": {
+    "command": "python -m unittest discover -s tracks/ble-waveform/tests -v",
+    "tests_run": 14,
+    "passed": true
+  },
+  "shared_evidence_verification": {
+    "command": "python tools/verify_evidence.py",
+    "passed": true,
+    "evidence_files": 165,
+    "legacy_control_runs": 4,
+    "isolated_captures": 12,
+    "passive_sessions": 5,
+    "rf_probe_trials": 21,
+    "rf_probe_completed": 15
+  },
+  "documented_bash_blocks": {
+    "checked_with": "bash -n (no command execution)",
+    "count": 4,
+    "passed": true
+  },
+  "analysis_provenance": {
+    "all_recorded_tool_hashes_match": true,
+    "all_selected_input_hashes_match": true,
+    "null_calibration_fields_preserved": true,
+    "result_sha256": "cafedf81e66419f78b2c11f30dfb3ae1a521499c442a7a65bbd9e40ec288e333"
+  },
+  "hardware_mutations_performed": false
+}

@@ -1,18 +1,24 @@
 # BLE from Wi-Fi-side waveforms
 
-Uses covered: BLE advertisements and owned sensor telemetry.
+This first pass implements a bounded offline legacy LE 1M advertisement
+validator and synthetic GFSK receiver. It matches Bluetooth SIG published
+vectors. The three preserved nominal 2402/2426/2480 MHz buffers yielded no
+accepted frames under the tested assumptions. **RT3290 BLE reception is not
+established.** No hardware state was changed.
 
-## First pass
+- [Report and reproduction commands](REPORT.md): sources, exact byte/bit
+  conventions, synthetic results, corpus limits and validation.
+- [Machine-readable results](results/first-pass.json): input/tool hashes,
+  parameters, individual hypotheses and controls.
+- [Independent published vectors](known-vectors.json) and [primary sources](references.json).
+- [ble.py](ble.py): standard-library framing, whitening, length and CRC.
+- [gfsk.py](gfsk.py): NumPy synthetic model and bounded offline demodulation.
+- [receive.py](receive.py): CLI for supplied on-air bits or candidate `.npy` I/Q.
+- [analyze.py](analyze.py) and [focused tests](tests/test_ble.py).
+- [Coordinator experiment/recovery procedure](COORDINATED_EXPERIMENT.md): future
+  live evidence gate, not executed by this independent stream.
 
-Implement a bounded offline legacy LE 1M advertisement validation path: access address, bit order, channel whitening, length and CRC. Verify against independent published or independently generated known vectors. If feasible add synthetic GFSK demodulation with controlled noise/offsets and test rejection of false frames. Examine the existing nominal 2402/2426/2480 buffers under explicitly assumed sample layouts/rates only. Produce runnable tooling, focused tests and results; synthetic success is not RT3290 reception.
-
-## Delivery
-
-Follow [the shared rules](../../research/STREAM_RULES.md). Work in a dedicated
-managed worktree on `research/stream-ble-waveform`. Keep artifacts in this folder.
-Commit and push, then open a draft PR targeting `research/capability-streams`.
-Report primary sources, reproducible commands, concrete findings, verified
-behavior, synthetic-only results, and the next live validation gate.
-
-Hardware mutations are coordinated by the main task. This pass permits only
-read-only inventory and offline work, including builds without installation.
+The track covers beacon and owned sensor advertisement research. Its validator
+returns raw AdvData bytes and does not interpret sensor semantics or authenticate
+advertisers. Work follows [the shared stream rules](../../research/STREAM_RULES.md)
+on branch `research/stream-ble-waveform`, targeting `research/capability-streams`.
