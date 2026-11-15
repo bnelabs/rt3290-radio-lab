@@ -22,6 +22,7 @@ Alternative --bthome-beacon publishes three bounded nonconnectable telemetry upd
 Alternative --bridge-utility /absolute/path/to/tracks/bluetooth-bridge replaces
 debugger import with the pinned process-local bridge, then tests RX and telemetry.
 Alternative --bridge-listener BRIDGE_DIR CONSOLE_DIR tests an LE ATT listener.
+Alternative --bridge-console-check BRIDGE_DIR CONSOLE_DIR checks the service for 15 seconds.
 Alternative --bridge-console BRIDGE_DIR CONSOLE_DIR offers a bounded text service.
 PLAN
     exit 0
@@ -36,6 +37,7 @@ use_bridge=0
 bridge_dir=
 use_console=0
 listen_preflight=0
+console_check=0
 console_dir=
 if [[ $# == 4 && $4 == --observe-asic ]]; then
     observe_asic=1
@@ -56,7 +58,7 @@ elif [[ $# == 4 && $4 == --bthome-beacon ]]; then
     preserve_state=1
     import_state=1
     bthome_beacon=1
-elif [[ $# == 5 && $4 == --bridge-utility || $# == 6 && ( $4 == --bridge-console || $4 == --bridge-listener ) ]]; then
+elif [[ $# == 5 && $4 == --bridge-utility || $# == 6 && ( $4 == --bridge-console || $4 == --bridge-listener || $4 == --bridge-console-check ) ]]; then
     observe_asic=1
     preserve_state=1
     import_state=1
@@ -66,6 +68,7 @@ elif [[ $# == 5 && $4 == --bridge-utility || $# == 6 && ( $4 == --bridge-console
     else
         use_console=1
         [[ $4 != --bridge-listener ]] || listen_preflight=1
+        [[ $4 != --bridge-console-check ]] || console_check=1
         console_dir=$(realpath -- "$6")
         python3 - "$console_dir" <<'PY_CONSOLE_PIN'
 import subprocess,sys
@@ -132,7 +135,7 @@ mkdir -p "$track_dir/runs"
 trial_dir="$track_dir/runs/$3"
 mkdir -m 700 "$trial_dir"  # Never overwrite an earlier trial.
 cp -- "$build_report" "$trial_dir/build.json"
-python3 - "$track_dir" "$trial_dir" "$observe_asic" "$preserve_state" "$import_state" "$passive_ble" "$bthome_beacon" "$use_bridge" "$bridge_dir" "$use_console" "$console_dir" "$listen_preflight" <<'PY_META'
+python3 - "$track_dir" "$trial_dir" "$observe_asic" "$preserve_state" "$import_state" "$passive_ble" "$bthome_beacon" "$use_bridge" "$bridge_dir" "$use_console" "$console_dir" "$listen_preflight" "$console_check" <<'PY_META'
 import hashlib,json,sys,subprocess
 from pathlib import Path
 track, trial = map(Path, sys.argv[1:3])
@@ -162,6 +165,7 @@ if sys.argv[10]=='1':
     data['console_source_commit']=subprocess.check_output(['git','-c','safe.directory='+str(console.parent.parent),'-C',str(console),'rev-parse','HEAD'],text=True).strip()
     data['console_files_sha256']={f:hashlib.sha256((console/f).read_bytes()).hexdigest() for f in ['server.py','att.py','linux_bt.py']}
     data['console_listen_preflight_only']=sys.argv[12]=='1'
+    data['console_short_service_check']=sys.argv[13]=='1'
     data['files_sha256']['kernel_le.py']=hashlib.sha256((track/'kernel_le.py').read_bytes()).hexdigest()
     (trial/'provenance.json').write_text(json.dumps(data,indent=2)+'\n')
 if sys.argv[4]=='1' and sys.argv[5]=='0':
@@ -424,6 +428,7 @@ assert after['public_address']==before['public_address']
 PY_KERNEL_LE
     console_args=()
     if [[ $listen_preflight == 1 ]]; then console_args+=(--listen-preflight --seconds 10); fi
+    if [[ $console_check == 1 ]]; then console_args+=(--seconds 15); fi
     python3 "$console_dir/server.py" --execute --controller "$hci" \
         --address "$(cat "$trial_dir/console-public-address-private.txt")" \
         --queries "$trial_dir/queries.json" --state "$trial_dir/helper-state.json" \
