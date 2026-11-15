@@ -1,0 +1,139 @@
+{
+  "schema": "rt3290-joint-source-gates-v1",
+  "sources": [
+    {
+      "path": "rtbth_core_bluez.c",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "sha256": "68ad7ab295ce3a990ec794c2214b25d8a9da74c23b9f8eb2116747fa3d6899f2",
+      "lines_reviewed": [
+        211,
+        223,
+        250
+      ],
+      "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/rtbth_core_bluez.c#L211"
+    },
+    {
+      "path": "rtbth_core_init.c",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "sha256": "02db909dd98b00c612179ef94ef261317228e0b1e0051f97ec3d25513c47d932",
+      "lines_reviewed": [
+        1277,
+        1438,
+        1447,
+        1586,
+        1596,
+        1601
+      ],
+      "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/rtbth_core_init.c#L1277"
+    },
+    {
+      "path": "rtbth_core_us.c",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "sha256": "140e1251383dfe25ea232ba2618c74cc2e6c81363e3341f887555bb893a0e6fc",
+      "lines_reviewed": [
+        722,
+        738,
+        1189,
+        1190,
+        1282,
+        1938,
+        1974
+      ],
+      "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/rtbth_core_us.c#L722"
+    },
+    {
+      "path": "rtbth_hlpr_hw.c",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "sha256": "f625e5ab9db4e7fa0a59da3edfb6b74ebcce918901fe2a3e42ee8f8dec26941c",
+      "lines_reviewed": [
+        148,
+        153,
+        157,
+        159
+      ],
+      "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/rtbth_hlpr_hw.c#L148"
+    },
+    {
+      "path": "include/rtbt_pci.h",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "sha256": "bb1b9bd3bc422751ece0a10d2d04d1186d23dd3f39c1196fd378c2a3adf68a52",
+      "lines_reviewed": [
+        158,
+        161,
+        163,
+        168,
+        183
+      ],
+      "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/include/rtbt_pci.h#L158"
+    },
+    {
+      "path": "rtbth_core_pci.c",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "sha256": "ab6b50fd842f11bb90b552011f4a8f3d9e2840802a760ff0c1adf9b825ddda7d",
+      "lines_reviewed": [
+        250,
+        276,
+        365,
+        379,
+        383
+      ],
+      "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/rtbth_core_pci.c#L250"
+    }
+  ],
+  "ADC_hard_blockers": {
+    "source": "locked-capture/rt3290_capture.c",
+    "revision": "a6dc7caf8516247623806b27cb6b74fb3d9e7977",
+    "lines": [
+      193,
+      197,
+      220,
+      233
+    ],
+    "requires_bound_stock_driver": true,
+    "requires_active_monitor_and_flags": true,
+    "unbound_capture_supported": false
+  },
+  "supervisor_gates": {
+    "source": "locked-capture/supervise_capture.py",
+    "lines": [
+      26,
+      175
+    ],
+    "channel4_accepted": false,
+    "BT_stop_before_rebind_hook": false
+  },
+  "BT_stop_read_gate": {
+    "source": "include/rtbt_pci.h",
+    "lines": [
+      158,
+      170
+    ],
+    "ordinary_ioctl_after_cached_EN0_returns": "0xffffffff",
+    "physical_read_performed": false,
+    "requires_fixed_force_read_patch": true
+  },
+  "BT_stop_mechanism": {
+    "path": [
+      "rtbt_hci_dev_close",
+      "rtbt_hps_close",
+      "BthShutdown",
+      "BthDisableBtFunc"
+    ],
+    "BT_EN_bit": 0,
+    "RF_EN_bit_preserved": 2,
+    "device_hardware_deinit_no_op": true,
+    "PCI_enable_count_proves_RF_stop": false
+  },
+  "IRQ_audit": {
+    "global_disable_irq_in_ADC_helper": false,
+    "ADC_parent_or_slot_reset_call": false,
+    "native_free_irq_removes_own_handler": true,
+    "BT_synchronize_irq_is_not_global_disable": true,
+    "actual_IRQ_assignment_inventoried": false
+  },
+  "bridge_visible_reviewed_revision": "fcc35ab08b83a0b4830c4bcebbb8b7ed7b53ba2a",
+  "requested_short_bridge_ref": "3de7",
+  "requested_short_ref_resolved": false,
+  "native_helper_executed": false,
+  "hardware_accessed": false
+}

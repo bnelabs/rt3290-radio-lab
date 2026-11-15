@@ -1,0 +1,194 @@
+{
+  "schema": "rt3290-sampling-sources-v1",
+  "review_date": "2026-11-15",
+  "sources": [
+    {
+      "id": "drivers/net/wireless/ralink/rt2x00/rt2800.h",
+      "url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800.h#L344",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "lines_reviewed": [
+        344,
+        355,
+        522,
+        525,
+        2235,
+        2236
+      ],
+      "bytes": 100176,
+      "sha256": "0bfa388062c60ccce45ff7b4e59486af915cfc8d37135af5f3a12c2e5d62dd3c",
+      "git_blob_sha": "8930589b4967d061fdc953720ced36f0a8221012",
+      "evidence_kind": "source_definition",
+      "supports": [
+        "WPDMA enable/busy fields and RX ring indices; BBP3 ADC mode masks."
+      ],
+      "qualification": "Upstream v6.8; not asserted to be exact Ubuntu running source. No sample clock definition in these fields."
+    },
+    {
+      "id": "drivers/net/wireless/ralink/rt2x00/rt2800lib.c",
+      "url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800lib.c#L6550",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "lines_reviewed": [
+        6550,
+        6631
+      ],
+      "bytes": 391308,
+      "sha256": "9da4e7acda4ffccc0a975d0775277baa09d440abc05089b3205a067d664e97af",
+      "git_blob_sha": "aaf31857ae1efb2d50d623a43be0ccdbdba9240e",
+      "evidence_kind": "source_definition",
+      "supports": [
+        "RT3290 initialization selects switched five-bit acquisition/eight-bit data precision."
+      ],
+      "qualification": "Precision selection does not establish ADC clock, byte chronology or physical I/Q layout."
+    },
+    {
+      "id": "drivers/net/wireless/ralink/rt2x00/rt2800mmio.c",
+      "url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800mmio.c#L564",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "lines_reviewed": [
+        564,
+        578,
+        611,
+        648,
+        710,
+        717
+      ],
+      "bytes": 25405,
+      "sha256": "7a471914d1ac33957eac66505ed1c42ba6d378ced1eafe1862779199d8187073",
+      "git_blob_sha": "5323acff962a38c9f9b65a0a92880b1376f4a719",
+      "evidence_kind": "source_definition",
+      "supports": [
+        "RX ring limit 128, DMA_DONE ownership, host RX_CRX_IDX update, descriptor DMA base."
+      ],
+      "qualification": "Packet DMA mechanism; no demonstrated raw ADC capture-to-ring route."
+    },
+    {
+      "id": "drivers/net/wireless/ralink/rt2x00/rt2x00mmio.c",
+      "url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2x00mmio.c#L100",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "lines_reviewed": [
+        100,
+        126
+      ],
+      "bytes": 4372,
+      "sha256": "43409a337a73e2d96a0efc42246b1e60b5a1a88fb8ef99b9e0243c46f84000ce",
+      "git_blob_sha": "93f76acf3dc7df8433125c52b6db27f3eea9f7e1",
+      "evidence_kind": "source_definition",
+      "supports": [
+        "Descriptor memory allocated with dma_alloc_coherent; each entry has a descriptor DMA address."
+      ],
+      "qualification": "Not a raw ADC streaming allocator."
+    },
+    {
+      "id": "chips/rt3290.c",
+      "url": "https://github.com/pkeeper/rt3290sta/blob/25f97eddb95d1412693b9546cb27149fb9fb934d/chips/rt3290.c#L1853",
+      "revision": "25f97eddb95d1412693b9546cb27149fb9fb934d",
+      "lines_reviewed": [
+        1853,
+        1862,
+        1947,
+        1950
+      ],
+      "bytes": 131706,
+      "sha256": "8b7ec41c6eb86a08c13d2e8e0acf1a7f5be0fe47350e53fcc2ad2d55fd67146b",
+      "git_blob_sha": "a446520b7563cf73b8e85a78d7da64719a862655",
+      "evidence_kind": "source_definition",
+      "supports": [
+        "RT3290 BBP4/BBP31 initialization and BBP3 acquisition precision selection; no absolute ADC sample rate derived."
+      ],
+      "qualification": "Public vendor-driver snapshot; generic shared definitions are not an RT3290 packing specification. Source trees are not bundled."
+    },
+    {
+      "id": "include/chip/rtmp_mac.h",
+      "url": "https://github.com/pkeeper/rt3290sta/blob/25f97eddb95d1412693b9546cb27149fb9fb934d/include/chip/rtmp_mac.h#L680",
+      "revision": "25f97eddb95d1412693b9546cb27149fb9fb934d",
+      "lines_reviewed": [
+        680,
+        748
+      ],
+      "bytes": 93988,
+      "sha256": "746f7a8bc59440c3c95ab7434f73d121fa981db75e93dd133f5c8ec11a876018",
+      "git_blob_sha": "7d6ab7f4f81e1d77746bd30b5d8e899ab6b0eca6",
+      "evidence_kind": "source_definition",
+      "supports": [
+        "Generic vendor SYS_CTRL capture-mode and PBF memory-select fields and CAP_CTRL register offset."
+      ],
+      "qualification": "Public vendor-driver snapshot; generic shared definitions are not an RT3290 packing specification. Source trees are not bundled."
+    },
+    {
+      "id": "include/rtmp.h",
+      "url": "https://github.com/pkeeper/rt3290sta/blob/25f97eddb95d1412693b9546cb27149fb9fb934d/include/rtmp.h#L177",
+      "revision": "25f97eddb95d1412693b9546cb27149fb9fb934d",
+      "lines_reviewed": [
+        177,
+        186
+      ],
+      "bytes": 206388,
+      "sha256": "fbf17d541f021b6b83b7f811bf7ef54e77d06967013e5ec504c7217647e3b925",
+      "git_blob_sha": "ff3a37f74e9379484dc43470140eab271525350d",
+      "evidence_kind": "source_definition",
+      "supports": [
+        "Capture buffer union names four byte lanes BYTE0..BYTE3 without physical I/Q or time labels."
+      ],
+      "qualification": "Public vendor-driver snapshot; generic shared definitions are not an RT3290 packing specification. Source trees are not bundled."
+    },
+    {
+      "id": "rt5370-datasheet",
+      "url": "https://static6.arrow.com/aropdfconversion/8b8dbf42b8bef875a14067f3c09f96726a06bb69/rt5370n_datasheet.pdf",
+      "revision": "DSRT5370_V1.0_083010; August 30, 2010",
+      "pdf_page_indices": [
+        13,
+        14,
+        18,
+        19,
+        20
+      ],
+      "sha256": null,
+      "hash_limit": "Inspected through web PDF extraction/screenshots; local download timed out. Revision and exact URL recorded; PDF bytes not bundled.",
+      "evidence_kind": "qualified_related_chip_definition",
+      "supports": [
+        "SYS_CTRL bit 14 capture mode; bits 18:17 select the host window bank; choices 00/01 map first/second 32 KiB at 0x8000..0xffff.",
+        "CAP_CTRL ADC/FEQ source, self-clearing capture start, manual trigger, 13-bit trigger offset and 13-bit captured-data start address.",
+        "US_CYC_CNT relates to interface clock; SYS_CTRL CLKSELECT concerns MAC/PBF. Neither gives a capture ADC clock.",
+        "PTN memory addresses belong to a separate pattern/test path; do not infer capture pointer units from them."
+      ],
+      "qualification": "RT5370 related-family draft, not an RT3290 manual. Pointer units, capture bank span and simultaneous ping-pong behavior remain unverified."
+    },
+    {
+      "id": "locked-capture/rt3290_capture.c",
+      "url": "https://github.com/bnelabs/rt3290-radio-lab/blob/af1870cddc0ea3c090f2a6d25e50953137b3542e/locked-capture/rt3290_capture.c#L268",
+      "revision": "af1870cddc0ea3c090f2a6d25e50953137b3542e",
+      "lines_reviewed": [
+        268,
+        325,
+        421,
+        455
+      ],
+      "bytes": 19376,
+      "sha256": "bd74934c36cbf0116fb2d357c48d2232ab74d60ab6e1246bc8931bea4b522c22",
+      "git_blob_sha": "2a3eb5dd7ec5c8f34cf1b9217c9059504e13579d",
+      "evidence_kind": "source_definition",
+      "supports": [
+        "PCI bus mastering blocked before native suspend, DMA left disabled, one 32768-byte PBF window read with 8192 readl calls.",
+        "Capture source selected as ADC, existing trigger offset preserved, 20 us pretrigger delay, poll then readout; normal driver must be rebound."
+      ],
+      "qualification": "Local helper source evidence, not a hardware programming specification. No helper was loaded by this track."
+    },
+    {
+      "id": "locked-capture/supervise_capture.py",
+      "url": "https://github.com/bnelabs/rt3290-radio-lab/blob/af1870cddc0ea3c090f2a6d25e50953137b3542e/locked-capture/supervise_capture.py#L140",
+      "revision": "af1870cddc0ea3c090f2a6d25e50953137b3542e",
+      "lines_reviewed": [
+        140,
+        199
+      ],
+      "bytes": 10595,
+      "sha256": "77aa83a6287dbb44b2dd428087c2f5d68b22dc043d6bf449d298beffe1bb7f35",
+      "git_blob_sha": "3c26e6852f1ee9395e0ec681fcc836b9db92c3ed",
+      "evidence_kind": "source_definition",
+      "supports": [
+        "Existing one-shot supervisor unloads helper, independently rebinds PCI driver and restores NetworkManager management in finally."
+      ],
+      "qualification": "Local helper source evidence, not a hardware programming specification. No helper was loaded by this track."
+    }
+  ]
+}

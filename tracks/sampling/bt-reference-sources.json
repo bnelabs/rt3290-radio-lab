@@ -1,0 +1,453 @@
+{
+  "schema": "rt3290-same-card-bt-source-audit-v1",
+  "review_date": "2026-11-15",
+  "sources": [
+    {
+      "url": "https://github.com/bnelabs/rt3290-radio-lab/blob/dc367be841712343ea72dd6eb88b609437a79649/locked-capture/rt3290_capture.c#L188",
+      "repository": "bnelabs/rt3290-radio-lab",
+      "revision": "dc367be841712343ea72dd6eb88b609437a79649",
+      "path": "locked-capture/rt3290_capture.c",
+      "lines_reviewed": [
+        188,
+        257,
+        268,
+        283,
+        291,
+        319,
+        421,
+        434,
+        493,
+        508
+      ],
+      "sha256": "bd74934c36cbf0116fb2d357c48d2232ab74d60ab6e1246bc8931bea4b522c22",
+      "git_blob_sha": "2a3eb5dd7ec5c8f34cf1b9217c9059504e13579d",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "Selects only PCI .0 and its BAR/driver; bus-master clear on that pci_dev only. No global disable_irq or parent/slot reset call in this helper.",
+        "Holds .0 device lock, RTNL/wiphy locks during quiesce/capture; calls native suspend then raw Wi-Fi MCU wake.",
+        "Masks Wi-Fi IRQ/DMA and captures ADC; no .1/HCI/BT-state preservation checks."
+      ]
+    },
+    {
+      "url": "https://github.com/bnelabs/rt3290-radio-lab/blob/dc367be841712343ea72dd6eb88b609437a79649/locked-capture/supervise_capture.py#L70",
+      "repository": "bnelabs/rt3290-radio-lab",
+      "revision": "dc367be841712343ea72dd6eb88b609437a79649",
+      "path": "locked-capture/supervise_capture.py",
+      "lines_reviewed": [
+        70,
+        87,
+        95,
+        160,
+        172,
+        178
+      ],
+      "sha256": "77aa83a6287dbb44b2dd428087c2f5d68b22dc043d6bf449d298beffe1bb7f35",
+      "git_blob_sha": "3c26e6852f1ee9395e0ec681fcc836b9db92c3ed",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "Only Wi-Fi channels 1,6,11 accepted; monitor setup precedes helper.",
+        "Finally unloads helper and unbinds/binds PCI .0 after read_attempted; no pre-rebind Bluetooth source-stop hook."
+      ]
+    },
+    {
+      "url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2x00dev.c#L88",
+      "repository": "torvalds/linux",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "path": "drivers/net/wireless/ralink/rt2x00/rt2x00dev.c",
+      "lines_reviewed": [
+        88,
+        107,
+        1212,
+        1226,
+        1572,
+        1585,
+        1604
+      ],
+      "sha256": "78f0219215dcf32714bdd72f8ce38043f1cac86fed29d24afae19cf37c6d1c2d",
+      "git_blob_sha": "9e7d9dbe954cf7597d08e926b670f5088a5d94e2",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "Native stop disables radio/IRQ. Native suspend uninitializes resources and sends STATE_SLEEP."
+      ]
+    },
+    {
+      "url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2x00mmio.c#L165",
+      "repository": "torvalds/linux",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "path": "drivers/net/wireless/ralink/rt2x00/rt2x00mmio.c",
+      "lines_reviewed": [
+        165,
+        182,
+        189,
+        195
+      ],
+      "sha256": "43409a337a73e2d96a0efc42246b1e60b5a1a88fb8ef99b9e0243c46f84000ce",
+      "git_blob_sha": "93f76acf3dc7df8433125c52b6db27f3eea9f7e1",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "IRQF_SHARED handler registration; free_irq(irq,rt2x00dev) and DMA descriptor freeing on uninitialize, not global IRQ-line disable."
+      ]
+    },
+    {
+      "url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800pci.c#L216",
+      "repository": "torvalds/linux",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "path": "drivers/net/wireless/ralink/rt2x00/rt2800pci.c",
+      "lines_reviewed": [
+        216,
+        224,
+        236,
+        245,
+        254
+      ],
+      "sha256": "b62f1d9a99a3b9c1a27cf13aa8dc72a3ae96230dbb199aa2a4724f44b1aeef9a",
+      "git_blob_sha": "dcb56f708a5fc55bc00f1c31a59f85f760576c03",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "STATE_SLEEP is a Wi-Fi MCU sleep mailbox request; RADIO_IRQ_OFF delegates to MMIO mask/tasklet handling."
+      ]
+    },
+    {
+      "url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800lib.c#L456",
+      "repository": "torvalds/linux",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "path": "drivers/net/wireless/ralink/rt2x00/rt2800lib.c",
+      "lines_reviewed": [
+        456,
+        461,
+        499,
+        503,
+        5885,
+        5904,
+        5908
+      ],
+      "sha256": "9da4e7acda4ffccc0a975d0775277baa09d440abc05089b3205a067d664e97af",
+      "git_blob_sha": "aaf31857ae1efb2d50d623a43be0ccdbdba9240e",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "RT3290 enable toggles WLAN clock/reset and forces WLAN antenna selection. Initialization programs CMB/OSC and COEX registers."
+      ]
+    },
+    {
+      "url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800mmio.c#L381",
+      "repository": "torvalds/linux",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "path": "drivers/net/wireless/ralink/rt2x00/rt2800mmio.c",
+      "lines_reviewed": [
+        381,
+        396,
+        405,
+        408
+      ],
+      "sha256": "7a471914d1ac33957eac66505ed1c42ba6d378ced1eafe1862779199d8187073",
+      "git_blob_sha": "5323acff962a38c9f9b65a0a92880b1376f4a719",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "IRQ toggle changes .0 INT_MASK_CSR under irqmask lock and kills Wi-Fi tasklets; does not disable all handlers on a shared IRQ line."
+      ]
+    },
+    {
+      "url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2x00pci.c#L149",
+      "repository": "torvalds/linux",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "path": "drivers/net/wireless/ralink/rt2x00/rt2x00pci.c",
+      "lines_reviewed": [
+        149,
+        154,
+        162
+      ],
+      "sha256": "d2c6f6b6edaaed5f73b21d6928e535b59bcbaff6e688693291a6d4fa1ee9c367",
+      "git_blob_sha": "cabeef0dde45d5a46f4f519976ac08d46fdd6105",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "Normal .0 driver remove calls native remove/free and pci_disable_device on .0; no sibling driver recovery contract."
+      ]
+    },
+    {
+      "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/rtbth_core_pci.c#L124",
+      "repository": "loimu/rtbth-dkms",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "path": "rtbth_core_pci.c",
+      "lines_reviewed": [
+        124,
+        162,
+        324,
+        354,
+        365,
+        383
+      ],
+      "sha256": "ab6b50fd842f11bb90b552011f4a8f3d9e2840802a760ff0c1adf9b825ddda7d",
+      "git_blob_sha": "9a6ec57733a4d3213114d0b26b077dd354345f59",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "Separate Bluetooth pci_dev enable/master; IRQF_SHARED request and free by Bluetooth dev_id. BthIsr returns IRQ_HANDLED even when its callback reported no handled interrupt."
+      ]
+    },
+    {
+      "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/rtbth_core_init.c#L976",
+      "repository": "loimu/rtbth-dkms",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "path": "rtbth_core_init.c",
+      "lines_reviewed": [
+        976,
+        993,
+        1001,
+        1010
+      ],
+      "sha256": "02db909dd98b00c612179ef94ef261317228e0b1e0051f97ec3d25513c47d932",
+      "git_blob_sha": "ead3933dd25cd9064146c5877878787bc293eb06",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "Bluetooth prerequisite initialization toggles BT_RESET and oscillator calibration; does not synchronize through Wi-Fi csr_mutex."
+      ]
+    },
+    {
+      "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/rtbth_hlpr_hw.c#L132",
+      "repository": "loimu/rtbth-dkms",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "path": "rtbth_hlpr_hw.c",
+      "lines_reviewed": [
+        132,
+        147,
+        163,
+        186,
+        197
+      ],
+      "sha256": "f625e5ab9db4e7fa0a59da3edfb6b74ebcce918901fe2a3e42ee8f8dec26941c",
+      "git_blob_sha": "7f51310a3dd50474c566cdc4ab96ff2439377dd2",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "BT ASIC setup changes CMB fields; enable waits for PLL status and updates BT_FUN_CTRL; disable preserves BT_RF_EN per a Wi-Fi channel-13 workaround comment."
+      ]
+    },
+    {
+      "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/include/rt3298_iomap.h#L167",
+      "repository": "loimu/rtbth-dkms",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "path": "include/rt3298_iomap.h",
+      "lines_reviewed": [
+        167,
+        251,
+        291,
+        314
+      ],
+      "sha256": "71ff521c1a2e3daa773c44b21703f7714ab2e4bd38dd370974e4a3b9d15e57c9",
+      "git_blob_sha": "4db019fe55cd2989e037956bf50f62d3a8093ecc",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "Bluetooth function-specific combo, coex, BT control and oscillator register fields; shared names are not proof of a measured clock tree."
+      ]
+    },
+    {
+      "url": "https://github.com/bnelabs/rt3290-radio-lab/blob/b3a84f5a63c80574913f3fb9b4aa65efcad77c56/tracks/bluetooth-native/coordinator_trial.sh#L82",
+      "repository": "bnelabs/rt3290-radio-lab",
+      "revision": "b3a84f5a63c80574913f3fb9b4aa65efcad77c56",
+      "path": "tracks/bluetooth-native/coordinator_trial.sh",
+      "lines_reviewed": [
+        82,
+        83,
+        126,
+        179,
+        200,
+        211,
+        318
+      ],
+      "sha256": "9be06189d72baa002f9929779f4867cf6156d86c04964a23f0c8d2bf5ea7d957",
+      "git_blob_sha": "b9accd8b2886121d1f8a69559e20b66d08f4263b",
+      "evidence_kind": "pinned_source_definition",
+      "supports": [
+        "Opens/truncates a fresh FD9 and takes nonblocking flock before startup. Cannot nest under another independently opened lock.",
+        "Owns complete baseline/startup/finally recovery; has no simultaneous ADC phase or source-stop-before-Wi-Fi-rebind hook."
+      ]
+    },
+    {
+      "url": "https://github.com/bnelabs/rt3290-radio-lab/blob/b3a84f5a63c80574913f3fb9b4aa65efcad77c56/tracks/bluetooth-native/PASSIVE_BLE.md#L28",
+      "repository": "bnelabs/rt3290-radio-lab",
+      "revision": "b3a84f5a63c80574913f3fb9b4aa65efcad77c56",
+      "path": "tracks/bluetooth-native/PASSIVE_BLE.md",
+      "lines_reviewed": [
+        28,
+        45,
+        50
+      ],
+      "sha256": "d186b189df2ccb2444893ee185c049546854c67cb12a83585bf4d498b3c6a414",
+      "git_blob_sha": "c99c34e23ad1166871afe0f4f5d39426ae5707fa",
+      "evidence_kind": "prior_report_not_new_live_observation",
+      "supports": [
+        "Existing coordinator observed ten passive advertising reports, not a controlled transmitter, waveform CRC or simultaneous Wi-Fi ADC experiment."
+      ]
+    },
+    {
+      "url": "https://github.com/bnelabs/rt3290-radio-lab/blob/b3a84f5a63c80574913f3fb9b4aa65efcad77c56/tracks/bluetooth-native/evidence/passive-ble-002/queries.json#L1",
+      "repository": "bnelabs/rt3290-radio-lab",
+      "revision": "b3a84f5a63c80574913f3fb9b4aa65efcad77c56",
+      "path": "tracks/bluetooth-native/evidence/passive-ble-002/queries.json",
+      "lines_reviewed": [
+        1
+      ],
+      "sha256": "92875f302c3f7c8fe907e42791925bf58e79afc3aa3a9bbf2c4f73eddd908e00",
+      "git_blob_sha": "54a59d5434242d28a34eae541f601516ef2cb568",
+      "evidence_kind": "earlier_saved_HCI_reply",
+      "supports": [
+        "Saved supported-command reply advertises legacy random-address/advertising setup/enable and v1 transmitter-test/test-end commands."
+      ]
+    },
+    {
+      "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/low-energy-controller/direct-test-mode.html",
+      "revision": "Core 5.4 Vol 6 F",
+      "sections": [
+        "4.1.1",
+        "4.1.2",
+        "4.1.3",
+        "4.1.4",
+        "4.1.5",
+        "4.1.6"
+      ],
+      "sha256": null,
+      "access_method": "web text extraction; screenshot requested for manufacturer module diagram",
+      "evidence_kind": "primary_specification_or_manufacturer_document",
+      "supports": "DTM framing, no whitening, sync word, CRC preset, PRBS9 sequence and interval formula.",
+      "limit": "Version-specific source inspected online; local byte hash not asserted."
+    },
+    {
+      "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/host-controller-interface/host-controller-interface-functional-specification.html",
+      "revision": "Core 5.4 Vol 4 E",
+      "sections": [
+        "7.8.4",
+        "7.8.5",
+        "7.8.7",
+        "7.8.9",
+        "7.8.29",
+        "7.8.30"
+      ],
+      "sha256": null,
+      "access_method": "web text extraction; screenshot requested for manufacturer module diagram",
+      "evidence_kind": "primary_specification_or_manufacturer_document",
+      "supports": "Legacy advertising and v1 DTM command formats, RF-channel formula, test termination. v1 defaults do not provide programmable TX power.",
+      "limit": "Version-specific source inspected online; local byte hash not asserted."
+    },
+    {
+      "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/low-energy-controller/physical-layer-specification.html",
+      "revision": "Core 5.4 Vol 6 A",
+      "sections": [
+        "3.1"
+      ],
+      "sha256": null,
+      "access_method": "web text extraction; screenshot requested for manufacturer module diagram",
+      "evidence_kind": "primary_specification_or_manufacturer_document",
+      "supports": "LE 1M Gaussian FSK, BT=.5, modulation-index range and symbol-timing tolerance. Compliance of this helper is not measured.",
+      "limit": "Version-specific source inspected online; local byte hash not asserted."
+    },
+    {
+      "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/low-energy-controller/link-layer-specification.html",
+      "revision": "Core 5.4 Vol 6 B",
+      "sections": [
+        "1.4.1",
+        "2.1",
+        "3.1.1",
+        "3.2"
+      ],
+      "sha256": null,
+      "access_method": "web text extraction; screenshot requested for manufacturer module diagram",
+      "evidence_kind": "primary_specification_or_manufacturer_document",
+      "supports": "Primary advertising frequency mapping, framing, CRC and whitening.",
+      "limit": "Version-specific source inspected online; local byte hash not asserted."
+    },
+    {
+      "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-61/out/en/low-energy-controller/sample-data.html",
+      "revision": "Core 6.1 Vol 6 C",
+      "sections": [
+        "4.1",
+        "4.2.1"
+      ],
+      "sha256": null,
+      "access_method": "web text extraction; screenshot requested for manufacturer module diagram",
+      "evidence_kind": "primary_specification_or_manufacturer_document",
+      "supports": "Independent published whitening prefixes and complete advertising/CRC vector used in tests.",
+      "limit": "Version-specific source inspected online; local byte hash not asserted."
+    },
+    {
+      "url": "https://kernel.googlesource.com/pub/scm/bluetooth/bluez.git/+/a93047cd044fb17d687f43bef95289ec834876b2/monitor/packet.c",
+      "revision": "BlueZ a93047cd044fb17d687f43bef95289ec834876b2",
+      "sections": [
+        "opcode_table"
+      ],
+      "sha256": null,
+      "access_method": "web text extraction; screenshot requested for manufacturer module diagram",
+      "evidence_kind": "primary_specification_or_manufacturer_document",
+      "supports": "Supported-command bit numbers 204,205,207,209,229,230 and HCI parameter lengths.",
+      "limit": "Version-specific source inspected online; local byte hash not asserted."
+    },
+    {
+      "url": "https://fccid.io/m/9645db6f30621a5194630ebeb422326e77f2777d7ca00d9e66f4ba85fe0d4780.pdf",
+      "revision": "AzureWave AW-NB087H draft 0.1, 2011-07-07",
+      "sections": [
+        "pages 4-5"
+      ],
+      "sha256": null,
+      "access_method": "web text extraction; screenshot requested for manufacturer module diagram",
+      "evidence_kind": "primary_specification_or_manufacturer_document",
+      "supports": "Manufacturer module example uses RT3290 with WLAN and Bluetooth antenna paths. Different card model: not proof of this laptop antenna/clock topology.",
+      "limit": "Version-specific source inspected online; local byte hash not asserted."
+    },
+    {
+      "url": "https://github.com/loimu/rtbth-dkms/blob/dea896a66a21c713d4a0b77a0ebc45a891234f21/tools/rtbt",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "path": "tools/rtbt",
+      "evidence_kind": "offline_static_ELF_inspection_not_execution",
+      "sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+      "analysis_tools": [
+        "nm -C",
+        "objdump -d --no-show-raw-insn --disassemble=SYMBOL"
+      ],
+      "disassembly_sha256": "68c3de05a50424c7f9b4d6dfedc5986d3ad97f036096186d49a03fc5fc4bafa9",
+      "symbols": {
+        "HCI_LE_Transmitter_Test_Command": "0x40fdc4",
+        "LL_TransmitterTest": "0x44796d",
+        "LL_MakeUpMCUTestPDU": "0x44582c",
+        "LLTest_LCCmdTxTestCB": "0x447632",
+        "LL_TestEnd": "0x447ac2",
+        "ConvertRFChannelToChannelIdx": "0x4477ca",
+        "LCCMD_LESetTestModeRequest": "0x427e75"
+      },
+      "supports": [
+        "Command bounds RF<=39,length<=37,type<=7 before LL_TransmitterTest dispatch.",
+        "Test-PDU metadata builder writes MCU address 0xde80; firmware constructs the transmitted pattern, not this host code.",
+        "TX-test completion callback emits zero status for a non-null link; incoming third byte argument is saved but unused.",
+        "Test End idle branch can return success/zero count without an MCU request.",
+        "RF-channel conversion handles advertising frequency slots separately; DTM RF channel 17 maps to LL physical index 15, and 18 to 16."
+      ],
+      "limits": [
+        "Static bounds/dispatch/event construction only; no firmware completion, radio transmission or RF silence observed.",
+        "Proprietary image and generated disassembly are not committed."
+      ]
+    }
+  ],
+  "saved_command_capability": {
+    "input_revision": "b3a84f5a63c80574913f3fb9b4aa65efcad77c56",
+    "input_path": "tracks/bluetooth-native/evidence/passive-ble-002/queries.json",
+    "input_sha256": "92875f302c3f7c8fe907e42791925bf58e79afc3aa3a9bbf2c4f73eddd908e00",
+    "command_bit_indices": {
+      "0x2005": 204,
+      "0x2006": 205,
+      "0x2008": 207,
+      "0x200a": 209,
+      "0x201e": 229,
+      "0x201f": 230
+    },
+    "advertised": {
+      "0x2005": true,
+      "0x2006": true,
+      "0x2008": true,
+      "0x200a": true,
+      "0x201e": true,
+      "0x201f": true
+    },
+    "transmit_command_completion_observed": false,
+    "RF_transmission_observed": false
+  },
+  "inference": "Current independent wrappers do not implement a jointly safe BT-transmit/ADC lifecycle. Separate PCI functions limit direct register/DMA scope but do not establish clock/RF/coexistence isolation.",
+  "same_card_no_gear_result": "Potential nominal symbol-ratio and relative-order reference only, conditional on known-payload ADC reception and coexistence validation. Absolute calibration needs an independent clock/reference.",
+  "new_hardware_or_native_execution": false,
+  "helper_execution_performed": false
+}

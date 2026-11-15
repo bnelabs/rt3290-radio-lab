@@ -1,0 +1,1705 @@
+{
+  "schema": "rt3290-joint-coordinator-verification-v1",
+  "verified_utc": "2026-11-15T14:54:43.669280+00:00",
+  "parent_sampling_commit": "a6dc7caf8516247623806b27cb6b74fb3d9e7977",
+  "test_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "numpy_dependency": "existing track .venv; shell-default python lacks numpy"
+  },
+  "checks": [
+    {
+      "name": "all_sampling_tests",
+      "command": [
+        "tracks/sampling/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tracks/sampling/tests",
+        "-v"
+      ],
+      "expected_returncode": 0,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_common_clock_error_cancels_out_of_word_symbol_ratio (test_bt_reference.CalibrationTests.test_common_clock_error_cancels_out_of_word_symbol_ratio) ... ok\ntest_decimated_valid_packet_does_not_uniquely_identify_rate_or_order (test_bt_reference.CalibrationTests.test_decimated_valid_packet_does_not_uniquely_identify_rate_or_order) ... ok\ntest_fft_correlation_matches_direct_centered_calculation (test_bt_reference.CalibrationTests.test_fft_correlation_matches_direct_centered_calculation) ... ok\ntest_fractional_lane_spacing_cfo_conjugation_and_exact_crc (test_bt_reference.CalibrationTests.test_fractional_lane_spacing_cfo_conjugation_and_exact_crc) ... ok\ntest_high_correlation_does_not_accept_damaged_crc_or_wrong_payload (test_bt_reference.CalibrationTests.test_high_correlation_does_not_accept_damaged_crc_or_wrong_payload) ... ok\ntest_no_decode_from_tone_am_envelope_frozen_noise_or_shuffle (test_bt_reference.CalibrationTests.test_no_decode_from_tone_am_envelope_frozen_noise_or_shuffle) ... ok\ntest_recovers_inverse_address_order_and_pair_reversal (test_bt_reference.CalibrationTests.test_recovers_inverse_address_order_and_pair_reversal) ... ok\ntest_refined_nominal_clock_ratio_on_distinct_advertisement (test_bt_reference.CalibrationTests.test_refined_nominal_clock_ratio_on_distinct_advertisement) ... ok\ntest_search_bounds_and_partial_word_rejection (test_bt_reference.CalibrationTests.test_search_bounds_and_partial_word_rejection) ... ok\ntest_fresh_open_conflicts_but_duplicated_description_reuses_lock (test_bt_reference.CoordinatorLockContractTests.test_fresh_open_conflicts_but_duplicated_description_reuses_lock) ... ok\ntest_dtm_prbs_prefix_period_and_sync (test_bt_reference.ProtocolReferenceTests.test_dtm_prbs_prefix_period_and_sync) ... ok\ntest_framing_crc_and_known_payload_are_separate_gates (test_bt_reference.ProtocolReferenceTests.test_framing_crc_and_known_payload_are_separate_gates) ... ok\ntest_independent_bluetooth_sig_complete_advertising_vector (test_bt_reference.ProtocolReferenceTests.test_independent_bluetooth_sig_complete_advertising_vector) ... ok\ntest_independent_whitening_prefixes_and_involution (test_bt_reference.ProtocolReferenceTests.test_independent_whitening_prefixes_and_involution) ... ok\ntest_plan_contains_bounded_legacy_commands_without_transport (test_bt_reference.ProtocolReferenceTests.test_plan_contains_bounded_legacy_commands_without_transport) ... ok\ntest_saved_command_bitmap_is_capability_only_and_exactly_framed (test_bt_reference.ProtocolReferenceTests.test_saved_command_bitmap_is_capability_only_and_exactly_framed) ... ok\ntest_bad_control_or_legacy_shadow_gate_prevents_rebind (test_joint_coordinator.JointLifecycleTests.test_bad_control_or_legacy_shadow_gate_prevents_rebind) ... ok\ntest_capture_preparation_failure_before_bt_needs_no_fake_bt_stop_proof (test_joint_coordinator.JointLifecycleTests.test_capture_preparation_failure_before_bt_needs_no_fake_bt_stop_proof) ... ok\ntest_failed_hci_close_cannot_be_replaced_by_module_or_enable_state (test_joint_coordinator.JointLifecycleTests.test_failed_hci_close_cannot_be_replaced_by_module_or_enable_state) ... ok\ntest_helper_observer_worker_and_module_failures_each_withhold_rebind (test_joint_coordinator.JointLifecycleTests.test_helper_observer_worker_and_module_failures_each_withhold_rebind) ... ok\ntest_interrupt_recovery_runs_same_shutdown_order (test_joint_coordinator.JointLifecycleTests.test_interrupt_recovery_runs_same_shutdown_order) ... ok\ntest_invalid_lock_prevents_even_baseline_collection (test_joint_coordinator.JointLifecycleTests.test_invalid_lock_prevents_even_baseline_collection) ... ok\ntest_no_unreviewed_rf_packet_or_capture_configuration (test_joint_coordinator.JointLifecycleTests.test_no_unreviewed_rf_packet_or_capture_configuration) ... ok\ntest_normal_sequence_off_on_then_all_shutdown_before_rebind (test_joint_coordinator.JointLifecycleTests.test_normal_sequence_off_on_then_all_shutdown_before_rebind) ... ok\ntest_partial_transmit_start_failure_still_attempts_all_source_cleanup (test_joint_coordinator.JointLifecycleTests.test_partial_transmit_start_failure_still_attempts_all_source_cleanup) ... ok\ntest_stop_error_does_not_skip_hci_close_and_source_readback (test_joint_coordinator.JointLifecycleTests.test_stop_error_does_not_skip_hci_close_and_source_readback) ... ok\ntest_stuck_capture_keeps_capture_module_and_wifi_unrebound (test_joint_coordinator.JointLifecycleTests.test_stuck_capture_keeps_capture_module_and_wifi_unrebound) ... ok\ntest_watchdog_closes_function_while_capture_is_slow (test_joint_coordinator.JointLifecycleTests.test_watchdog_closes_function_while_capture_is_slow) ... ok\ntest_current_v4_hard_blockers_have_exact_pinned_lines (test_joint_coordinator.SourceAndProofTests.test_current_v4_hard_blockers_have_exact_pinned_lines) ... ok\ntest_execute_refuses_from_source_before_any_device_backend (test_joint_coordinator.SourceAndProofTests.test_execute_refuses_from_source_before_any_device_backend) ... ok\ntest_stop_proof_requires_identity_and_en_zero_but_not_rf_en_zero (test_joint_coordinator.SourceAndProofTests.test_stop_proof_requires_identity_and_en_zero_but_not_rf_en_zero) ... ok\ntest_reference_files_have_timed_unique_marker_and_looping_tones (test_sampling.KnownReferenceTests.test_reference_files_have_timed_unique_marker_and_looping_tones) ... ok\ntest_rejects_frozen_and_noise (test_sampling.KnownReferenceTests.test_rejects_frozen_and_noise) ... ok\ntest_rejects_inconsistent_lane_rates (test_sampling.KnownReferenceTests.test_rejects_inconsistent_lane_rates) ... ok\ntest_rejects_insufficient_distinct_offsets_and_ambiguous_bound (test_sampling.KnownReferenceTests.test_rejects_insufficient_distinct_offsets_and_ambiguous_bound) ... ok\ntest_uniform_gapped_duplicate_and_spectral_inversion (test_sampling.KnownReferenceTests.test_uniform_gapped_duplicate_and_spectral_inversion) ... ok\ntest_controls_separate_order_from_within_word_dependence (test_sampling.LayoutDiscriminatorTests.test_controls_separate_order_from_within_word_dependence) ... ok\ntest_every_address_order_is_bijective (test_sampling.LayoutDiscriminatorTests.test_every_address_order_is_bijective) ... ok\ntest_frozen_data_has_no_valid_score (test_sampling.LayoutDiscriminatorTests.test_frozen_data_has_no_valid_score) ... ok\ntest_gain_phase_and_dc_invariance (test_sampling.LayoutDiscriminatorTests.test_gain_phase_and_dc_invariance) ... ok\ntest_gapped_and_shared_models_both_create_asymmetry (test_sampling.LayoutDiscriminatorTests.test_gapped_and_shared_models_both_create_asymmetry) ... ok\ntest_lag_sign_and_nonwrapping_edges (test_sampling.LayoutDiscriminatorTests.test_lag_sign_and_nonwrapping_edges) ... ok\ntest_recovers_synthetic_memory_interleave (test_sampling.LayoutDiscriminatorTests.test_recovers_synthetic_memory_interleave) ... ok\ntest_reject_partial_words (test_sampling.LayoutDiscriminatorTests.test_reject_partial_words) ... ok\ntest_resource_arithmetic_has_no_claimed_clock (test_sampling.LayoutDiscriminatorTests.test_resource_arithmetic_has_no_claimed_clock) ... ok\ntest_signed_lane_definition (test_sampling.LayoutDiscriminatorTests.test_signed_lane_definition) ... ok\n\n----------------------------------------------------------------------\nRan 46 tests in 4.124s\n\nOK\n"
+    },
+    {
+      "name": "immutable_shared_evidence",
+      "command": [
+        "python3",
+        "tools/verify_evidence.py"
+      ],
+      "expected_returncode": 0,
+      "returncode": 0,
+      "stdout": "Verified 165 evidence files, 4 legacy/control runs, and 12 isolated captures.\nVerified 5 passive observatory sessions.\nVerified 21 RF tuning probes (15 completed snapshots); no new-band reception inferred.\n",
+      "stderr": ""
+    },
+    {
+      "name": "plan_default_repository_sources_only",
+      "command": [
+        "python3",
+        "tracks/sampling/joint_coordinator.py"
+      ],
+      "expected_returncode": 0,
+      "returncode": 0,
+      "stdout": "{\n  \"mode\": \"plan_default_no_hardware\",\n  \"configuration\": {\n    \"wifi_channel\": 4,\n    \"rf_channel\": 12,\n    \"payload_length\": 0,\n    \"payload_pattern\": 0,\n    \"source_window_ms\": 50,\n    \"captures\": [\n      \"OFF\",\n      \"ON\"\n    ]\n  },\n  \"native_gate\": {\n    \"ready_for_requested_native_sequence\": false,\n    \"sources\": [\n      {\n        \"path\": \"locked-capture/rt3290_capture.c\",\n        \"sha256\": \"bd74934c36cbf0116fb2d357c48d2232ab74d60ab6e1246bc8931bea4b522c22\",\n        \"reviewed_sha256\": \"bd74934c36cbf0116fb2d357c48d2232ab74d60ab6e1246bc8931bea4b522c22\"\n      },\n      {\n        \"path\": \"locked-capture/supervise_capture.py\",\n        \"sha256\": \"77aa83a6287dbb44b2dd428087c2f5d68b22dc043d6bf449d298beffe1bb7f35\",\n        \"reviewed_sha256\": \"77aa83a6287dbb44b2dd428087c2f5d68b22dc043d6bf449d298beffe1bb7f35\"\n      }\n    ],\n    \"blockers\": [\n      {\n        \"path\": \"locked-capture/rt3290_capture.c\",\n        \"line\": 193,\n        \"reason\": \"ADC v4 returns -ENODEV when Wi-Fi .0 is unbound.\"\n      },\n      {\n        \"path\": \"locked-capture/rt3290_capture.c\",\n        \"line\": 197,\n        \"reason\": \"ADC v4 dereferences the bound stock driver hw/priv; standalone MMIO is not implemented.\"\n      },\n      {\n        \"path\": \"locked-capture/rt3290_capture.c\",\n        \"line\": 220,\n        \"reason\": \"ADC v4 requires an up rt3290lab monitor on the bound driver wiphy.\"\n      },\n      {\n        \"path\": \"locked-capture/rt3290_capture.c\",\n        \"line\": 233,\n        \"reason\": \"ADC v4 requires PRESENT/STARTED/ENABLED_RADIO before it performs its own stop/suspend.\"\n      },\n      {\n        \"path\": \"locked-capture/supervise_capture.py\",\n        \"line\": 26,\n        \"reason\": \"The existing supervisor rejects channel4.\"\n      },\n      {\n        \"path\": \"locked-capture/supervise_capture.py\",\n        \"line\": 175,\n        \"reason\": \"The existing supervisor rebinds .0 inside finally; an outer STOP arrives too late.\"\n      }\n    ],\n    \"additional_stop_gate\": \"Original rtbth READ32 is shadow-BT_EN gated and returns 0xffffffff after HCI close; use reviewed fixed forced-readback candidate, never infer stop from PCI enable count.\",\n    \"scope\": \"repository source inspection only; no hardware inventory or runtime helper execution\"\n  },\n  \"DTM_start_H4\": \"011e20030c0000\",\n  \"DTM_end_H4\": \"011f2000\",\n  \"advertised_RF_center_MHz\": 2426,\n  \"WiFi_channel_nominal_MHz\": 2427,\n  \"source_commands_sent\": false,\n  \"required_lock\": \"inherited common Git hardware lock on FD9; never reopen or release it\",\n  \"required_stop_proof\": \"HCI close path, helper exit, fresh fixed READ32 ASIC0x300 and BT_FUN_CTRL0x3c0 EN0, observer close, ordinary module removal, then WiFi rebind\",\n  \"PCI_enable_count_is_not_RF_stop_proof\": true,\n  \"physical_clock_or_RF_uniqueness_claimed\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "execute_refuses_before_any_HW",
+      "command": [
+        "python3",
+        "tracks/sampling/joint_coordinator.py",
+        "--execute"
+      ],
+      "expected_returncode": 2,
+      "returncode": 2,
+      "stdout": "{\n  \"mode\": \"execution_refused_before_lock_device_or_sysfs_access\",\n  \"configuration\": {\n    \"wifi_channel\": 4,\n    \"rf_channel\": 12,\n    \"payload_length\": 0,\n    \"payload_pattern\": 0,\n    \"source_window_ms\": 50,\n    \"captures\": [\n      \"OFF\",\n      \"ON\"\n    ]\n  },\n  \"native_gate\": {\n    \"ready_for_requested_native_sequence\": false,\n    \"sources\": [\n      {\n        \"path\": \"locked-capture/rt3290_capture.c\",\n        \"sha256\": \"bd74934c36cbf0116fb2d357c48d2232ab74d60ab6e1246bc8931bea4b522c22\",\n        \"reviewed_sha256\": \"bd74934c36cbf0116fb2d357c48d2232ab74d60ab6e1246bc8931bea4b522c22\"\n      },\n      {\n        \"path\": \"locked-capture/supervise_capture.py\",\n        \"sha256\": \"77aa83a6287dbb44b2dd428087c2f5d68b22dc043d6bf449d298beffe1bb7f35\",\n        \"reviewed_sha256\": \"77aa83a6287dbb44b2dd428087c2f5d68b22dc043d6bf449d298beffe1bb7f35\"\n      }\n    ],\n    \"blockers\": [\n      {\n        \"path\": \"locked-capture/rt3290_capture.c\",\n        \"line\": 193,\n        \"reason\": \"ADC v4 returns -ENODEV when Wi-Fi .0 is unbound.\"\n      },\n      {\n        \"path\": \"locked-capture/rt3290_capture.c\",\n        \"line\": 197,\n        \"reason\": \"ADC v4 dereferences the bound stock driver hw/priv; standalone MMIO is not implemented.\"\n      },\n      {\n        \"path\": \"locked-capture/rt3290_capture.c\",\n        \"line\": 220,\n        \"reason\": \"ADC v4 requires an up rt3290lab monitor on the bound driver wiphy.\"\n      },\n      {\n        \"path\": \"locked-capture/rt3290_capture.c\",\n        \"line\": 233,\n        \"reason\": \"ADC v4 requires PRESENT/STARTED/ENABLED_RADIO before it performs its own stop/suspend.\"\n      },\n      {\n        \"path\": \"locked-capture/supervise_capture.py\",\n        \"line\": 26,\n        \"reason\": \"The existing supervisor rejects channel4.\"\n      },\n      {\n        \"path\": \"locked-capture/supervise_capture.py\",\n        \"line\": 175,\n        \"reason\": \"The existing supervisor rebinds .0 inside finally; an outer STOP arrives too late.\"\n      }\n    ],\n    \"additional_stop_gate\": \"Original rtbth READ32 is shadow-BT_EN gated and returns 0xffffffff after HCI close; use reviewed fixed forced-readback candidate, never infer stop from PCI enable count.\",\n    \"scope\": \"repository source inspection only; no hardware inventory or runtime helper execution\"\n  },\n  \"DTM_start_H4\": \"011e20030c0000\",\n  \"DTM_end_H4\": \"011f2000\",\n  \"advertised_RF_center_MHz\": 2426,\n  \"WiFi_channel_nominal_MHz\": 2427,\n  \"source_commands_sent\": false,\n  \"required_lock\": \"inherited common Git hardware lock on FD9; never reopen or release it\",\n  \"required_stop_proof\": \"HCI close path, helper exit, fresh fixed READ32 ASIC0x300 and BT_FUN_CTRL0x3c0 EN0, observer close, ordinary module removal, then WiFi rebind\",\n  \"PCI_enable_count_is_not_RF_stop_proof\": true,\n  \"physical_clock_or_RF_uniqueness_claimed\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "inert_normal",
+      "command": [
+        "python3",
+        "tracks/sampling/joint_coordinator.py",
+        "--simulate"
+      ],
+      "expected_returncode": 0,
+      "returncode": 0,
+      "stdout": "{\n  \"schema\": \"rt3290-joint-lifecycle-v1\",\n  \"backend\": \"inert_simulation_not_native_helper_or_hardware\",\n  \"hardware_actions_performed\": false,\n  \"success\": true,\n  \"recovered\": true,\n  \"errors\": [],\n  \"manual_recovery_required\": false,\n  \"source_enabled_command_is_RF_proof\": false,\n  \"dtm_callback_status_is_weak\": true,\n  \"absolute_clock_calibrated\": false,\n  \"physical_layout_verified\": false,\n  \"captures\": [\n    {\n      \"label\": \"OFF\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    },\n    {\n      \"label\": \"ON\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    }\n  ],\n  \"events\": [\n    {\n      \"operation\": \"verify_inherited_lock\",\n      \"simulated_time_ms\": 0,\n      \"descriptor\": 9,\n      \"reopens\": 0,\n      \"actual_lock_opened\": false\n    },\n    {\n      \"operation\": \"baseline\",\n      \"simulated_time_ms\": 0\n    },\n    {\n      \"operation\": \"wifi_prepare_unbound\",\n      \"simulated_time_ms\": 0,\n      \"channel\": 4,\n      \"BT_idle\": true\n    },\n    {\n      \"operation\": \"bluetooth_start_idle_bridge\",\n      \"simulated_time_ms\": 0,\n      \"capture_stage\": \"wifi_unbound_prepared\"\n    },\n    {\n      \"operation\": \"borrow_existing_control_fd\",\n      \"simulated_time_ms\": 0,\n      \"device_reopened\": false\n    },\n    {\n      \"operation\": \"capture_OFF\",\n      \"simulated_time_ms\": 0,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_OFF\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"arm_stop_watchdog\",\n      \"simulated_time_ms\": 10,\n      \"deadline_ms\": 60\n    },\n    {\n      \"operation\": \"dtm_start\",\n      \"simulated_time_ms\": 10,\n      \"H4\": \"011e20030c0000\",\n      \"RF_transmission_verified\": false\n    },\n    {\n      \"operation\": \"capture_ON\",\n      \"simulated_time_ms\": 10,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_ON\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"test_end\",\n      \"simulated_time_ms\": 20,\n      \"H4\": \"011f2000\",\n      \"reason\": \"finally\",\n      \"callback_success_is_weak\": true\n    },\n    {\n      \"operation\": \"cancel_watchdog\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"hci_close\",\n      \"simulated_time_ms\": 20,\n      \"source_path\": \"rtbt_hps_close -> BthShutdown -> BthDisableBtFunc\"\n    },\n    {\n      \"operation\": \"helper_exit\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"read_disabled_control\",\n      \"simulated_time_ms\": 20,\n      \"fixed_addresses\": [\n        768,\n        960\n      ],\n      \"hardware_read\": false\n    },\n    {\n      \"operation\": \"close_borrowed_descriptor\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"wait_capture_returned\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"capture_module_unload\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"bluetooth_module_shutdown\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"wifi_rebind\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"verify_baseline\",\n      \"simulated_time_ms\": 20,\n      \"USB_events\": \"inert-unchanged\",\n      \"complete_baseline\": true\n    },\n    {\n      \"operation\": \"parent_lock_retained\",\n      \"simulated_time_ms\": 20,\n      \"lock_reopened_or_unlocked\": false\n    }\n  ],\n  \"source_disable_readback\": {\n    \"bt_fun_ctrl\": \"0x00000004\",\n    \"BT_EN_clear\": true,\n    \"BT_RF_EN_set\": true,\n    \"physical_RF_silence_verified\": false,\n    \"PCI_enable_count_used_as_stop_proof\": false\n  },\n  \"capture_operation_returned\": true,\n  \"capture_pending_at_exception\": false,\n  \"inherited_lock_verified\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "inert_partial_start",
+      "command": [
+        "python3",
+        "tracks/sampling/joint_coordinator.py",
+        "--simulate",
+        "--fault",
+        "dtm_start"
+      ],
+      "expected_returncode": 1,
+      "returncode": 1,
+      "stdout": "{\n  \"schema\": \"rt3290-joint-lifecycle-v1\",\n  \"backend\": \"inert_simulation_not_native_helper_or_hardware\",\n  \"hardware_actions_performed\": false,\n  \"success\": false,\n  \"recovered\": true,\n  \"errors\": [\n    {\n      \"stage\": \"experiment\",\n      \"error\": \"StageFailure: injected failure after operation boundary: dtm_start\"\n    }\n  ],\n  \"manual_recovery_required\": false,\n  \"source_enabled_command_is_RF_proof\": false,\n  \"dtm_callback_status_is_weak\": true,\n  \"absolute_clock_calibrated\": false,\n  \"physical_layout_verified\": false,\n  \"captures\": [\n    {\n      \"label\": \"OFF\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    }\n  ],\n  \"events\": [\n    {\n      \"operation\": \"verify_inherited_lock\",\n      \"simulated_time_ms\": 0,\n      \"descriptor\": 9,\n      \"reopens\": 0,\n      \"actual_lock_opened\": false\n    },\n    {\n      \"operation\": \"baseline\",\n      \"simulated_time_ms\": 0\n    },\n    {\n      \"operation\": \"wifi_prepare_unbound\",\n      \"simulated_time_ms\": 0,\n      \"channel\": 4,\n      \"BT_idle\": true\n    },\n    {\n      \"operation\": \"bluetooth_start_idle_bridge\",\n      \"simulated_time_ms\": 0,\n      \"capture_stage\": \"wifi_unbound_prepared\"\n    },\n    {\n      \"operation\": \"borrow_existing_control_fd\",\n      \"simulated_time_ms\": 0,\n      \"device_reopened\": false\n    },\n    {\n      \"operation\": \"capture_OFF\",\n      \"simulated_time_ms\": 0,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_OFF\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"arm_stop_watchdog\",\n      \"simulated_time_ms\": 10,\n      \"deadline_ms\": 60\n    },\n    {\n      \"operation\": \"dtm_start\",\n      \"simulated_time_ms\": 10,\n      \"H4\": \"011e20030c0000\",\n      \"RF_transmission_verified\": false\n    },\n    {\n      \"operation\": \"test_end\",\n      \"simulated_time_ms\": 10,\n      \"H4\": \"011f2000\",\n      \"reason\": \"finally\",\n      \"callback_success_is_weak\": true\n    },\n    {\n      \"operation\": \"cancel_watchdog\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"hci_close\",\n      \"simulated_time_ms\": 10,\n      \"source_path\": \"rtbt_hps_close -> BthShutdown -> BthDisableBtFunc\"\n    },\n    {\n      \"operation\": \"helper_exit\",\n      \"simulated_time_ms\": 10,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"read_disabled_control\",\n      \"simulated_time_ms\": 10,\n      \"fixed_addresses\": [\n        768,\n        960\n      ],\n      \"hardware_read\": false\n    },\n    {\n      \"operation\": \"close_borrowed_descriptor\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"wait_capture_returned\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"capture_module_unload\",\n      \"simulated_time_ms\": 10,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"bluetooth_module_shutdown\",\n      \"simulated_time_ms\": 10,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"wifi_rebind\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"verify_baseline\",\n      \"simulated_time_ms\": 10,\n      \"USB_events\": \"inert-unchanged\",\n      \"complete_baseline\": true\n    },\n    {\n      \"operation\": \"parent_lock_retained\",\n      \"simulated_time_ms\": 10,\n      \"lock_reopened_or_unlocked\": false\n    }\n  ],\n  \"source_disable_readback\": {\n    \"bt_fun_ctrl\": \"0x00000004\",\n    \"BT_EN_clear\": true,\n    \"BT_RF_EN_set\": true,\n    \"physical_RF_silence_verified\": false,\n    \"PCI_enable_count_used_as_stop_proof\": false\n  },\n  \"capture_operation_returned\": true,\n  \"capture_pending_at_exception\": false,\n  \"inherited_lock_verified\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "inert_failed_TestEnd",
+      "command": [
+        "python3",
+        "tracks/sampling/joint_coordinator.py",
+        "--simulate",
+        "--fault",
+        "test_end"
+      ],
+      "expected_returncode": 1,
+      "returncode": 1,
+      "stdout": "{\n  \"schema\": \"rt3290-joint-lifecycle-v1\",\n  \"backend\": \"inert_simulation_not_native_helper_or_hardware\",\n  \"hardware_actions_performed\": false,\n  \"success\": false,\n  \"recovered\": true,\n  \"errors\": [\n    {\n      \"stage\": \"test_end\",\n      \"error\": \"StageFailure: injected failure after operation boundary: test_end\"\n    }\n  ],\n  \"manual_recovery_required\": false,\n  \"source_enabled_command_is_RF_proof\": false,\n  \"dtm_callback_status_is_weak\": true,\n  \"absolute_clock_calibrated\": false,\n  \"physical_layout_verified\": false,\n  \"captures\": [\n    {\n      \"label\": \"OFF\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    },\n    {\n      \"label\": \"ON\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    }\n  ],\n  \"events\": [\n    {\n      \"operation\": \"verify_inherited_lock\",\n      \"simulated_time_ms\": 0,\n      \"descriptor\": 9,\n      \"reopens\": 0,\n      \"actual_lock_opened\": false\n    },\n    {\n      \"operation\": \"baseline\",\n      \"simulated_time_ms\": 0\n    },\n    {\n      \"operation\": \"wifi_prepare_unbound\",\n      \"simulated_time_ms\": 0,\n      \"channel\": 4,\n      \"BT_idle\": true\n    },\n    {\n      \"operation\": \"bluetooth_start_idle_bridge\",\n      \"simulated_time_ms\": 0,\n      \"capture_stage\": \"wifi_unbound_prepared\"\n    },\n    {\n      \"operation\": \"borrow_existing_control_fd\",\n      \"simulated_time_ms\": 0,\n      \"device_reopened\": false\n    },\n    {\n      \"operation\": \"capture_OFF\",\n      \"simulated_time_ms\": 0,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_OFF\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"arm_stop_watchdog\",\n      \"simulated_time_ms\": 10,\n      \"deadline_ms\": 60\n    },\n    {\n      \"operation\": \"dtm_start\",\n      \"simulated_time_ms\": 10,\n      \"H4\": \"011e20030c0000\",\n      \"RF_transmission_verified\": false\n    },\n    {\n      \"operation\": \"capture_ON\",\n      \"simulated_time_ms\": 10,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_ON\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"test_end\",\n      \"simulated_time_ms\": 20,\n      \"H4\": \"011f2000\",\n      \"reason\": \"finally\",\n      \"callback_success_is_weak\": true\n    },\n    {\n      \"operation\": \"cancel_watchdog\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"hci_close\",\n      \"simulated_time_ms\": 20,\n      \"source_path\": \"rtbt_hps_close -> BthShutdown -> BthDisableBtFunc\"\n    },\n    {\n      \"operation\": \"helper_exit\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"read_disabled_control\",\n      \"simulated_time_ms\": 20,\n      \"fixed_addresses\": [\n        768,\n        960\n      ],\n      \"hardware_read\": false\n    },\n    {\n      \"operation\": \"close_borrowed_descriptor\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"wait_capture_returned\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"capture_module_unload\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"bluetooth_module_shutdown\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"wifi_rebind\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"verify_baseline\",\n      \"simulated_time_ms\": 20,\n      \"USB_events\": \"inert-unchanged\",\n      \"complete_baseline\": true\n    },\n    {\n      \"operation\": \"parent_lock_retained\",\n      \"simulated_time_ms\": 20,\n      \"lock_reopened_or_unlocked\": false\n    }\n  ],\n  \"source_disable_readback\": {\n    \"bt_fun_ctrl\": \"0x00000004\",\n    \"BT_EN_clear\": true,\n    \"BT_RF_EN_set\": true,\n    \"physical_RF_silence_verified\": false,\n    \"PCI_enable_count_used_as_stop_proof\": false\n  },\n  \"capture_operation_returned\": true,\n  \"capture_pending_at_exception\": false,\n  \"inherited_lock_verified\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "inert_failed_HCI_close",
+      "command": [
+        "python3",
+        "tracks/sampling/joint_coordinator.py",
+        "--simulate",
+        "--fault",
+        "hci_close"
+      ],
+      "expected_returncode": 1,
+      "returncode": 1,
+      "stdout": "{\n  \"schema\": \"rt3290-joint-lifecycle-v1\",\n  \"backend\": \"inert_simulation_not_native_helper_or_hardware\",\n  \"hardware_actions_performed\": false,\n  \"success\": false,\n  \"recovered\": false,\n  \"errors\": [\n    {\n      \"stage\": \"hci_close\",\n      \"error\": \"StageFailure: injected failure after operation boundary: hci_close\"\n    },\n    {\n      \"stage\": \"source_disabled_validation\",\n      \"error\": \"ValueError: Bluetooth function-enable is not verified clear\"\n    },\n    {\n      \"stage\": \"wifi_rebind\",\n      \"error\": \"Withheld: no verified BT_EN=0 / quiescent capture / helper/module shutdown\"\n    }\n  ],\n  \"manual_recovery_required\": true,\n  \"source_enabled_command_is_RF_proof\": false,\n  \"dtm_callback_status_is_weak\": true,\n  \"absolute_clock_calibrated\": false,\n  \"physical_layout_verified\": false,\n  \"captures\": [\n    {\n      \"label\": \"OFF\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    },\n    {\n      \"label\": \"ON\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    }\n  ],\n  \"events\": [\n    {\n      \"operation\": \"verify_inherited_lock\",\n      \"simulated_time_ms\": 0,\n      \"descriptor\": 9,\n      \"reopens\": 0,\n      \"actual_lock_opened\": false\n    },\n    {\n      \"operation\": \"baseline\",\n      \"simulated_time_ms\": 0\n    },\n    {\n      \"operation\": \"wifi_prepare_unbound\",\n      \"simulated_time_ms\": 0,\n      \"channel\": 4,\n      \"BT_idle\": true\n    },\n    {\n      \"operation\": \"bluetooth_start_idle_bridge\",\n      \"simulated_time_ms\": 0,\n      \"capture_stage\": \"wifi_unbound_prepared\"\n    },\n    {\n      \"operation\": \"borrow_existing_control_fd\",\n      \"simulated_time_ms\": 0,\n      \"device_reopened\": false\n    },\n    {\n      \"operation\": \"capture_OFF\",\n      \"simulated_time_ms\": 0,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_OFF\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"arm_stop_watchdog\",\n      \"simulated_time_ms\": 10,\n      \"deadline_ms\": 60\n    },\n    {\n      \"operation\": \"dtm_start\",\n      \"simulated_time_ms\": 10,\n      \"H4\": \"011e20030c0000\",\n      \"RF_transmission_verified\": false\n    },\n    {\n      \"operation\": \"capture_ON\",\n      \"simulated_time_ms\": 10,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_ON\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"test_end\",\n      \"simulated_time_ms\": 20,\n      \"H4\": \"011f2000\",\n      \"reason\": \"finally\",\n      \"callback_success_is_weak\": true\n    },\n    {\n      \"operation\": \"cancel_watchdog\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"hci_close\",\n      \"simulated_time_ms\": 20,\n      \"source_path\": \"rtbt_hps_close -> BthShutdown -> BthDisableBtFunc\"\n    },\n    {\n      \"operation\": \"helper_exit\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"read_disabled_control\",\n      \"simulated_time_ms\": 20,\n      \"fixed_addresses\": [\n        768,\n        960\n      ],\n      \"hardware_read\": false\n    },\n    {\n      \"operation\": \"close_borrowed_descriptor\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"wait_capture_returned\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"capture_module_unload\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"bluetooth_module_shutdown\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"parent_lock_retained\",\n      \"simulated_time_ms\": 20,\n      \"lock_reopened_or_unlocked\": false\n    }\n  ],\n  \"source_disable_readback\": null,\n  \"capture_operation_returned\": true,\n  \"capture_pending_at_exception\": false,\n  \"inherited_lock_verified\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "inert_invalid_EN",
+      "command": [
+        "python3",
+        "tracks/sampling/joint_coordinator.py",
+        "--simulate",
+        "--bt-control",
+        "5"
+      ],
+      "expected_returncode": 1,
+      "returncode": 1,
+      "stdout": "{\n  \"schema\": \"rt3290-joint-lifecycle-v1\",\n  \"backend\": \"inert_simulation_not_native_helper_or_hardware\",\n  \"hardware_actions_performed\": false,\n  \"success\": false,\n  \"recovered\": false,\n  \"errors\": [\n    {\n      \"stage\": \"source_disabled_validation\",\n      \"error\": \"ValueError: Bluetooth function-enable is not verified clear\"\n    },\n    {\n      \"stage\": \"wifi_rebind\",\n      \"error\": \"Withheld: no verified BT_EN=0 / quiescent capture / helper/module shutdown\"\n    }\n  ],\n  \"manual_recovery_required\": true,\n  \"source_enabled_command_is_RF_proof\": false,\n  \"dtm_callback_status_is_weak\": true,\n  \"absolute_clock_calibrated\": false,\n  \"physical_layout_verified\": false,\n  \"captures\": [\n    {\n      \"label\": \"OFF\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    },\n    {\n      \"label\": \"ON\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    }\n  ],\n  \"events\": [\n    {\n      \"operation\": \"verify_inherited_lock\",\n      \"simulated_time_ms\": 0,\n      \"descriptor\": 9,\n      \"reopens\": 0,\n      \"actual_lock_opened\": false\n    },\n    {\n      \"operation\": \"baseline\",\n      \"simulated_time_ms\": 0\n    },\n    {\n      \"operation\": \"wifi_prepare_unbound\",\n      \"simulated_time_ms\": 0,\n      \"channel\": 4,\n      \"BT_idle\": true\n    },\n    {\n      \"operation\": \"bluetooth_start_idle_bridge\",\n      \"simulated_time_ms\": 0,\n      \"capture_stage\": \"wifi_unbound_prepared\"\n    },\n    {\n      \"operation\": \"borrow_existing_control_fd\",\n      \"simulated_time_ms\": 0,\n      \"device_reopened\": false\n    },\n    {\n      \"operation\": \"capture_OFF\",\n      \"simulated_time_ms\": 0,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_OFF\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"arm_stop_watchdog\",\n      \"simulated_time_ms\": 10,\n      \"deadline_ms\": 60\n    },\n    {\n      \"operation\": \"dtm_start\",\n      \"simulated_time_ms\": 10,\n      \"H4\": \"011e20030c0000\",\n      \"RF_transmission_verified\": false\n    },\n    {\n      \"operation\": \"capture_ON\",\n      \"simulated_time_ms\": 10,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_ON\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"test_end\",\n      \"simulated_time_ms\": 20,\n      \"H4\": \"011f2000\",\n      \"reason\": \"finally\",\n      \"callback_success_is_weak\": true\n    },\n    {\n      \"operation\": \"cancel_watchdog\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"hci_close\",\n      \"simulated_time_ms\": 20,\n      \"source_path\": \"rtbt_hps_close -> BthShutdown -> BthDisableBtFunc\"\n    },\n    {\n      \"operation\": \"helper_exit\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"read_disabled_control\",\n      \"simulated_time_ms\": 20,\n      \"fixed_addresses\": [\n        768,\n        960\n      ],\n      \"hardware_read\": false\n    },\n    {\n      \"operation\": \"close_borrowed_descriptor\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"wait_capture_returned\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"capture_module_unload\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"bluetooth_module_shutdown\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"parent_lock_retained\",\n      \"simulated_time_ms\": 20,\n      \"lock_reopened_or_unlocked\": false\n    }\n  ],\n  \"source_disable_readback\": null,\n  \"capture_operation_returned\": true,\n  \"capture_pending_at_exception\": false,\n  \"inherited_lock_verified\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "inert_legacy_shadow_read",
+      "command": [
+        "python3",
+        "tracks/sampling/joint_coordinator.py",
+        "--simulate",
+        "--bt-control",
+        "0xffffffff"
+      ],
+      "expected_returncode": 1,
+      "returncode": 1,
+      "stdout": "{\n  \"schema\": \"rt3290-joint-lifecycle-v1\",\n  \"backend\": \"inert_simulation_not_native_helper_or_hardware\",\n  \"hardware_actions_performed\": false,\n  \"success\": false,\n  \"recovered\": false,\n  \"errors\": [\n    {\n      \"stage\": \"source_disabled_validation\",\n      \"error\": \"ValueError: Bluetooth function-enable is not verified clear\"\n    },\n    {\n      \"stage\": \"wifi_rebind\",\n      \"error\": \"Withheld: no verified BT_EN=0 / quiescent capture / helper/module shutdown\"\n    }\n  ],\n  \"manual_recovery_required\": true,\n  \"source_enabled_command_is_RF_proof\": false,\n  \"dtm_callback_status_is_weak\": true,\n  \"absolute_clock_calibrated\": false,\n  \"physical_layout_verified\": false,\n  \"captures\": [\n    {\n      \"label\": \"OFF\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    },\n    {\n      \"label\": \"ON\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    }\n  ],\n  \"events\": [\n    {\n      \"operation\": \"verify_inherited_lock\",\n      \"simulated_time_ms\": 0,\n      \"descriptor\": 9,\n      \"reopens\": 0,\n      \"actual_lock_opened\": false\n    },\n    {\n      \"operation\": \"baseline\",\n      \"simulated_time_ms\": 0\n    },\n    {\n      \"operation\": \"wifi_prepare_unbound\",\n      \"simulated_time_ms\": 0,\n      \"channel\": 4,\n      \"BT_idle\": true\n    },\n    {\n      \"operation\": \"bluetooth_start_idle_bridge\",\n      \"simulated_time_ms\": 0,\n      \"capture_stage\": \"wifi_unbound_prepared\"\n    },\n    {\n      \"operation\": \"borrow_existing_control_fd\",\n      \"simulated_time_ms\": 0,\n      \"device_reopened\": false\n    },\n    {\n      \"operation\": \"capture_OFF\",\n      \"simulated_time_ms\": 0,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_OFF\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"arm_stop_watchdog\",\n      \"simulated_time_ms\": 10,\n      \"deadline_ms\": 60\n    },\n    {\n      \"operation\": \"dtm_start\",\n      \"simulated_time_ms\": 10,\n      \"H4\": \"011e20030c0000\",\n      \"RF_transmission_verified\": false\n    },\n    {\n      \"operation\": \"capture_ON\",\n      \"simulated_time_ms\": 10,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_ON\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"test_end\",\n      \"simulated_time_ms\": 20,\n      \"H4\": \"011f2000\",\n      \"reason\": \"finally\",\n      \"callback_success_is_weak\": true\n    },\n    {\n      \"operation\": \"cancel_watchdog\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"hci_close\",\n      \"simulated_time_ms\": 20,\n      \"source_path\": \"rtbt_hps_close -> BthShutdown -> BthDisableBtFunc\"\n    },\n    {\n      \"operation\": \"helper_exit\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"read_disabled_control\",\n      \"simulated_time_ms\": 20,\n      \"fixed_addresses\": [\n        768,\n        960\n      ],\n      \"hardware_read\": false\n    },\n    {\n      \"operation\": \"close_borrowed_descriptor\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"wait_capture_returned\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"capture_module_unload\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"bluetooth_module_shutdown\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"parent_lock_retained\",\n      \"simulated_time_ms\": 20,\n      \"lock_reopened_or_unlocked\": false\n    }\n  ],\n  \"source_disable_readback\": null,\n  \"capture_operation_returned\": true,\n  \"capture_pending_at_exception\": false,\n  \"inherited_lock_verified\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "inert_stuck_capture",
+      "command": [
+        "python3",
+        "tracks/sampling/joint_coordinator.py",
+        "--simulate",
+        "--stuck-capture"
+      ],
+      "expected_returncode": 1,
+      "returncode": 1,
+      "stdout": "{\n  \"schema\": \"rt3290-joint-lifecycle-v1\",\n  \"backend\": \"inert_simulation_not_native_helper_or_hardware\",\n  \"hardware_actions_performed\": false,\n  \"success\": false,\n  \"recovered\": false,\n  \"errors\": [\n    {\n      \"stage\": \"experiment\",\n      \"error\": \"CaptureStillRunning: inert capture did not return\"\n    },\n    {\n      \"stage\": \"wait_capture_returned\",\n      \"error\": \"CaptureStillRunning: Capture is still active; do not unload or rebind\"\n    },\n    {\n      \"stage\": \"wifi_rebind\",\n      \"error\": \"Withheld: no verified BT_EN=0 / quiescent capture / helper/module shutdown\"\n    }\n  ],\n  \"manual_recovery_required\": true,\n  \"source_enabled_command_is_RF_proof\": false,\n  \"dtm_callback_status_is_weak\": true,\n  \"absolute_clock_calibrated\": false,\n  \"physical_layout_verified\": false,\n  \"captures\": [],\n  \"events\": [\n    {\n      \"operation\": \"verify_inherited_lock\",\n      \"simulated_time_ms\": 0,\n      \"descriptor\": 9,\n      \"reopens\": 0,\n      \"actual_lock_opened\": false\n    },\n    {\n      \"operation\": \"baseline\",\n      \"simulated_time_ms\": 0\n    },\n    {\n      \"operation\": \"wifi_prepare_unbound\",\n      \"simulated_time_ms\": 0,\n      \"channel\": 4,\n      \"BT_idle\": true\n    },\n    {\n      \"operation\": \"bluetooth_start_idle_bridge\",\n      \"simulated_time_ms\": 0,\n      \"capture_stage\": \"wifi_unbound_prepared\"\n    },\n    {\n      \"operation\": \"borrow_existing_control_fd\",\n      \"simulated_time_ms\": 0,\n      \"device_reopened\": false\n    },\n    {\n      \"operation\": \"capture_OFF\",\n      \"simulated_time_ms\": 0,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"test_end\",\n      \"simulated_time_ms\": 10,\n      \"H4\": \"011f2000\",\n      \"reason\": \"finally\",\n      \"callback_success_is_weak\": true\n    },\n    {\n      \"operation\": \"cancel_watchdog\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"hci_close\",\n      \"simulated_time_ms\": 10,\n      \"source_path\": \"rtbt_hps_close -> BthShutdown -> BthDisableBtFunc\"\n    },\n    {\n      \"operation\": \"helper_exit\",\n      \"simulated_time_ms\": 10,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"read_disabled_control\",\n      \"simulated_time_ms\": 10,\n      \"fixed_addresses\": [\n        768,\n        960\n      ],\n      \"hardware_read\": false\n    },\n    {\n      \"operation\": \"close_borrowed_descriptor\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"wait_capture_returned\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"parent_lock_retained\",\n      \"simulated_time_ms\": 10,\n      \"lock_reopened_or_unlocked\": false\n    }\n  ],\n  \"source_disable_readback\": {\n    \"bt_fun_ctrl\": \"0x00000004\",\n    \"BT_EN_clear\": true,\n    \"BT_RF_EN_set\": true,\n    \"physical_RF_silence_verified\": false,\n    \"PCI_enable_count_used_as_stop_proof\": false\n  },\n  \"capture_operation_returned\": false,\n  \"capture_pending_at_exception\": true,\n  \"inherited_lock_verified\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "inert_deadline",
+      "command": [
+        "python3",
+        "tracks/sampling/joint_coordinator.py",
+        "--simulate",
+        "--capture-ms",
+        "100"
+      ],
+      "expected_returncode": 0,
+      "returncode": 0,
+      "stdout": "{\n  \"schema\": \"rt3290-joint-lifecycle-v1\",\n  \"backend\": \"inert_simulation_not_native_helper_or_hardware\",\n  \"hardware_actions_performed\": false,\n  \"success\": true,\n  \"recovered\": true,\n  \"errors\": [],\n  \"manual_recovery_required\": false,\n  \"source_enabled_command_is_RF_proof\": false,\n  \"dtm_callback_status_is_weak\": true,\n  \"absolute_clock_calibrated\": false,\n  \"physical_layout_verified\": false,\n  \"captures\": [\n    {\n      \"label\": \"OFF\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    },\n    {\n      \"label\": \"ON\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    }\n  ],\n  \"events\": [\n    {\n      \"operation\": \"verify_inherited_lock\",\n      \"simulated_time_ms\": 0,\n      \"descriptor\": 9,\n      \"reopens\": 0,\n      \"actual_lock_opened\": false\n    },\n    {\n      \"operation\": \"baseline\",\n      \"simulated_time_ms\": 0\n    },\n    {\n      \"operation\": \"wifi_prepare_unbound\",\n      \"simulated_time_ms\": 0,\n      \"channel\": 4,\n      \"BT_idle\": true\n    },\n    {\n      \"operation\": \"bluetooth_start_idle_bridge\",\n      \"simulated_time_ms\": 0,\n      \"capture_stage\": \"wifi_unbound_prepared\"\n    },\n    {\n      \"operation\": \"borrow_existing_control_fd\",\n      \"simulated_time_ms\": 0,\n      \"device_reopened\": false\n    },\n    {\n      \"operation\": \"capture_OFF\",\n      \"simulated_time_ms\": 0,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_OFF\",\n      \"simulated_time_ms\": 100\n    },\n    {\n      \"operation\": \"arm_stop_watchdog\",\n      \"simulated_time_ms\": 100,\n      \"deadline_ms\": 150\n    },\n    {\n      \"operation\": \"dtm_start\",\n      \"simulated_time_ms\": 100,\n      \"H4\": \"011e20030c0000\",\n      \"RF_transmission_verified\": false\n    },\n    {\n      \"operation\": \"capture_ON\",\n      \"simulated_time_ms\": 100,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"test_end\",\n      \"simulated_time_ms\": 150,\n      \"H4\": \"011f2000\",\n      \"reason\": \"watchdog\",\n      \"callback_success_is_weak\": true\n    },\n    {\n      \"operation\": \"hci_close\",\n      \"simulated_time_ms\": 150,\n      \"source_path\": \"rtbt_hps_close -> BthShutdown -> BthDisableBtFunc\"\n    },\n    {\n      \"operation\": \"capture_returned_ON\",\n      \"simulated_time_ms\": 200\n    },\n    {\n      \"operation\": \"test_end\",\n      \"simulated_time_ms\": 200,\n      \"H4\": \"011f2000\",\n      \"reason\": \"finally\",\n      \"callback_success_is_weak\": true\n    },\n    {\n      \"operation\": \"cancel_watchdog\",\n      \"simulated_time_ms\": 200\n    },\n    {\n      \"operation\": \"hci_close\",\n      \"simulated_time_ms\": 200,\n      \"source_path\": \"rtbt_hps_close -> BthShutdown -> BthDisableBtFunc\"\n    },\n    {\n      \"operation\": \"helper_exit\",\n      \"simulated_time_ms\": 200,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"read_disabled_control\",\n      \"simulated_time_ms\": 200,\n      \"fixed_addresses\": [\n        768,\n        960\n      ],\n      \"hardware_read\": false\n    },\n    {\n      \"operation\": \"close_borrowed_descriptor\",\n      \"simulated_time_ms\": 200\n    },\n    {\n      \"operation\": \"wait_capture_returned\",\n      \"simulated_time_ms\": 200\n    },\n    {\n      \"operation\": \"capture_module_unload\",\n      \"simulated_time_ms\": 200,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"bluetooth_module_shutdown\",\n      \"simulated_time_ms\": 200,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"wifi_rebind\",\n      \"simulated_time_ms\": 200\n    },\n    {\n      \"operation\": \"verify_baseline\",\n      \"simulated_time_ms\": 200,\n      \"USB_events\": \"inert-unchanged\",\n      \"complete_baseline\": true\n    },\n    {\n      \"operation\": \"parent_lock_retained\",\n      \"simulated_time_ms\": 200,\n      \"lock_reopened_or_unlocked\": false\n    }\n  ],\n  \"source_disable_readback\": {\n    \"bt_fun_ctrl\": \"0x00000004\",\n    \"BT_EN_clear\": true,\n    \"BT_RF_EN_set\": true,\n    \"physical_RF_silence_verified\": false,\n    \"PCI_enable_count_used_as_stop_proof\": false\n  },\n  \"capture_operation_returned\": true,\n  \"capture_pending_at_exception\": false,\n  \"inherited_lock_verified\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "inert_watchdog_join_failure",
+      "command": [
+        "python3",
+        "tracks/sampling/joint_coordinator.py",
+        "--simulate",
+        "--fault",
+        "cancel_watchdog"
+      ],
+      "expected_returncode": 1,
+      "returncode": 1,
+      "stdout": "{\n  \"schema\": \"rt3290-joint-lifecycle-v1\",\n  \"backend\": \"inert_simulation_not_native_helper_or_hardware\",\n  \"hardware_actions_performed\": false,\n  \"success\": false,\n  \"recovered\": false,\n  \"errors\": [\n    {\n      \"stage\": \"cancel_watchdog\",\n      \"error\": \"StageFailure: injected failure after operation boundary: cancel_watchdog\"\n    },\n    {\n      \"stage\": \"wifi_rebind\",\n      \"error\": \"Withheld: no verified BT_EN=0 / quiescent capture / helper/module shutdown\"\n    }\n  ],\n  \"manual_recovery_required\": true,\n  \"source_enabled_command_is_RF_proof\": false,\n  \"dtm_callback_status_is_weak\": true,\n  \"absolute_clock_calibrated\": false,\n  \"physical_layout_verified\": false,\n  \"captures\": [\n    {\n      \"label\": \"OFF\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    },\n    {\n      \"label\": \"ON\",\n      \"evidence_kind\": \"inert_stage_fixture\",\n      \"CRC_decode_claimed\": false\n    }\n  ],\n  \"events\": [\n    {\n      \"operation\": \"verify_inherited_lock\",\n      \"simulated_time_ms\": 0,\n      \"descriptor\": 9,\n      \"reopens\": 0,\n      \"actual_lock_opened\": false\n    },\n    {\n      \"operation\": \"baseline\",\n      \"simulated_time_ms\": 0\n    },\n    {\n      \"operation\": \"wifi_prepare_unbound\",\n      \"simulated_time_ms\": 0,\n      \"channel\": 4,\n      \"BT_idle\": true\n    },\n    {\n      \"operation\": \"bluetooth_start_idle_bridge\",\n      \"simulated_time_ms\": 0,\n      \"capture_stage\": \"wifi_unbound_prepared\"\n    },\n    {\n      \"operation\": \"borrow_existing_control_fd\",\n      \"simulated_time_ms\": 0,\n      \"device_reopened\": false\n    },\n    {\n      \"operation\": \"capture_OFF\",\n      \"simulated_time_ms\": 0,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_OFF\",\n      \"simulated_time_ms\": 10\n    },\n    {\n      \"operation\": \"arm_stop_watchdog\",\n      \"simulated_time_ms\": 10,\n      \"deadline_ms\": 60\n    },\n    {\n      \"operation\": \"dtm_start\",\n      \"simulated_time_ms\": 10,\n      \"H4\": \"011e20030c0000\",\n      \"RF_transmission_verified\": false\n    },\n    {\n      \"operation\": \"capture_ON\",\n      \"simulated_time_ms\": 10,\n      \"actual_ADC_data\": false\n    },\n    {\n      \"operation\": \"capture_returned_ON\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"test_end\",\n      \"simulated_time_ms\": 20,\n      \"H4\": \"011f2000\",\n      \"reason\": \"finally\",\n      \"callback_success_is_weak\": true\n    },\n    {\n      \"operation\": \"cancel_watchdog\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"hci_close\",\n      \"simulated_time_ms\": 20,\n      \"source_path\": \"rtbt_hps_close -> BthShutdown -> BthDisableBtFunc\"\n    },\n    {\n      \"operation\": \"helper_exit\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"read_disabled_control\",\n      \"simulated_time_ms\": 20,\n      \"fixed_addresses\": [\n        768,\n        960\n      ],\n      \"hardware_read\": false\n    },\n    {\n      \"operation\": \"close_borrowed_descriptor\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"wait_capture_returned\",\n      \"simulated_time_ms\": 20\n    },\n    {\n      \"operation\": \"capture_module_unload\",\n      \"simulated_time_ms\": 20,\n      \"forced\": false\n    },\n    {\n      \"operation\": \"parent_lock_retained\",\n      \"simulated_time_ms\": 20,\n      \"lock_reopened_or_unlocked\": false\n    }\n  ],\n  \"source_disable_readback\": {\n    \"bt_fun_ctrl\": \"0x00000004\",\n    \"BT_EN_clear\": true,\n    \"BT_RF_EN_set\": true,\n    \"physical_RF_silence_verified\": false,\n    \"PCI_enable_count_used_as_stop_proof\": false\n  },\n  \"capture_operation_returned\": true,\n  \"capture_pending_at_exception\": false,\n  \"inherited_lock_verified\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "fixed_empty_DTM_reference_only",
+      "command": [
+        "tracks/sampling/.venv/bin/python",
+        "-c",
+        "import sys,json;sys.path.insert(0,'tracks/sampling');from bt_reference import dtm,octets;r=dtm(0,0);print(json.dumps(dict(**r.manifest(),wire_octets_hex=octets(r.wire_bits()).hex(),reference_only_not_capture=True)))"
+      ],
+      "expected_returncode": 0,
+      "returncode": 0,
+      "stdout": "{\"kind\": \"dtm\", \"pdu_hex\": \"0000\", \"crc_hex\": \"1db538\", \"channel_index\": null, \"packet_bits\": 80, \"duration_at_assumed_le1m_us\": 80, \"dtm_nominal_interval_us\": 625, \"whitening\": false, \"symbol_rate_assumption_hz\": 1000000, \"wire_octets_hex\": \"552941767100001db538\", \"reference_only_not_capture\": true}\n",
+      "stderr": ""
+    }
+  ],
+  "inert_simulation_results": {
+    "normal": {
+      "schema": "rt3290-joint-lifecycle-v1",
+      "backend": "inert_simulation_not_native_helper_or_hardware",
+      "hardware_actions_performed": false,
+      "success": true,
+      "recovered": true,
+      "errors": [],
+      "manual_recovery_required": false,
+      "source_enabled_command_is_RF_proof": false,
+      "dtm_callback_status_is_weak": true,
+      "absolute_clock_calibrated": false,
+      "physical_layout_verified": false,
+      "captures": [
+        {
+          "label": "OFF",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        },
+        {
+          "label": "ON",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        }
+      ],
+      "events": [
+        {
+          "operation": "verify_inherited_lock",
+          "simulated_time_ms": 0,
+          "descriptor": 9,
+          "reopens": 0,
+          "actual_lock_opened": false
+        },
+        {
+          "operation": "baseline",
+          "simulated_time_ms": 0
+        },
+        {
+          "operation": "wifi_prepare_unbound",
+          "simulated_time_ms": 0,
+          "channel": 4,
+          "BT_idle": true
+        },
+        {
+          "operation": "bluetooth_start_idle_bridge",
+          "simulated_time_ms": 0,
+          "capture_stage": "wifi_unbound_prepared"
+        },
+        {
+          "operation": "borrow_existing_control_fd",
+          "simulated_time_ms": 0,
+          "device_reopened": false
+        },
+        {
+          "operation": "capture_OFF",
+          "simulated_time_ms": 0,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_OFF",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "arm_stop_watchdog",
+          "simulated_time_ms": 10,
+          "deadline_ms": 60
+        },
+        {
+          "operation": "dtm_start",
+          "simulated_time_ms": 10,
+          "H4": "011e20030c0000",
+          "RF_transmission_verified": false
+        },
+        {
+          "operation": "capture_ON",
+          "simulated_time_ms": 10,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_ON",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "test_end",
+          "simulated_time_ms": 20,
+          "H4": "011f2000",
+          "reason": "finally",
+          "callback_success_is_weak": true
+        },
+        {
+          "operation": "cancel_watchdog",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "hci_close",
+          "simulated_time_ms": 20,
+          "source_path": "rtbt_hps_close -> BthShutdown -> BthDisableBtFunc"
+        },
+        {
+          "operation": "helper_exit",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "read_disabled_control",
+          "simulated_time_ms": 20,
+          "fixed_addresses": [
+            768,
+            960
+          ],
+          "hardware_read": false
+        },
+        {
+          "operation": "close_borrowed_descriptor",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "wait_capture_returned",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "capture_module_unload",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "bluetooth_module_shutdown",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "wifi_rebind",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "verify_baseline",
+          "simulated_time_ms": 20,
+          "USB_events": "inert-unchanged",
+          "complete_baseline": true
+        },
+        {
+          "operation": "parent_lock_retained",
+          "simulated_time_ms": 20,
+          "lock_reopened_or_unlocked": false
+        }
+      ],
+      "source_disable_readback": {
+        "bt_fun_ctrl": "0x00000004",
+        "BT_EN_clear": true,
+        "BT_RF_EN_set": true,
+        "physical_RF_silence_verified": false,
+        "PCI_enable_count_used_as_stop_proof": false
+      },
+      "capture_operation_returned": true,
+      "capture_pending_at_exception": false,
+      "inherited_lock_verified": true
+    },
+    "partial_start": {
+      "schema": "rt3290-joint-lifecycle-v1",
+      "backend": "inert_simulation_not_native_helper_or_hardware",
+      "hardware_actions_performed": false,
+      "success": false,
+      "recovered": true,
+      "errors": [
+        {
+          "stage": "experiment",
+          "error": "StageFailure: injected failure after operation boundary: dtm_start"
+        }
+      ],
+      "manual_recovery_required": false,
+      "source_enabled_command_is_RF_proof": false,
+      "dtm_callback_status_is_weak": true,
+      "absolute_clock_calibrated": false,
+      "physical_layout_verified": false,
+      "captures": [
+        {
+          "label": "OFF",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        }
+      ],
+      "events": [
+        {
+          "operation": "verify_inherited_lock",
+          "simulated_time_ms": 0,
+          "descriptor": 9,
+          "reopens": 0,
+          "actual_lock_opened": false
+        },
+        {
+          "operation": "baseline",
+          "simulated_time_ms": 0
+        },
+        {
+          "operation": "wifi_prepare_unbound",
+          "simulated_time_ms": 0,
+          "channel": 4,
+          "BT_idle": true
+        },
+        {
+          "operation": "bluetooth_start_idle_bridge",
+          "simulated_time_ms": 0,
+          "capture_stage": "wifi_unbound_prepared"
+        },
+        {
+          "operation": "borrow_existing_control_fd",
+          "simulated_time_ms": 0,
+          "device_reopened": false
+        },
+        {
+          "operation": "capture_OFF",
+          "simulated_time_ms": 0,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_OFF",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "arm_stop_watchdog",
+          "simulated_time_ms": 10,
+          "deadline_ms": 60
+        },
+        {
+          "operation": "dtm_start",
+          "simulated_time_ms": 10,
+          "H4": "011e20030c0000",
+          "RF_transmission_verified": false
+        },
+        {
+          "operation": "test_end",
+          "simulated_time_ms": 10,
+          "H4": "011f2000",
+          "reason": "finally",
+          "callback_success_is_weak": true
+        },
+        {
+          "operation": "cancel_watchdog",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "hci_close",
+          "simulated_time_ms": 10,
+          "source_path": "rtbt_hps_close -> BthShutdown -> BthDisableBtFunc"
+        },
+        {
+          "operation": "helper_exit",
+          "simulated_time_ms": 10,
+          "forced": false
+        },
+        {
+          "operation": "read_disabled_control",
+          "simulated_time_ms": 10,
+          "fixed_addresses": [
+            768,
+            960
+          ],
+          "hardware_read": false
+        },
+        {
+          "operation": "close_borrowed_descriptor",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "wait_capture_returned",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "capture_module_unload",
+          "simulated_time_ms": 10,
+          "forced": false
+        },
+        {
+          "operation": "bluetooth_module_shutdown",
+          "simulated_time_ms": 10,
+          "forced": false
+        },
+        {
+          "operation": "wifi_rebind",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "verify_baseline",
+          "simulated_time_ms": 10,
+          "USB_events": "inert-unchanged",
+          "complete_baseline": true
+        },
+        {
+          "operation": "parent_lock_retained",
+          "simulated_time_ms": 10,
+          "lock_reopened_or_unlocked": false
+        }
+      ],
+      "source_disable_readback": {
+        "bt_fun_ctrl": "0x00000004",
+        "BT_EN_clear": true,
+        "BT_RF_EN_set": true,
+        "physical_RF_silence_verified": false,
+        "PCI_enable_count_used_as_stop_proof": false
+      },
+      "capture_operation_returned": true,
+      "capture_pending_at_exception": false,
+      "inherited_lock_verified": true
+    },
+    "failed_TestEnd": {
+      "schema": "rt3290-joint-lifecycle-v1",
+      "backend": "inert_simulation_not_native_helper_or_hardware",
+      "hardware_actions_performed": false,
+      "success": false,
+      "recovered": true,
+      "errors": [
+        {
+          "stage": "test_end",
+          "error": "StageFailure: injected failure after operation boundary: test_end"
+        }
+      ],
+      "manual_recovery_required": false,
+      "source_enabled_command_is_RF_proof": false,
+      "dtm_callback_status_is_weak": true,
+      "absolute_clock_calibrated": false,
+      "physical_layout_verified": false,
+      "captures": [
+        {
+          "label": "OFF",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        },
+        {
+          "label": "ON",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        }
+      ],
+      "events": [
+        {
+          "operation": "verify_inherited_lock",
+          "simulated_time_ms": 0,
+          "descriptor": 9,
+          "reopens": 0,
+          "actual_lock_opened": false
+        },
+        {
+          "operation": "baseline",
+          "simulated_time_ms": 0
+        },
+        {
+          "operation": "wifi_prepare_unbound",
+          "simulated_time_ms": 0,
+          "channel": 4,
+          "BT_idle": true
+        },
+        {
+          "operation": "bluetooth_start_idle_bridge",
+          "simulated_time_ms": 0,
+          "capture_stage": "wifi_unbound_prepared"
+        },
+        {
+          "operation": "borrow_existing_control_fd",
+          "simulated_time_ms": 0,
+          "device_reopened": false
+        },
+        {
+          "operation": "capture_OFF",
+          "simulated_time_ms": 0,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_OFF",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "arm_stop_watchdog",
+          "simulated_time_ms": 10,
+          "deadline_ms": 60
+        },
+        {
+          "operation": "dtm_start",
+          "simulated_time_ms": 10,
+          "H4": "011e20030c0000",
+          "RF_transmission_verified": false
+        },
+        {
+          "operation": "capture_ON",
+          "simulated_time_ms": 10,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_ON",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "test_end",
+          "simulated_time_ms": 20,
+          "H4": "011f2000",
+          "reason": "finally",
+          "callback_success_is_weak": true
+        },
+        {
+          "operation": "cancel_watchdog",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "hci_close",
+          "simulated_time_ms": 20,
+          "source_path": "rtbt_hps_close -> BthShutdown -> BthDisableBtFunc"
+        },
+        {
+          "operation": "helper_exit",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "read_disabled_control",
+          "simulated_time_ms": 20,
+          "fixed_addresses": [
+            768,
+            960
+          ],
+          "hardware_read": false
+        },
+        {
+          "operation": "close_borrowed_descriptor",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "wait_capture_returned",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "capture_module_unload",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "bluetooth_module_shutdown",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "wifi_rebind",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "verify_baseline",
+          "simulated_time_ms": 20,
+          "USB_events": "inert-unchanged",
+          "complete_baseline": true
+        },
+        {
+          "operation": "parent_lock_retained",
+          "simulated_time_ms": 20,
+          "lock_reopened_or_unlocked": false
+        }
+      ],
+      "source_disable_readback": {
+        "bt_fun_ctrl": "0x00000004",
+        "BT_EN_clear": true,
+        "BT_RF_EN_set": true,
+        "physical_RF_silence_verified": false,
+        "PCI_enable_count_used_as_stop_proof": false
+      },
+      "capture_operation_returned": true,
+      "capture_pending_at_exception": false,
+      "inherited_lock_verified": true
+    },
+    "failed_HCI_close": {
+      "schema": "rt3290-joint-lifecycle-v1",
+      "backend": "inert_simulation_not_native_helper_or_hardware",
+      "hardware_actions_performed": false,
+      "success": false,
+      "recovered": false,
+      "errors": [
+        {
+          "stage": "hci_close",
+          "error": "StageFailure: injected failure after operation boundary: hci_close"
+        },
+        {
+          "stage": "source_disabled_validation",
+          "error": "ValueError: Bluetooth function-enable is not verified clear"
+        },
+        {
+          "stage": "wifi_rebind",
+          "error": "Withheld: no verified BT_EN=0 / quiescent capture / helper/module shutdown"
+        }
+      ],
+      "manual_recovery_required": true,
+      "source_enabled_command_is_RF_proof": false,
+      "dtm_callback_status_is_weak": true,
+      "absolute_clock_calibrated": false,
+      "physical_layout_verified": false,
+      "captures": [
+        {
+          "label": "OFF",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        },
+        {
+          "label": "ON",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        }
+      ],
+      "events": [
+        {
+          "operation": "verify_inherited_lock",
+          "simulated_time_ms": 0,
+          "descriptor": 9,
+          "reopens": 0,
+          "actual_lock_opened": false
+        },
+        {
+          "operation": "baseline",
+          "simulated_time_ms": 0
+        },
+        {
+          "operation": "wifi_prepare_unbound",
+          "simulated_time_ms": 0,
+          "channel": 4,
+          "BT_idle": true
+        },
+        {
+          "operation": "bluetooth_start_idle_bridge",
+          "simulated_time_ms": 0,
+          "capture_stage": "wifi_unbound_prepared"
+        },
+        {
+          "operation": "borrow_existing_control_fd",
+          "simulated_time_ms": 0,
+          "device_reopened": false
+        },
+        {
+          "operation": "capture_OFF",
+          "simulated_time_ms": 0,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_OFF",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "arm_stop_watchdog",
+          "simulated_time_ms": 10,
+          "deadline_ms": 60
+        },
+        {
+          "operation": "dtm_start",
+          "simulated_time_ms": 10,
+          "H4": "011e20030c0000",
+          "RF_transmission_verified": false
+        },
+        {
+          "operation": "capture_ON",
+          "simulated_time_ms": 10,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_ON",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "test_end",
+          "simulated_time_ms": 20,
+          "H4": "011f2000",
+          "reason": "finally",
+          "callback_success_is_weak": true
+        },
+        {
+          "operation": "cancel_watchdog",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "hci_close",
+          "simulated_time_ms": 20,
+          "source_path": "rtbt_hps_close -> BthShutdown -> BthDisableBtFunc"
+        },
+        {
+          "operation": "helper_exit",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "read_disabled_control",
+          "simulated_time_ms": 20,
+          "fixed_addresses": [
+            768,
+            960
+          ],
+          "hardware_read": false
+        },
+        {
+          "operation": "close_borrowed_descriptor",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "wait_capture_returned",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "capture_module_unload",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "bluetooth_module_shutdown",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "parent_lock_retained",
+          "simulated_time_ms": 20,
+          "lock_reopened_or_unlocked": false
+        }
+      ],
+      "source_disable_readback": null,
+      "capture_operation_returned": true,
+      "capture_pending_at_exception": false,
+      "inherited_lock_verified": true
+    },
+    "invalid_EN": {
+      "schema": "rt3290-joint-lifecycle-v1",
+      "backend": "inert_simulation_not_native_helper_or_hardware",
+      "hardware_actions_performed": false,
+      "success": false,
+      "recovered": false,
+      "errors": [
+        {
+          "stage": "source_disabled_validation",
+          "error": "ValueError: Bluetooth function-enable is not verified clear"
+        },
+        {
+          "stage": "wifi_rebind",
+          "error": "Withheld: no verified BT_EN=0 / quiescent capture / helper/module shutdown"
+        }
+      ],
+      "manual_recovery_required": true,
+      "source_enabled_command_is_RF_proof": false,
+      "dtm_callback_status_is_weak": true,
+      "absolute_clock_calibrated": false,
+      "physical_layout_verified": false,
+      "captures": [
+        {
+          "label": "OFF",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        },
+        {
+          "label": "ON",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        }
+      ],
+      "events": [
+        {
+          "operation": "verify_inherited_lock",
+          "simulated_time_ms": 0,
+          "descriptor": 9,
+          "reopens": 0,
+          "actual_lock_opened": false
+        },
+        {
+          "operation": "baseline",
+          "simulated_time_ms": 0
+        },
+        {
+          "operation": "wifi_prepare_unbound",
+          "simulated_time_ms": 0,
+          "channel": 4,
+          "BT_idle": true
+        },
+        {
+          "operation": "bluetooth_start_idle_bridge",
+          "simulated_time_ms": 0,
+          "capture_stage": "wifi_unbound_prepared"
+        },
+        {
+          "operation": "borrow_existing_control_fd",
+          "simulated_time_ms": 0,
+          "device_reopened": false
+        },
+        {
+          "operation": "capture_OFF",
+          "simulated_time_ms": 0,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_OFF",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "arm_stop_watchdog",
+          "simulated_time_ms": 10,
+          "deadline_ms": 60
+        },
+        {
+          "operation": "dtm_start",
+          "simulated_time_ms": 10,
+          "H4": "011e20030c0000",
+          "RF_transmission_verified": false
+        },
+        {
+          "operation": "capture_ON",
+          "simulated_time_ms": 10,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_ON",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "test_end",
+          "simulated_time_ms": 20,
+          "H4": "011f2000",
+          "reason": "finally",
+          "callback_success_is_weak": true
+        },
+        {
+          "operation": "cancel_watchdog",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "hci_close",
+          "simulated_time_ms": 20,
+          "source_path": "rtbt_hps_close -> BthShutdown -> BthDisableBtFunc"
+        },
+        {
+          "operation": "helper_exit",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "read_disabled_control",
+          "simulated_time_ms": 20,
+          "fixed_addresses": [
+            768,
+            960
+          ],
+          "hardware_read": false
+        },
+        {
+          "operation": "close_borrowed_descriptor",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "wait_capture_returned",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "capture_module_unload",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "bluetooth_module_shutdown",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "parent_lock_retained",
+          "simulated_time_ms": 20,
+          "lock_reopened_or_unlocked": false
+        }
+      ],
+      "source_disable_readback": null,
+      "capture_operation_returned": true,
+      "capture_pending_at_exception": false,
+      "inherited_lock_verified": true
+    },
+    "legacy_shadow_read": {
+      "schema": "rt3290-joint-lifecycle-v1",
+      "backend": "inert_simulation_not_native_helper_or_hardware",
+      "hardware_actions_performed": false,
+      "success": false,
+      "recovered": false,
+      "errors": [
+        {
+          "stage": "source_disabled_validation",
+          "error": "ValueError: Bluetooth function-enable is not verified clear"
+        },
+        {
+          "stage": "wifi_rebind",
+          "error": "Withheld: no verified BT_EN=0 / quiescent capture / helper/module shutdown"
+        }
+      ],
+      "manual_recovery_required": true,
+      "source_enabled_command_is_RF_proof": false,
+      "dtm_callback_status_is_weak": true,
+      "absolute_clock_calibrated": false,
+      "physical_layout_verified": false,
+      "captures": [
+        {
+          "label": "OFF",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        },
+        {
+          "label": "ON",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        }
+      ],
+      "events": [
+        {
+          "operation": "verify_inherited_lock",
+          "simulated_time_ms": 0,
+          "descriptor": 9,
+          "reopens": 0,
+          "actual_lock_opened": false
+        },
+        {
+          "operation": "baseline",
+          "simulated_time_ms": 0
+        },
+        {
+          "operation": "wifi_prepare_unbound",
+          "simulated_time_ms": 0,
+          "channel": 4,
+          "BT_idle": true
+        },
+        {
+          "operation": "bluetooth_start_idle_bridge",
+          "simulated_time_ms": 0,
+          "capture_stage": "wifi_unbound_prepared"
+        },
+        {
+          "operation": "borrow_existing_control_fd",
+          "simulated_time_ms": 0,
+          "device_reopened": false
+        },
+        {
+          "operation": "capture_OFF",
+          "simulated_time_ms": 0,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_OFF",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "arm_stop_watchdog",
+          "simulated_time_ms": 10,
+          "deadline_ms": 60
+        },
+        {
+          "operation": "dtm_start",
+          "simulated_time_ms": 10,
+          "H4": "011e20030c0000",
+          "RF_transmission_verified": false
+        },
+        {
+          "operation": "capture_ON",
+          "simulated_time_ms": 10,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_ON",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "test_end",
+          "simulated_time_ms": 20,
+          "H4": "011f2000",
+          "reason": "finally",
+          "callback_success_is_weak": true
+        },
+        {
+          "operation": "cancel_watchdog",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "hci_close",
+          "simulated_time_ms": 20,
+          "source_path": "rtbt_hps_close -> BthShutdown -> BthDisableBtFunc"
+        },
+        {
+          "operation": "helper_exit",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "read_disabled_control",
+          "simulated_time_ms": 20,
+          "fixed_addresses": [
+            768,
+            960
+          ],
+          "hardware_read": false
+        },
+        {
+          "operation": "close_borrowed_descriptor",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "wait_capture_returned",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "capture_module_unload",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "bluetooth_module_shutdown",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "parent_lock_retained",
+          "simulated_time_ms": 20,
+          "lock_reopened_or_unlocked": false
+        }
+      ],
+      "source_disable_readback": null,
+      "capture_operation_returned": true,
+      "capture_pending_at_exception": false,
+      "inherited_lock_verified": true
+    },
+    "stuck_capture": {
+      "schema": "rt3290-joint-lifecycle-v1",
+      "backend": "inert_simulation_not_native_helper_or_hardware",
+      "hardware_actions_performed": false,
+      "success": false,
+      "recovered": false,
+      "errors": [
+        {
+          "stage": "experiment",
+          "error": "CaptureStillRunning: inert capture did not return"
+        },
+        {
+          "stage": "wait_capture_returned",
+          "error": "CaptureStillRunning: Capture is still active; do not unload or rebind"
+        },
+        {
+          "stage": "wifi_rebind",
+          "error": "Withheld: no verified BT_EN=0 / quiescent capture / helper/module shutdown"
+        }
+      ],
+      "manual_recovery_required": true,
+      "source_enabled_command_is_RF_proof": false,
+      "dtm_callback_status_is_weak": true,
+      "absolute_clock_calibrated": false,
+      "physical_layout_verified": false,
+      "captures": [],
+      "events": [
+        {
+          "operation": "verify_inherited_lock",
+          "simulated_time_ms": 0,
+          "descriptor": 9,
+          "reopens": 0,
+          "actual_lock_opened": false
+        },
+        {
+          "operation": "baseline",
+          "simulated_time_ms": 0
+        },
+        {
+          "operation": "wifi_prepare_unbound",
+          "simulated_time_ms": 0,
+          "channel": 4,
+          "BT_idle": true
+        },
+        {
+          "operation": "bluetooth_start_idle_bridge",
+          "simulated_time_ms": 0,
+          "capture_stage": "wifi_unbound_prepared"
+        },
+        {
+          "operation": "borrow_existing_control_fd",
+          "simulated_time_ms": 0,
+          "device_reopened": false
+        },
+        {
+          "operation": "capture_OFF",
+          "simulated_time_ms": 0,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "test_end",
+          "simulated_time_ms": 10,
+          "H4": "011f2000",
+          "reason": "finally",
+          "callback_success_is_weak": true
+        },
+        {
+          "operation": "cancel_watchdog",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "hci_close",
+          "simulated_time_ms": 10,
+          "source_path": "rtbt_hps_close -> BthShutdown -> BthDisableBtFunc"
+        },
+        {
+          "operation": "helper_exit",
+          "simulated_time_ms": 10,
+          "forced": false
+        },
+        {
+          "operation": "read_disabled_control",
+          "simulated_time_ms": 10,
+          "fixed_addresses": [
+            768,
+            960
+          ],
+          "hardware_read": false
+        },
+        {
+          "operation": "close_borrowed_descriptor",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "wait_capture_returned",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "parent_lock_retained",
+          "simulated_time_ms": 10,
+          "lock_reopened_or_unlocked": false
+        }
+      ],
+      "source_disable_readback": {
+        "bt_fun_ctrl": "0x00000004",
+        "BT_EN_clear": true,
+        "BT_RF_EN_set": true,
+        "physical_RF_silence_verified": false,
+        "PCI_enable_count_used_as_stop_proof": false
+      },
+      "capture_operation_returned": false,
+      "capture_pending_at_exception": true,
+      "inherited_lock_verified": true
+    },
+    "deadline": {
+      "schema": "rt3290-joint-lifecycle-v1",
+      "backend": "inert_simulation_not_native_helper_or_hardware",
+      "hardware_actions_performed": false,
+      "success": true,
+      "recovered": true,
+      "errors": [],
+      "manual_recovery_required": false,
+      "source_enabled_command_is_RF_proof": false,
+      "dtm_callback_status_is_weak": true,
+      "absolute_clock_calibrated": false,
+      "physical_layout_verified": false,
+      "captures": [
+        {
+          "label": "OFF",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        },
+        {
+          "label": "ON",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        }
+      ],
+      "events": [
+        {
+          "operation": "verify_inherited_lock",
+          "simulated_time_ms": 0,
+          "descriptor": 9,
+          "reopens": 0,
+          "actual_lock_opened": false
+        },
+        {
+          "operation": "baseline",
+          "simulated_time_ms": 0
+        },
+        {
+          "operation": "wifi_prepare_unbound",
+          "simulated_time_ms": 0,
+          "channel": 4,
+          "BT_idle": true
+        },
+        {
+          "operation": "bluetooth_start_idle_bridge",
+          "simulated_time_ms": 0,
+          "capture_stage": "wifi_unbound_prepared"
+        },
+        {
+          "operation": "borrow_existing_control_fd",
+          "simulated_time_ms": 0,
+          "device_reopened": false
+        },
+        {
+          "operation": "capture_OFF",
+          "simulated_time_ms": 0,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_OFF",
+          "simulated_time_ms": 100
+        },
+        {
+          "operation": "arm_stop_watchdog",
+          "simulated_time_ms": 100,
+          "deadline_ms": 150
+        },
+        {
+          "operation": "dtm_start",
+          "simulated_time_ms": 100,
+          "H4": "011e20030c0000",
+          "RF_transmission_verified": false
+        },
+        {
+          "operation": "capture_ON",
+          "simulated_time_ms": 100,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "test_end",
+          "simulated_time_ms": 150,
+          "H4": "011f2000",
+          "reason": "watchdog",
+          "callback_success_is_weak": true
+        },
+        {
+          "operation": "hci_close",
+          "simulated_time_ms": 150,
+          "source_path": "rtbt_hps_close -> BthShutdown -> BthDisableBtFunc"
+        },
+        {
+          "operation": "capture_returned_ON",
+          "simulated_time_ms": 200
+        },
+        {
+          "operation": "test_end",
+          "simulated_time_ms": 200,
+          "H4": "011f2000",
+          "reason": "finally",
+          "callback_success_is_weak": true
+        },
+        {
+          "operation": "cancel_watchdog",
+          "simulated_time_ms": 200
+        },
+        {
+          "operation": "hci_close",
+          "simulated_time_ms": 200,
+          "source_path": "rtbt_hps_close -> BthShutdown -> BthDisableBtFunc"
+        },
+        {
+          "operation": "helper_exit",
+          "simulated_time_ms": 200,
+          "forced": false
+        },
+        {
+          "operation": "read_disabled_control",
+          "simulated_time_ms": 200,
+          "fixed_addresses": [
+            768,
+            960
+          ],
+          "hardware_read": false
+        },
+        {
+          "operation": "close_borrowed_descriptor",
+          "simulated_time_ms": 200
+        },
+        {
+          "operation": "wait_capture_returned",
+          "simulated_time_ms": 200
+        },
+        {
+          "operation": "capture_module_unload",
+          "simulated_time_ms": 200,
+          "forced": false
+        },
+        {
+          "operation": "bluetooth_module_shutdown",
+          "simulated_time_ms": 200,
+          "forced": false
+        },
+        {
+          "operation": "wifi_rebind",
+          "simulated_time_ms": 200
+        },
+        {
+          "operation": "verify_baseline",
+          "simulated_time_ms": 200,
+          "USB_events": "inert-unchanged",
+          "complete_baseline": true
+        },
+        {
+          "operation": "parent_lock_retained",
+          "simulated_time_ms": 200,
+          "lock_reopened_or_unlocked": false
+        }
+      ],
+      "source_disable_readback": {
+        "bt_fun_ctrl": "0x00000004",
+        "BT_EN_clear": true,
+        "BT_RF_EN_set": true,
+        "physical_RF_silence_verified": false,
+        "PCI_enable_count_used_as_stop_proof": false
+      },
+      "capture_operation_returned": true,
+      "capture_pending_at_exception": false,
+      "inherited_lock_verified": true
+    },
+    "watchdog_join_failure": {
+      "schema": "rt3290-joint-lifecycle-v1",
+      "backend": "inert_simulation_not_native_helper_or_hardware",
+      "hardware_actions_performed": false,
+      "success": false,
+      "recovered": false,
+      "errors": [
+        {
+          "stage": "cancel_watchdog",
+          "error": "StageFailure: injected failure after operation boundary: cancel_watchdog"
+        },
+        {
+          "stage": "wifi_rebind",
+          "error": "Withheld: no verified BT_EN=0 / quiescent capture / helper/module shutdown"
+        }
+      ],
+      "manual_recovery_required": true,
+      "source_enabled_command_is_RF_proof": false,
+      "dtm_callback_status_is_weak": true,
+      "absolute_clock_calibrated": false,
+      "physical_layout_verified": false,
+      "captures": [
+        {
+          "label": "OFF",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        },
+        {
+          "label": "ON",
+          "evidence_kind": "inert_stage_fixture",
+          "CRC_decode_claimed": false
+        }
+      ],
+      "events": [
+        {
+          "operation": "verify_inherited_lock",
+          "simulated_time_ms": 0,
+          "descriptor": 9,
+          "reopens": 0,
+          "actual_lock_opened": false
+        },
+        {
+          "operation": "baseline",
+          "simulated_time_ms": 0
+        },
+        {
+          "operation": "wifi_prepare_unbound",
+          "simulated_time_ms": 0,
+          "channel": 4,
+          "BT_idle": true
+        },
+        {
+          "operation": "bluetooth_start_idle_bridge",
+          "simulated_time_ms": 0,
+          "capture_stage": "wifi_unbound_prepared"
+        },
+        {
+          "operation": "borrow_existing_control_fd",
+          "simulated_time_ms": 0,
+          "device_reopened": false
+        },
+        {
+          "operation": "capture_OFF",
+          "simulated_time_ms": 0,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_OFF",
+          "simulated_time_ms": 10
+        },
+        {
+          "operation": "arm_stop_watchdog",
+          "simulated_time_ms": 10,
+          "deadline_ms": 60
+        },
+        {
+          "operation": "dtm_start",
+          "simulated_time_ms": 10,
+          "H4": "011e20030c0000",
+          "RF_transmission_verified": false
+        },
+        {
+          "operation": "capture_ON",
+          "simulated_time_ms": 10,
+          "actual_ADC_data": false
+        },
+        {
+          "operation": "capture_returned_ON",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "test_end",
+          "simulated_time_ms": 20,
+          "H4": "011f2000",
+          "reason": "finally",
+          "callback_success_is_weak": true
+        },
+        {
+          "operation": "cancel_watchdog",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "hci_close",
+          "simulated_time_ms": 20,
+          "source_path": "rtbt_hps_close -> BthShutdown -> BthDisableBtFunc"
+        },
+        {
+          "operation": "helper_exit",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "read_disabled_control",
+          "simulated_time_ms": 20,
+          "fixed_addresses": [
+            768,
+            960
+          ],
+          "hardware_read": false
+        },
+        {
+          "operation": "close_borrowed_descriptor",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "wait_capture_returned",
+          "simulated_time_ms": 20
+        },
+        {
+          "operation": "capture_module_unload",
+          "simulated_time_ms": 20,
+          "forced": false
+        },
+        {
+          "operation": "parent_lock_retained",
+          "simulated_time_ms": 20,
+          "lock_reopened_or_unlocked": false
+        }
+      ],
+      "source_disable_readback": {
+        "bt_fun_ctrl": "0x00000004",
+        "BT_EN_clear": true,
+        "BT_RF_EN_set": true,
+        "physical_RF_silence_verified": false,
+        "PCI_enable_count_used_as_stop_proof": false
+      },
+      "capture_operation_returned": true,
+      "capture_pending_at_exception": false,
+      "inherited_lock_verified": true
+    }
+  },
+  "source_gate": {
+    "ready_for_requested_native_sequence": false,
+    "sources": [
+      {
+        "path": "locked-capture/rt3290_capture.c",
+        "sha256": "bd74934c36cbf0116fb2d357c48d2232ab74d60ab6e1246bc8931bea4b522c22",
+        "reviewed_sha256": "bd74934c36cbf0116fb2d357c48d2232ab74d60ab6e1246bc8931bea4b522c22"
+      },
+      {
+        "path": "locked-capture/supervise_capture.py",
+        "sha256": "77aa83a6287dbb44b2dd428087c2f5d68b22dc043d6bf449d298beffe1bb7f35",
+        "reviewed_sha256": "77aa83a6287dbb44b2dd428087c2f5d68b22dc043d6bf449d298beffe1bb7f35"
+      }
+    ],
+    "blockers": [
+      {
+        "path": "locked-capture/rt3290_capture.c",
+        "line": 193,
+        "reason": "ADC v4 returns -ENODEV when Wi-Fi .0 is unbound."
+      },
+      {
+        "path": "locked-capture/rt3290_capture.c",
+        "line": 197,
+        "reason": "ADC v4 dereferences the bound stock driver hw/priv; standalone MMIO is not implemented."
+      },
+      {
+        "path": "locked-capture/rt3290_capture.c",
+        "line": 220,
+        "reason": "ADC v4 requires an up rt3290lab monitor on the bound driver wiphy."
+      },
+      {
+        "path": "locked-capture/rt3290_capture.c",
+        "line": 233,
+        "reason": "ADC v4 requires PRESENT/STARTED/ENABLED_RADIO before it performs its own stop/suspend."
+      },
+      {
+        "path": "locked-capture/supervise_capture.py",
+        "line": 26,
+        "reason": "The existing supervisor rejects channel4."
+      },
+      {
+        "path": "locked-capture/supervise_capture.py",
+        "line": 175,
+        "reason": "The existing supervisor rebinds .0 inside finally; an outer STOP arrives too late."
+      }
+    ],
+    "additional_stop_gate": "Original rtbth READ32 is shadow-BT_EN gated and returns 0xffffffff after HCI close; use reviewed fixed forced-readback candidate, never infer stop from PCI enable count.",
+    "scope": "repository source inspection only; no hardware inventory or runtime helper execution"
+  },
+  "empty_DTM_reference": {
+    "kind": "dtm",
+    "pdu_hex": "0000",
+    "crc_hex": "1db538",
+    "channel_index": null,
+    "packet_bits": 80,
+    "duration_at_assumed_le1m_us": 80,
+    "dtm_nominal_interval_us": 625,
+    "whitening": false,
+    "symbol_rate_assumption_hz": 1000000,
+    "wire_octets_hex": "552941767100001db538",
+    "reference_only_not_capture": true
+  },
+  "offline_module_build": {
+    "schema": "rt3290-joint-stop-module-build-v1",
+    "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+    "compat": true,
+    "build_directory": "/home/komedihp/.codex/worktrees/29b5/rt3290-radio-lab/tracks/sampling/.cache/joint-stop-bonml7e6",
+    "build_requested": true,
+    "exit_code": 0,
+    "stop_readback_patch_sha256": "40275cb83ffd92617ecb8f8838aaa26593dee311525af4bc112973103719359a",
+    "compat_patch_revision": "b3a84f5a63c80574913f3fb9b4aa65efcad77c56",
+    "compat_patch_sha256": "d7bbb74907fe488431f0592408693cb489e8892d750e981b1eae40fe2d5867f2",
+    "before_source_sha256": {
+      "rtbth_core_us.c": "140e1251383dfe25ea232ba2618c74cc2e6c81363e3341f887555bb893a0e6fc",
+      "rtbth_core_bluez.c": "68ad7ab295ce3a990ec794c2214b25d8a9da74c23b9f8eb2116747fa3d6899f2"
+    },
+    "after_source_sha256": {
+      "rtbth_core_us.c": "520fc7851df9fba705ec8a960cd57b5e0fc8e61d00442c4a0cfd4cc4822877ce",
+      "rtbth_core_bluez.c": "58487970ff8fc25fcf065cdf2ed13f74c190e9a013ef561dfd218dfae6180bc8"
+    },
+    "fixed_force_read_offsets": [
+      "0x300",
+      "0x3c0"
+    ],
+    "register_write_paths_changed": false,
+    "module_installed_or_loaded": false,
+    "native_helper_executed": false,
+    "hardware_stop_verified": false,
+    "build_log_sha256": "18f47b621fb9bac97f65eec0c9dd9dc43a3d5cae8f3464d35c6d43c23ffd7e19",
+    "module_sha256": "8a5f03d82a493f90e3d89d2e8ece76f97beaf4cb080afcb3540adfff5cec92dc",
+    "command": [
+      "python3",
+      "tracks/sampling/prepare_joint_build.py",
+      "--build"
+    ]
+  },
+  "build_log_warnings": {
+    "count": 83,
+    "compiler_name_differs": true,
+    "BTF_skipped_no_vmlinux": true,
+    "categories": [
+      "legacy missing prototypes",
+      "legacy ignored kfifo return values",
+      "compiler-name mismatch"
+    ],
+    "build_log_is_ignored_local_artifact": true
+  },
+  "preserved_artifacts": {
+    "verification.json": {
+      "artifact_sha256": {
+        "tracks/sampling/EXPERIMENT.md": "52d6359478ec3fa0cce88dc9c55988d97f74deae5d2dafe0c08e4f603c025094",
+        "tracks/sampling/REPORT.md": "ceb16cfc81e112ad70cff7bf440d78a5591c79354fede952d3d30b2eae8035e7",
+        "tracks/sampling/analyze.py": "ef00dad71dfbdf42efdab77bd3b3ba742ec9e10e68c6181867956c7fe7b4c5a9",
+        "tracks/sampling/coordinator-one-shot.sh": "a9d466fb1de0b3a7cc9409d5b2cd13c275ae3cac274c74d835665d43a51be60f",
+        "tracks/sampling/fit_reference.py": "f9f22bef20dce6f2cbc0d4aadc241d5dc86034184b3ce02f27edefd67a9f3176",
+        "tracks/sampling/prepare_experiment.py": "745103781a29baaabc7594a8ff950cf381d05b91fabce926d09f7b9921f43ca1",
+        "tracks/sampling/reference_waveform.py": "f934f01437f25ee0841c602a076fcf38a09d3ff27fe3904fe41ccf9639d1fb0b",
+        "tracks/sampling/requirements.txt": "18594d2c584337ab07c9d8ce86826e9bb3339a0ef72611fb213c659f89972d77",
+        "tracks/sampling/results.json": "6d13e1264888b9f16877f8d2b8a3b5075be1d68131fc971cf3388147f8e6d423",
+        "tracks/sampling/sampling_models.py": "5870a66ed1e894a76773490bc19c0240d1f1873ed841c30ae32194a06393b886",
+        "tracks/sampling/sources.json": "7b377e592c24b4bffb972626eda06bccf6c66e363d526e4f685cd38472f22798"
+      },
+      "manifest_sha256": "4d22946f1d0dc71ec0e41b089c8ee225d71032fd7598733423e6467a5fb24958"
+    },
+    "bt-reference-verification.json": {
+      "artifact_sha256": {
+        "BT_REFERENCE.md": "7fd34544723549bd3dc90513334cf22a91374af382da257c1bd716688f48c532",
+        "analyze_bt_reference.py": "52474273c2c9ca4495131c9feca697b7d9e48a7fe44a2021c4a1e79ff7d97ec4",
+        "bt_calibrate.py": "78c38000e9494693ff03c86d523a4949900d035175e79daa43a48722018fc35f",
+        "bt_reference.py": "ea3b26a41bd2d0e11667ae74ed274e6dca01cc3ea32aec879ccebb519a9edcbc",
+        "bt-reference-results.json": "152bb8b72bc2c031c77e57b477cb570af6d4ea95ff215caa9c42624663484bee",
+        "bt-reference-sources.json": "4481dfca9fb639e1f66fe976e4087c8ea9909c3da5116ca6051673c61a4c7618",
+        "tests/test_bt_reference.py": "ddf75305c12068831b56b7458334968f67cd180ea6172ef23f4ce7eb46398fd4"
+      },
+      "manifest_sha256": "001c62c0dbf705fee552d15d4e03c934e999428733272d70f5ff04d674278a60"
+    }
+  },
+  "all_preexisting_sampling_files_unchanged": {
+    "count": 23,
+    "base_commit": "a6dc7caf8516247623806b27cb6b74fb3d9e7977",
+    "verified": true
+  },
+  "hardware_actions_performed": false,
+  "hardware_inventory_performed": false,
+  "native_helper_executed": false,
+  "DTM_commands_sent": false,
+  "module_installed_or_loaded": false,
+  "actual_BT_EN_stop_verified": false,
+  "physical_RF_silence_verified": false,
+  "absolute_clock_or_unique_layout_verified": false,
+  "live_backend_implemented": false,
+  "live_backend_blocked_by_exact_ADC_v4_source": true,
+  "artifact_sha256": {
+    "JOINT_COORDINATOR.md": "e4cc71c67d7b2da66890eade957ef464987fe50cbb1094f3ab65879cb33c71ba",
+    "joint_coordinator.py": "1c1829c98b6154dc70985b448e0d56b8e71f69e2a5da7bae987d29da0ac185b4",
+    "prepare_joint_build.py": "415e494779cd93e0ab03250378e427505f54f6ca9ffdc0df965042cf65cb6c84",
+    "bt-stop-force-read.patch": "40275cb83ffd92617ecb8f8838aaa26593dee311525af4bc112973103719359a",
+    "joint-source-gates.json": "bd27cce86a118298e6eb7ce160606a12371b82761dc3c3150442ccb5ec8695e0",
+    "tests/test_joint_coordinator.py": "2c5198ce0de1e52375a0039d57d8f2a5d43b135d00c2bef26227f662a3da6d36"
+  }
+}

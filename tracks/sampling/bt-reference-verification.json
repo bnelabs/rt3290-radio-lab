@@ -1,0 +1,139 @@
+{
+  "schema": "rt3290-bt-reference-verification-v1",
+  "verified_utc": "2026-11-15T14:18:33.302636+00:00",
+  "parent_sampling_commit": "dc367be841712343ea72dd6eb88b609437a79649",
+  "checks": [
+    {
+      "name": "all_sampling_focused_tests",
+      "command": [
+        "tracks/sampling/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tracks/sampling/tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout": "",
+      "stderr": "test_common_clock_error_cancels_out_of_word_symbol_ratio (test_bt_reference.CalibrationTests.test_common_clock_error_cancels_out_of_word_symbol_ratio) ... ok\ntest_decimated_valid_packet_does_not_uniquely_identify_rate_or_order (test_bt_reference.CalibrationTests.test_decimated_valid_packet_does_not_uniquely_identify_rate_or_order) ... ok\ntest_fft_correlation_matches_direct_centered_calculation (test_bt_reference.CalibrationTests.test_fft_correlation_matches_direct_centered_calculation) ... ok\ntest_fractional_lane_spacing_cfo_conjugation_and_exact_crc (test_bt_reference.CalibrationTests.test_fractional_lane_spacing_cfo_conjugation_and_exact_crc) ... ok\ntest_high_correlation_does_not_accept_damaged_crc_or_wrong_payload (test_bt_reference.CalibrationTests.test_high_correlation_does_not_accept_damaged_crc_or_wrong_payload) ... ok\ntest_no_decode_from_tone_am_envelope_frozen_noise_or_shuffle (test_bt_reference.CalibrationTests.test_no_decode_from_tone_am_envelope_frozen_noise_or_shuffle) ... ok\ntest_recovers_inverse_address_order_and_pair_reversal (test_bt_reference.CalibrationTests.test_recovers_inverse_address_order_and_pair_reversal) ... ok\ntest_refined_nominal_clock_ratio_on_distinct_advertisement (test_bt_reference.CalibrationTests.test_refined_nominal_clock_ratio_on_distinct_advertisement) ... ok\ntest_search_bounds_and_partial_word_rejection (test_bt_reference.CalibrationTests.test_search_bounds_and_partial_word_rejection) ... ok\ntest_fresh_open_conflicts_but_duplicated_description_reuses_lock (test_bt_reference.CoordinatorLockContractTests.test_fresh_open_conflicts_but_duplicated_description_reuses_lock) ... ok\ntest_dtm_prbs_prefix_period_and_sync (test_bt_reference.ProtocolReferenceTests.test_dtm_prbs_prefix_period_and_sync) ... ok\ntest_framing_crc_and_known_payload_are_separate_gates (test_bt_reference.ProtocolReferenceTests.test_framing_crc_and_known_payload_are_separate_gates) ... ok\ntest_independent_bluetooth_sig_complete_advertising_vector (test_bt_reference.ProtocolReferenceTests.test_independent_bluetooth_sig_complete_advertising_vector) ... ok\ntest_independent_whitening_prefixes_and_involution (test_bt_reference.ProtocolReferenceTests.test_independent_whitening_prefixes_and_involution) ... ok\ntest_plan_contains_bounded_legacy_commands_without_transport (test_bt_reference.ProtocolReferenceTests.test_plan_contains_bounded_legacy_commands_without_transport) ... ok\ntest_saved_command_bitmap_is_capability_only_and_exactly_framed (test_bt_reference.ProtocolReferenceTests.test_saved_command_bitmap_is_capability_only_and_exactly_framed) ... ok\ntest_reference_files_have_timed_unique_marker_and_looping_tones (test_sampling.KnownReferenceTests.test_reference_files_have_timed_unique_marker_and_looping_tones) ... ok\ntest_rejects_frozen_and_noise (test_sampling.KnownReferenceTests.test_rejects_frozen_and_noise) ... ok\ntest_rejects_inconsistent_lane_rates (test_sampling.KnownReferenceTests.test_rejects_inconsistent_lane_rates) ... ok\ntest_rejects_insufficient_distinct_offsets_and_ambiguous_bound (test_sampling.KnownReferenceTests.test_rejects_insufficient_distinct_offsets_and_ambiguous_bound) ... ok\ntest_uniform_gapped_duplicate_and_spectral_inversion (test_sampling.KnownReferenceTests.test_uniform_gapped_duplicate_and_spectral_inversion) ... ok\ntest_controls_separate_order_from_within_word_dependence (test_sampling.LayoutDiscriminatorTests.test_controls_separate_order_from_within_word_dependence) ... ok\ntest_every_address_order_is_bijective (test_sampling.LayoutDiscriminatorTests.test_every_address_order_is_bijective) ... ok\ntest_frozen_data_has_no_valid_score (test_sampling.LayoutDiscriminatorTests.test_frozen_data_has_no_valid_score) ... ok\ntest_gain_phase_and_dc_invariance (test_sampling.LayoutDiscriminatorTests.test_gain_phase_and_dc_invariance) ... ok\ntest_gapped_and_shared_models_both_create_asymmetry (test_sampling.LayoutDiscriminatorTests.test_gapped_and_shared_models_both_create_asymmetry) ... ok\ntest_lag_sign_and_nonwrapping_edges (test_sampling.LayoutDiscriminatorTests.test_lag_sign_and_nonwrapping_edges) ... ok\ntest_recovers_synthetic_memory_interleave (test_sampling.LayoutDiscriminatorTests.test_recovers_synthetic_memory_interleave) ... ok\ntest_reject_partial_words (test_sampling.LayoutDiscriminatorTests.test_reject_partial_words) ... ok\ntest_resource_arithmetic_has_no_claimed_clock (test_sampling.LayoutDiscriminatorTests.test_resource_arithmetic_has_no_claimed_clock) ... ok\ntest_signed_lane_definition (test_sampling.LayoutDiscriminatorTests.test_signed_lane_definition) ... ok\n\n----------------------------------------------------------------------\nRan 31 tests in 4.121s\n\nOK\n"
+    },
+    {
+      "name": "shared_immutable_evidence",
+      "command": [
+        "python3",
+        "tools/verify_evidence.py"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout": "Verified 165 evidence files, 4 legacy/control runs, and 12 isolated captures.\nVerified 5 passive observatory sessions.\nVerified 21 RF tuning probes (15 completed snapshots); no new-band reception inferred.\n",
+      "stderr": ""
+    },
+    {
+      "name": "dtm_plan_without_transport",
+      "command": [
+        "tracks/sampling/.venv/bin/python",
+        "tracks/sampling/analyze_bt_reference.py",
+        "plan",
+        "--kind",
+        "dtm"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout": "{\n  \"reference\": {\n    \"kind\": \"dtm\",\n    \"pdu_hex\": \"0010ffc1fbe84c90728be7b3518963ab2323\",\n    \"crc_hex\": \"e5a203\",\n    \"channel_index\": null,\n    \"packet_bits\": 208,\n    \"duration_at_assumed_le1m_us\": 208,\n    \"dtm_nominal_interval_us\": 625,\n    \"whitening\": false,\n    \"symbol_rate_assumption_hz\": 1000000\n  },\n  \"hci_plan\": {\n    \"mode\": \"plan_only_no_transport\",\n    \"rf_center_nominal_mhz\": 2436,\n    \"start_h4_hex\": \"011e2003111000\",\n    \"stop_h4_hex\": \"011f2000\",\n    \"maximum_planned_source_window_ms\": 50,\n    \"supported_commands_and_successful_status_required\": true\n  },\n  \"simultaneous_bt_adc_gate\": \"NOT READY: reviewed combined lifecycle and source-off-before-rebind hook required; see BT_REFERENCE.md.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "advertising_plan_without_transport",
+      "command": [
+        "tracks/sampling/.venv/bin/python",
+        "tracks/sampling/analyze_bt_reference.py",
+        "plan",
+        "--kind",
+        "advertising"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout": "{\n  \"reference\": {\n    \"kind\": \"advertising\",\n    \"pdu_hex\": \"42199a78563412c012095254333239302d43414c2d412d37663139\",\n    \"crc_hex\": \"83850d\",\n    \"channel_index\": 38,\n    \"packet_bits\": 280,\n    \"duration_at_assumed_le1m_us\": 280,\n    \"dtm_nominal_interval_us\": null,\n    \"whitening\": true,\n    \"symbol_rate_assumption_hz\": 1000000\n  },\n  \"hci_plan\": {\n    \"mode\": \"plan_only_no_transport\",\n    \"rf_center_nominal_mhz\": 2426,\n    \"setup_h4_hex\": [\n      \"010520069a78563412c0\",\n      \"0106200fa000b0000301000000000000000200\",\n      \"010820201312095254333239302d43414c2d412d37663139000000000000000000000000\"\n    ],\n    \"start_h4_hex\": \"010a200101\",\n    \"stop_h4_hex\": \"010a200100\",\n    \"requested_interval_min_ms\": 100,\n    \"requested_interval_max_ms\": 110,\n    \"air_event_times_not_determined_by_hci_completion\": true,\n    \"supported_commands_and_successful_status_required\": true\n  },\n  \"simultaneous_bt_adc_gate\": \"NOT READY: reviewed combined lifecycle and source-off-before-rebind hook required; see BT_REFERENCE.md.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "no_execution_mode_exposed",
+      "command": [
+        "tracks/sampling/.venv/bin/python",
+        "tracks/sampling/analyze_bt_reference.py",
+        "plan",
+        "--execute"
+      ],
+      "returncode": 2,
+      "expected_returncode": 2,
+      "stdout": "",
+      "stderr": "usage: analyze_bt_reference.py [-h] {plan,analyze,selfcheck,commands} ...\nanalyze_bt_reference.py: error: unrecognized arguments: --execute\n"
+    },
+    {
+      "name": "saved_native_supported_commands_decoded_offline",
+      "command": [
+        "tracks/sampling/.venv/bin/python",
+        "tracks/sampling/analyze_bt_reference.py",
+        "commands",
+        "tracks/sampling/.cache/phase2/native-evidence/queries.json"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout": "{\n  \"evidence_kind\": \"offline_decoding_of_saved_HCI_reply\",\n  \"input_sha256\": \"92875f302c3f7c8fe907e42791925bf58e79afc3aa3a9bbf2c4f73eddd908e00\",\n  \"advertised_commands\": {\n    \"0x2005\": true,\n    \"0x2006\": true,\n    \"0x2008\": true,\n    \"0x200a\": true,\n    \"0x201e\": true,\n    \"0x201f\": true\n  },\n  \"successful_transmit_command_observed\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "bounded_raw_input_cli",
+      "command": [
+        "tracks/sampling/.venv/bin/python",
+        "tracks/sampling/analyze_bt_reference.py",
+        "analyze",
+        "locked-capture/runs/1794724624306307477/after.bin",
+        "--word-sps",
+        "10",
+        "--orders",
+        "memory",
+        "--pairings",
+        "01_23",
+        "--no-refine"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout": "{\n  \"reference\": {\n    \"kind\": \"dtm\",\n    \"pdu_hex\": \"0010ffc1fbe84c90728be7b3518963ab2323\",\n    \"crc_hex\": \"e5a203\",\n    \"channel_index\": null,\n    \"packet_bits\": 208,\n    \"duration_at_assumed_le1m_us\": 208,\n    \"dtm_nominal_interval_us\": 625,\n    \"whitening\": false,\n    \"symbol_rate_assumption_hz\": 1000000\n  },\n  \"hypotheses\": [\n    {\n      \"word_order\": \"memory\",\n      \"pairing\": \"01_23\",\n      \"first_lane\": {\n        \"score\": 0.09091288948660484,\n        \"start_word_candidate\": 2704.735066120977,\n        \"words_per_symbol_assumed\": 10.0,\n        \"spectral_sign_candidate\": 1,\n        \"cfo_radians_per_word_candidate\": -0.3269149701374604,\n        \"deviation_scale_candidate\": 1.290446958468991,\n        \"decisions\": {\n          \"framing_valid\": false,\n          \"crc_valid\": false,\n          \"known_pdu_match\": false,\n          \"whole_packet_bit_errors\": 87\n        }\n      },\n      \"second_lane\": {\n        \"score\": 0.08803048307263897,\n        \"start_word_candidate\": 2690.833688376695,\n        \"words_per_symbol_assumed\": 10.0,\n        \"spectral_sign_candidate\": 1,\n        \"cfo_radians_per_word_candidate\": -0.35939455692426164,\n        \"deviation_scale_candidate\": 1.240176120000349,\n        \"decisions\": {\n          \"framing_valid\": false,\n          \"crc_valid\": false,\n          \"known_pdu_match\": false,\n          \"whole_packet_bit_errors\": 91\n        }\n      },\n      \"rate_hypotheses_tested\": 1,\n      \"known_reference_crc_valid_on_both_lanes\": false,\n      \"nominal_word_rate_from_assumed_1m_symbol_rate_hz\": 10000000.0,\n      \"within_word_delay_over_stride_candidate\": null\n    }\n  ],\n  \"qualified_hypothesis_count\": 0,\n  \"crc_qualified_word_orders\": [],\n  \"nominal_word_rate_families_hz\": [],\n  \"multiple_compatible_rate_order_models\": false,\n  \"rate_family_grouping_relative_tolerance\": 0.01,\n  \"highest_correlation_does_not_select_physical_order\": true,\n  \"physical_sample_rate_hz\": null,\n  \"physical_iq_layout_verified\": false,\n  \"absolute_clock_calibrated\": false,\n  \"new_live_rf_reception_claimed\": false,\n  \"calibration_limit\": \"Candidate word/symbol ratio and relative lane delay; common clock, analog path, aliases and RF provenance remain unresolved.\",\n  \"input_sha256\": \"7db2d4850d6fc427949fd84182414e7530818c6eb19c751d74bf2d2d706a910b\",\n  \"source_sha256\": {\n    \"tracks/sampling/analyze_bt_reference.py\": \"52474273c2c9ca4495131c9feca697b7d9e48a7fe44a2021c4a1e79ff7d97ec4\",\n    \"tracks/sampling/bt_calibrate.py\": \"78c38000e9494693ff03c86d523a4949900d035175e79daa43a48722018fc35f\",\n    \"tracks/sampling/bt_reference.py\": \"ea3b26a41bd2d0e11667ae74ed274e6dca01cc3ea32aec879ccebb519a9edcbc\",\n    \"tracks/sampling/sampling_models.py\": \"5870a66ed1e894a76773490bc19c0240d1f1873ed841c30ae32194a06393b886\",\n    \"waveform_layout.py\": \"a2fccacaf80a1f096b28f05136838569c1a2dd6478a95c3b7892d558784564ea\"\n  },\n  \"evidence_kind\": \"offline_fit_of_caller_supplied_bytes_not_new_live_RF\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "focused_tests_passed": 31,
+  "new_reference_tests_passed": 16,
+  "synthetic_controls": 14,
+  "synthetic_positive_cases": 6,
+  "synthetic_negative_cases": 8,
+  "all_positive_cases_retain_multiple_rate_order_models": true,
+  "earlier_uncontrolled_buffers": 3,
+  "qualified_recorded_hypotheses": 0,
+  "all_earlier_sampling_artifact_hashes_preserved": true,
+  "shared_evidence_manifest_modified": false,
+  "native_helper_execution": false,
+  "hardware_or_sysfs_inventory": false,
+  "module_loads": false,
+  "transmit": false,
+  "source_inspection_only_tools": [
+    "Git object reads",
+    "pinned source clone",
+    "nm",
+    "objdump"
+  ],
+  "absolute_clock_or_physical_layout_verified": false,
+  "simultaneous_BT_ADC_verified": false,
+  "artifact_sha256": {
+    "BT_REFERENCE.md": "7fd34544723549bd3dc90513334cf22a91374af382da257c1bd716688f48c532",
+    "analyze_bt_reference.py": "52474273c2c9ca4495131c9feca697b7d9e48a7fe44a2021c4a1e79ff7d97ec4",
+    "bt_calibrate.py": "78c38000e9494693ff03c86d523a4949900d035175e79daa43a48722018fc35f",
+    "bt_reference.py": "ea3b26a41bd2d0e11667ae74ed274e6dca01cc3ea32aec879ccebb519a9edcbc",
+    "bt-reference-results.json": "152bb8b72bc2c031c77e57b477cb570af6d4ea95ff215caa9c42624663484bee",
+    "bt-reference-sources.json": "4481dfca9fb639e1f66fe976e4087c8ea9909c3da5116ca6051673c61a4c7618",
+    "tests/test_bt_reference.py": "ddf75305c12068831b56b7458334968f67cd180ea6172ef23f4ce7eb46398fd4"
+  }
+}
