@@ -1,0 +1,60 @@
+{
+  "experiment": "sample-layout control sequence",
+  "date": "2026-11-15",
+  "source_commit": "8ee5a45de521ee4910dc93936f3de2beb42fda97",
+  "kernel": "6.8.0-149-generic",
+  "channel": 6,
+  "rf_probe_used": false,
+  "helper_source_modified": false,
+  "control_sequence": [
+    "native",
+    "forced eight-bit",
+    "native"
+  ],
+  "runs": [
+    {
+      "path": "locked-capture/runs/1794724570754474626/result.json",
+      "started": "2026-11-15T09:36:10+03:00",
+      "finished": "2026-11-15T09:36:11+03:00",
+      "adc_bits_requested": 0,
+      "module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "recovery": {
+        "helper_unloaded": true,
+        "driver_rebound": true,
+        "management_restored": true,
+        "capture_module_present": false
+      }
+    },
+    {
+      "path": "locked-capture/runs/1794724624306307477/result.json",
+      "started": "2026-11-15T09:37:04+03:00",
+      "finished": "2026-11-15T09:37:04+03:00",
+      "adc_bits_requested": 8,
+      "module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "recovery": {
+        "helper_unloaded": true,
+        "driver_rebound": true,
+        "management_restored": true,
+        "capture_module_present": false
+      }
+    },
+    {
+      "path": "locked-capture/runs/1794724625027775764/result.json",
+      "started": "2026-11-15T09:37:05+03:00",
+      "finished": "2026-11-15T09:37:05+03:00",
+      "adc_bits_requested": 0,
+      "module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "recovery": {
+        "helper_unloaded": true,
+        "driver_rebound": true,
+        "management_restored": true,
+        "capture_module_present": false
+      }
+    }
+  ],
+  "final_state": {
+    "helper_loaded": false,
+    "internal_adapter_state": "30 (disconnected)",
+    "internal_adapter_managed": "yes"
+  }
+}

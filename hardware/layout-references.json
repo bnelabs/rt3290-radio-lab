@@ -1,0 +1,22 @@
+{
+  "review_date": "2026-11-15",
+  "sources": [
+    {
+      "url": "https://github.com/torvalds/linux/blob/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800lib.c#L6626",
+      "file_git_blob_sha": "aaf31857ae1efb2d50d623a43be0ccdbdba9240e",
+      "supports": "RT3290 initialization selects five-bit acquisition and eight-bit data using BBP3 mode fields. This does not identify individual captured packets."
+    },
+    {
+      "url": "https://github.com/bastibl/gr-ieee802-11/blob/ad0598e4a874f4b8e1f391a1e0323e80df2b34ff/lib/equalizer/base.cc",
+      "commit": "ad0598e4a874f4b8e1f391a1e0323e80df2b34ff",
+      "file_git_blob_sha": "4d54282dcd38b4dc6deea9b2abb58688863e94b7",
+      "supports": "Cross-check of the standard legacy L-LTF subcarrier signs. The NumPy search is independently implemented from correlation equations; this GPLv3 source is not bundled."
+    },
+    {
+      "url": "https://static6.arrow.com/aropdfconversion/8b8dbf42b8bef875a14067f3c09f96726a06bb69/rt5370n_datasheet.pdf",
+      "pdf_page_index": 18,
+      "supports": "Related-chip CAP_CTRL definitions: ADC/FEQ selection, trigger offset, and captured-data start address.",
+      "qualification": "RT5370 family documentation, not an RT3290 programming manual or proof of pointer units and sample clock on this laptop."
+    }
+  ]
+}

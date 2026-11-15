@@ -7,6 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 previous = json.loads((ROOT / 'evidence-manifest.json').read_text())
 paths = {ROOT / item['path'] for item in previous['files']}
+if (ROOT / 'layout-results.png').exists():
+    paths.add(ROOT / 'layout-results.png')
 for name in ['capture-runs', 'locked-capture/runs', 'rf-probe-runs', 'hardware', 'sessions', 'results']:
     paths.update(p for p in (ROOT / name).rglob('*') if p.is_file())
 previous['files'] = [{'path': str(p.relative_to(ROOT)), 'bytes': p.stat().st_size,
