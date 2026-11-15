@@ -1,0 +1,33 @@
+{
+  "evidence_class": "offline-production-preload-build",
+  "original_helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "library_sha256": "a0aa3a243f668531fc575997f9087488291b621f6577f2d19dbd48544eb72c6b",
+  "fixture_build": false,
+  "native_helper_executed": false,
+  "hardware_accessed": false,
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "command": [
+    "cc",
+    "-std=gnu11",
+    "-O2",
+    "-g",
+    "-fPIC",
+    "-shared",
+    "-fno-builtin",
+    "-fno-omit-frame-pointer",
+    "-fno-optimize-sibling-calls",
+    "-fno-tree-loop-distribute-patterns",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wl,-z,relro,-z,now,-z,noexecstack",
+    "-Wl,--no-undefined",
+    "-o",
+    "/home/komedihp/.codex/worktrees/3de7/rt3290-radio-lab/tracks/bluetooth-bridge/.cache/bridge.so",
+    "/home/komedihp/.codex/worktrees/3de7/rt3290-radio-lab/tracks/bluetooth-bridge/preload.c"
+  ],
+  "source_sha256": {
+    "preload.c": "792acde5e60b2316e39608a91d21d95090a2b5b1e4ece8f906a43fa5fd0fd182",
+    "policy.h": "873b2057b55a24121bb8d2ebd4dae1fa11ddf8827a10b1155b5889e319b2e61e"
+  }
+}

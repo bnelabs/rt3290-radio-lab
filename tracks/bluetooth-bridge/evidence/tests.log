@@ -1,0 +1,13 @@
+test_bad_preimage_or_event_caller_rejected (test_bridge.BridgeFixtures.test_bad_preimage_or_event_caller_rejected) ... ok
+test_descriptor_lock_and_sealed_identity_guards (test_bridge.BridgeFixtures.test_descriptor_lock_and_sealed_identity_guards) ... ok
+test_post_initialization_state_rejected_before_sync (test_bridge.BridgeFixtures.test_post_initialization_state_rejected_before_sync) ... ok
+test_production_and_fixture_marker_are_distinct (test_bridge.BridgeFixtures.test_production_and_fixture_marker_are_distinct) ... ok
+test_real_preload_import_before_selection_and_verify_before_sync (test_bridge.BridgeFixtures.test_real_preload_import_before_selection_and_verify_before_sync) ... ok
+test_reinitialize_only_after_previous_sync (test_bridge.BridgeFixtures.test_reinitialize_only_after_previous_sync) ... ok
+test_soft_reset_configuration_clear_preserves_without_reimport (test_bridge.BridgeFixtures.test_soft_reset_configuration_clear_preserves_without_reimport) ... ok
+test_wrong_measured_revision_rejected_before_field_write (test_bridge.BridgeFixtures.test_wrong_measured_revision_rejected_before_field_write) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.805s
+
+OK
