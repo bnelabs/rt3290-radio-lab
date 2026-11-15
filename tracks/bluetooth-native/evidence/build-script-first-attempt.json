@@ -1,0 +1,23 @@
+{
+  "started_at": "2026-11-15T10:08:21.419708+03:00",
+  "evidence_class": "offline-build",
+  "source": "https://github.com/loimu/rtbth-dkms",
+  "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+  "compat": true,
+  "patch_sha256": "d7bbb74907fe488431f0592408693cb489e8892d750e981b1eae40fe2d5867f2",
+  "command": [
+    "make",
+    "-C",
+    "/usr/src/linux-headers-6.8.0-149-generic",
+    "M=/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu-v6c28l0c",
+    "-j2",
+    "modules"
+  ],
+  "exit_code": 2,
+  "build_directory": "/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu-v6c28l0c",
+  "log_sha256": "bcc358136a1b9f768b4530b26cb9cfbcf876828cfcbb343ca47b1a806e1a7276",
+  "installed": false,
+  "loaded": false,
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "log": "tracks/bluetooth-native/evidence/build-script-first-attempt.log"
+}

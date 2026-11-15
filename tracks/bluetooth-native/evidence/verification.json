@@ -1,0 +1,98 @@
+{
+  "observed_at": "2026-11-15T10:18:54.297538+03:00",
+  "evidence_class": "offline-checks-and-read-only-state-comparison",
+  "tool_files_sha256": {
+    "query_controller.py": "2d07306dbd9535f0a820d88a74d3d824317e401b8e97e7ac5e43a33a11d61acc",
+    "preflight.py": "52b0a2a7dbb08139d77c535a9e267adc937fe837172cec58780526a13b101edb",
+    "build_offline.py": "0bd9d82cda75524bd7f4372af9610afe7660374d21c046db9c1a816021cad8db",
+    "hci_features.py": "db85ef1da4118c2652a661d48de0f161a9040ebc47419bc9ad43b33a4ab46794",
+    "audit_sources.py": "0ba77ba6baf315ea3565e6fa436a121e65351536d00fceceb811cb530572773e",
+    "coordinator_trial.sh": "67f158966a2aab353da28b10559a04bce8e125ae9a34f7e81e0c0843f48f3498",
+    "compat-6.8.0-149.patch": "d7bbb74907fe488431f0592408693cb489e8892d750e981b1eae40fe2d5867f2",
+    "tests/test_tools.py": "91948da50c8107a7120d7ff95fbc6fceff1afdfb59cf9c63e801eea8a1429301"
+  },
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tracks/bluetooth-native/tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "tracks/bluetooth-native/evidence/check-0.log",
+      "log_sha256": "60f5a859770a4aea5296582034c7559ba089744601c470fa4f334c354c13ede0"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tracks/bluetooth-native/query_controller.py",
+        "tracks/bluetooth-native/preflight.py",
+        "tracks/bluetooth-native/build_offline.py",
+        "tracks/bluetooth-native/hci_features.py",
+        "tracks/bluetooth-native/audit_sources.py"
+      ],
+      "exit_code": 0,
+      "log": "tracks/bluetooth-native/evidence/check-1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "tracks/bluetooth-native/coordinator_trial.sh"
+      ],
+      "exit_code": 0,
+      "log": "tracks/bluetooth-native/evidence/check-2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "bash",
+        "tracks/bluetooth-native/coordinator_trial.sh"
+      ],
+      "exit_code": 0,
+      "log": "tracks/bluetooth-native/evidence/check-3.log",
+      "log_sha256": "c98dd8e5ccc45d7825fc0f804f451158153e8836e47ba4412c2026fa79e1bd5e"
+    },
+    {
+      "command": [
+        "python3",
+        "tracks/bluetooth-native/query_controller.py"
+      ],
+      "exit_code": 0,
+      "log": "tracks/bluetooth-native/evidence/check-4.log",
+      "log_sha256": "b65eae9541f06a54907d3f14a7d66198cd3bde9deb7a1eda324258542d454b92"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/verify_evidence.py"
+      ],
+      "exit_code": 0,
+      "log": "tracks/bluetooth-native/evidence/check-5.log",
+      "log_sha256": "6899b848b2095af8055cea28ab141a2eae76b1f412e36faf62dfd051a57dc40d"
+    }
+  ],
+  "state_unchanged": {
+    "pci": true,
+    "hci_controllers": true,
+    "rfkill": true,
+    "modules": true,
+    "internal_wifi_state": true,
+    "network_devices": true,
+    "rtbth_node_exists": true,
+    "bluetooth_service_active": true,
+    "le_supported": true,
+    "live_hci_queries_performed": true
+  },
+  "live_trial_executed": false,
+  "hci_query_test_inputs": "synthetic only",
+  "source_build_reproduction": "evidence/build-reproduced.json",
+  "shared_evidence_manifest_modified": false
+}

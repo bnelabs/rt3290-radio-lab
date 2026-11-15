@@ -16,3 +16,25 @@ behavior, synthetic-only results, and the next live validation gate.
 
 Hardware mutations are coordinated by the main task. This pass permits only
 read-only inventory and offline work, including builds without installation.
+
+## First-pass results
+
+[Findings and primary sources](REPORT.md) · [Coordinator procedure](COORDINATOR.md)
+
+Four pinned upstream/fork builds fail on the installed Ubuntu 6.8 headers. A
+minimal compatibility patch builds successfully, including a fresh reproduction.
+The helper/firmware dependency and actual HCI query flow are traced. No module,
+helper, discovery or HCI query ran; native Bluetooth and BLE remain unverified.
+
+Read-only preflight and offline checks:
+
+```bash
+python3 tracks/bluetooth-native/preflight.py
+python3 -m unittest discover -s tracks/bluetooth-native/tests -v
+python3 tracks/bluetooth-native/query_controller.py
+bash tracks/bluetooth-native/coordinator_trial.sh
+```
+
+The last two commands print plans by default. Their execution options belong to
+the coordinator's separately scheduled hardware session. See the report for
+pinned builds, firmware hashes, evidence paths and reproduction commands.

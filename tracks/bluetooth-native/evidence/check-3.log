@@ -1,0 +1,7 @@
+PLAN ONLY: no device access, module loads or HCI socket opens.
+Coordinator invocation after scheduling and review:
+  sudo bash tracks/bluetooth-native/coordinator_trial.sh --execute \
+    /absolute/path/to/build-reproduced.json trial-name
+Holds the shared hardware lock across preflight, temporary load, four local HCI
+queries, cleanup and final inventory. Uses the original pinned loimu helper.
+No discovery, pairing or advertising test is included. Read COORDINATOR.md first.
