@@ -120,6 +120,27 @@ cleanup() {
             wait "$debugger_pid" 2>/dev/null
         fi
     fi
+    # Recover a completed identity handoff even when startup exited before parsing it.
+    if [[ $preserve_state == 1 && -z $helper_pid && -f $trial_dir/helper-identity.json ]]; then
+        helper_pid=$(python3 - "$track_dir" "$trial_dir/helper-identity.json" <<'PY_RECOVER_PID'
+import hashlib,json,sys
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+from trace_helper import process_start
+from helper_candidate import CANDIDATE_SHA256
+p=json.load(open(sys.argv[2]))
+pid=p['helper_pid']
+try:
+    assert isinstance(pid,int) and pid>0
+    assert process_start(pid)==p['process_start_ticks']
+    assert hashlib.sha256((Path('/proc')/str(pid)/'exe').read_bytes()).hexdigest()==CANDIDATE_SHA256
+except (OSError,AssertionError):
+    pass
+else:
+    print(pid)
+PY_RECOVER_PID
+)
+    fi
     # A detached debugger child can briefly be a zombie awaiting adoption/reaping.
     helper_running() {
         [[ -n $helper_pid && -r /proc/$helper_pid/stat ]] || return 1

@@ -20,6 +20,17 @@ SITES = ((0x4ad316, 8, 'after_asic_initialization'),
          (0x4a3916, 0x18, 'before_capability_configuration'))
 
 
+def publish_json(path, value):
+    # Publish only a closed, complete file; fail instead of replacing an earlier record.
+    temporary = path.with_name(path.name + '.pending')
+    try:
+        with temporary.open('x') as output:
+            output.write(json.dumps(value, indent=2) + '\n')
+        os.link(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def process_start(pid):
     # The command name can contain spaces or parentheses.
     return int((Path('/proc') / str(pid) / 'stat').read_text().rsplit(')', 1)[1].split()[19])
@@ -82,8 +93,7 @@ def run_gdb():
             raise ValueError('Running helper identity differs')
         identity = dict(helper_pid=pid, process_start_ticks=start, helper_sha256=CANDIDATE_SHA256)
         report.update(identity)
-        with (trial / 'helper-identity.json').open('x') as output:
-            output.write(json.dumps(identity, indent=2) + '\n')
+        publish_json(trial / 'helper-identity.json', identity)
         for address, _, _ in SITES:
             breakpoints.append(gdb.Breakpoint(f'*{address:#x}', type=gdb.BP_HARDWARE_BREAKPOINT, internal=True))
         observed = []
@@ -113,8 +123,7 @@ def run_gdb():
         for breakpoint in breakpoints:
             if breakpoint.is_valid():
                 breakpoint.delete()
-        with (trial / 'helper-state.json').open('x') as output:
-            output.write(json.dumps(report, indent=2) + '\n')
+        publish_json(trial / 'helper-state.json', report)
     if 'error' in report:
         gdb.execute('quit 1')
 

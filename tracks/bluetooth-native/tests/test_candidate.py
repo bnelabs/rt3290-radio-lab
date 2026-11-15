@@ -3,12 +3,13 @@ import hashlib
 from pathlib import Path
 import struct
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from helper_candidate import HERE, CANDIDATE_SHA256, PATCHES, build_image
-from trace_helper import process_start, snapshot, validate_pair
+from trace_helper import process_start, publish_json, snapshot, validate_pair
 
 
 class CandidateTests(unittest.TestCase):
@@ -35,6 +36,17 @@ class CandidateTests(unittest.TestCase):
 
 
 class StateTests(unittest.TestCase):
+    def test_identity_publication_is_complete_and_never_overwrites(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / 'identity.json'
+            publish_json(target, {'helper_pid': 123})
+            before = target.read_bytes()
+            self.assertIn(b'123', before)
+            self.assertFalse(target.with_name(target.name + '.pending').exists())
+            with self.assertRaises(FileExistsError):
+                publish_json(target, {'helper_pid': 456})
+            self.assertEqual(target.read_bytes(), before)
+
     def fixture(self, word=0x32900015, flag=1, pointer=0x100000):
         self.reads = []
         values = {0x7ff8: struct.pack('<Q', pointer), pointer + 0x20: struct.pack('<Q', word),
