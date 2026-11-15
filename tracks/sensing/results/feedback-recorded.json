@@ -1,0 +1,57 @@
+{
+  "counts": {
+    "fcs_and_report_shape_verified": 31,
+    "fragmented_action": 600
+  },
+  "enhanced_packets": 631,
+  "evidence_kind": "third_party_recording",
+  "first_example_per_reason": {
+    "fcs_and_report_shape_verified": {
+      "actual_action_body_bytes": 276,
+      "angle_pair_count_per_subcarrier": 2,
+      "codebook": 1,
+      "eligible_for_angle_decode": true,
+      "expected_action_body_bytes": 276,
+      "fcs_verified": true,
+      "feedback_type": "SU",
+      "first_segment": true,
+      "flags": 16,
+      "frequency_mhz": 5745,
+      "grouping_code": 0,
+      "motion_label": null,
+      "nc": 1,
+      "nr": 3,
+      "packet_index": 9,
+      "phi_bits": 6,
+      "psi_bits": 4,
+      "reason": "fcs_and_report_shape_verified",
+      "remaining_segments": 0,
+      "report_sha256": "71097909e4b4b639eed57f56be81dde37db75527d0d16b2efb7a9d65c46bafb8",
+      "reported_signal_dbm": -64,
+      "reported_subcarrier_count": 108,
+      "sample_rate_hz": null,
+      "snr_raw_signed": [
+        90
+      ],
+      "sounding_dialog_token": 37,
+      "width_code": 1
+    },
+    "fragmented_action": {
+      "eligible_for_angle_decode": false,
+      "fcs_verified": null,
+      "flags": 16,
+      "frequency_mhz": 5745,
+      "motion_label": null,
+      "packet_index": 1,
+      "reason": "fragmented_action",
+      "reported_signal_dbm": -54,
+      "sample_rate_hz": null
+    }
+  },
+  "input_bytes": 247720,
+  "input_sha256": "5607cc198383ee33739a231976032880a725354455ffb860c3c2105428fe5109",
+  "note": "Offline framing/FCS/report-shape check only. No V matrix reconstruction, phase, scene, RT3290 reception or live USB feedback established.",
+  "sample_rate_hz": null,
+  "schema": "vht-feedback-observability-v1",
+  "tool_sha256": "0baa330a546a29805aefb6c463f0dacf346b1aa404b61c7bd51d3702c736e481"
+}

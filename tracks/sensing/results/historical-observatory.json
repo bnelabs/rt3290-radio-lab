@@ -1,0 +1,33 @@
+{
+  "bad_fcs_flagged_records": 66,
+  "conclusion": "Historical channel activity and mixed-packet RSSI only; no motion, CSI, multipath or location result.",
+  "evidence_kind": "previously_recorded_driver_metadata",
+  "fcs_validation": "Upstream label means bad-FCS flag absent. No CRC recomputed here; packet bytes are unavailable.",
+  "input": "sessions/packet-health-and-rates.json",
+  "input_sha256": "fe9adea743c25bebb240e537040b283f1d7602ab41ba27395dcc9cf3439684f9",
+  "median_of_window_rssi_medians_dbm": -73.0,
+  "motion_label": null,
+  "observations": 12,
+  "phase_coherence": null,
+  "position_m": null,
+  "primary_frequencies_mhz": [
+    2437
+  ],
+  "radio": "RT3290 / rt2800pci (recorded session provenance; not inferred from RSSI)",
+  "received_records": 85,
+  "rssi_population": "All parsed packets including bad-FCS-flagged records; no per-peer identity in stored aggregates",
+  "sample_rate_hz": null,
+  "schema": "sensing-historical-observatory-summary-v1",
+  "tool_sha256": "cfb694266181128be94aa585ae684195cbfc01f36b54f3899344e19d3cecb731",
+  "total_active_ms": 6052,
+  "total_busy_ms": 714,
+  "upstream_collector": "radio_observatory.py",
+  "upstream_collector_sha256": "6ef282e3f87fc723056c7684dbfbe91fc072b001558cf4c11372748675e6c389",
+  "upstream_labeled_valid_fcs_records": 19,
+  "valid_counter_windows": 12,
+  "weighted_busy_percent": 11.797752808988765,
+  "window_rssi_medians_range_dbm": [
+    -78,
+    -49
+  ]
+}
