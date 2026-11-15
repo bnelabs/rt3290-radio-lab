@@ -1,0 +1,20 @@
+{
+  "evidence_kind": "offline-native-source-binary-audit-verification",
+  "command": "python3 -m unittest discover -s tracks/proprietary-gfsk/tests -v",
+  "test_log": "test_exact_center_and_edge (test_assess.ConditionalModels.test_exact_center_and_edge) ... ok\ntest_short_frame_and_lane_counterexample (test_assess.ConditionalModels.test_short_frame_and_lane_counterexample) ... ok\ntest_crc_against_long_division (test_esb.ESBTests.test_crc_against_long_division) ... ok\ntest_external_vectors (test_esb.ESBTests.test_external_vectors) ... ok\ntest_framing_and_known_content_negatives (test_esb.ESBTests.test_framing_and_known_content_negatives) ... ok\ntest_independent_static_example_rejected (test_esb.ESBTests.test_independent_static_example_rejected) ... ok\ntest_noise_frozen_and_limits (test_esb.ESBTests.test_noise_frozen_and_limits) ... ok\ntest_single_bit_errors_and_truncation (test_esb.ESBTests.test_single_bit_errors_and_truncation) ... ok\ntest_synthetic_matrix (test_esb.ESBTests.test_synthetic_matrix) ... ok\ntest_all_40_native_channel_centers (test_native_model.NativeModels.test_all_40_native_channel_centers) ... ok\ntest_descriptor_frozen_little_endian_words (test_native_model.NativeModels.test_descriptor_frozen_little_endian_words) ... ok\ntest_dtm_sync_independent_core_vector (test_native_model.NativeModels.test_dtm_sync_independent_core_vector) ... ok\ntest_matching_sync_does_not_fix_header_or_tail (test_native_model.NativeModels.test_matching_sync_does_not_fix_header_or_tail) ... ok\ntest_normal_ble_dewhitening_changes_esb_interpretation (test_native_model.NativeModels.test_normal_ble_dewhitening_changes_esb_interpretation) ... ok\ntest_whitening_independent_core37_vector (test_native_model.NativeModels.test_whitening_independent_core37_vector) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.540s\n\nOK\n",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [GCC 13.3.0]",
+  "hardware_or_native_helper_executed": false,
+  "old_result_files_byte_identical_to_commit": "0952621",
+  "prior_result_paths_checked": [
+    "tracks/proprietary-gfsk/results/assessment.json",
+    "tracks/proprietary-gfsk/results/crosscheck.json",
+    "tracks/proprietary-gfsk/results/verification.json"
+  ],
+  "audit_result_sha256": "f2eab0e9756792b1484d07d5179d10496632281767b172800fdea68f5811ca6c",
+  "source_hashes": {
+    "native_model.py": "0c4b1457d32872c021dba584bed960c073b9b89c5fc0d1b003d91f6291b5e3b7",
+    "native_audit.py": "81f35d596828e7aa08b258e8a5bf663ee989bf6c02e07e67768964662db793a5",
+    "native_references.json": "9a034dca709cf2fb128b293f4e6fe077a00282385280f2dfaf98f70a2e0ee389",
+    "test_native_model.py": "6f5cc821a8a31fd6387cdfac18e2040e7c020881f21ffe9a54e0d5f269ab7863"
+  }
+}

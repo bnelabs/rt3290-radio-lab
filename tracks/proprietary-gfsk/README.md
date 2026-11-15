@@ -6,6 +6,12 @@ independent published examples, 384 synthetic combinations, and an independent
 C decoder cross-check of 51 frames plus 51 corruptions. **No RT3290 ESB reception
 or GFSK demodulation has been demonstrated.**
 
+**Native Bluetooth follow-up:** [the pinned RTBT source/binary audit](NATIVE_BT_AUDIT.md)
+finds a concrete pre-HCI descriptor observation point and an unwhitened DTM test
+path. Normal BLE scanning still has incompatible address/header/CRC processing;
+CRC-error DMA delivery and complete ESB bits remain unproved. The follow-up has
+15 passing offline tests and performs no native or hardware operation.
+
 [The findings](FINDINGS.md) separate documented protocol behavior, software
 validation, recorded capture inventory, and conditional bandwidth/timing models.
 [The cooperating experiment](EXPERIMENT.md) specifies the transmitter, reception

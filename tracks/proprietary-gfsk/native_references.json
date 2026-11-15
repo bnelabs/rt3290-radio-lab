@@ -1,0 +1,90 @@
+{
+  "review_date": "2026-11-15",
+  "upstream": {
+    "id": "loimu",
+    "repository": "https://github.com/loimu/rtbth-dkms",
+    "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+    "commit_date": "2025-10-25T22:16:27+03:00",
+    "files_sha256": {
+      "Makefile": "d5aba0bf413a6aaa4381cd979fb04e707197ab32f0cbc85c1b893142062632f4",
+      "dkms.conf": "aa4476bdb27ed7d5823f129d232f3b8aafb44933b54d3df8a49bbf5d3f576db1",
+      "include/hps_bluez.h": "ce2df7ea68593f84892693e5391f0b3f6fae57f325e70de7f6b0b2573caba987",
+      "include/rt3298_iomap.h": "71ff521c1a2e3daa773c44b21703f7714ab2e4bd38dd370974e4a3b9d15e57c9",
+      "include/rt_linux.h": "1b43c2cf6c5fcab587d354691e136c5a706cec377319689e56947f0e3620cb4f",
+      "include/rtbt_asic.h": "4e9b0808d394b2515ab11ca49f0e46ee3495b0d3ffd2b2242a1d19e082fb05b8",
+      "include/rtbt_ctrl.h": "6aab686940987c93f396263dbb8d96bbb3f1f186ce5cfb8b1c032618d5eb85cb",
+      "include/rtbt_dbg.h": "355e70fa08340facc9bf484b94aa0bb2a8fb29611c3b84b0b37d04dba6d0c3d7",
+      "include/rtbt_hal.h": "07050e2ea771d01b54846d1ccf09b80f0fda6658186c3cb670102770f9dae5bd",
+      "include/rtbt_osabl.h": "898b15dbacacef2fc11bd754347ec7acf5fc733130219beaaeaf0cab562d861b",
+      "include/rtbt_pci.h": "bb1b9bd3bc422751ece0a10d2d04d1186d23dd3f39c1196fd378c2a3adf68a52",
+      "include/rtbt_rf.h": "d1a8b0deb098e897558a809423d834ca027a80b02316f727951df9a0efacfa67",
+      "include/rtbt_thread.h": "e0d7a1399734e9392aa81e55781e8a284f0a3d09154df068928ea8102b5587ad",
+      "include/rtbt_type.h": "385731bec0f7badb0c89db48480b3476c41ecfe7fa82c7fc12d3e64a17e7fc5d",
+      "include/rtbth_3298.h": "91e2c81233ca323aa2863e5050b4b6691b6a7a9b336d59bcbdd1d11b6fab9291",
+      "include/rtbth_chip.h": "b8307f0752d8de02d0f06b5088d359d32cfae05f525de349c48bde5c1c80f261",
+      "include/rtbth_dbg.h": "6a3866089a6e766bae2544142e4981165c09572073e86c666cf6412ee2511cee",
+      "include/rtbth_pci.h": "6414bc537f6c1d3e7f6335717ac60cb23de33ab487bbed0536137223745fd8a0",
+      "include/rtbth_us.h": "4f836c10c593e12a35c31e2da6d9f4110fa0ef147c37ef3dc384eb372158eca8",
+      "include/trace.h": "ffbe74dfaa8c616785999c26db67c036927563c7151731fae3c7368fab35ab13",
+      "rtbth_core_bluez.c": "68ad7ab295ce3a990ec794c2214b25d8a9da74c23b9f8eb2116747fa3d6899f2",
+      "rtbth_core_init.c": "02db909dd98b00c612179ef94ef261317228e0b1e0051f97ec3d25513c47d932",
+      "rtbth_core_main.c": "78bb7cd4b61dbfe2b2911bc3ab36048a94fce25857c0fd9f2c2749a3258f5ba9",
+      "rtbth_core_pci.c": "ab6b50fd842f11bb90b552011f4a8f3d9e2840802a760ff0c1adf9b825ddda7d",
+      "rtbth_core_us.c": "140e1251383dfe25ea232ba2618c74cc2e6c81363e3341f887555bb893a0e6fc",
+      "rtbth_hlpr_dbg.c": "c6da6758443bbf16c6ea56a11d09b81710fa26b27f5f84a6b34c718ac023b2ef",
+      "rtbth_hlpr_hw.c": "f625e5ab9db4e7fa0a59da3edfb6b74ebcce918901fe2a3e42ee8f8dec26941c",
+      "rtbth_hlpr_linux.c": "c6f763b5a7185ee200cad8c15144b98b308fbd28e167f569244c75ffaa33fdd7",
+      "tools/Readme.md": "e6ed255e7204c2d01866ffc58a4e2be19b409771785874ac4a804722e278d772",
+      "tools/ralink-bt.conf": "9565597fd07f3cf1b68780ed722b12de6d532a2a9b8e88ec3e7c57e4270bc000",
+      "tools/rt3298_new.bin": "a1fab24d6f7563e5752c4db14e3d1d5e4e595a914d74ae4df2bd6c5b270fe8fb",
+      "tools/rtbt": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b"
+    }
+  },
+  "coordinator_live_observation": {
+    "kind": "reported-and-reviewed-existing-evidence-not-new-measurement",
+    "branch_commit_when_read": "bcbd30a52ebc4e6a275237470da016a4975ab6d4",
+    "path": "tracks/bluetooth-native/PASSIVE_BLE.md",
+    "sha256": "d186b189df2ccb2444893ee185c049546854c67cb12a83585bf4d498b3c6a414",
+    "note": "Native ten-report result is a supplied precondition. Its raw HCI and hardware state were not accessed or reproduced by this track."
+  },
+  "protocol_references": [
+    {
+      "id": "ble-core60-phy",
+      "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/low-energy-controller/physical-layer-specification.html",
+      "sections": [
+        "2 Frequency bands and channel arrangement",
+        "3.1 Modulation characteristics"
+      ]
+    },
+    {
+      "id": "ble-core60-link",
+      "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/low-energy-controller/link-layer-specification.html",
+      "sections": [
+        "2.1 Uncoded packet format",
+        "3.1 CRC",
+        "3.2 Whitening"
+      ]
+    },
+    {
+      "id": "ble-core60-dtm",
+      "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/low-energy-controller/direct-test-mode.html",
+      "sections": [
+        "4.1.1 Whitening",
+        "4.1.2 Synchronization word",
+        "4.1.3 CRC",
+        "4.1.4 PDU"
+      ]
+    },
+    {
+      "id": "ble-core60-whitening-example",
+      "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/low-energy-controller/sample-data.html",
+      "section": "4.1 Whitening sequences, channel 37"
+    },
+    {
+      "id": "nrf24-v1",
+      "url": "https://devzone.nordicsemi.com/cfs-file/__key/communityserver-discussions-components-files/4/nRF24L01P_5F00_PS_5F00_v1.0.pdf",
+      "section": "5.2 Frequency deviation; 7.3 ESB fields",
+      "sha256": "4dc3ed775dc49cd365ec95c677d1d010a43c8539614eb4b312211096ca0ddf7e"
+    }
+  ]
+}
