@@ -23,6 +23,13 @@ function has no bound driver, no HCI controller is exposed, and the out-of-tree
 `rtbth` module is not installed. This is a transport/software starting point;
 it does not establish the controller's actual LE feature set.
 
+The same inventory shows a useful distinction between the Wi-Fi devices. The
+internal `rt2800pci` PHY advertises 2.4 GHz operation and monitor mode. The USB
+`rtw_8821au` PHY advertises both 2.4 and 5 GHz operation, monitor mode, and SU/MU
+beamformee capabilities with one VHT stream. These driver capabilities provide
+a separate beamforming-feedback research lead; no feedback capture or sensing
+result is established by this inventory.
+
 Reproduce the read-only inventory with
 `python3 tools/inventory_radios.py --output /tmp/rt3290-radio-inventory.json`.
 
