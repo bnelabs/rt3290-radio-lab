@@ -9,91 +9,100 @@
       "id": "bluetooth-native",
       "title": "Native Bluetooth controller",
       "uses": "Ordinary Bluetooth and native LE advertising",
-      "status": "prepared",
-      "task_id": null,
+      "status": "started",
+      "task_id": "01a1de01-fad5-7d81-b273-1d47251e0d81",
       "branch": "research/stream-bluetooth-native",
       "artifacts": "tracks/bluetooth-native",
-      "goal": "Inspect the separate 1814:3298 function, current driver/firmware implementations and HCI transport. Compare the previously pinned loimu driver with current primary-source forks, pin revisions, and attempt an offline build against the installed 6.8.0-149-generic headers without installation or module loading. Trace the userspace helper/firmware dependency and actual HCI local-version, supported-command and LE-feature query path. Produce a read-only preflight tool, source/build evidence, and a concrete temporary-load/feature-query/recovery procedure for the coordinator. Register definitions alone cannot prove BLE."
+      "goal": "Inspect the separate 1814:3298 function, current driver/firmware implementations and HCI transport. Compare the previously pinned loimu driver with current primary-source forks, pin revisions, and attempt an offline build against the installed 6.8.0-149-generic headers without installation or module loading. Trace the userspace helper/firmware dependency and actual HCI local-version, supported-command and LE-feature query path. Produce a read-only preflight tool, source/build evidence, and a concrete temporary-load/feature-query/recovery procedure for the coordinator. Register definitions alone cannot prove BLE.",
+      "task_title": "Radio stream: native Bluetooth"
     },
     {
       "id": "ble-waveform",
       "title": "BLE from Wi-Fi-side waveforms",
       "uses": "BLE advertisements and owned sensor telemetry",
-      "status": "prepared",
-      "task_id": null,
+      "status": "started",
+      "task_id": "01a1de02-4574-7010-8504-7d48affa2c15",
       "branch": "research/stream-ble-waveform",
       "artifacts": "tracks/ble-waveform",
-      "goal": "Implement a bounded offline legacy LE 1M advertisement validation path: access address, bit order, channel whitening, length and CRC. Verify against independent published or independently generated known vectors. If feasible add synthetic GFSK demodulation with controlled noise/offsets and test rejection of false frames. Examine the existing nominal 2402/2426/2480 buffers under explicitly assumed sample layouts/rates only. Produce runnable tooling, focused tests and results; synthetic success is not RT3290 reception."
+      "goal": "Implement a bounded offline legacy LE 1M advertisement validation path: access address, bit order, channel whitening, length and CRC. Verify against independent published or independently generated known vectors. If feasible add synthetic GFSK demodulation with controlled noise/offsets and test rejection of false frames. Examine the existing nominal 2402/2426/2480 buffers under explicitly assumed sample layouts/rates only. Produce runnable tooling, focused tests and results; synthetic success is not RT3290 reception.",
+      "task_title": "Radio stream: Raw BLE"
     },
     {
       "id": "zigbee-thread",
       "title": "Zigbee and Thread PHY",
       "uses": "2.4 GHz IEEE 802.15.4 sensor frames",
-      "status": "prepared",
-      "task_id": null,
+      "status": "started",
+      "task_id": "01a1de02-4ec7-7451-a1c0-b9dbeb639d9e",
       "branch": "research/stream-zigbee-thread",
       "artifacts": "tracks/zigbee-thread",
-      "goal": "Build a source-backed offline 2.4 GHz 802.15.4 receive/validation experiment: standard chip-to-symbol mappings, O-QPSK/half-sine assumptions, preamble/SFD/length and FCS. Cross-check known vectors from primary sources and distinguish chip/bit decoding from a calibrated I/Q demodulator. Add synthetic positive/negative tests and a reproducible corpus inspection where meaningful. Quantify the snapshot-duration limit and design a short known-packet live experiment. No Thread network or actual RF reception claim without evidence."
+      "goal": "Build a source-backed offline 2.4 GHz 802.15.4 receive/validation experiment: standard chip-to-symbol mappings, O-QPSK/half-sine assumptions, preamble/SFD/length and FCS. Cross-check known vectors from primary sources and distinguish chip/bit decoding from a calibrated I/Q demodulator. Add synthetic positive/negative tests and a reproducible corpus inspection where meaningful. Quantify the snapshot-duration limit and design a short known-packet live experiment. No Thread network or actual RF reception claim without evidence.",
+      "task_title": "Radio stream: Zigbee and Thread"
     },
     {
       "id": "proprietary-gfsk",
       "title": "Proprietary 2.4 GHz GFSK",
       "uses": "Known nRF24-like telemetry and sensor links",
-      "status": "prepared",
-      "task_id": null,
+      "status": "started",
+      "task_id": "01a1de02-5af9-7a12-a0f4-eb77e78c890e",
       "branch": "research/stream-proprietary-gfsk",
       "artifacts": "tracks/proprietary-gfsk",
-      "goal": "Select one concrete 2.4 GHz protocol supported by primary documentation, such as the nRF24 Enhanced ShockBurst packet format. Implement or validate a bounded offline framing/address/CRC experiment with independent vectors and synthetic positive/negative tests. Separate modulation compatibility, framing compatibility and hopping/address knowledge. Assess which existing capture/tuning settings could contain a known short frame under explicit bandwidth and timing assumptions, and specify the required cooperating test transmitter."
+      "goal": "Select one concrete 2.4 GHz protocol supported by primary documentation, such as the nRF24 Enhanced ShockBurst packet format. Implement or validate a bounded offline framing/address/CRC experiment with independent vectors and synthetic positive/negative tests. Separate modulation compatibility, framing compatibility and hopping/address knowledge. Assess which existing capture/tuning settings could contain a known short frame under explicit bandwidth and timing assumptions, and specify the required cooperating test transmitter.",
+      "task_title": "Radio stream: Proprietary 2.4 GHz"
     },
     {
       "id": "spectrum",
       "title": "Other RF spectra and tuning",
       "uses": "Sub-GHz, aircraft, satellite, 2.4 GHz tuning and the separate 5 GHz adapter",
-      "status": "prepared",
-      "task_id": null,
+      "status": "started",
+      "task_id": "01a1de02-6a12-7351-9b25-31c37072097d",
       "branch": "research/stream-spectrum",
       "artifacts": "tracks/spectrum",
-      "goal": "Trace RT3290-specific synthesizer fields, divider paths, VCO calibration, receive filters, analog/antenna constraints and possible lock indicators using primary sources. Reconcile all 21 existing tuning trials with actual register settings and failures. Inspect the separate USB PHY capabilities read-only. Produce a machine-readable target/constraint map and runnable offline checks distinguishing nominal tuning labels from measured reception, including 433/868/978/1090/1575/2200 MHz and 5 GHz. Define an independent oscillator or known-signal experiment for promising settings. Do not run new tuning probes in this first pass."
+      "goal": "Trace RT3290-specific synthesizer fields, divider paths, VCO calibration, receive filters, analog/antenna constraints and possible lock indicators using primary sources. Reconcile all 21 existing tuning trials with actual register settings and failures. Inspect the separate USB PHY capabilities read-only. Produce a machine-readable target/constraint map and runnable offline checks distinguishing nominal tuning labels from measured reception, including 433/868/978/1090/1575/2200 MHz and 5 GHz. Define an independent oscillator or known-signal experiment for promising settings. Do not run new tuning probes in this first pass.",
+      "task_title": "Radio stream: Other RF spectra"
     },
     {
       "id": "sampling",
       "title": "Capture encoding and acquisition",
       "uses": "Sample clock, I/Q mapping, chronology, gain and continuous capture",
-      "status": "prepared",
-      "task_id": null,
+      "status": "started",
+      "task_id": "01a1de02-781e-7010-8474-f843a0dc4ca9",
       "branch": "research/stream-sampling",
       "artifacts": "tracks/sampling",
-      "goal": "Dig into the strong within-word/across-word correlation asymmetry documented in LAYOUT_RESEARCH.md. Test alternative lane/time-spacing and memory-interleave models on immutable recorded buffers with controls. Trace capture buffer size/banking, pointer units, ADC clocks, trigger offsets and DMA ownership in chip-specific or qualified related-chip sources. Produce a runnable discriminator, focused validation, and a precise known-reference experiment that could establish rate and time order. Audit the resource requirements for continuous acquisition without claiming it works."
+      "goal": "Dig into the strong within-word/across-word correlation asymmetry documented in LAYOUT_RESEARCH.md. Test alternative lane/time-spacing and memory-interleave models on immutable recorded buffers with controls. Trace capture buffer size/banking, pointer units, ADC clocks, trigger offsets and DMA ownership in chip-specific or qualified related-chip sources. Produce a runnable discriminator, focused validation, and a precise known-reference experiment that could establish rate and time order. Audit the resource requirements for continuous acquisition without claiming it works.",
+      "task_title": "Radio stream: Sample decoding and clocks"
     },
     {
       "id": "wifi-observatory",
       "title": "Practical Wi-Fi measurements",
       "uses": "Channel planning, activity, receive health, rates, follow-up capture and before/after comparison",
-      "status": "prepared",
-      "task_id": null,
+      "status": "started",
+      "task_id": "01a1de02-8644-7561-af28-85209b796388",
       "branch": "research/stream-wifi-observatory",
       "artifacts": "tracks/wifi-observatory",
-      "goal": "Review the existing radio_observatory.py and practical evidence, then add a concrete useful offline improvement or measurement-quality tool within this track. Validate interval/counter arithmetic, FCS accounting, sequential-channel comparisons, timing and follow-up-capture delay with meaningful fixtures. Deliver a reproducible analysis or labeled-session workflow and explicit interpretation limits. Prepare any short passive live measurement for coordinator scheduling; this first pass may not change interfaces or tune the radio."
+      "goal": "Review the existing radio_observatory.py and practical evidence, then add a concrete useful offline improvement or measurement-quality tool within this track. Validate interval/counter arithmetic, FCS accounting, sequential-channel comparisons, timing and follow-up-capture delay with meaningful fixtures. Deliver a reproducible analysis or labeled-session workflow and explicit interpretation limits. Prepare any short passive live measurement for coordinator scheduling; this first pass may not change interfaces or tune the radio.",
+      "task_title": "Radio stream: Wi-Fi diagnostics"
     },
     {
       "id": "sensing",
       "title": "RF sensing and spatial measurements",
       "uses": "RSSI mapping, motion, multipath, CSI, beamforming feedback, Doppler and 3D feasibility",
-      "status": "prepared",
-      "task_id": null,
+      "status": "started",
+      "task_id": "01a1de02-9658-7a73-a66e-a0638315ce9e",
       "branch": "research/stream-sensing",
       "artifacts": "tracks/sensing",
-      "goal": "Separate the actual observables available through the RT3290 from the separate 5 GHz USB adapter. Inspect monitor/beamforming-feedback capabilities and relevant primary-source implementations without interrupting the active USB link. Deliver a concrete labeled RSSI/channel-measurement tool, packet/parser experiment or observability check with focused tests and synthetic/recorded evidence. Specify what would establish repeatable motion/multipath sensing and what coherence, geometry or hardware is missing for Doppler and 3D. No invented coordinates, measured scenes or motion labels."
+      "goal": "Separate the actual observables available through the RT3290 from the separate 5 GHz USB adapter. Inspect monitor/beamforming-feedback capabilities and relevant primary-source implementations without interrupting the active USB link. Deliver a concrete labeled RSSI/channel-measurement tool, packet/parser experiment or observability check with focused tests and synthetic/recorded evidence. Specify what would establish repeatable motion/multipath sensing and what coherence, geometry or hardware is missing for Doppler and 3D. No invented coordinates, measured scenes or motion labels.",
+      "task_title": "Radio stream: RF sensing"
     },
     {
       "id": "backscatter",
       "title": "Backscatter and cross-radio signaling",
       "uses": "Wi-Fi backscatter tags and cross-technology communication",
-      "status": "prepared",
-      "task_id": null,
+      "status": "started",
+      "task_id": "01a1de02-a8e6-7681-8e98-d5f9bcbf360f",
       "branch": "research/stream-backscatter",
       "artifacts": "tracks/backscatter",
-      "goal": "Study concrete published backscatter and cross-technology systems using their primary papers/source. Map which RT3290 packet receive features are actually usable, and what external tag, exciter or cooperating receiver/transmitter is required. Deliver a runnable timing/link/airtime or packet-compatibility experiment with source-backed assumptions and validation, plus an implementation-ready known-message experiment. Keep receiver-side passive Wi-Fi, active waveform emulation, and beacon-timing signaling distinct; do not imply the laptop alone is a passive tag."
+      "goal": "Study concrete published backscatter and cross-technology systems using their primary papers/source. Map which RT3290 packet receive features are actually usable, and what external tag, exciter or cooperating receiver/transmitter is required. Deliver a runnable timing/link/airtime or packet-compatibility experiment with source-backed assumptions and validation, plus an implementation-ready known-message experiment. Keep receiver-side passive Wi-Fi, active waveform emulation, and beacon-timing signaling distinct; do not imply the laptop alone is a passive tag.",
+      "task_title": "Radio stream: Backscatter and cross-radio"
     }
   ]
 }
