@@ -1,0 +1,353 @@
+{
+  "schema": "rt3290-off-002-control-v1",
+  "analyzed_utc": "2026-11-15T16:22:38.647821+00:00",
+  "historical_source_commit": "66e10f770170ecaf05900ed04469893b827334b3",
+  "private_trial_directory": "tracks/sampling/.cache/live-trials/off-002",
+  "private_directory_mode": "0o700",
+  "result": {
+    "success": true,
+    "recovered": true,
+    "errors": [],
+    "configuration": {
+      "wifi_channel": 6,
+      "rf_channel": 17,
+      "payload_length": 0,
+      "payload_pattern": 0,
+      "source_window_ms": 50,
+      "control_off": true
+    },
+    "source_disable_readback": {
+      "bt_fun_ctrl": "0xfe000206",
+      "BT_EN_clear": true,
+      "BT_RF_EN_set": true,
+      "physical_RF_silence_verified": false,
+      "PCI_enable_count_used_as_stop_proof": false
+    },
+    "build_bundle_manifest_sha256": "b26039613825a30ce2242d1b764d36db7c8ba4d3bbe6c52f2c3f4d5e29cd1574"
+  },
+  "header": [
+    1379086905,
+    5,
+    32768,
+    1,
+    20971520,
+    20974405,
+    12,
+    101,
+    3712,
+    30724,
+    1,
+    16369,
+    1,
+    1,
+    2050,
+    3,
+    4851699,
+    4851699,
+    16,
+    16,
+    1,
+    2890,
+    0,
+    0,
+    0,
+    192,
+    192,
+    64,
+    8,
+    2778283239,
+    8152,
+    0,
+    1,
+    4,
+    0,
+    101,
+    0,
+    12,
+    20971520,
+    96,
+    0,
+    0,
+    20971520,
+    96,
+    0,
+    0,
+    20971520,
+    7
+  ],
+  "guard_stages": {
+    "postwake_before_clear": [
+      101,
+      0,
+      12,
+      20971520
+    ],
+    "prepared_BT_idle": [
+      96,
+      0,
+      0,
+      20971520
+    ],
+    "trigger_entry": [
+      96,
+      0,
+      0,
+      20971520
+    ]
+  },
+  "guard_validity_mask": 7,
+  "read_only_guard_phases": [
+    {
+      "operation": "read_only_guard",
+      "monotonic_ns": 35013330800888,
+      "stage": "prepared_BT_idle",
+      "registers": {
+        "version": 1,
+        "state": 2,
+        "dma": 96,
+        "irq": 0,
+        "mac": 0,
+        "cap": 20971520,
+        "reason": 0,
+        "pci_command": 3,
+        "flags": 2050,
+        "pbf": 20096,
+        "wlan": 4278191411,
+        "sample_ns": 35013330726426
+      },
+      "register_writes": false,
+      "unsafe_reasons": []
+    },
+    {
+      "operation": "read_only_guard",
+      "monotonic_ns": 35015279886900,
+      "stage": "after_BT_initialization",
+      "registers": {
+        "version": 1,
+        "state": 2,
+        "dma": 96,
+        "irq": 0,
+        "mac": 0,
+        "cap": 20971520,
+        "reason": 0,
+        "pci_command": 3,
+        "flags": 2050,
+        "pbf": 20096,
+        "wlan": 4278191411,
+        "sample_ns": 35015279787785
+      },
+      "register_writes": false,
+      "unsafe_reasons": []
+    },
+    {
+      "operation": "read_only_guard",
+      "monotonic_ns": 35017680787256,
+      "stage": "after_BT_modules_off",
+      "registers": {
+        "version": 1,
+        "state": 4,
+        "dma": 96,
+        "irq": 0,
+        "mac": 0,
+        "cap": 20974405,
+        "reason": 0,
+        "pci_command": 3,
+        "flags": 2050,
+        "pbf": 20096,
+        "wlan": 4278191411,
+        "sample_ns": 35017680684392
+      },
+      "register_writes": false,
+      "unsafe_reasons": []
+    }
+  ],
+  "recovery_checks": {
+    "pci": true,
+    "modules": true,
+    "hci_controllers": true,
+    "internal_wifi_state": true,
+    "network_devices": true,
+    "rtbth_node_exists": true,
+    "bluetooth_service_active": true,
+    "v5_module": true,
+    "aux_modules": true,
+    "routes": true,
+    "physical_network_devices": true,
+    "rfkill_physical": true,
+    "addresses": true
+  },
+  "named_recovery_check_count": 13,
+  "after_bytes": 32768,
+  "after_all_zero": false,
+  "after_unique_byte_values": 31,
+  "after_sha256": "a360d6de28b49777239caa9ef2729f06f738467ea5a85329c65f7137e7cb2f7a",
+  "timing_ns": {
+    "parent_spawn": 35015280293888,
+    "parent_capture": 35015281395931,
+    "parent_return": 35015397333885,
+    "child_before": 35015351407352,
+    "child_after": 35015368125062,
+    "kernel_store_entry": 35015351680231
+  },
+  "agent_hardware_actions": false,
+  "DTM_start_sent": false,
+  "physical_RF_silence_proven": false,
+  "clock_or_layout_calibrated": false,
+  "BT_interference_observed_in_fixed_controls": false,
+  "MAC_enabled_after_wake_observed": true,
+  "private_files": {
+    "after.bin": {
+      "bytes": 32768,
+      "sha256": "a360d6de28b49777239caa9ef2729f06f738467ea5a85329c65f7137e7cb2f7a"
+    },
+    "after.json": {
+      "bytes": 7338,
+      "sha256": "16ddfe739ad4b4da0e2b3685c21447eec6433979a831a64e46f3cd62a7a5517d"
+    },
+    "before.bin": {
+      "bytes": 32768,
+      "sha256": "ea9eac54e7cc8494c30b0e902b37b2abab4fb59fa06b696a524563ae50911e3d"
+    },
+    "before.json": {
+      "bytes": 7338,
+      "sha256": "f217c4258e4b30162ef857525b88eddcef579db99156ece93f4b0915f6533a65"
+    },
+    "bridge.jsonl": {
+      "bytes": 2207,
+      "sha256": "78fe508123ff231c252e7bd739fa56f84c37d588da2f6afed937da2706968e53"
+    },
+    "capture-worker.log": {
+      "bytes": 127,
+      "sha256": "77266fcf4409ff312d41077c9442a92b6ffa1208f9c17337436714ae1c66e7d6"
+    },
+    "coordinator-provenance.json": {
+      "bytes": 284,
+      "sha256": "2f2eaca64f11745b848a979f4e0cd0223ddb02649bb7a25851acb70de6dd6094"
+    },
+    "events.jsonl": {
+      "bytes": 158297,
+      "sha256": "477d8ebef15b74621dadbba3df9915622208975d0eb290f6e2beafc96f684dd6"
+    },
+    "helper-state.json": {
+      "bytes": 1291,
+      "sha256": "b548e094e1c6f7f359508961368b9f76267e9c36e536b25c29835033dd922685"
+    },
+    "kernel-command-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-10.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-10.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-11.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-11.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-2.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-3.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-3.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-4.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-4.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-5.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-5.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-6.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-6.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-7.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-7.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-8.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-8.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-9.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-9.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "network-events.log": {
+      "bytes": 2047,
+      "sha256": "a3d0db6edd56ef887e58ffb4ddf5a21db5645546ced5592ad6e82ce76ab7de00"
+    },
+    "prepared-snapshot.bin": {
+      "bytes": 65728,
+      "sha256": "eb9dfe543334f9765e4ed5fa2ed6b5b11bfcb79f76e5fbdb64591043e9cfeb1c"
+    },
+    "result.json": {
+      "bytes": 165391,
+      "sha256": "4b0be73a2bdd46bbbbc23f60251e9406ea478ce5879a55b43795e7b1947d61ef"
+    },
+    "rtbt.log": {
+      "bytes": 1255,
+      "sha256": "3bc30a522ca79cc51cf8c50b64373ad0bfac1af21336094c4bcd11d7392c259a"
+    },
+    "snapshot.bin": {
+      "bytes": 65728,
+      "sha256": "c7f205db77143a223b6320929c13e83e697c4743263c369ddf57f7a571e47b6a"
+    }
+  },
+  "timing_ms": {
+    "parent_capture_to_kernel": 70.2843,
+    "spawn_to_child_before": 71.113464,
+    "child_before_to_kernel": 0.272879,
+    "child_write": 16.71771,
+    "parent_capture_to_return": 115.937954,
+    "core": 16.369
+  },
+  "private_manifest_sha256": "ea52c26c89af30a2a60392c7e495fcc647b3015da49419be749001e00f7fd48d"
+}

@@ -13,6 +13,7 @@ from pathlib import Path
 import platform
 import re
 import signal
+import select
 import socket
 import stat
 import struct
@@ -29,15 +30,28 @@ BT = Path('/sys/bus/pci/devices/0000:02:00.1')
 CONTROL = Path('/sys/kernel/rt3290_capture_v5')
 READ32 = 0xc0046b02
 CAPTURE_CHILD = '\n'.join([
-    'import sys,time,json',
+    'import os,sys,time,json',
     'from pathlib import Path',
-    'deadline=int(sys.argv[1])',
-    "print(json.dumps(dict(phase='child_before_write',monotonic_ns=time.monotonic_ns())),flush=True)",
-    "if deadline and time.monotonic_ns()>=deadline: raise SystemExit('source deadline expired before trigger')",
+    'control=int(sys.argv[2]);ready=int(sys.argv[3])',
+    "def emit(phase,**values): print(json.dumps(dict(phase=phase,monotonic_ns=time.monotonic_ns(),**values)),flush=True)",
+    "emit('child_ready')",
+    "os.write(ready,b'R');os.close(ready)",
+    "message=b''",
+    'while bytes([10]) not in message and len(message)<64:',
+    '    part=os.read(control,64-len(message))',
+    '    if not part:',
+    "        emit('child_EOF_abort');raise SystemExit(0)",
+    '    message+=part',
+    'os.close(control)',
+    "if not message.startswith(b'GO ') or not message.endswith(bytes([10])) or not message[3:-1].isdigit() or len(message[3:-1])>20: raise SystemExit('invalid one-shot release')",
+    'deadline=int(message[3:-1])',
+    "emit('child_before_write',deadline_monotonic_ns=deadline)",
+    "if deadline and time.monotonic_ns()>=deadline:",
+    "    emit('child_expired_before_open');raise SystemExit('source deadline expired before trigger')",
     'try:',
-    '    Path(sys.argv[2]).write_bytes(bytes([49,10]))',
+    '    Path(sys.argv[1]).write_bytes(bytes([49,10]))',
     'finally:',
-    "    print(json.dumps(dict(phase='child_after_write',monotonic_ns=time.monotonic_ns())),flush=True)",
+    "    emit('child_after_write')",
 ])
 REBIND_CHILD = '\n'.join([
     'import sys',
@@ -167,6 +181,7 @@ class LiveBackend:
         self.baseline_record=None
         self.deadline_fired=threading.Event()
         self.pending_kernel=[];self.kernel_sequence=0
+        self.capture_control_fd=None;self.capture_released=False;self.capture_label=None
 
     def event(self,name,**values):
         row=dict(operation=name,monotonic_ns=time.monotonic_ns(),**values)
@@ -409,25 +424,65 @@ class LiveBackend:
     def dtm_start(self,frame):
         self.hci_command(frame);self.event('dtm_start',H4=frame.hex(),RF_transmission_verified=False)
 
+    def prepare_capture_worker(self,label):
+        if self.capture_worker is not None:raise StageFailure('Only one prepared worker per lifecycle')
+        self.capture_label=label
+        control_read,control_write=os.pipe();self.capture_control_fd=control_write
+        ready_read=ready_write=None
+        log=None
+        try:
+            log=(self.output/'capture-worker.log').open('wb')
+            self.event('capture_worker_spawn_requested',source_armed=False,label=label)
+            ready_read,ready_write=os.pipe()
+            try:
+                self.capture_worker=subprocess.Popen(['python3','-c',CAPTURE_CHILD,str(CONTROL/'trigger'),str(control_read),str(ready_write)],
+                    stdout=log,stderr=subprocess.STDOUT,pass_fds=(9,control_read,ready_write))
+            finally:
+                os.close(control_read);control_read=None
+                if ready_write is not None:os.close(ready_write);ready_write=None
+                log.close()
+            readable,_,_=select.select([ready_read],[],[],2)
+            if not readable or os.read(ready_read,1)!=b'R':raise StageFailure('Trigger worker not ready before source arming')
+            if self.capture_worker.poll() is not None:raise StageFailure('Trigger worker exited after ready signal')
+            self.event('capture_worker_ready',pid=self.capture_worker.pid,source_armed=False,trigger_opened=False)
+        finally:
+            if control_read is not None:os.close(control_read)
+            if ready_read is not None:os.close(ready_read)
+            if ready_write is not None:os.close(ready_write)
+            if log is not None and not log.closed:log.close()
+
+    def close_capture_gate(self):
+        gate,self.capture_control_fd=self.capture_control_fd,None
+        if gate is not None:
+            os.close(gate)
+            self.event('capture_gate_closed',release_sent=self.capture_released)
+
     def capture(self,label):
+        if self.capture_worker is None or self.capture_label!=label or self.capture_control_fd is None:
+            raise StageFailure('One ready trigger worker is required before source arming')
         if label=='ON' and (self.deadline_fired.is_set() or time.monotonic_ns()>=self.source_deadline_ns):
-            raise StageFailure('Source deadline already fired before trigger; no capture/retry')
-        # Keep parent OUTSIDE the kernel write. Never kill a possibly active worker.
-        log=(self.output/'capture-worker.log').open('wb')
-        self.event('capture_worker_spawn_requested',deadline_monotonic_ns=self.source_deadline_ns if label=='ON' else None)
-        self.capture_worker=subprocess.Popen(['python3','-c',CAPTURE_CHILD,str(self.source_deadline_ns if label=='ON' else 0),str(CONTROL/'trigger')],stdout=log,stderr=subprocess.STDOUT,pass_fds=(9,))
-        log.close();self.event('capture_'+label,pid=self.capture_worker.pid,trigger_attempt=1)
+            raise StageFailure('Source deadline already fired before release; no capture/retry')
+        deadline=self.source_deadline_ns if label=='ON' else 0
+        self.event('capture_'+label,pid=self.capture_worker.pid,trigger_attempt=1,deadline_monotonic_ns=deadline)
+        message=b'GO '+str(deadline).encode('ascii')+bytes([10])
+        self.capture_released=True
+        try:
+            if os.write(self.capture_control_fd,message)!=len(message):raise StageFailure('Short one-shot release')
+        finally:self.close_capture_gate()
         try:rc=self.capture_worker.wait(timeout=3)
         except subprocess.TimeoutExpired as error:raise CaptureStillRunning('Trigger worker still active') from error
         raw=Path('/sys/kernel/debug/rt3290_capture_v5/snapshot').read_bytes()
         (self.output/'snapshot.bin').write_bytes(raw)
         header,before,after=decode_v5(raw)
         (self.output/'before.bin').write_bytes(before);(self.output/'after.bin').write_bytes(after)
+        kernel_entry=(header[29]|(header[30]<<32)) if header[20]==1 else 0
+        within_window=label=='OFF' or bool(kernel_entry and kernel_entry<deadline)
         status=self.capture_status();self.event('capture_returned_'+label,returncode=rc,status=status,header=list(header),
             guard_diagnostics=guard_diagnostics(header),new_PCI_status_bits=header[19]&~header[18],
+            kernel_entry_within_scheduled_source_window=within_window,
             after_contains_completed_ADC_capture=bool(header[10]))
-        if rc or not header[10] or not header[12] or header[19]&~header[18]:
-            raise StageFailure(f'v5 rejected: errno={header[34]} completed={header[10]} stop={header[12]} newPCI=0x{header[19]&~header[18]:x}; see guard_diagnostics')
+        if rc or not header[10] or not header[12] or header[19]&~header[18] or not within_window:
+            raise StageFailure(f'v5 rejected: errno={header[34]} completed={header[10]} stop={header[12]} newPCI=0x{header[19]&~header[18]:x} within_window={within_window}; see guard_diagnostics')
         return dict(label=label,header=list(header),after_sha256=hashlib.sha256(after).hexdigest(),CRC_decode_claimed=False)
 
     def test_end(self,frame,reason):
@@ -480,6 +535,7 @@ class LiveBackend:
         self.event('close_borrowed_descriptor')
 
     def wait_capture_returned(self):
+        self.close_capture_gate() # EOF aborts an unreleased ready worker WITHOUT opening sysfs.
         if self.capture_worker is not None:
             try:self.capture_worker.wait(timeout=3)
             except subprocess.TimeoutExpired as error:raise CaptureStillRunning('Preserve v5 and bound-suspended WiFi; worker active') from error

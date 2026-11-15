@@ -26,7 +26,7 @@ class JointLifecycleTests(unittest.TestCase):
         order = operations(result)
         required = ['verify_inherited_lock', 'baseline', 'wifi_prepare_bound',
                     'capture_prepare_idle', 'bluetooth_start_idle_bridge', 'borrow_existing_control_fd',
-                    'arm_stop_watchdog', 'dtm_start', 'capture_ON',
+                    'capture_worker_ready', 'arm_stop_watchdog', 'dtm_start', 'capture_ON',
                     'test_end', 'hci_close', 'helper_exit', 'read_disabled_control',
                     'close_borrowed_descriptor', 'wait_capture_returned',
                     'bluetooth_module_shutdown', 'capture_module_unload', 'wifi_rebind',
@@ -62,6 +62,15 @@ class JointLifecycleTests(unittest.TestCase):
         self.assertNotIn('read_disabled_control',operations(result))
         self.assertIsNone(result['source_disable_readback'])
         self.assertNotIn('capture_module_unload',operations(result))
+
+    def test_unreleased_ready_worker_EOF_joins_before_module_shutdown(self):
+        result=run_joint(InertBackend(fault='dtm_start'))
+        order=operations(result)
+        self.assertIn('capture_worker_EOF_abort',order)
+        self.assertLess(order.index('capture_worker_ready'),order.index('arm_stop_watchdog'))
+        self.assertLess(order.index('capture_worker_EOF_abort'),order.index('bluetooth_module_shutdown'))
+        self.assertLess(order.index('capture_worker_EOF_abort'),order.index('capture_module_unload'))
+        self.assertNotIn('capture_ON',order)
 
     def test_stop_error_does_not_skip_hci_close_and_source_readback(self):
         result = run_joint(InertBackend(fault='test_end'))
@@ -154,7 +163,7 @@ class JointLifecycleTests(unittest.TestCase):
 
     def test_every_fault_boundary_preserves_stop_and_restore_order(self):
         boundaries = ['wifi_prepare_bound','capture_prepare_idle','bluetooth_start_idle_bridge',
-                      'borrow_existing_control_fd','arm_stop_watchdog','dtm_start',
+                      'borrow_existing_control_fd','capture_worker_ready','arm_stop_watchdog','dtm_start',
                       'capture_returned_ON','test_end','cancel_watchdog','hci_close',
                       'read_disabled_control','helper_exit','close_borrowed_descriptor',
                       'wait_capture_returned','bluetooth_module_shutdown','capture_module_unload',
@@ -227,6 +236,8 @@ class SourceAndProofTests(unittest.TestCase):
         plan = json.loads(result.stdout)
         self.assertTrue(plan['wifi_stays_bound'])
         self.assertTrue(plan['v5_prepare_before_BT'])
+        self.assertTrue(plan['warm_worker_before_source_arm'])
+        self.assertTrue(plan['EOF_aborts_without_trigger_open'])
         self.assertEqual(plan['captures_per_lifecycle'], 1)
         self.assertEqual(plan['DTM_start_H4'], '011e2003110000')
         self.assertFalse(plan['source_commands_sent'])

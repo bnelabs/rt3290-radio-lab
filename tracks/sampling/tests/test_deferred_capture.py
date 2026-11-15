@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-only
 import json
+import os
+import select
+import shutil
+import time
 from pathlib import Path
 import struct
 import subprocess
@@ -40,11 +44,31 @@ def adapter():
     # Deliberately bypass constructor. Never inspect hardware or require root.
     result=object.__new__(LiveBackend)
     result.hci_lock=threading.RLock();result.events=[];result.pending_kernel=[]
+    result.capture_control_fd=None;result.capture_released=False
     result.event=lambda name,**values:result.events.append(dict(operation=name,**values))
     return result
 
 
 class LiveAdapterOfflineTests(unittest.TestCase):
+    def test_runtime_clone_preserves_binaries_and_original_seal_ignoring_unlisted_cache(self):
+        import hashlib
+        with tempfile.TemporaryDirectory(prefix='clone-fixture-',dir=HERE/'.cache') as directory:
+            source=Path(directory);binary=source/'ordinary-module-bytes';binary.write_bytes(b'unchanged-build-fixture')
+            hidden=source/'unlisted-root-cache';hidden.mkdir();hidden.chmod(0)
+            report=dict(built=True,bundle=str(source),source_sha256={},
+                        bundle_files_sha256={binary.name:hashlib.sha256(binary.read_bytes()).hexdigest()})
+            (source/'bundle.json').write_text(json.dumps(report))
+            before=(source/'bundle.json').read_bytes();clone=None
+            try:
+                result=subprocess.run([sys.executable,str(HERE/'prepare_v5_build.py'),'--clone-runtime',str(source)],check=True,capture_output=True,text=True)
+                copied=json.loads(result.stdout);clone=Path(copied['bundle'])
+                self.assertEqual((clone/binary.name).read_bytes(),binary.read_bytes())
+                self.assertEqual((source/'bundle.json').read_bytes(),before)
+                self.assertEqual(copied['runtime_parent_bundle_sha256'],hashlib.sha256(before).hexdigest())
+                self.assertFalse((clone/hidden.name).exists())
+            finally:
+                hidden.chmod(0o700)
+                if clone is not None:shutil.rmtree(clone)
     def test_three_guard_phases_distinguish_unobserved_from_observed_zero(self):
         h=[0]*48
         self.assertFalse(guard_diagnostics(h)['available'])
@@ -107,19 +131,96 @@ class LiveAdapterOfflineTests(unittest.TestCase):
             with self.subTest(key=key):
                 with self.assertRaises(ValueError):validate_off_evidence({**good,key:value},'a'*64)
 
-    def test_actual_child_writes_exact_one_and_LF_to_ordinary_file(self):
+    def child_ready(self,path):
+        control_read,control_write=os.pipe();ready_read,ready_write=os.pipe()
+        try:
+            child=subprocess.Popen([sys.executable,'-c',CAPTURE_CHILD,str(path),str(control_read),str(ready_write)],
+                stdout=subprocess.PIPE,stderr=subprocess.PIPE,pass_fds=(control_read,ready_write))
+        finally:os.close(control_read);os.close(ready_write)
+        try:
+            readable,_,_=select.select([ready_read],[],[],3)
+            self.assertTrue(readable,'ordinary-file worker did not become ready')
+            self.assertEqual(os.read(ready_read,1),b'R')
+        finally:os.close(ready_read)
+        return child,control_write
+
+    def release_child(self,child,gate,deadline=0,message=None):
+        if message is None:message=b'GO '+str(deadline).encode('ascii')+bytes([10])
+        try:os.write(gate,message)
+        finally:os.close(gate)
+        stdout,stderr=child.communicate(timeout=3)
+        return child.returncode,stdout,stderr
+
+    def test_actual_child_ready_then_writes_exact_one_and_LF_to_ordinary_file(self):
         with tempfile.TemporaryDirectory(prefix='trigger-write-',dir=HERE/'.cache') as directory:
-            path=Path(directory)/'ordinary-file-not-sysfs'
-            subprocess.run([sys.executable,'-c',CAPTURE_CHILD,'0',str(path)],check=True,capture_output=True)
+            path=Path(directory)/'ordinary-file-not-sysfs';child,gate=self.child_ready(path)
+            self.assertFalse(path.exists())
+            code,stdout,stderr=self.release_child(child,gate)
+            self.assertEqual(code,0,stderr);self.assertEqual(path.read_bytes(),bytes([49,10]))
+            rows=[json.loads(line) for line in stdout.splitlines()]
+            self.assertEqual([r['phase'] for r in rows],['child_ready','child_before_write','child_after_write'])
+            self.assertEqual(sorted(r['monotonic_ns'] for r in rows),[r['monotonic_ns'] for r in rows])
+
+    def test_actual_ready_child_EOF_aborts_without_open(self):
+        with tempfile.TemporaryDirectory(prefix='trigger-EOF-',dir=HERE/'.cache') as directory:
+            path=Path(directory)/'must-not-exist';child,gate=self.child_ready(path)
+            os.close(gate);stdout,stderr=child.communicate(timeout=3)
+            self.assertEqual(child.returncode,0,stderr);self.assertFalse(path.exists())
+            self.assertIn(b'child_EOF_abort',stdout);self.assertNotIn(b'child_before_write',stdout)
+
+    def test_actual_warm_child_expired_deadline_never_opens_trigger(self):
+        with tempfile.TemporaryDirectory(prefix='trigger-deadline-',dir=HERE/'.cache') as directory:
+            path=Path(directory)/'must-not-exist';child,gate=self.child_ready(path)
+            code,stdout,stderr=self.release_child(child,gate,deadline=1)
+            self.assertNotEqual(code,0);self.assertIn(b'deadline expired',stderr)
+            self.assertIn(b'child_expired_before_open',stdout);self.assertFalse(path.exists())
+
+    def test_ready_wait_is_outside_deadline_and_release_records_actual_timing(self):
+        with tempfile.TemporaryDirectory(prefix='trigger-warm-',dir=HERE/'.cache') as directory:
+            path=Path(directory)/'ordinary';child,gate=self.child_ready(path)
+            time.sleep(.06) # Deliberate idle wait exceeds the live 50ms budget, BEFORE arming.
+            armed=time.monotonic_ns();deadline=armed+1_000_000_000
+            code,stdout,stderr=self.release_child(child,gate,deadline=deadline)
+            self.assertEqual(code,0,stderr)
+            rows=[json.loads(line) for line in stdout.splitlines()]
+            self.assertLess(rows[0]['monotonic_ns'],armed)
+            self.assertGreaterEqual(rows[1]['monotonic_ns'],armed)
+            self.assertLess(rows[1]['monotonic_ns'],deadline)
             self.assertEqual(path.read_bytes(),bytes([49,10]))
 
-    def test_actual_child_expired_deadline_never_opens_trigger(self):
-        with tempfile.TemporaryDirectory(prefix='trigger-deadline-',dir=HERE/'.cache') as directory:
-            path=Path(directory)/'ordinary-file-not-sysfs'
-            result=subprocess.run([sys.executable,'-c',CAPTURE_CHILD,'1',str(path)],capture_output=True)
-            self.assertNotEqual(result.returncode,0)
-            self.assertIn(b'deadline expired',result.stderr)
-            self.assertFalse(path.exists())
+    def test_malformed_or_multiple_release_frames_do_not_open_trigger(self):
+        for message in (b'GO '+bytes([10]),b'GO 0'+bytes([10])+b'GO 0'+bytes([10])):
+            with tempfile.TemporaryDirectory(prefix='trigger-invalid-',dir=HERE/'.cache') as directory:
+                path=Path(directory)/'must-not-exist';child,gate=self.child_ready(path)
+                code,stdout,stderr=self.release_child(child,gate,message=message)
+                self.assertNotEqual(code,0);self.assertFalse(path.exists())
+
+    def test_partial_release_EOF_aborts_without_open(self):
+        with tempfile.TemporaryDirectory(prefix='trigger-partial-',dir=HERE/'.cache') as directory:
+            path=Path(directory)/'must-not-exist';child,gate=self.child_ready(path)
+            code,stdout,stderr=self.release_child(child,gate,message=b'GO ')
+            self.assertEqual(code,0,stderr);self.assertFalse(path.exists())
+            self.assertIn(b'child_EOF_abort',stdout)
+
+    def test_actual_adapter_prepares_ordinary_worker_then_EOF_joins_without_open(self):
+        a=adapter();a.capture_worker=None
+        real_popen=subprocess.Popen
+        with tempfile.TemporaryDirectory(prefix='adapter-ready-',dir=HERE/'.cache') as directory:
+            a.output=Path(directory)
+            def ordinary_spawn(argv,**kwargs):
+                self.assertEqual(argv[3],str(a.output/'trigger'))
+                # The lock contract is tested separately. This ordinary-file
+                # child inherits only its two real pipe FDs, never hardware FD9.
+                kwargs['pass_fds']=(int(argv[4]),int(argv[5]))
+                return real_popen(argv,**kwargs)
+            with patch('joint_live.CONTROL',a.output),patch('joint_live.subprocess.Popen',side_effect=ordinary_spawn):
+                a.prepare_capture_worker('OFF')
+                self.assertFalse((a.output/'trigger').exists())
+                a.wait_capture_returned()
+            self.assertEqual(a.capture_worker.returncode,0)
+            self.assertIsNone(a.capture_control_fd)
+            self.assertFalse((a.output/'trigger').exists())
+            self.assertIn('child_EOF_abort',(a.output/'capture-worker.log').read_text())
 
     def test_actual_rebind_child_writes_exact_BDF_to_ordinary_files(self):
         with tempfile.TemporaryDirectory(prefix='rebind-write-',dir=HERE/'.cache') as directory:
@@ -168,6 +269,7 @@ class LiveAdapterOfflineTests(unittest.TestCase):
 
     def test_expired_source_deadline_prevents_trigger_worker(self):
         a=adapter();a.deadline_fired=threading.Event();a.deadline_fired.set()
+        a.capture_worker=object();a.capture_label='ON';a.capture_control_fd=123
         with patch('joint_live.subprocess.Popen') as process:
             with self.assertRaises(StageFailure):a.capture('ON')
             process.assert_not_called()

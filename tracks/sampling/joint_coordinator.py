@@ -86,10 +86,12 @@ def run_joint(backend, configuration=Configuration()):
         bt_touched = True
         backend.bluetooth_start_idle_bridge()
         backend.borrow_existing_control_fd()
+        label='OFF' if configuration.control_off else 'ON'
+        backend.prepare_capture_worker(label)
         if not configuration.control_off:
             backend.arm_stop_watchdog(configuration.source_window_ms)
             backend.dtm_start(DTM_START_H4)
-        report['captures'].append(backend.capture('OFF' if configuration.control_off else 'ON'))
+        report['captures'].append(backend.capture(label))
     except BaseException as error:
         report['errors'].append(dict(stage='experiment',error=type(error).__name__+': '+str(error)))
     finally:
@@ -141,6 +143,7 @@ class InertBackend:
         self.wifi_bound=True; self.driver_suspended=False
         self.bt_module=self.helper=self.observer=self.capture_active=self.source_on=self.capture_module=False
         self.bt_en=self.attempts=0
+        self.worker_waiting=False
     def event(self,name,**values):
         self.events.append(dict(operation=name,simulated_time_ms=self.now,**values))
         if name==self.fault: raise StageFailure('injected failure at '+name)
@@ -162,6 +165,9 @@ class InertBackend:
         self.observer=True;self.event('borrow_existing_control_fd',device_reopened=False)
     def arm_stop_watchdog(self,milliseconds):
         self.deadline=self.now+milliseconds;self.event('arm_stop_watchdog',deadline_ms=self.deadline)
+    def prepare_capture_worker(self,label):
+        self.worker_waiting=True
+        self.event('capture_worker_ready',label=label,source_armed=False,trigger_opened=False)
     def dtm_start(self,frame):
         if frame!=DTM_START_H4:raise StageFailure('unreviewed source command')
         self.source_on=True;self.event('dtm_start',H4=frame.hex(),RF_transmission_verified=False)
@@ -176,6 +182,8 @@ class InertBackend:
         self.now=target
     def capture(self,label):
         if self.attempts:raise StageFailure('one trigger only')
+        if not self.worker_waiting:raise StageFailure('ready worker required')
+        self.worker_waiting=False
         self.attempts+=1;self.capture_active=True
         self.event('capture_'+label,trigger_attempt=1,actual_ADC_data=False,PHY_restore=False)
         self.advance(self.capture_ms)
@@ -199,6 +207,8 @@ class InertBackend:
     def close_borrowed_descriptor(self):
         self.event('close_borrowed_descriptor');self.observer=False
     def wait_capture_returned(self):
+        if self.worker_waiting:
+            self.worker_waiting=False;self.event('capture_worker_EOF_abort',trigger_opened=False)
         self.event('wait_capture_returned')
         if self.capture_active:raise CaptureStillRunning('capture active; preserve v5 and suspended WiFi')
     def bluetooth_module_shutdown(self):
@@ -223,6 +233,7 @@ def plan():
                 DTM_end_H4=DTM_END_H4.hex(),wifi_stays_bound=True,v5_prepare_before_BT=True,
                 trigger='/sys/kernel/rt3290_capture_v5/trigger',trigger_value='1\n',
                 captures_per_lifecycle=1,OFF_control='separate full lifecycle with --control-off',
+                warm_worker_before_source_arm=True,EOF_aborts_without_trigger_open=True,
                 shutdown_order=['TestEnd','watchdog_join','HCIdown','helper_exit','forced_ASIC_and_BT_EN0_read',
                                 'observer_close','capture_worker_return','BT_modules_off','v5_unload','stock_rebind'],
                 source_commands_sent=False,debugger_used=False,

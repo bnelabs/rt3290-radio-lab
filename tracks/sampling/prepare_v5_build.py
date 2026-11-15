@@ -29,10 +29,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--build', action='store_true')
     parser.add_argument('--seal-runtime',type=Path,help='Pin current coordinator source in an already-built unchanged bundle; no rebuild')
+    parser.add_argument('--clone-runtime',type=Path,help='Copy an unchanged build bundle, retaining identical binaries and pinning new runtime')
     args = parser.parse_args()
-    if args.seal_runtime is not None:
+    if args.seal_runtime is not None or args.clone_runtime is not None:
         if args.build:parser.error('--seal-runtime does not rebuild')
-        bundle=args.seal_runtime.resolve()
+        if args.seal_runtime is not None and args.clone_runtime is not None:parser.error('Choose seal OR clone')
+        bundle=(args.seal_runtime or args.clone_runtime).resolve()
         if not bundle.is_relative_to(HERE/'.cache'):parser.error('Bundle must be in this track cache')
         path=bundle/'bundle.json';report=json.loads(path.read_text())
         if report.get('built') is not True:parser.error('Successful offline build required')
@@ -41,6 +43,17 @@ def main():
             if not target.is_relative_to(bundle) or sha(target)!=expected:raise ValueError('Built bundle changed: '+name)
         for name,expected in report['source_sha256'].items():
             if sha(ROOT/name)!=expected:raise ValueError('Capture source changed; rebuild required: '+name)
+        if args.clone_runtime is not None:
+            previous=sha(path)
+            copied=Path(tempfile.mkdtemp(prefix='deferred-v5-runtime-',dir=HERE/'.cache'))
+            # Copy only verified build inputs. Root-created, unlisted Python
+            # caches are not build evidence and may intentionally be unreadable.
+            for name in report['bundle_files_sha256']:
+                dest=copied/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copy2(bundle/name,dest)
+            bundle=copied;path=bundle/'bundle.json'
+            report['bundle']=str(bundle)
+            report['runtime_parent_bundle_sha256']=previous
         report['runtime_source_sha256']={name:sha(HERE/name) for name in RUNTIME_FILES}
         path.write_text(json.dumps(report,indent=2)+'\n')
         print(json.dumps(report,indent=2));return
