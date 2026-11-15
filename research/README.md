@@ -5,6 +5,34 @@ separate task, worktree, branch, and evidence folder. First passes use read-only
 hardware inspection and offline work. Shared-radio experiments are scheduled
 centrally under [the stream rules](STREAM_RULES.md).
 
+All nine initial passes have been delivered as separate draft PRs. The
+coordinator reran **136 focused tests** across the latest track versions,
+including the Bluetooth live-follow-up regressions. Detailed code and evidence
+are published in the linked PRs; this branch maintains their registry.
+
+| Completed pass | Result | Draft PR |
+| --- | --- | --- |
+| Native Bluetooth | Compatible module build; temporary controller answered three local queries; LE query rejected and all recovery checks passed | [#11](https://github.com/bnelabs/rt3290-radio-lab/pull/11) |
+| Raw BLE | Published-vector validator and synthetic receiver; bounded search of three recorded buffers found no accepted frame | [#8](https://github.com/bnelabs/rt3290-radio-lab/pull/8) |
+| Zigbee / Thread | Standard chip/frame validator and coherent synthetic waveform reference; raw-radio reception untested | [#10](https://github.com/bnelabs/rt3290-radio-lab/pull/10) |
+| Proprietary GFSK | Bounded ESB parser checked against published vectors and an independent decoder | [#5](https://github.com/bnelabs/rt3290-radio-lab/pull/5) |
+| Other spectra | All 21 old tuning trials reconciled; chip-specific constraints and separate USB bands documented | [#7](https://github.com/bnelabs/rt3290-radio-lab/pull/7) |
+| Sampling | Word-local dependence persists across controls; 23 address-order models do not resolve timing/layout | [#12](https://github.com/bnelabs/rt3290-radio-lab/pull/12) |
+| Wi-Fi diagnostics | Auditor checks 82 saved windows and exposes counter, FCS-policy and comparison limits | [#6](https://github.com/bnelabs/rt3290-radio-lab/pull/6) |
+| Sensing | Read-only observables and offline VHT parser; 31 integrity-checked reports in a published reference capture | [#9](https://github.com/bnelabs/rt3290-radio-lab/pull/9) |
+| Backscatter | Known-message validator and timing model; external tag/exciter requirements specified | [#13](https://github.com/bnelabs/rt3290-radio-lab/pull/13) |
+
+The coordinator's first live Bluetooth trial exposed a **Bluetooth 2.1** profile
+through the original helper, with no LE support exposed. Three local information
+reads succeeded; the LE feature query returned Command Disallowed. All eight
+baseline recovery checks passed. An unconditional helper-side LE-flag clear is
+now being validated offline; the result does not establish the silicon's LE
+limit. See [the recorded trial](https://github.com/bnelabs/rt3290-radio-lab/blob/6720faa775f8e582739ef42f6e076a9a9f21f41f/tracks/bluetooth-native/LIVE_QUERY.md).
+
+No new on-air Bluetooth/BLE/Zigbee reception, out-of-band reception, continuous
+raw stream or spatial sensing result is established. The common raw-capture
+gate remains independent sample-clock, layout and RF-reference calibration.
+
 | Stream | Uses covered | First discriminating result |
 | --- | --- | --- |
 | [Native Bluetooth](../tracks/bluetooth-native/README.md) | Ordinary Bluetooth, passive LE advertising through the Bluetooth function | Build/inspect a transport compatible with this kernel; identify the real controller feature query path |

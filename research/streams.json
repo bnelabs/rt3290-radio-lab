@@ -9,12 +9,39 @@
       "id": "bluetooth-native",
       "title": "Native Bluetooth controller",
       "uses": "Ordinary Bluetooth and native LE advertising",
-      "status": "started",
+      "status": "first_pass_complete",
       "task_id": "01a1de01-fad5-7d81-b273-1d47251e0d81",
       "branch": "research/stream-bluetooth-native",
       "artifacts": "tracks/bluetooth-native",
       "goal": "Inspect the separate 1814:3298 function, current driver/firmware implementations and HCI transport. Compare the previously pinned loimu driver with current primary-source forks, pin revisions, and attempt an offline build against the installed 6.8.0-149-generic headers without installation or module loading. Trace the userspace helper/firmware dependency and actual HCI local-version, supported-command and LE-feature query path. Produce a read-only preflight tool, source/build evidence, and a concrete temporary-load/feature-query/recovery procedure for the coordinator. Register definitions alone cannot prove BLE.",
-      "task_title": "Radio stream: native Bluetooth"
+      "task_title": "Radio stream: native Bluetooth",
+      "first_pass": {
+        "commit": "d0978b0d4d3db20c970fe0637ad9df61df4eae46",
+        "pull_request": "https://github.com/bnelabs/rt3290-radio-lab/pull/11",
+        "coordinator_validation": "Compatibility patch, sources, build evidence and runbook reviewed; all 12 initial focused tests rerun successfully.",
+        "focused_tests_passed": 12,
+        "clean_module_build_succeeded": true,
+        "live_queries_in_initial_pass": false,
+        "next_gate": "Reviewed temporary local-HCI trial, subsequently completed as the coordinator follow-up."
+      },
+      "coordinator_followup": {
+        "commit": "6720faa775f8e582739ef42f6e076a9a9f21f41f",
+        "evidence_path": "tracks/bluetooth-native/evidence/local-query-001",
+        "report_url": "https://github.com/bnelabs/rt3290-radio-lab/blob/6720faa775f8e582739ef42f6e076a9a9f21f41f/tracks/bluetooth-native/LIVE_QUERY.md",
+        "focused_tests_passed": 14,
+        "temporary_controller_registered": true,
+        "successful_local_queries": 3,
+        "exposed_hci_version": "Bluetooth 2.1",
+        "le_feature_query_status": "Command Disallowed (0x0c)",
+        "all_eight_recovery_checks_passed": true,
+        "on_air_bluetooth_or_ble_demonstrated": false,
+        "physical_asic_version_observed": null,
+        "software_le_gate_followup": {
+          "status": "running_offline",
+          "branch": "research/stream-bluetooth-gate",
+          "task_id": "01a1de01-fad5-7d81-b273-1d47251e0d81"
+        }
+      }
     },
     {
       "id": "ble-waveform",
@@ -109,12 +136,23 @@
       "id": "sampling",
       "title": "Capture encoding and acquisition",
       "uses": "Sample clock, I/Q mapping, chronology, gain and continuous capture",
-      "status": "started",
+      "status": "first_pass_complete",
       "task_id": "01a1de02-781e-7010-8474-f843a0dc4ca9",
       "branch": "research/stream-sampling",
       "artifacts": "tracks/sampling",
       "goal": "Dig into the strong within-word/across-word correlation asymmetry documented in LAYOUT_RESEARCH.md. Test alternative lane/time-spacing and memory-interleave models on immutable recorded buffers with controls. Trace capture buffer size/banking, pointer units, ADC clocks, trigger offsets and DMA ownership in chip-specific or qualified related-chip sources. Produce a runnable discriminator, focused validation, and a precise known-reference experiment that could establish rate and time order. Audit the resource requirements for continuous acquisition without claiming it works.",
-      "task_title": "Radio stream: Sample decoding and clocks"
+      "task_title": "Radio stream: Sample decoding and clocks",
+      "first_pass": {
+        "commit": "dc367be841712343ea72dd6eb88b609437a79649",
+        "pull_request": "https://github.com/bnelabs/rt3290-radio-lab/pull/12",
+        "coordinator_validation": "Report and saved evidence inspected; all 15 focused tests rerun successfully.",
+        "focused_tests_passed": 15,
+        "recorded_receiver_buffers": 29,
+        "address_order_models_tested": 23,
+        "sample_clock_measured_hz": null,
+        "physical_layout_verified": false,
+        "next_gate": "Independent timed RF reference with known offsets and marker chronology."
+      }
     },
     {
       "id": "wifi-observatory",
@@ -163,12 +201,27 @@
       "id": "backscatter",
       "title": "Backscatter and cross-radio signaling",
       "uses": "Wi-Fi backscatter tags and cross-technology communication",
-      "status": "started",
+      "status": "first_pass_complete",
       "task_id": "01a1de02-a8e6-7681-8e98-d5f9bcbf360f",
       "branch": "research/stream-backscatter",
       "artifacts": "tracks/backscatter",
       "goal": "Study concrete published backscatter and cross-technology systems using their primary papers/source. Map which RT3290 packet receive features are actually usable, and what external tag, exciter or cooperating receiver/transmitter is required. Deliver a runnable timing/link/airtime or packet-compatibility experiment with source-backed assumptions and validation, plus an implementation-ready known-message experiment. Keep receiver-side passive Wi-Fi, active waveform emulation, and beacon-timing signaling distinct; do not imply the laptop alone is a passive tag.",
-      "task_title": "Radio stream: Backscatter and cross-radio"
+      "task_title": "Radio stream: Backscatter and cross-radio",
+      "first_pass": {
+        "commit": "9ba311ff6ac682aa9ecb7875d81992cf92267593",
+        "pull_request": "https://github.com/bnelabs/rt3290-radio-lab/pull/13",
+        "coordinator_validation": "Findings, source limits and saved evidence inspected; all 18 focused tests rerun with warnings treated as errors.",
+        "focused_tests_passed": 18,
+        "synthetic_known_message_frames": 16,
+        "backscatter_reception_demonstrated": false,
+        "next_gate": "External tag/exciter plus known-message source-on/off controls."
+      }
     }
-  ]
+  ],
+  "progress": {
+    "first_passes_completed": 9,
+    "coordinator_rerun_latest_track_tests": 136,
+    "shared_preserved_evidence_files_verified": 165,
+    "integration": "Track code and evidence remain in separate draft PRs."
+  }
 }
