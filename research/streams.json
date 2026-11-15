@@ -20,12 +20,25 @@
       "id": "ble-waveform",
       "title": "BLE from Wi-Fi-side waveforms",
       "uses": "BLE advertisements and owned sensor telemetry",
-      "status": "started",
+      "status": "first_pass_complete",
       "task_id": "01a1de02-4574-7010-8504-7d48affa2c15",
       "branch": "research/stream-ble-waveform",
       "artifacts": "tracks/ble-waveform",
       "goal": "Implement a bounded offline legacy LE 1M advertisement validation path: access address, bit order, channel whitening, length and CRC. Verify against independent published or independently generated known vectors. If feasible add synthetic GFSK demodulation with controlled noise/offsets and test rejection of false frames. Examine the existing nominal 2402/2426/2480 buffers under explicitly assumed sample layouts/rates only. Produce runnable tooling, focused tests and results; synthetic success is not RT3290 reception.",
-      "task_title": "Radio stream: Raw BLE"
+      "task_title": "Radio stream: Raw BLE",
+      "first_pass": {
+        "commit": "a69a4d57a99c3e7b95a72aad7131eff0288aeae0",
+        "pull_request": "https://github.com/bnelabs/rt3290-radio-lab/pull/8",
+        "coordinator_validation": "Report and saved verification inspected; all 14 focused tests rerun successfully.",
+        "focused_tests_passed": 14,
+        "synthetic_cases": 162,
+        "recorded_buffers_searched": 3,
+        "layout_rate_hypotheses": 126,
+        "demodulation_attempts": 58800,
+        "recorded_crc_valid_frames": 0,
+        "live_reception_demonstrated": false,
+        "next_gate": "Independent sample/RF calibration and known BLE advertisement with exact content and CRC agreement."
+      }
     },
     {
       "id": "zigbee-thread",
@@ -63,12 +76,22 @@
       "id": "spectrum",
       "title": "Other RF spectra and tuning",
       "uses": "Sub-GHz, aircraft, satellite, 2.4 GHz tuning and the separate 5 GHz adapter",
-      "status": "started",
+      "status": "first_pass_complete",
       "task_id": "01a1de02-6a12-7351-9b25-31c37072097d",
       "branch": "research/stream-spectrum",
       "artifacts": "tracks/spectrum",
       "goal": "Trace RT3290-specific synthesizer fields, divider paths, VCO calibration, receive filters, analog/antenna constraints and possible lock indicators using primary sources. Reconcile all 21 existing tuning trials with actual register settings and failures. Inspect the separate USB PHY capabilities read-only. Produce a machine-readable target/constraint map and runnable offline checks distinguishing nominal tuning labels from measured reception, including 433/868/978/1090/1575/2200 MHz and 5 GHz. Define an independent oscillator or known-signal experiment for promising settings. Do not run new tuning probes in this first pass.",
-      "task_title": "Radio stream: Other RF spectra"
+      "task_title": "Radio stream: Other RF spectra",
+      "first_pass": {
+        "commit": "83f986fb12b8d482061dd7d3a283dc6a66b12151",
+        "pull_request": "https://github.com/bnelabs/rt3290-radio-lab/pull/7",
+        "coordinator_validation": "Report and saved evidence inspected; analyzer output check and all 12 focused tests rerun successfully.",
+        "focused_tests_passed": 12,
+        "recorded_trials_reconciled": 21,
+        "completed_recorded_snapshots": 15,
+        "new_band_reception_demonstrated": false,
+        "next_gate": "Independently measured oscillator or known RF source, plus sample calibration."
+      }
     },
     {
       "id": "sampling",
@@ -85,23 +108,44 @@
       "id": "wifi-observatory",
       "title": "Practical Wi-Fi measurements",
       "uses": "Channel planning, activity, receive health, rates, follow-up capture and before/after comparison",
-      "status": "started",
+      "status": "first_pass_complete",
       "task_id": "01a1de02-8644-7561-af28-85209b796388",
       "branch": "research/stream-wifi-observatory",
       "artifacts": "tracks/wifi-observatory",
       "goal": "Review the existing radio_observatory.py and practical evidence, then add a concrete useful offline improvement or measurement-quality tool within this track. Validate interval/counter arithmetic, FCS accounting, sequential-channel comparisons, timing and follow-up-capture delay with meaningful fixtures. Deliver a reproducible analysis or labeled-session workflow and explicit interpretation limits. Prepare any short passive live measurement for coordinator scheduling; this first pass may not change interfaces or tune the radio.",
-      "task_title": "Radio stream: Wi-Fi diagnostics"
+      "task_title": "Radio stream: Wi-Fi diagnostics",
+      "first_pass": {
+        "commit": "aebe63f701f5c98b1184810a18ce4d1461c650c2",
+        "pull_request": "https://github.com/bnelabs/rt3290-radio-lab/pull/6",
+        "coordinator_validation": "Report and saved verification inspected; all 17 track tests rerun successfully, including exact report reproduction.",
+        "focused_tests_passed": 17,
+        "recorded_windows_audited": 82,
+        "recorded_sessions_audited": 5,
+        "new_live_acquisition_performed": false,
+        "next_gate": "One coordinated nine-window passive survey with accounting and recovery checks."
+      }
     },
     {
       "id": "sensing",
       "title": "RF sensing and spatial measurements",
       "uses": "RSSI mapping, motion, multipath, CSI, beamforming feedback, Doppler and 3D feasibility",
-      "status": "started",
+      "status": "first_pass_complete",
       "task_id": "01a1de02-9658-7a73-a66e-a0638315ce9e",
       "branch": "research/stream-sensing",
       "artifacts": "tracks/sensing",
       "goal": "Separate the actual observables available through the RT3290 from the separate 5 GHz USB adapter. Inspect monitor/beamforming-feedback capabilities and relevant primary-source implementations without interrupting the active USB link. Deliver a concrete labeled RSSI/channel-measurement tool, packet/parser experiment or observability check with focused tests and synthetic/recorded evidence. Specify what would establish repeatable motion/multipath sensing and what coherence, geometry or hardware is missing for Doppler and 3D. No invented coordinates, measured scenes or motion labels.",
-      "task_title": "Radio stream: RF sensing"
+      "task_title": "Radio stream: RF sensing",
+      "first_pass": {
+        "commit": "a9bd72b5ca7baf1641965bb1342c07ab9fc02af1",
+        "pull_request": "https://github.com/bnelabs/rt3290-radio-lab/pull/9",
+        "coordinator_validation": "Report and saved verification inspected; all 18 focused tests rerun successfully, including the downloaded corpus regression.",
+        "focused_tests_passed": 18,
+        "third_party_recording_packets": 631,
+        "third_party_integrity_checked_reports": 31,
+        "new_local_feedback_capture_performed": false,
+        "motion_or_spatial_sensing_demonstrated": false,
+        "next_gate": "Separate idle monitor adapter for a known sounding/feedback exchange; controlled labeled sensing measurements later."
+      }
     },
     {
       "id": "backscatter",
