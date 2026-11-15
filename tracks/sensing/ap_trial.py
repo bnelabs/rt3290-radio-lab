@@ -119,9 +119,9 @@ def bounded_client_wait(value):
     try:
         seconds = int(value)
     except (TypeError, ValueError):
-        raise argparse.ArgumentTypeError('Client wait must be an integer from 1 to 600')
-    if str(seconds) != str(value) or not 1 <= seconds <= 600:
-        raise argparse.ArgumentTypeError('Client wait must be an integer from 1 to 600')
+        raise argparse.ArgumentTypeError('Client wait must be an integer from 1 to 1800')
+    if str(seconds) != str(value) or not 1 <= seconds <= 1800:
+        raise argparse.ArgumentTypeError('Client wait must be an integer from 1 to 1800')
     return seconds
 
 
@@ -194,8 +194,8 @@ def local_dns(ip):
 
 
 def execute(name, lock_fd, client_session=False, simple_test_password=False, client_wait_seconds=180):
-    if type(client_wait_seconds) is not int or not 1 <= client_wait_seconds <= 600:
-        raise ValueError("Client wait must be an integer from 1 to 600")
+    if type(client_wait_seconds) is not int or not 1 <= client_wait_seconds <= 1800:
+        raise ValueError("Client wait must be an integer from 1 to 1800")
     repo = HERE.parent.parent
     common = Path(subprocess.check_output(['git', '-c', 'safe.directory=' + str(repo), '-C', str(repo),
         'rev-parse', '--path-format=absolute', '--git-common-dir'], text=True).strip())
@@ -373,7 +373,7 @@ def main():
     parser.add_argument('--inherited-lock-fd', type=int, default=9)
     parser.add_argument('--client-session', action='store_true')
     parser.add_argument('--client-wait-seconds', type=bounded_client_wait, default=180,
-                        help='Owned-client window in seconds (1..600, default 180)')
+                        help='Owned-client window in seconds (1..1800, default 180)')
     parser.add_argument('--simple-test-password', action='store_true',
                         help='Use 12345678 for this temporary lab session only')
     parser.add_argument('trial', nargs='?', default='ap-trial-001')

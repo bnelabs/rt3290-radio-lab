@@ -54,7 +54,8 @@ class TemporaryHTTPRuleTests(unittest.TestCase):
     def test_client_wait_bounds_and_integer_validation(self):
         self.assertEqual(bounded_client_wait('180'), 180)
         self.assertEqual(bounded_client_wait('600'), 600)
-        for value in ('0', '601', '-1', '1.5', 'abc'):
+        self.assertEqual(bounded_client_wait('1800'), 1800)
+        for value in ('0', '1801', '-1', '1.5', 'abc'):
             with self.subTest(value=value), self.assertRaises(argparse.ArgumentTypeError):
                 bounded_client_wait(value)
 

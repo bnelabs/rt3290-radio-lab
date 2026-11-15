@@ -98,7 +98,7 @@ radio link or demonstrate client DHCP/Internet service.
 With `--client-session`, the diagnostic server then listens at
 `http://10.42.113.1:8765/` for 180 seconds by default.
 `--client-wait-seconds 600` gives the owned device a bounded ten-minute window
-(the accepted integer range is 1..600). The printed session window matches the
+(the accepted integer range is 1..1800). The printed session window matches the
 requested value. On the owned device:
 
 1. Join the temporary SSID using the passphrase shown in the coordinator's
@@ -194,3 +194,6 @@ Publish only redacted aggregates and private-file hashes using
 [archive_ap_trials.py](archive_ap_trials.py). Keep raw firewall/station/counter
 files and credentials private. [LIVE_AP.md](LIVE_AP.md) distinguishes actual
 host-local results, owned-client results and tests that remain unperformed.
+
+For a delayed interactive phone test, `--client-wait-seconds 1800` permits a
+bounded 30-minute window. The coordinator retains the lock through cleanup.
