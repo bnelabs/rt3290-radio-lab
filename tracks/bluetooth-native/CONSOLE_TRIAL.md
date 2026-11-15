@@ -5,7 +5,7 @@ The coordinator can launch the separate
 inside the temporary Bluetooth bridge/recovery envelope. The first gate binds a
 Linux LE fixed ATT CID 4 listener for ten seconds without advertising. The full
 gate advertises `RT3-Lab` and offers a bounded text characteristic for at most
-120 seconds to one client. It accepts text and returns an acknowledgement; it
+600 seconds to one client (default server limit 120 seconds). It accepts text and returns an acknowledgement; it
 does not execute shell commands or perform arbitrary laptop actions.
 
 Kernel LE policy is a separate prerequisite. The wrapper reads Management

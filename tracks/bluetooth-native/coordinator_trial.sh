@@ -75,7 +75,7 @@ import subprocess,sys
 from pathlib import Path
 p=Path(sys.argv[1]);repo=p.parent.parent
 revision=subprocess.check_output(['git','-c','safe.directory='+str(repo),'-C',str(p),'rev-parse','HEAD'],text=True).strip()
-assert revision=='6dad0e6bcff1164e7449aad70fd16e54bc055a2c', 'Console revision requires coordinator review'
+assert revision=='5f1bf3a1d39e06fe720d71378c268c72b5b6c6c3', 'Console revision requires coordinator review'
 subprocess.run(['git','-c','safe.directory='+str(repo),'-C',str(repo),'diff','--quiet','HEAD','--','tracks/bluetooth-console'],check=True)
 PY_CONSOLE_PIN
     fi
@@ -428,7 +428,8 @@ assert after['public_address']==before['public_address']
 PY_KERNEL_LE
     console_args=()
     if [[ $listen_preflight == 1 ]]; then console_args+=(--listen-preflight --seconds 10); fi
-    if [[ $console_check == 1 ]]; then console_args+=(--seconds 15); fi
+    if [[ $console_check == 1 ]]; then console_args+=(--seconds 15);
+    elif [[ $listen_preflight == 0 ]]; then console_args+=(--seconds 600); fi
     python3 "$console_dir/server.py" --execute --controller "$hci" \
         --address "$(cat "$trial_dir/console-public-address-private.txt")" \
         --queries "$trial_dir/queries.json" --state "$trial_dir/helper-state.json" \
