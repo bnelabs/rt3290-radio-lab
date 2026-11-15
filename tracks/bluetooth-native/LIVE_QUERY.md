@@ -87,8 +87,10 @@ inside that interval; the host initialization and LE-dispatch instructions are
 unchanged. Replacing the firmware alone does not remove the explicit host-side
 override. It was not tried as a second hardware experiment.
 
-The next step is isolated offline validation of initialization and dispatch,
-with hardware operations stubbed and both initial flag values tested. Any
-later local-query trial should preserve and record genuine ASIC-derived state
-rather than force feature bits. A known-beacon test remains a separate gate
-before claiming working BLE reception.
+The subsequent [offline gate study](https://github.com/bnelabs/rt3290-radio-lab/pull/14)
+validated initialization and dispatch with hardware operations stubbed and both
+initial flag values tested. A second original-helper trial then
+[measured the actual ASIC register](ASIC_QUERY.md) as `0x32900015`, above the
+vendor source's LE threshold. Any modified-helper local-query trial should
+preserve and record genuine ASIC-derived state rather than force feature bits.
+A known-beacon test remains a separate gate before claiming working BLE reception.

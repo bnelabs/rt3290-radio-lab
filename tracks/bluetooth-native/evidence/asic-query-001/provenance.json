@@ -1,0 +1,15 @@
+{
+  "tool_commit": "6f6db8f7add21c05f79912b58917dd1c3d680660",
+  "files_sha256": {
+    "coordinator_trial.sh": "2cba82ea4d86189e2b3c61a921d2d30b5aea783dc889551bae75a016b8955178",
+    "query_controller.py": "2d07306dbd9535f0a820d88a74d3d824317e401b8e97e7ac5e43a33a11d61acc",
+    "hci_features.py": "697d7987ca8027640e779bb0c184722549eba0256d4929b46575c0c59f2257d9",
+    "preflight.py": "52b0a2a7dbb08139d77c535a9e267adc937fe837172cec58780526a13b101edb",
+    "observe_asic.py": "f80799ee94a28f8757003ea78ab62388a3afec4b4c4410e3ec5da9159307b032",
+    "sources.json": "d25a61add312f463d3b580561296c3fe4f40209d3270d6921c5d0787489cbe0d",
+    "compat-6.8.0-149.patch": "d7bbb74907fe488431f0592408693cb489e8892d750e981b1eae40fe2d5867f2",
+    ".cache/loimu/tools/rtbt": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b"
+  },
+  "scope": "one temporary load and local queries",
+  "single_asic_read_requested": true
+}

@@ -1,0 +1,65 @@
+{
+  "files": [
+    {
+      "path": "evidence/asic-query-001/after.json",
+      "bytes": 3059,
+      "sha256": "111cf3f48d4842e3d760c93c500cebee32f7ec9e7e6abe4a89b7a53694f9b827"
+    },
+    {
+      "path": "evidence/asic-query-001/asic-register.json",
+      "bytes": 628,
+      "sha256": "cd05e7e18a4f12e37b61aecb397002bb332ea92f7307b2eb773a2f8fd6d01813"
+    },
+    {
+      "path": "evidence/asic-query-001/assessment.json",
+      "bytes": 997,
+      "sha256": "2272ad86d87c9d54f8812c6868230d331a19d7737f3d68184887ea8b0e1e141c"
+    },
+    {
+      "path": "evidence/asic-query-001/before.json",
+      "bytes": 3059,
+      "sha256": "bc79a8f3725c665c82184583440bb9061fc30e3508c9f423c55281d6d4924a68"
+    },
+    {
+      "path": "evidence/asic-query-001/btmon.txt",
+      "bytes": 28769,
+      "sha256": "692f9d9bd7d056cefcdd27982b2c4ca47f65f517bfe0f1f9babf9f5c9b0f041b"
+    },
+    {
+      "path": "evidence/asic-query-001/build.json",
+      "bytes": 1547,
+      "sha256": "f0be0804c0ebd250754315cdf7c29739fefe611c0d67b7cdd662a86f175c03ea"
+    },
+    {
+      "path": "evidence/asic-query-001/hci.btsnoop",
+      "bytes": 2732,
+      "sha256": "afe599e512f5705e071cc8af8162bf5260630ccfdf7a5ecdc58dda1db9eba1c8"
+    },
+    {
+      "path": "evidence/asic-query-001/kernel-trial.txt",
+      "bytes": 1674,
+      "sha256": "0dd3211ab4784e08a9ee35e23a5269fb73b6d8272298a8c77a8ee01b867709ea"
+    },
+    {
+      "path": "evidence/asic-query-001/provenance.json",
+      "bytes": 923,
+      "sha256": "cfa91af9a33e01b0897394b820acda02b6e0ed360cb7aa2ea2c3d22545afad4b"
+    },
+    {
+      "path": "evidence/asic-query-001/queries.json",
+      "bytes": 2697,
+      "sha256": "e2a7a24865cd617f6ccc99398a725e5fd6776942b324c2e3c2e652d2df92035b"
+    },
+    {
+      "path": "evidence/asic-query-001/recovery.json",
+      "bytes": 260,
+      "sha256": "fabc1b507e1da3832c9ecf8bcb03492cc75eace32e049c39805fa2ed26ea155b"
+    },
+    {
+      "path": "evidence/asic-query-001/rtbt.log",
+      "bytes": 770,
+      "sha256": "6f736f16b087f667492fc7d820f4070470f77fd801babb3308481a883fe97a0b"
+    }
+  ],
+  "observation_tool_sha256": "f80799ee94a28f8757003ea78ab62388a3afec4b4c4410e3ec5da9159307b032"
+}

@@ -1,0 +1,71 @@
+{
+  "provenance": "coordinated-live-local-HCI-query",
+  "observed_at": "2026-11-15T11:08:44.443966+03:00",
+  "controller": "hci0",
+  "pci": "0000:02:00.1",
+  "events": [
+    "04 0e 0c 01 01 10 00 04 06 00 04 5b 00 06 00",
+    "04 0e 44 01 02 10 00 ff ff ff 03 fe ff ff ff ff ff ff ff f3 0f e8 ff 3f f7 8f ff 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "04 0e 0c 01 03 10 00 ff ff 8f fe 9b ff 59 83"
+  ],
+  "query_errors": [
+    {
+      "opcode": "0x2003",
+      "error": "Command Status error 0x0c for 0x2003"
+    }
+  ],
+  "decoded": {
+    "evidence_class": "offline-decoding-of-supplied-events",
+    "responses": {
+      "read_local_version": {
+        "opcode": "0x1001",
+        "name": "read_local_version",
+        "status": 0,
+        "raw_h4": "04 0e 0c 01 01 10 00 04 06 00 04 5b 00 06 00",
+        "values": {
+          "hci_version": 4,
+          "hci_revision": 6,
+          "lmp_version": 4,
+          "manufacturer": 91,
+          "lmp_subversion": 6
+        }
+      },
+      "read_local_commands": {
+        "opcode": "0x1002",
+        "name": "read_local_commands",
+        "status": 0,
+        "raw_h4": "04 0e 44 01 02 10 00 ff ff ff 03 fe ff ff ff ff ff ff ff f3 0f e8 ff 3f f7 8f ff 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+        "values": "ff ff ff 03 fe ff ff ff ff ff ff ff f3 0f e8 ff 3f f7 8f ff 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+      },
+      "read_local_features": {
+        "opcode": "0x1003",
+        "name": "read_local_features",
+        "status": 0,
+        "raw_h4": "04 0e 0c 01 03 10 00 ff ff 8f fe 9b ff 59 83",
+        "values": "ff ff 8f fe 9b ff 59 83"
+      }
+    },
+    "advertised_commands": {
+      "read_local_version": true,
+      "read_local_commands": null,
+      "read_local_features": true,
+      "le_read_local_features": false,
+      "le_set_scan_parameters": false,
+      "le_set_scan_enable": false
+    },
+    "successful_query_responses": {
+      "read_local_version": true,
+      "read_local_commands": true,
+      "read_local_features": true,
+      "le_read_local_features": null
+    },
+    "command_bitmap_limitations": {
+      "read_local_commands": "No assigned bit; octet 14 bit 4 is reserved."
+    },
+    "lmp_le_controller_bit": false,
+    "le_features": null,
+    "le_hci_evidence_consistent": null,
+    "le_advertisement_reception": null,
+    "limitation": "HCI reports helper/controller capabilities; no on-air reception is established."
+  }
+}

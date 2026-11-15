@@ -26,6 +26,11 @@ registered a controller and obtained three successful HCI replies. The original
 helper exposed the Bluetooth 2.1 profile and rejected the LE read; recovery
 matched the original state. On-air Bluetooth/BLE operation remains unproven.
 
+The [second temporary trial](ASIC_QUERY.md) measured ASIC version `0x32900015`,
+which passes the vendor source's LE revision check. The original helper still
+disabled LE, and all eight recovery checks passed. The observer and existing
+tools now have 22 passing focused tests; physical BLE remains unverified.
+
 Four pinned upstream/fork builds fail on the installed Ubuntu 6.8 headers. A
 minimal compatibility patch builds successfully, including a fresh reproduction.
 The helper/firmware dependency and actual HCI query flow are traced. That initial
