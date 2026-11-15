@@ -50,3 +50,28 @@ sudo -n bash tracks/bluetooth-native/coordinator_trial.sh --execute \
 Use `--bridge-console` for the owned-phone session after the listener gate and
 phone client are ready. Live results will be recorded separately from the
 offline protocol fixtures.
+
+## Live listener and short service gates
+
+`bridge-listener-001` passed with coordinator commit `691cf43` and console commit
+`6dad0e6bcff1164e7449aad70fd16e54bc055a2c`. Initial kernel settings were `0x81`:
+powered with BR/EDR, but LE disabled. The exact Management Set LE completed
+successfully and a fresh Read Info returned `0x281`. The LE-public ATT listener
+then bound, applied security/MTU settings and listened for ten seconds. No
+advertising or client connection was part of this gate.
+
+`bridge-console-check-001`, coordinator commit `069d1c0`, repeated that transition
+and started the connectable service. Advertising parameters, service/name
+payload, empty scan response, advertising enable and explicit disable all
+returned status zero. The 15-second maximum reserves six seconds for cleanup;
+the no-client service path completed in about 9.02 seconds. No client connected,
+so a phone write/read exchange remains unverified. Use `--bridge-console-check`
+for this short hardware gate.
+
+Both trials passed all eight recovery checks, with no USB roam, HCI failure or
+sync timeout found in their recorded kernel intervals. Evidence is under
+[listener](evidence/bridge-listener-001/) and
+[short service](evidence/bridge-console-check-001/). Private Management/HCI/ATT
+recordings remain local, with public hashes. The native suite has 59 focused
+tests; the separate console suite has 26. An owned phone must still verify
+on-air service discovery and a two-way message exchange.

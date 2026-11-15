@@ -1,0 +1,40 @@
+{
+  "evidence_class": "process-local-measured-state-import",
+  "debugger_used": false,
+  "adapter_field_writes": true,
+  "imported_field_bytes_per_epoch": 9,
+  "helper_pid": 163150,
+  "process_start_ticks": 3245616,
+  "helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "preload_sha256": "a0aa3a243f668531fc575997f9087488291b621f6577f2d19dbd48544eb72c6b",
+  "state_import_verified": true,
+  "completed_import_epochs": 1,
+  "before_import": {
+    "adapter_pointer": "0x7bb2597de010",
+    "asic_word": "0x32900003",
+    "le_flag": 0
+  },
+  "observations": [
+    {
+      "stage": "imported_before_capability_selection",
+      "adapter_pointer": "0x7bb2597de010",
+      "asic_word": "0x32900015",
+      "le_flag": 1
+    },
+    {
+      "stage": "verified_after_initialization_before_SYNC",
+      "adapter_pointer": "0x7bb2597de010",
+      "asic_word": "0x32900015",
+      "le_flag": 1
+    }
+  ],
+  "post_initialization_scan_state": {
+    "field_0x2eb90": 0,
+    "field_0x2eb94": 0,
+    "field_0x2ebe0": 0
+  },
+  "helper_code_changed": false,
+  "firmware_changed": false,
+  "original_log_sha256": "a02c3d1a405a007208d550c4256179791e094e382ab95259d973043f087b5578",
+  "scope": "software state import and initialization guards; RF functionality is not verified"
+}

@@ -1,0 +1,7 @@
+{
+  "before_settings": "0x81",
+  "after_settings": "0x281",
+  "temporary_SetLE_requested": true,
+  "LE_enabled": true,
+  "restoration": "Temporary controller and module teardown"
+}
