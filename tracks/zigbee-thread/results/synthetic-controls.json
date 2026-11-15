@@ -1,0 +1,73 @@
+{
+  "schema": "zigbee-thread-synthetic-controls-v1",
+  "evidence_kind": "generated signal with PROVIDED carrier and timing; no RT3290 input",
+  "python_version": "3.14.7",
+  "seed": 3290154,
+  "parameters": {
+    "samples_per_chip": 5,
+    "assumed_sample_rate_hz": 10000000,
+    "start_sample": 19,
+    "phase_radians": 0.58,
+    "cfo_cycles_per_sample": 0.007,
+    "noise_component_sigma": 0.08,
+    "scale_and_integer_quantization": 60
+  },
+  "mac_without_fcs_hex": "418801cdabffff40e85a",
+  "ppdu_hex": "00000000a70c418801cdabffff40e85a3569",
+  "psdu_hex": "418801cdabffff40e85a3569",
+  "chip_count": 1152,
+  "iq_cf32le_sha256": "100ce406dfca506a0ef797484d199068242a45d958e4d495de8c798e77859dff",
+  "ascii_chip_sha256": "85e3b03ba8e2f1f2655a071138e0545b11934b7cf3572380c06411c65be69e2f",
+  "positive_frames": [
+    {
+      "psdu_hex": "418801cdabffff40e85a3569",
+      "psdu_length": 12,
+      "fcs_air_hex": "3569",
+      "fcs_valid": true,
+      "known_content_matches": true,
+      "ppdu_airtime_us": 576,
+      "mac_semantics_checked": false,
+      "zigbee_or_thread_identified": false,
+      "start_chip": 0,
+      "stop_chip_exclusive": 1152,
+      "corrected_chip_decisions": 0,
+      "maximum_errors_in_symbol": 0,
+      "input_domain": "standard_hard_chips",
+      "rf_reception_proven_by_this_tool": false
+    }
+  ],
+  "negative_controls": {
+    "valid_chips_bad_fcs": {
+      "input_chip_sha256": "b93bc8baf7d9c81357a739ca1963a11c099c3c28eaf3e32c306143e54923e780",
+      "frame_count": 0
+    },
+    "preamble_repetition_without_sfd": {
+      "input_chip_sha256": "fe07b1080fadc6dc3df460d44480c9f9578f3059479d41ab4099efc8b4160899",
+      "frame_count": 0
+    },
+    "wrong_carrier_parameters": {
+      "input_chip_sha256": "20568e84900a3a4899e4ef26ce9b209fa592d1133f6dc68238d46de47200125f",
+      "frame_count": 0
+    },
+    "constant_iq": {
+      "input_chip_sha256": "75cfbc5d50b471e375386f40227cf3ec020fab3c95dcfc5fbb6da1f270c0be10",
+      "frame_count": 0
+    },
+    "single_tone": {
+      "input_chip_sha256": "b184a05f30759f90b4421a64f82ce1c64901d56f15ee3e350e10b98d5fecbc2b",
+      "frame_count": 0
+    },
+    "white_noise": {
+      "input_chip_sha256": "fc300dd998223317c96de3d483921b21597a7b3036644f4ac624ed4449b7ee64",
+      "frame_count": 0
+    }
+  },
+  "wrong_known_content_frame_count": 0,
+  "actual_rt3290_sample_rate_hz": null,
+  "rt3290_reception_demonstrated": false,
+  "source_sha256": {
+    "run_synthetic.py": "0f447083c7db3503cc5c9a828766ea4c9752ce559a21a028a96adf0ded2ecd0d",
+    "phy802154.py": "1ae9cb4cbc849a5c635fe19a7245ef9c01812b504bb30a25e8d970a1b8e857f6"
+  },
+  "reproduce": "python3 tracks/zigbee-thread/run_synthetic.py"
+}

@@ -1,0 +1,60 @@
+{
+  "review_date": "2026-11-15",
+  "note": "External sources retain their licenses and are cached only under ignored .cache/. Project decoder is independently written from documented protocol facts.",
+  "sources": [
+    {
+      "id": "cc2420",
+      "file": "cc2420.pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/cc2420.pdf",
+      "revision": "SWRS041c",
+      "git_blob_sha": null,
+      "supports": "Table 3 C0..C31 mapping; section 10/Figure 7 O-QPSK pulse timing; sections 16.1/16.2/16.4 SHR, PHR and FCS; section 26 channel centers",
+      "sha256": "a3baa090795fa31e691ec4dd1f2371f52505163c9fcbfba1dc2d4afd416985cc"
+    },
+    {
+      "id": "openthread-radio",
+      "file": "openthread-radio.c",
+      "url": "https://raw.githubusercontent.com/openthread/openthread/9ccf9f0bef80238cdf67fcb325ac447ed395c061/examples/platforms/simulation/radio.c",
+      "revision": "9ccf9f0bef80238cdf67fcb325ac447ed395c061",
+      "git_blob_sha": "5ac54977661fb559bb58e97782d6c7e656f93d02",
+      "supports": "FCS algorithm, initial zero, low-byte-first append",
+      "sha256": "bc9288c0abae9023f948bc187cbe7542ba5a2a77da6a7e7a24c3e8ac6ff02830"
+    },
+    {
+      "id": "openthread-diags",
+      "file": "openthread-diags.md",
+      "url": "https://raw.githubusercontent.com/openthread/openthread/9ccf9f0bef80238cdf67fcb325ac447ed395c061/src/core/diags/README.md",
+      "revision": "9ccf9f0bef80238cdf67fcb325ac447ed395c061",
+      "git_blob_sha": "ce6ac56f83aa5668021b2ceb6cd989c6586f103b",
+      "supports": "Independent ACK PSDU 0200ffc0ba; bounded diagnostics frame/send and cleanup commands",
+      "sha256": "f2ff7759e65bf79cd5eb38a44941b6924a15bad00b3279ca3acea72199601287"
+    },
+    {
+      "id": "gr-packet-sink",
+      "file": "gr-packet-sink.cc",
+      "url": "https://raw.githubusercontent.com/bastibl/gr-ieee802-15-4/a210b11fed2d307ef797ea79842b54f4e8ed3dd5/lib/packet_sink.cc",
+      "revision": "a210b11fed2d307ef797ea79842b54f4e8ed3dd5",
+      "git_blob_sha": "42c3bd13cdad21e7fc131abdb9f12bde6c4252c8",
+      "supports": "FM-demodulated chip map differs from standard O-QPSK map; external GPLv3 implementation is not copied into project code",
+      "sha256": "61b872130f119b829295560db9b0cbb6da650aefd049026b3cfa3709e072a75c"
+    },
+    {
+      "id": "gr-oqpsk",
+      "file": "gr-oqpsk.grc",
+      "url": "https://raw.githubusercontent.com/bastibl/gr-ieee802-15-4/a210b11fed2d307ef797ea79842b54f4e8ed3dd5/examples/ieee802_15_4_OQPSK_PHY.grc",
+      "revision": "a210b11fed2d307ef797ea79842b54f4e8ed3dd5",
+      "git_blob_sha": "2b0b0594206abda50318596626c4670cda356515",
+      "supports": "Half-sine taps at 4 samples per I/Q branch symbol and quadrature delay 2 samples",
+      "sha256": "70fa5bd0c354dcaa3ce6ef334fdbd35015c9e441c893e375393ddbe97b432f16"
+    },
+    {
+      "id": "scapy-vectors",
+      "file": "scapy-dot15d4.uts",
+      "url": "https://raw.githubusercontent.com/secdev/scapy/0e2f6ba2669dc9c6487d7c0a4220b3c3dfd6d4ef/test/scapy/layers/dot15d4.uts",
+      "revision": "0e2f6ba2669dc9c6487d7c0a4220b3c3dfd6d4ef",
+      "git_blob_sha": "15ad74de8012d6e5fb468ce7a7b89556251b3ea6",
+      "supports": "Three existing serialized PSDUs and independent delete/recompute FCS checks",
+      "sha256": "bd57db03d6f90f49e18c171db514316ca8c0d98ebace75df2e61cea2cb241fbb"
+    }
+  ]
+}

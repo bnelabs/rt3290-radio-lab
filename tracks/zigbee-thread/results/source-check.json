@@ -1,0 +1,66 @@
+{
+  "schema": "zigbee-thread-source-check-v1",
+  "sources_verified": [
+    {
+      "id": "cc2420",
+      "file": "cc2420.pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/cc2420.pdf",
+      "revision": "SWRS041c",
+      "git_blob_sha": null,
+      "sha256": "a3baa090795fa31e691ec4dd1f2371f52505163c9fcbfba1dc2d4afd416985cc"
+    },
+    {
+      "id": "openthread-radio",
+      "file": "openthread-radio.c",
+      "url": "https://raw.githubusercontent.com/openthread/openthread/9ccf9f0bef80238cdf67fcb325ac447ed395c061/examples/platforms/simulation/radio.c",
+      "revision": "9ccf9f0bef80238cdf67fcb325ac447ed395c061",
+      "git_blob_sha": "5ac54977661fb559bb58e97782d6c7e656f93d02",
+      "sha256": "bc9288c0abae9023f948bc187cbe7542ba5a2a77da6a7e7a24c3e8ac6ff02830"
+    },
+    {
+      "id": "openthread-diags",
+      "file": "openthread-diags.md",
+      "url": "https://raw.githubusercontent.com/openthread/openthread/9ccf9f0bef80238cdf67fcb325ac447ed395c061/src/core/diags/README.md",
+      "revision": "9ccf9f0bef80238cdf67fcb325ac447ed395c061",
+      "git_blob_sha": "ce6ac56f83aa5668021b2ceb6cd989c6586f103b",
+      "sha256": "f2ff7759e65bf79cd5eb38a44941b6924a15bad00b3279ca3acea72199601287"
+    },
+    {
+      "id": "gr-packet-sink",
+      "file": "gr-packet-sink.cc",
+      "url": "https://raw.githubusercontent.com/bastibl/gr-ieee802-15-4/a210b11fed2d307ef797ea79842b54f4e8ed3dd5/lib/packet_sink.cc",
+      "revision": "a210b11fed2d307ef797ea79842b54f4e8ed3dd5",
+      "git_blob_sha": "42c3bd13cdad21e7fc131abdb9f12bde6c4252c8",
+      "sha256": "61b872130f119b829295560db9b0cbb6da650aefd049026b3cfa3709e072a75c"
+    },
+    {
+      "id": "gr-oqpsk",
+      "file": "gr-oqpsk.grc",
+      "url": "https://raw.githubusercontent.com/bastibl/gr-ieee802-15-4/a210b11fed2d307ef797ea79842b54f4e8ed3dd5/examples/ieee802_15_4_OQPSK_PHY.grc",
+      "revision": "a210b11fed2d307ef797ea79842b54f4e8ed3dd5",
+      "git_blob_sha": "2b0b0594206abda50318596626c4670cda356515",
+      "sha256": "70fa5bd0c354dcaa3ce6ef334fdbd35015c9e441c893e375393ddbe97b432f16"
+    },
+    {
+      "id": "scapy-vectors",
+      "file": "scapy-dot15d4.uts",
+      "url": "https://raw.githubusercontent.com/secdev/scapy/0e2f6ba2669dc9c6487d7c0a4220b3c3dfd6d4ef/test/scapy/layers/dot15d4.uts",
+      "revision": "0e2f6ba2669dc9c6487d7c0a4220b3c3dfd6d4ef",
+      "git_blob_sha": "15ad74de8012d6e5fb468ce7a7b89556251b3ea6",
+      "sha256": "bd57db03d6f90f49e18c171db514316ca8c0d98ebace75df2e61cea2cb241fbb"
+    }
+  ],
+  "ti_mapping_words_checked": 16,
+  "external_serialized_psdu_vectors_checked": 4,
+  "independent_openthread_table_crc_comparisons": 382,
+  "fm_mapping_is_not_standard_oqpsk_mapping": true,
+  "rf_reception_claimed": false,
+  "reproduce_cached": "python3 tracks/zigbee-thread/check_sources.py",
+  "reproduce_download": "python3 tracks/zigbee-thread/check_sources.py --fetch",
+  "source_sha256": {
+    "check_sources.py": "4a46bfe8a4de343c3b57bb55bd48b08a89955910a0172926cc564f011ea23df3",
+    "phy802154.py": "1ae9cb4cbc849a5c635fe19a7245ef9c01812b504bb30a25e8d970a1b8e857f6",
+    "sources.json": "31a9f2d8df3c071c977fbc59d294cae2a733b0ac052f3eec4ff334a23da63be2",
+    "vectors.json": "878bc296b20d6547c643f0adba4f45e2d1b6bff872521d9cd491a542cac26939"
+  }
+}
