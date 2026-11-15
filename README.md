@@ -5,6 +5,16 @@ Ralink RT3290. This repository contains the research notes, original tooling,
 recorded device-memory snapshots, recovery records, and offline signal analysis
 from a Linux Mint laptop investigation.
 
+**Research streams:** [nine independent capability tracks](research/README.md)
+cover Bluetooth, raw BLE, Zigbee/Thread, proprietary radios, other spectra,
+sampling, Wi-Fi diagnostics, sensing, and backscatter.
+
+**Active-use results:** [Bluetooth and Wi-Fi service experiments](ACTIVE_USE_CASES.md)
+now include debugger-free native BLE reception, accepted BTHome advertising
+cycles, and a temporary WPA2 access point with a tested host-local file service.
+An owned iPhone completed the 1 MiB wireless roundtrip and Internet relay test
+with Cellular Data off. BLE service read/write remains a separate phone gate. Detailed implementations live in the linked draft track PRs.
+
 **Latest investigation:** [sample layout and native precision](LAYOUT_RESEARCH.md)
 adds three fresh channel-six controls. Native captures contain small regions
 using additional byte precision, and all 29 completed receiver buffers show
@@ -31,7 +41,9 @@ its closing native control had 31. The latest controls show mixed native precisi
 **Status:** a repeatable one-shot capture path has been demonstrated. The data
 appears consistent with ADC/baseband snapshots, but sample rate, I/Q layout,
 gain calibration, and physical passband remain unverified. No non-Wi-Fi protocol
-has been decoded, and this is not a continuous or calibrated SDR.
+has been decoded from these Wi-Fi-side raw buffers, and this is not a continuous
+or calibrated SDR. Native BLE advertising reports have been received through the
+separate Bluetooth PCI function, as documented in the active-use report.
 
 ![Candidate waveforms and normalized spectra from isolated captures](waveform-spectrum.png)
 
@@ -54,8 +66,8 @@ was not investigated. No FM, sub-GHz, GSM, or 5G cellular receiver was establish
 
 Start with the [consolidated capability report](capability-report.txt) for the
 evidence, limitations, references, and potential uses. BLE, Zigbee/Thread, and
-proprietary 2.4 GHz signals are research possibilities after calibration, not
-demonstrated decoders.
+proprietary 2.4 GHz signals through Wi-Fi-side samples are research possibilities
+after calibration, not demonstrated decoders.
 
 ## Reproduce the offline analysis
 
