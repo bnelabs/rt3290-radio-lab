@@ -1,0 +1,1327 @@
+{
+  "schema": "rt3290-spectrum-reconciliation-v1",
+  "analysis_base_commit": "af1870cddc0ea3c090f2a6d25e50953137b3542e",
+  "reproduce": "python3 tracks/spectrum/analyze_spectrum.py --check",
+  "hardware_access": false,
+  "input_files": [
+    {
+      "path": "hardware/rf-probe-kernel-log.txt",
+      "bytes": 7784,
+      "sha256": "482a183a425364c223a7c85cc1d19b0fa9a46dc9190211527e1c9e746cf7fb4a"
+    },
+    {
+      "path": "hardware/streams-baseline.json",
+      "bytes": 17896,
+      "sha256": "606b4e4f1168fbd3084497a3ac431d08f3a682f8cbb0886bd956352d866a9302"
+    },
+    {
+      "path": "locked-capture/rt3290_capture.c",
+      "bytes": 19376,
+      "sha256": "bd74934c36cbf0116fb2d357c48d2232ab74d60ab6e1246bc8931bea4b522c22"
+    },
+    {
+      "path": "locked-capture/supervise_capture.py",
+      "bytes": 10595,
+      "sha256": "77aa83a6287dbb44b2dd428087c2f5d68b22dc043d6bf449d298beffe1bb7f35"
+    },
+    {
+      "path": "rf-probe-runs/1794689169786359701/after.bin",
+      "bytes": 32768,
+      "sha256": "7573fc14da9eb7b5e77c45ef228ec5d2a90e478505003ecf4b86ccbe795fca2a"
+    },
+    {
+      "path": "rf-probe-runs/1794689169786359701/before.bin",
+      "bytes": 32768,
+      "sha256": "5ac2a65e580d9d82802204cbc7829ace22bff9d53486f6eb4955096bf5de12cd"
+    },
+    {
+      "path": "rf-probe-runs/1794689169786359701/result.json",
+      "bytes": 2768,
+      "sha256": "9c12dada6ddaafe2b90a343f1f5b5f8fd7bf2caa978c23e0e453656f8ce42317"
+    },
+    {
+      "path": "rf-probe-runs/1794689169786359701/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "8357a401d244760bdc64d1e56bebecffa6421ef3de1b9dc82c4b5067829096a1"
+    },
+    {
+      "path": "rf-probe-runs/1794689229234002927/after.bin",
+      "bytes": 32768,
+      "sha256": "6eb52c2bac9604215f8390bb0f4b841a906a0fb51d0e9b4a6e533b06f54f1ce7"
+    },
+    {
+      "path": "rf-probe-runs/1794689229234002927/before.bin",
+      "bytes": 32768,
+      "sha256": "d32ac647d08bf164f4174f7c48e1a43cde12dd4142758b4722559bf45447d3ed"
+    },
+    {
+      "path": "rf-probe-runs/1794689229234002927/result.json",
+      "bytes": 2767,
+      "sha256": "e1a6a8b8be46bd60609783c6bb9954aeebdc5698ff7b25aadce51721089ec4bd"
+    },
+    {
+      "path": "rf-probe-runs/1794689229234002927/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "84c0ab1916d4af4161b4786741030ba88f92e3c62607e44f95a7c72c4bcd4531"
+    },
+    {
+      "path": "rf-probe-runs/1794689230599053706/after.bin",
+      "bytes": 32768,
+      "sha256": "af2d8dc76e9cf7c8ef42f7f7e8fdbeb017fd21d34026d6e2ba805e9ea5c3dc8b"
+    },
+    {
+      "path": "rf-probe-runs/1794689230599053706/before.bin",
+      "bytes": 32768,
+      "sha256": "e0aac0d7843db9f67e2d33cf63023f95e58d4a26afb13c3273d9211dfd468074"
+    },
+    {
+      "path": "rf-probe-runs/1794689230599053706/result.json",
+      "bytes": 2768,
+      "sha256": "6c6f8ab06606a67da514acc7300c10638cf0fc9b5d628e679e9e09a6dc75cc15"
+    },
+    {
+      "path": "rf-probe-runs/1794689230599053706/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "2e0a22aa3371ce654a3ba4af3bcb75a595eceff3b8b9da59af43525383133926"
+    },
+    {
+      "path": "rf-probe-runs/1794689232025283645/after.bin",
+      "bytes": 32768,
+      "sha256": "887733f620933bca9bd2b16ec7b8a19c8053faae84854990783d979c44883bc8"
+    },
+    {
+      "path": "rf-probe-runs/1794689232025283645/before.bin",
+      "bytes": 32768,
+      "sha256": "dcdaa490970159ec52847e3301baadff5ab91ef6b24a0159366c5d7df78dfe52"
+    },
+    {
+      "path": "rf-probe-runs/1794689232025283645/result.json",
+      "bytes": 2769,
+      "sha256": "950f056fb5c29c8b8baa316e32938c2a88ae76b8df4a30788ce789dce603d13a"
+    },
+    {
+      "path": "rf-probe-runs/1794689232025283645/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "54a99f1490a1bf9fb779039a7e4d93962c88334636356f230963bd243e69afdd"
+    },
+    {
+      "path": "rf-probe-runs/1794689233223493496/after.bin",
+      "bytes": 32768,
+      "sha256": "2fced99f73d6016b4a2855231457a8def71e087e176ef7615442a427436ac8e6"
+    },
+    {
+      "path": "rf-probe-runs/1794689233223493496/before.bin",
+      "bytes": 32768,
+      "sha256": "b227932ca7e7c56fe68966671e9646e3f3b3151f75edc3c79f2738ba119280fa"
+    },
+    {
+      "path": "rf-probe-runs/1794689233223493496/result.json",
+      "bytes": 2768,
+      "sha256": "334f199428c469308c41880352fa3428d9f2fcf2e822d715db20b096439b98bc"
+    },
+    {
+      "path": "rf-probe-runs/1794689233223493496/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "81f8a58b9d92c75d0bb7dbebaa54363e1a952c6b193970325a03f806eaf0072b"
+    },
+    {
+      "path": "rf-probe-runs/1794689234071926273/after.bin",
+      "bytes": 32768,
+      "sha256": "962f4160d775332eba70bfa2df1e677d2a91a3ce93334ee4c2f594dd4df15172"
+    },
+    {
+      "path": "rf-probe-runs/1794689234071926273/before.bin",
+      "bytes": 32768,
+      "sha256": "444d58fa21ea4d52c4e438d00cb340d148e25e4b4ae5cfa77dca9140f4cc5653"
+    },
+    {
+      "path": "rf-probe-runs/1794689234071926273/result.json",
+      "bytes": 2768,
+      "sha256": "c0fd1fed2140cc3c147f3f2a06de7d1851fdce6a7ec44622f91d788d30a1115c"
+    },
+    {
+      "path": "rf-probe-runs/1794689234071926273/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "1e954bec9512bdca4bf36728fa69cf211ddbb0d73cccacdb2ffc026337f46232"
+    },
+    {
+      "path": "rf-probe-runs/1794689234866754181/result.json",
+      "bytes": 887,
+      "sha256": "d4d70a02bfd5a744ec1c3565a88d6a527736da50c193d3a3f6fb1e1a6f724ea6"
+    },
+    {
+      "path": "rf-probe-runs/1794689293468346113/after.bin",
+      "bytes": 32768,
+      "sha256": "96b660d975cb00a843e676b207b5bafc4888fb2c1d1938674329e303f589a0ad"
+    },
+    {
+      "path": "rf-probe-runs/1794689293468346113/before.bin",
+      "bytes": 32768,
+      "sha256": "ec885ca88a279f800c68b539b5646f2d0487737def535c108638781dc463f872"
+    },
+    {
+      "path": "rf-probe-runs/1794689293468346113/result.json",
+      "bytes": 2768,
+      "sha256": "1be23d352e4363a8ebb83c9a5ec27b56577315ca26004bfba2cac63a5562d1e3"
+    },
+    {
+      "path": "rf-probe-runs/1794689293468346113/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "19fc420269786418b0be9459b721aac68e1e057685c6311fd6dcb0ff2fa95991"
+    },
+    {
+      "path": "rf-probe-runs/1794689382970335662/after.bin",
+      "bytes": 32768,
+      "sha256": "fc0f652912a852a0382438e1d0ff9070b3df0d56cae71f426cf11ce5d99307eb"
+    },
+    {
+      "path": "rf-probe-runs/1794689382970335662/before.bin",
+      "bytes": 32768,
+      "sha256": "622f42c41825f007df5a0cf426d5c3dff4c59c8fe1e8afc95b00d098c490f621"
+    },
+    {
+      "path": "rf-probe-runs/1794689382970335662/result.json",
+      "bytes": 2769,
+      "sha256": "ef19636b59a1def1ef1db7a476a0922f6d18db3a44cc3ec3871b258d61baa18d"
+    },
+    {
+      "path": "rf-probe-runs/1794689382970335662/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "494867d95fec004fce9f74233f45d9ef226f285bc3fdfef57a3ea0b8539b26b3"
+    },
+    {
+      "path": "rf-probe-runs/1794689392379437083/after.bin",
+      "bytes": 32768,
+      "sha256": "cb03a977d92c53fd382257f9ed1b6f693784656d5768c47de8c72b2ff76f951b"
+    },
+    {
+      "path": "rf-probe-runs/1794689392379437083/before.bin",
+      "bytes": 32768,
+      "sha256": "a8b998025e53eae5cf25f2cc77efc192b404dbb2e01fea4892924f52a4185e4c"
+    },
+    {
+      "path": "rf-probe-runs/1794689392379437083/result.json",
+      "bytes": 2768,
+      "sha256": "24dc4e1c48efc0f47b2dac2b5633563e81d258b8562af9fcc65e5026dc9a449f"
+    },
+    {
+      "path": "rf-probe-runs/1794689392379437083/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "6ecb7d0e7d7029a4be8824fb400b71e3e870830601b785c1c75ac3d4261f22a6"
+    },
+    {
+      "path": "rf-probe-runs/1794689393131402244/result.json",
+      "bytes": 997,
+      "sha256": "ecb98a148641fc2e0bafad599847c4cc618ab8d014f3774a6ceb0af28960172d"
+    },
+    {
+      "path": "rf-probe-runs/1794689534806714815/after.bin",
+      "bytes": 32768,
+      "sha256": "37fcdd0c90dad84d9210627b1f080834c7144d74756e9ac25dbd02810d72d6bb"
+    },
+    {
+      "path": "rf-probe-runs/1794689534806714815/before.bin",
+      "bytes": 32768,
+      "sha256": "5bf1c04ef48e37637c05beeaa786354e08abdfa21a88188b83dbbb6608b77cc0"
+    },
+    {
+      "path": "rf-probe-runs/1794689534806714815/result.json",
+      "bytes": 2769,
+      "sha256": "eacc2d866fcd102066162c0c7687d64b1872866ea687493620f62dc6c3da0782"
+    },
+    {
+      "path": "rf-probe-runs/1794689534806714815/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "2eac7691c16bdc80d02cd7d95fa7e5b22855df19c5d2bf6cec9114065b2916f5"
+    },
+    {
+      "path": "rf-probe-runs/1794689556457901966/after.bin",
+      "bytes": 32768,
+      "sha256": "177765de6961e4e63fca9338722fc5af91712077c03fd16c647ab56bd923e931"
+    },
+    {
+      "path": "rf-probe-runs/1794689556457901966/before.bin",
+      "bytes": 32768,
+      "sha256": "ff8bf3a996545a866a6b5d987883cc1f055e315caafcdc7523270c2c01ac1bde"
+    },
+    {
+      "path": "rf-probe-runs/1794689556457901966/result.json",
+      "bytes": 2768,
+      "sha256": "f1914ba2b8fda773f9648311ba99bf224f6379a95b414f99f222680745c362cc"
+    },
+    {
+      "path": "rf-probe-runs/1794689556457901966/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "b1a9394636cba5556b638cbbba00088bf0bdc2cd506e9c74aa0f901829cc6665"
+    },
+    {
+      "path": "rf-probe-runs/1794689557458491513/last-status.bin",
+      "bytes": 196,
+      "sha256": "4b91da9b42c08f6ed6325cf7e6eba17bd9f872702fc2207b64a89bcfb568871b"
+    },
+    {
+      "path": "rf-probe-runs/1794689557458491513/result.json",
+      "bytes": 1457,
+      "sha256": "87295d5a97d42d97c9d3195a76cf307d6116a03cf39bae9a1a262f2229be705e"
+    },
+    {
+      "path": "rf-probe-runs/1794689570380743943/after.bin",
+      "bytes": 32768,
+      "sha256": "9d8aa308d313ec7c281bf93d21edf7a03989f7872b2290bf92102f1c542f5c93"
+    },
+    {
+      "path": "rf-probe-runs/1794689570380743943/before.bin",
+      "bytes": 32768,
+      "sha256": "646f5aa23528d25557a996116fafc8df9c4f72273e478b401935f4cb258833b6"
+    },
+    {
+      "path": "rf-probe-runs/1794689570380743943/result.json",
+      "bytes": 2768,
+      "sha256": "19b88b88cf0dca8cbe3a1cc1bddeb80997e26553b75519cd106d94be6051690b"
+    },
+    {
+      "path": "rf-probe-runs/1794689570380743943/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "ff6cea7747d23ff083d884e7b95209d6446ccb9cbff21f48a425e59ca821f031"
+    },
+    {
+      "path": "rf-probe-runs/1794689571111489357/last-status.bin",
+      "bytes": 196,
+      "sha256": "2d6e3c96615f3730a13a55b9a7463b3c611a88ca41f8c959dab5ee586c1cdbb2"
+    },
+    {
+      "path": "rf-probe-runs/1794689571111489357/result.json",
+      "bytes": 1457,
+      "sha256": "66ee02e0baef45d13724fa3ce407c5ab0a12a836039f8f1c60c50b5bfadea157"
+    },
+    {
+      "path": "rf-probe-runs/1794689597395347482/after.bin",
+      "bytes": 32768,
+      "sha256": "50e9bd101615d5eb91cecedb79a290ad1771dca5ead9f89b6282a269d0377810"
+    },
+    {
+      "path": "rf-probe-runs/1794689597395347482/before.bin",
+      "bytes": 32768,
+      "sha256": "923c32074d94195cf5dff76b06e7cd1dc3c40a03713ee6a42ea6296a83ae4c41"
+    },
+    {
+      "path": "rf-probe-runs/1794689597395347482/result.json",
+      "bytes": 2768,
+      "sha256": "3e87db81de4e47281376b9678109dc1160b04d88b11fdf054ce7db1bcb19dd2f"
+    },
+    {
+      "path": "rf-probe-runs/1794689597395347482/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "8ae836b28725ea6dc033b4476198f0869cf66e7d37e2174580a39f20f4397e2b"
+    },
+    {
+      "path": "rf-probe-runs/1794689598210814572/last-status.bin",
+      "bytes": 196,
+      "sha256": "7950f9ceaf676d1d983c8b5fe952ef2846b476c60e9f3af5cef323643d4f1529"
+    },
+    {
+      "path": "rf-probe-runs/1794689598210814572/result.json",
+      "bytes": 1456,
+      "sha256": "e3c919795eefffc6694263987ace0e2a202b86f6f0c4d06399f239f06ce563f2"
+    },
+    {
+      "path": "rf-probe-runs/1794689624355783170/after.bin",
+      "bytes": 32768,
+      "sha256": "50b85cf29426b8da9ce3a4631d9267d7a494f24e1d73ae92f5c8288107cbbbe5"
+    },
+    {
+      "path": "rf-probe-runs/1794689624355783170/before.bin",
+      "bytes": 32768,
+      "sha256": "9ac008d488b8aa9ff944e8a284251ca48d1e566ef9138d43d45237ade6fac088"
+    },
+    {
+      "path": "rf-probe-runs/1794689624355783170/result.json",
+      "bytes": 2768,
+      "sha256": "afaaef1d046835773b2ab852916d5ccfe73f9f4db043c0285624e49a58325a1f"
+    },
+    {
+      "path": "rf-probe-runs/1794689624355783170/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "08922d8e6c37f27b8c3c7bfdf0773d30054b9a9b588d89df3d1022c151283f6c"
+    },
+    {
+      "path": "rf-probe-runs/1794689625157567867/last-status.bin",
+      "bytes": 196,
+      "sha256": "7cad42535991fea9b07a903789e7323ff56133e46cf0c701e8e302cad2a34dab"
+    },
+    {
+      "path": "rf-probe-runs/1794689625157567867/result.json",
+      "bytes": 1457,
+      "sha256": "872eb3ef8228f082420577ae45a482e3505dcb4a80c99a2565f061ed277a435a"
+    },
+    {
+      "path": "rf-probe-runs/1794689652798347135/after.bin",
+      "bytes": 32768,
+      "sha256": "76b9fd48ec9ce8ffa226d430862ef41f8685edecd0b7c76484d72177d03566e8"
+    },
+    {
+      "path": "rf-probe-runs/1794689652798347135/before.bin",
+      "bytes": 32768,
+      "sha256": "9c8e68a3c62f1843ff8a758cd8c8ec218f6fa208728dae34748d82c28c7e249f"
+    },
+    {
+      "path": "rf-probe-runs/1794689652798347135/result.json",
+      "bytes": 2767,
+      "sha256": "04a40c8cc8b93abeb394c960ab6a336d8a99f4faf7f3852067dba8fc3f9be5e1"
+    },
+    {
+      "path": "rf-probe-runs/1794689652798347135/snapshot.bin",
+      "bytes": 65728,
+      "sha256": "f91e86641c146af289c437f9ca81e5c35d73a4ecbfb4681de821ad95d1d09275"
+    },
+    {
+      "path": "snapshot_format.py",
+      "bytes": 2145,
+      "sha256": "59f99db5e7ea42d91043f94d9b569c0027480c283c0be11d33ef82c7484e436c"
+    },
+    {
+      "path": "tracks/spectrum/analyze_spectrum.py",
+      "bytes": 15914,
+      "sha256": "cd26ed91515dc73d42f7dbdf91a9d5828aef94f5dfa913d67d9d25dfa72ce7fc"
+    },
+    {
+      "path": "tracks/spectrum/inventory-readonly.json",
+      "bytes": 17896,
+      "sha256": "75a27894c6813a9af058506be63e466468713086daf3b40711fa1e49286f75ea"
+    },
+    {
+      "path": "tracks/spectrum/sources.json",
+      "bytes": 5119,
+      "sha256": "7038e4971e7d8f8052465fbf75162ae486e4c4226dab280dbc71d1b9d83ff1a4"
+    }
+  ],
+  "counts": {
+    "trials": 21,
+    "completed_snapshots": 15,
+    "failure_headers": 4,
+    "errors_without_headers": 2,
+    "recovered": 21
+  },
+  "by_nominal_label": [
+    {
+      "nominal_mhz_hypothesis": 978,
+      "trials": 1,
+      "snapshots": 0,
+      "headers": 1
+    },
+    {
+      "nominal_mhz_hypothesis": 1090,
+      "trials": 1,
+      "snapshots": 0,
+      "headers": 1
+    },
+    {
+      "nominal_mhz_hypothesis": 1575,
+      "trials": 1,
+      "snapshots": 0,
+      "headers": 1
+    },
+    {
+      "nominal_mhz_hypothesis": 2200,
+      "trials": 1,
+      "snapshots": 1,
+      "headers": 1
+    },
+    {
+      "nominal_mhz_hypothesis": 2300,
+      "trials": 1,
+      "snapshots": 0,
+      "headers": 0
+    },
+    {
+      "nominal_mhz_hypothesis": 2390,
+      "trials": 1,
+      "snapshots": 1,
+      "headers": 1
+    },
+    {
+      "nominal_mhz_hypothesis": 2402,
+      "trials": 1,
+      "snapshots": 1,
+      "headers": 1
+    },
+    {
+      "nominal_mhz_hypothesis": 2426,
+      "trials": 1,
+      "snapshots": 1,
+      "headers": 1
+    },
+    {
+      "nominal_mhz_hypothesis": 2437,
+      "trials": 9,
+      "snapshots": 9,
+      "headers": 9
+    },
+    {
+      "nominal_mhz_hypothesis": 2480,
+      "trials": 1,
+      "snapshots": 1,
+      "headers": 1
+    },
+    {
+      "nominal_mhz_hypothesis": 2500,
+      "trials": 2,
+      "snapshots": 1,
+      "headers": 1
+    },
+    {
+      "nominal_mhz_hypothesis": 2550,
+      "trials": 1,
+      "snapshots": 0,
+      "headers": 1
+    }
+  ],
+  "module_build_groups": {
+    "64ae5087d8307704f5836c6b567d5c3643f736c9e4aabd6979858977415d0a0a": 8,
+    "bafc0ba174807f0918c972e736d9edaa154c623d23e7d551506a2c3bdf548071": 3,
+    "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0": 10
+  },
+  "trials": [
+    {
+      "trial": "1794689169786359701",
+      "result_path": "rf-probe-runs/1794689169786359701/result.json",
+      "started": "2026-11-14T23:46:09+03:00",
+      "nominal_mhz_hypothesis": 2437,
+      "requested_tuple_from_helper_model": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "64ae5087d8307704f5836c6b567d5c3643f736c9e4aabd6979858977415d0a0a",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689229234002927",
+      "result_path": "rf-probe-runs/1794689229234002927/result.json",
+      "started": "2026-11-14T23:47:09+03:00",
+      "nominal_mhz_hypothesis": 2437,
+      "requested_tuple_from_helper_model": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "64ae5087d8307704f5836c6b567d5c3643f736c9e4aabd6979858977415d0a0a",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689230599053706",
+      "result_path": "rf-probe-runs/1794689230599053706/result.json",
+      "started": "2026-11-14T23:47:10+03:00",
+      "nominal_mhz_hypothesis": 2390,
+      "requested_tuple_from_helper_model": {
+        "rf8": 239,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 239,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "64ae5087d8307704f5836c6b567d5c3643f736c9e4aabd6979858977415d0a0a",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689232025283645",
+      "result_path": "rf-probe-runs/1794689232025283645/result.json",
+      "started": "2026-11-14T23:47:12+03:00",
+      "nominal_mhz_hypothesis": 2402,
+      "requested_tuple_from_helper_model": {
+        "rf8": 240,
+        "rf9": 2,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 240,
+        "rf9": 2,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "64ae5087d8307704f5836c6b567d5c3643f736c9e4aabd6979858977415d0a0a",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689233223493496",
+      "result_path": "rf-probe-runs/1794689233223493496/result.json",
+      "started": "2026-11-14T23:47:13+03:00",
+      "nominal_mhz_hypothesis": 2426,
+      "requested_tuple_from_helper_model": {
+        "rf8": 242,
+        "rf9": 6,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 242,
+        "rf9": 6,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "64ae5087d8307704f5836c6b567d5c3643f736c9e4aabd6979858977415d0a0a",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689234071926273",
+      "result_path": "rf-probe-runs/1794689234071926273/result.json",
+      "started": "2026-11-14T23:47:14+03:00",
+      "nominal_mhz_hypothesis": 2480,
+      "requested_tuple_from_helper_model": {
+        "rf8": 248,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 248,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "64ae5087d8307704f5836c6b567d5c3643f736c9e4aabd6979858977415d0a0a",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689234866754181",
+      "result_path": "rf-probe-runs/1794689234866754181/result.json",
+      "started": "2026-11-14T23:47:14+03:00",
+      "nominal_mhz_hypothesis": 2500,
+      "requested_tuple_from_helper_model": {
+        "rf8": 250,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": null,
+      "evidence_class": "recorded_error_without_register_header",
+      "helper_module_sha256": "64ae5087d8307704f5836c6b567d5c3643f736c9e4aabd6979858977415d0a0a",
+      "snapshot_completed": false,
+      "stop_verified": null,
+      "rf3_after_calibration": null,
+      "calibration_request_self_cleared": null,
+      "register_restore_verified": null,
+      "restored_tuple": null,
+      "new_pci_status_bits": null,
+      "mac_during_capture": null,
+      "dma_during_capture": null,
+      "stock_rebind_recovered": true,
+      "error_class": "helper_io_error",
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689293468346113",
+      "result_path": "rf-probe-runs/1794689293468346113/result.json",
+      "started": "2026-11-14T23:48:13+03:00",
+      "nominal_mhz_hypothesis": 2437,
+      "requested_tuple_from_helper_model": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "64ae5087d8307704f5836c6b567d5c3643f736c9e4aabd6979858977415d0a0a",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689382970335662",
+      "result_path": "rf-probe-runs/1794689382970335662/result.json",
+      "started": "2026-11-14T23:49:42+03:00",
+      "nominal_mhz_hypothesis": 2500,
+      "requested_tuple_from_helper_model": {
+        "rf8": 250,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 250,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "bafc0ba174807f0918c972e736d9edaa154c623d23e7d551506a2c3bdf548071",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689392379437083",
+      "result_path": "rf-probe-runs/1794689392379437083/result.json",
+      "started": "2026-11-14T23:49:52+03:00",
+      "nominal_mhz_hypothesis": 2437,
+      "requested_tuple_from_helper_model": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "bafc0ba174807f0918c972e736d9edaa154c623d23e7d551506a2c3bdf548071",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689393131402244",
+      "result_path": "rf-probe-runs/1794689393131402244/result.json",
+      "started": "2026-11-14T23:49:53+03:00",
+      "nominal_mhz_hypothesis": 2300,
+      "requested_tuple_from_helper_model": {
+        "rf8": 230,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": null,
+      "evidence_class": "recorded_error_without_register_header",
+      "helper_module_sha256": "bafc0ba174807f0918c972e736d9edaa154c623d23e7d551506a2c3bdf548071",
+      "snapshot_completed": false,
+      "stop_verified": null,
+      "rf3_after_calibration": null,
+      "calibration_request_self_cleared": null,
+      "register_restore_verified": null,
+      "restored_tuple": null,
+      "new_pci_status_bits": null,
+      "mac_during_capture": null,
+      "dma_during_capture": null,
+      "stock_rebind_recovered": true,
+      "error_class": "helper_io_error",
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689534806714815",
+      "result_path": "rf-probe-runs/1794689534806714815/result.json",
+      "started": "2026-11-14T23:52:14+03:00",
+      "nominal_mhz_hypothesis": 2200,
+      "requested_tuple_from_helper_model": {
+        "rf8": 220,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 220,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689556457901966",
+      "result_path": "rf-probe-runs/1794689556457901966/result.json",
+      "started": "2026-11-14T23:52:36+03:00",
+      "nominal_mhz_hypothesis": 2437,
+      "requested_tuple_from_helper_model": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689557458491513",
+      "result_path": "rf-probe-runs/1794689557458491513/result.json",
+      "started": "2026-11-14T23:52:37+03:00",
+      "nominal_mhz_hypothesis": 1575,
+      "requested_tuple_from_helper_model": {
+        "rf8": 157,
+        "rf9": 5,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 157,
+        "rf9": 5,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_failure_header",
+      "helper_module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "snapshot_completed": false,
+      "stop_verified": false,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": "helper_io_error",
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689570380743943",
+      "result_path": "rf-probe-runs/1794689570380743943/result.json",
+      "started": "2026-11-14T23:52:50+03:00",
+      "nominal_mhz_hypothesis": 2437,
+      "requested_tuple_from_helper_model": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689571111489357",
+      "result_path": "rf-probe-runs/1794689571111489357/result.json",
+      "started": "2026-11-14T23:52:51+03:00",
+      "nominal_mhz_hypothesis": 1090,
+      "requested_tuple_from_helper_model": {
+        "rf8": 109,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 109,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_failure_header",
+      "helper_module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "snapshot_completed": false,
+      "stop_verified": false,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": "helper_io_error",
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689597395347482",
+      "result_path": "rf-probe-runs/1794689597395347482/result.json",
+      "started": "2026-11-14T23:53:17+03:00",
+      "nominal_mhz_hypothesis": 2437,
+      "requested_tuple_from_helper_model": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689598210814572",
+      "result_path": "rf-probe-runs/1794689598210814572/result.json",
+      "started": "2026-11-14T23:53:18+03:00",
+      "nominal_mhz_hypothesis": 978,
+      "requested_tuple_from_helper_model": {
+        "rf8": 97,
+        "rf9": 8,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 97,
+        "rf9": 8,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_failure_header",
+      "helper_module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "snapshot_completed": false,
+      "stop_verified": false,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": "helper_io_error",
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689624355783170",
+      "result_path": "rf-probe-runs/1794689624355783170/result.json",
+      "started": "2026-11-14T23:53:44+03:00",
+      "nominal_mhz_hypothesis": 2437,
+      "requested_tuple_from_helper_model": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689625157567867",
+      "result_path": "rf-probe-runs/1794689625157567867/result.json",
+      "started": "2026-11-14T23:53:45+03:00",
+      "nominal_mhz_hypothesis": 2550,
+      "requested_tuple_from_helper_model": {
+        "rf8": 255,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 255,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_failure_header",
+      "helper_module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "snapshot_completed": false,
+      "stop_verified": false,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": "helper_io_error",
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    },
+    {
+      "trial": "1794689652798347135",
+      "result_path": "rf-probe-runs/1794689652798347135/result.json",
+      "started": "2026-11-14T23:54:12+03:00",
+      "nominal_mhz_hypothesis": 2437,
+      "requested_tuple_from_helper_model": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "observed_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "evidence_class": "recorded_snapshot",
+      "helper_module_sha256": "a44d08b101800475a7446e2f858860860672e3226262e3cb730cab0379844ca0",
+      "snapshot_completed": true,
+      "stop_verified": true,
+      "rf3_after_calibration": 8,
+      "calibration_request_self_cleared": true,
+      "register_restore_verified": true,
+      "restored_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "new_pci_status_bits": 0,
+      "mac_during_capture": 8,
+      "dma_during_capture": 96,
+      "stock_rebind_recovered": true,
+      "error_class": null,
+      "actual_receive_frequency_hz": null,
+      "sample_clock_hz": null,
+      "rf_pll_lock_verified": null,
+      "physical_iq_layout": null,
+      "protocol_decode_verified": false
+    }
+  ]
+}

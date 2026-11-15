@@ -1,0 +1,26 @@
+{
+  "schema": "rt3290-candidate-reference-fit-v1",
+  "evidence_class": "synthetic",
+  "candidate_layout": "assumed complex pairs; generated normalized tone coordinates, no device samples",
+  "affine_model_passed": true,
+  "fixed_tuner_tuple": {
+    "rf8": 220,
+    "rf9": 0,
+    "rf11": 74
+  },
+  "candidate_sample_rate_hz": 20000000.000000004,
+  "candidate_zero_offset_source_hz": 2200000000.0,
+  "candidate_frequency_orientation": 1,
+  "maximum_residual_cycles_per_candidate_sample": 6.938893903907228e-18,
+  "thresholds": {
+    "max_residual": 0.0001,
+    "min_on_off_power_ratio": 10.0
+  },
+  "physical_sample_clock_hz": null,
+  "actual_receive_frequency_hz": null,
+  "physical_iq_layout_verified": false,
+  "protocol_decode_verified": false,
+  "meaning": "Conditional affine response only. Exclude images, harmonics, leakage and layout ambiguity independently.",
+  "input_sha256": "bb749d644c82862ee1d66ec2564f8624cc33592183f955f4137f39e13d52a24b",
+  "tool_sha256": "6b67eda42864161e9724fb197ea5bdb71c00fd4ddbc775c52056758c38a3f287"
+}

@@ -1,0 +1,811 @@
+{
+  "schema": "rt3290-spectrum-target-constraints-v1",
+  "evidence_meaning": "Targets are labels; only observed tuples and snapshot outcomes are established.",
+  "rt3290_register_constraints": {
+    "source_refs": [
+      "linux-rt2800lib",
+      "linux-rt2800-header",
+      "vendor-rt3290",
+      "vendor-filter"
+    ],
+    "n_low_register": 8,
+    "k_register": 9,
+    "k_mask": 15,
+    "r_register": 11,
+    "r_mask": 3,
+    "all_observed_rf11": 74,
+    "existing_probe_writes_rf11": false,
+    "rf9_high_n_bits": "Vendor comment mentions N<11:8>; current helper writes zero. Range unverified.",
+    "divider_encoding_to_physical_ratio": null,
+    "measured_reference_clock_hz": null,
+    "nominal_label_formula": "10 * RF8 + RF9, with RF9 high bits zero and RF11=0x4a",
+    "formula_validated_outside_channel_table": false,
+    "stock_channel_count": 14,
+    "rf3_vcocal_request_mask": 128,
+    "vcocal_request_is_lock_indicator": false,
+    "cmb_ctrl_address": 32,
+    "cmb_xtal_ready_mask": 4194304,
+    "cmb_pll_ld_mask": 8388608,
+    "cmb_status_observed_in_probe_headers": false,
+    "cmb_status_role_from_source": "WLAN enable readiness; RF synthesizer lock role unproven",
+    "receive_filter_controls": [
+      "RF30 RX_H20M mask 0x04",
+      "BBP4 bandwidth mask 0x18",
+      "Vendor RF31 bits 7:3 rx_agc_fc; generic header labels are not chip-universal"
+    ],
+    "vendor_filter_calibration": "RT3290 branch uses RF36 internal loopback and BBP158/159 test tones; this is not antenna passband calibration and was not executed.",
+    "physical_filter_response_hz": null,
+    "antenna_response": null
+  },
+  "inventory_observed_at": "2026-11-15T10:02:42.129671+03:00",
+  "usb_identity": {
+    "exit_code": 0,
+    "stdout": "Bus 007 Device 002: ID 2357:011e TP-Link AC600 wireless Realtek RTL8811AU [Archer T2U Nano]",
+    "stderr": ""
+  },
+  "phys": [
+    {
+      "phy": "phy0",
+      "driver_module": "rtw_8821au",
+      "evidence_class": "read_only_driver_advertisement",
+      "monitor_advertised": true,
+      "ht20_ht40_advertised": true,
+      "vht_advertised": true,
+      "su_beamformee_advertised": true,
+      "mu_beamformee_advertised": true,
+      "vht_160_or_80p80_advertised": false,
+      "frequencies": [
+        {
+          "frequency_mhz": 2412.0,
+          "channel": 1,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2417.0,
+          "channel": 2,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2422.0,
+          "channel": 3,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2427.0,
+          "channel": 4,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2432.0,
+          "channel": 5,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2437.0,
+          "channel": 6,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2442.0,
+          "channel": 7,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2447.0,
+          "channel": 8,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2452.0,
+          "channel": 9,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2457.0,
+          "channel": 10,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2462.0,
+          "channel": 11,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2467.0,
+          "channel": 12,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2472.0,
+          "channel": 13,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2484.0,
+          "channel": 14,
+          "disabled": true,
+          "radar_detection": false,
+          "driver_flags": "(disabled)"
+        },
+        {
+          "frequency_mhz": 5180.0,
+          "channel": 36,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(23.0 dBm)"
+        },
+        {
+          "frequency_mhz": 5200.0,
+          "channel": 40,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(23.0 dBm)"
+        },
+        {
+          "frequency_mhz": 5220.0,
+          "channel": 44,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(23.0 dBm)"
+        },
+        {
+          "frequency_mhz": 5240.0,
+          "channel": 48,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(23.0 dBm)"
+        },
+        {
+          "frequency_mhz": 5260.0,
+          "channel": 52,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(20.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5280.0,
+          "channel": 56,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(20.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5300.0,
+          "channel": 60,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(20.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5320.0,
+          "channel": 64,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(20.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5500.0,
+          "channel": 100,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(26.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5520.0,
+          "channel": 104,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(26.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5540.0,
+          "channel": 108,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(26.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5560.0,
+          "channel": 112,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(26.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5580.0,
+          "channel": 116,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(26.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5600.0,
+          "channel": 120,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(26.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5620.0,
+          "channel": 124,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(26.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5640.0,
+          "channel": 128,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(26.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5660.0,
+          "channel": 132,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(26.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5680.0,
+          "channel": 136,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(26.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5700.0,
+          "channel": 140,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(26.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5720.0,
+          "channel": 144,
+          "disabled": false,
+          "radar_detection": true,
+          "driver_flags": "(13.0 dBm) (radar detection)"
+        },
+        {
+          "frequency_mhz": 5745.0,
+          "channel": 149,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(13.0 dBm)"
+        },
+        {
+          "frequency_mhz": 5765.0,
+          "channel": 153,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(13.0 dBm)"
+        },
+        {
+          "frequency_mhz": 5785.0,
+          "channel": 157,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(13.0 dBm)"
+        },
+        {
+          "frequency_mhz": 5805.0,
+          "channel": 161,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(13.0 dBm)"
+        },
+        {
+          "frequency_mhz": 5825.0,
+          "channel": 165,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(13.0 dBm)"
+        }
+      ],
+      "physical_receive_passband_hz": null,
+      "raw_iq_interface_verified": false
+    },
+    {
+      "phy": "phy4",
+      "driver_module": "rt2800pci",
+      "evidence_class": "read_only_driver_advertisement",
+      "monitor_advertised": true,
+      "ht20_ht40_advertised": true,
+      "vht_advertised": false,
+      "su_beamformee_advertised": false,
+      "mu_beamformee_advertised": false,
+      "vht_160_or_80p80_advertised": null,
+      "frequencies": [
+        {
+          "frequency_mhz": 2412.0,
+          "channel": 1,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2417.0,
+          "channel": 2,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2422.0,
+          "channel": 3,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2427.0,
+          "channel": 4,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2432.0,
+          "channel": 5,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2437.0,
+          "channel": 6,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2442.0,
+          "channel": 7,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2447.0,
+          "channel": 8,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2452.0,
+          "channel": 9,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2457.0,
+          "channel": 10,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2462.0,
+          "channel": 11,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2467.0,
+          "channel": 12,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2472.0,
+          "channel": 13,
+          "disabled": false,
+          "radar_detection": false,
+          "driver_flags": "(20.0 dBm)"
+        },
+        {
+          "frequency_mhz": 2484.0,
+          "channel": 14,
+          "disabled": true,
+          "radar_detection": false,
+          "driver_flags": "(disabled)"
+        }
+      ],
+      "physical_receive_passband_hz": null,
+      "raw_iq_interface_verified": false
+    }
+  ],
+  "targets": [
+    {
+      "target_label_mhz": 433,
+      "purpose": "sub-GHz hypothesis",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 43,
+        "rf9": 3,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 0,
+      "completed_snapshots": 0,
+      "failure_count": 0,
+      "observed_tuple_count": 0,
+      "constraints": [
+        "No trials exist; tuple is a software hypothesis only.",
+        "No validated divider, RF lock, analog passband or antenna response here."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 868,
+      "purpose": "sub-GHz hypothesis",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 86,
+        "rf9": 8,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 0,
+      "completed_snapshots": 0,
+      "failure_count": 0,
+      "observed_tuple_count": 0,
+      "constraints": [
+        "No trials exist; tuple is a software hypothesis only.",
+        "No validated divider, RF lock, analog passband or antenna response here."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 978,
+      "purpose": "UAT frequency; FAA installation source",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 97,
+        "rf9": 8,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 1,
+      "completed_snapshots": 0,
+      "failure_count": 1,
+      "observed_tuple_count": 1,
+      "constraints": [
+        "Register readback and snapshot outcomes do not measure RF frequency.",
+        "No validated RF lock, analog passband, I/Q clock or protocol decode."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 1090,
+      "purpose": "1090ES frequency; FAA installation source",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 109,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 1,
+      "completed_snapshots": 0,
+      "failure_count": 1,
+      "observed_tuple_count": 1,
+      "constraints": [
+        "Register readback and snapshot outcomes do not measure RF frequency.",
+        "No validated RF lock, analog passband, I/Q clock or protocol decode."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 1575,
+      "purpose": "integer probe label; GPS L1 is 1575.42 MHz, per NIST",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 157,
+        "rf9": 5,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 1,
+      "completed_snapshots": 0,
+      "failure_count": 1,
+      "observed_tuple_count": 1,
+      "constraints": [
+        "Register readback and snapshot outcomes do not measure RF frequency.",
+        "No validated RF lock, analog passband, I/Q clock or protocol decode."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 2200,
+      "purpose": "satellite-interest probe label; no service identified",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 220,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 1,
+      "completed_snapshots": 1,
+      "failure_count": 0,
+      "observed_tuple_count": 1,
+      "constraints": [
+        "Register readback and snapshot outcomes do not measure RF frequency.",
+        "No validated RF lock, analog passband, I/Q clock or protocol decode."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 2300,
+      "purpose": "lower-edge hypothesis",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 230,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 1,
+      "completed_snapshots": 0,
+      "failure_count": 1,
+      "observed_tuple_count": 0,
+      "constraints": [
+        "Register readback and snapshot outcomes do not measure RF frequency.",
+        "No validated RF lock, analog passband, I/Q clock or protocol decode."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 2390,
+      "purpose": "lower-edge hypothesis",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 239,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 1,
+      "completed_snapshots": 1,
+      "failure_count": 0,
+      "observed_tuple_count": 1,
+      "constraints": [
+        "Register readback and snapshot outcomes do not measure RF frequency.",
+        "No validated RF lock, analog passband, I/Q clock or protocol decode."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 2402,
+      "purpose": "in-band candidate",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 240,
+        "rf9": 2,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 1,
+      "completed_snapshots": 1,
+      "failure_count": 0,
+      "observed_tuple_count": 1,
+      "constraints": [
+        "Register readback and snapshot outcomes do not measure RF frequency.",
+        "No validated RF lock, analog passband, I/Q clock or protocol decode."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 2426,
+      "purpose": "in-band candidate",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 242,
+        "rf9": 6,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 1,
+      "completed_snapshots": 1,
+      "failure_count": 0,
+      "observed_tuple_count": 1,
+      "constraints": [
+        "Register readback and snapshot outcomes do not measure RF frequency.",
+        "No validated RF lock, analog passband, I/Q clock or protocol decode."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 2437,
+      "purpose": "stock channel-six control",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 243,
+        "rf9": 7,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": true,
+      "trials": 9,
+      "completed_snapshots": 9,
+      "failure_count": 0,
+      "observed_tuple_count": 9,
+      "constraints": [
+        "Register readback and snapshot outcomes do not measure RF frequency.",
+        "No validated RF lock, analog passband, I/Q clock or protocol decode."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 2480,
+      "purpose": "in-band candidate",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 248,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 1,
+      "completed_snapshots": 1,
+      "failure_count": 0,
+      "observed_tuple_count": 1,
+      "constraints": [
+        "Register readback and snapshot outcomes do not measure RF frequency.",
+        "No validated RF lock, analog passband, I/Q clock or protocol decode."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 2500,
+      "purpose": "upper-edge hypothesis",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 250,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 2,
+      "completed_snapshots": 1,
+      "failure_count": 1,
+      "observed_tuple_count": 1,
+      "constraints": [
+        "Register readback and snapshot outcomes do not measure RF frequency.",
+        "No validated RF lock, analog passband, I/Q clock or protocol decode."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 2550,
+      "purpose": "upper-edge hypothesis",
+      "rt3290_existing_helper_label_tuple": {
+        "rf8": 255,
+        "rf9": 0,
+        "rf11": 74,
+        "r_field": 2
+      },
+      "within_stock_rt3290_channel_table": false,
+      "trials": 1,
+      "completed_snapshots": 0,
+      "failure_count": 1,
+      "observed_tuple_count": 1,
+      "constraints": [
+        "Register readback and snapshot outcomes do not measure RF frequency.",
+        "No validated RF lock, analog passband, I/Q clock or protocol decode."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 5180,
+      "purpose": "5 GHz Wi-Fi channel 36 on the USB PHY",
+      "rt3290_existing_helper_label_tuple": null,
+      "within_stock_rt3290_channel_table": false,
+      "trials": 0,
+      "completed_snapshots": 0,
+      "failure_count": 0,
+      "observed_tuple_count": 0,
+      "constraints": [
+        "Current helper zeroes RF9 high bits and uses an 8-bit RF8: label does not fit.",
+        "No RT3290-specific 5 GHz divider/analog path established.",
+        "Separate USB PHY advertises this Wi-Fi channel; raw I/Q is unverified."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    },
+    {
+      "target_label_mhz": 5825,
+      "purpose": "5 GHz Wi-Fi channel 165 on the USB PHY",
+      "rt3290_existing_helper_label_tuple": null,
+      "within_stock_rt3290_channel_table": false,
+      "trials": 0,
+      "completed_snapshots": 0,
+      "failure_count": 0,
+      "observed_tuple_count": 0,
+      "constraints": [
+        "Current helper zeroes RF9 high bits and uses an 8-bit RF8: label does not fit.",
+        "No RT3290-specific 5 GHz divider/analog path established.",
+        "Separate USB PHY advertises this Wi-Fi channel; raw I/Q is unverified."
+      ],
+      "actual_receive_frequency_hz": null,
+      "measured_receive_bandwidth_hz": null,
+      "new_band_reception_demonstrated": false,
+      "next_gate": "independent_known_source_and_frequency_measurement"
+    }
+  ]
+}

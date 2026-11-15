@@ -1,0 +1,11 @@
+{
+  "evidence_class": "synthetic",
+  "candidate_layout": "assumed complex pairs; generated normalized tone coordinates, no device samples",
+  "fixed_tuner_tuple": {"rf8": 220, "rf9": 0, "rf11": 74},
+  "generation": "source_hz = 2200000000 + 20000000 * peak_cycles_per_candidate_sample; assumed 20 MHz rate only",
+  "points": [
+    {"source_hz": 2200250000, "peak_cycles_per_candidate_sample": 0.0125, "on_off_power_ratio": 100.0},
+    {"source_hz": 2200500000, "peak_cycles_per_candidate_sample": 0.025, "on_off_power_ratio": 100.0},
+    {"source_hz": 2200750000, "peak_cycles_per_candidate_sample": 0.0375, "on_off_power_ratio": 100.0}
+  ]
+}

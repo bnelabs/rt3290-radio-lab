@@ -1,0 +1,157 @@
+{
+  "reviewed_at": "2026-11-15",
+  "note": "Source definitions, not a datasheet guarantee or exact distribution driver source. Optional downloads are ignored. No vendor source or firmware is bundled.",
+  "files": [
+    {
+      "id": "linux-rt2800lib",
+      "name": "rt2800lib.c",
+      "repository": "https://github.com/torvalds/linux",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800lib.c",
+      "browse_url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800lib.c",
+      "bytes": 391308,
+      "sha256": "9da4e7acda4ffccc0a975d0775277baa09d440abc05089b3205a067d664e97af",
+      "sections": {
+        "wlan_readiness": [
+          454,
+          510
+        ],
+        "clock_table_selection": [
+          2439,
+          2442
+        ],
+        "rt3290_channel": [
+          3301,
+          3345
+        ],
+        "filter_and_vcocal": [
+          4223,
+          4254
+        ],
+        "bbp_bandwidth": [
+          4520,
+          4529
+        ],
+        "vco_recalibration": [
+          5540,
+          5633
+        ],
+        "rt3290_initialization": [
+          7687,
+          7761
+        ],
+        "channel_table": [
+          11408,
+          11423
+        ],
+        "rf3290_channel_limit": [
+          11776,
+          11800
+        ]
+      }
+    },
+    {
+      "id": "linux-rt2800-header",
+      "name": "rt2800.h",
+      "repository": "https://github.com/torvalds/linux",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800.h",
+      "browse_url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800.h",
+      "bytes": 100176,
+      "sha256": "0bfa388062c60ccce45ff7b4e59486af915cfc8d37135af5f3a12c2e5d62dd3c",
+      "sections": {
+        "cmb": [
+          140,
+          166
+        ],
+        "bbp4": [
+          2242,
+          2242
+        ],
+        "vcocal": [
+          2337,
+          2337
+        ],
+        "nk_r_fields": [
+          2376,
+          2393
+        ],
+        "filter_labels": [
+          2488,
+          2506
+        ]
+      }
+    },
+    {
+      "id": "vendor-rt3290",
+      "name": "rt3290.c",
+      "repository": "https://github.com/pkeeper/rt3290sta",
+      "revision": "25f97eddb95d1412693b9546cb27149fb9fb934d",
+      "url": "https://raw.githubusercontent.com/pkeeper/rt3290sta/25f97eddb95d1412693b9546cb27149fb9fb934d/chips/rt3290.c",
+      "browse_url": "https://github.com/pkeeper/rt3290sta/blob/25f97eddb95d1412693b9546cb27149fb9fb934d/chips/rt3290.c",
+      "bytes": 131706,
+      "sha256": "8b7ec41c6eb86a08c13d2e8e0acf1a7f5be0fe47350e53fcc2ad2d55fd67146b",
+      "sections": {
+        "rf_initial_table": [
+          38,
+          84
+        ],
+        "filter_setup": [
+          1754,
+          1807
+        ],
+        "antenna_defaults": [
+          1956,
+          1964
+        ],
+        "channel_switch": [
+          2292,
+          2469
+        ],
+        "wlan_readiness": [
+          2890,
+          2953
+        ]
+      }
+    },
+    {
+      "id": "vendor-rt3290-header",
+      "name": "rt3290.h",
+      "repository": "https://github.com/pkeeper/rt3290sta",
+      "revision": "25f97eddb95d1412693b9546cb27149fb9fb934d",
+      "url": "https://raw.githubusercontent.com/pkeeper/rt3290sta/25f97eddb95d1412693b9546cb27149fb9fb934d/include/chip/rt3290.h",
+      "browse_url": "https://github.com/pkeeper/rt3290sta/blob/25f97eddb95d1412693b9546cb27149fb9fb934d/include/chip/rt3290.h",
+      "bytes": 3527,
+      "sha256": "fb6981f40c0c3f3a39296dec2fdb6f944bd6fa1443d4cf529a8df92ceead64ae",
+      "sections": {}
+    },
+    {
+      "id": "vendor-filter",
+      "name": "rt30xx.c",
+      "repository": "https://github.com/pkeeper/rt3290sta",
+      "revision": "25f97eddb95d1412693b9546cb27149fb9fb934d",
+      "url": "https://raw.githubusercontent.com/pkeeper/rt3290sta/25f97eddb95d1412693b9546cb27149fb9fb934d/chips/rt30xx.c",
+      "browse_url": "https://github.com/pkeeper/rt3290sta/blob/25f97eddb95d1412693b9546cb27149fb9fb934d/chips/rt30xx.c",
+      "bytes": 40411,
+      "sha256": "eb49b58982ba5c5dedbc4d839e91d5071b7e6bb103f441858199cc61c7ad321f",
+      "sections": {
+        "rt3290_filter_calibration": [
+          236,
+          491
+        ]
+      }
+    }
+  ],
+  "protocol_frequency_sources": [
+    {
+      "id": "faa-adsb",
+      "url": "https://www.faa.gov/air_traffic/technology/equipadsb/installation",
+      "fact": "UAT operates on 978 MHz; 1090ES uses 1090 MHz. This does not imply local availability of UAT."
+    },
+    {
+      "id": "nist-gps-l1",
+      "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/time-frequency-z/time-and-frequency-z-g",
+      "fact": "GPS L1 carrier is 1575.42 MHz; the existing integer 1575 label differs by 420 kHz."
+    }
+  ]
+}
