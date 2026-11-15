@@ -75,7 +75,7 @@ import subprocess,sys
 from pathlib import Path
 p=Path(sys.argv[1]);repo=p.parent.parent
 revision=subprocess.check_output(['git','-c','safe.directory='+str(repo),'-C',str(p),'rev-parse','HEAD'],text=True).strip()
-assert revision=='5f1bf3a1d39e06fe720d71378c268c72b5b6c6c3', 'Console revision requires coordinator review'
+assert revision=='a5a909b45d7e6f31a40fbdbdb0392a28871983cd', 'Console revision requires coordinator review'
 subprocess.run(['git','-c','safe.directory='+str(repo),'-C',str(repo),'diff','--quiet','HEAD','--','tracks/bluetooth-console'],check=True)
 PY_CONSOLE_PIN
     fi

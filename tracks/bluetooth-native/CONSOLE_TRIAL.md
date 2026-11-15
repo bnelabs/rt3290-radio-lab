@@ -75,3 +75,28 @@ sync timeout found in their recorded kernel intervals. Evidence is under
 recordings remain local, with public hashes. The native suite has 59 focused
 tests; the separate console suite has 26. An owned phone must still verify
 on-air service discovery and a two-way message exchange.
+
+## Longer owned-phone attempt
+
+`bridge-console-001` used coordinator `21631cb` and console
+`5f1bf3a1d39e06fe720d71378c268c72b5b6c6c3`, with a 600-second maximum and six
+seconds reserved for cleanup. The service path lasted 594.11 seconds. All five
+advertising commands succeeded, including explicit disable; all eight recovery
+checks passed. No ATT client connected. The phone later reported “Still not
+visible”; that reply arrived after shutdown, and the scan-attempt timing was
+not independently verified. This establishes neither external reception nor a
+confirmed RF transmission failure.
+
+Read-only observations of the identified original helper found advertiser active
+word `1`, pending word `0`, a live advertiser link and a 30-byte payload matching
+the expected local name and service UUID. No process-memory write or new hardware
+register operation was used. Static review traces the advertising response's
+MCU status through to the successful HCI completion; it differs from the weaker
+DTM callback. These are control-path observations, not independent RF reception.
+[The evidence](evidence/bridge-console-001/) publishes these results and hashes
+private recordings.
+
+The current console pin is `a5a909b45d7e6f31a40fbdbdb0392a28871983cd`, with 32
+focused tests. A narrowly handled peer-disconnect race preserves HCI status
+`0x02` and requires a matching successful owned-handle disconnect event. Neither
+that offline fix nor the longer window establishes two-way BLE messaging.

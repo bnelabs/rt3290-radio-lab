@@ -1,0 +1,17 @@
+{
+  "evidence_class": "live-bounded-connectable-service-controls-without-client",
+  "trial_exit_status": 0,
+  "source_console_revision": "5f1bf3a1d39e06fe720d71378c268c72b5b6c6c3",
+  "requested_maximum_seconds": 600,
+  "actual_service_path_seconds": 594.1117390309955,
+  "kernel_SetLE_exact_success_verified": true,
+  "ATT_listener_opened": true,
+  "all_5_advertising_command_statuses_zero": true,
+  "advertising_payload_in_helper_matches_expected": true,
+  "host_advertiser_active_and_no_pending_callback_observed": true,
+  "owned_phone_connection_recorded": false,
+  "two_way_ATT_message_verified": false,
+  "explicit_advertising_disable_succeeded": true,
+  "all_eight_recovery_checks_passed": true,
+  "limitation": "No client connection was recorded. Earlier phone N/A report preceded this trial; this run does not establish a visibility failure or successful external reception."
+}
