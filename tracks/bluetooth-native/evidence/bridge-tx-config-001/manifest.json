@@ -1,0 +1,84 @@
+{
+  "files": [
+    {
+      "path": "after.json",
+      "bytes": 3059,
+      "sha256": "d721ee1a6b67030d7b50603b9c9a8c209135ccda5e0c7f8cec6a721ce47cda61"
+    },
+    {
+      "path": "asic-register.json",
+      "bytes": 629,
+      "sha256": "ed98e069cd829ed125fb0ee9ac16e50710c3fdc941a2ba812e5dd58411add937"
+    },
+    {
+      "path": "assessment.json",
+      "bytes": 692,
+      "sha256": "67580b302e235150ded2ba4707ad136c9d7a535d4d17e53eaa3d2f7d7e40671e"
+    },
+    {
+      "path": "beacon-summary.json",
+      "bytes": 3662,
+      "sha256": "221663ff27662e94cced7b635e44fdc8328a8cfa8edbc1bfd0b6709bee5ee281"
+    },
+    {
+      "path": "before.json",
+      "bytes": 3059,
+      "sha256": "2d322ebf0eb986d460af43fc63b4660552a78de5cae4dfba4cdc7cf77882632c"
+    },
+    {
+      "path": "build.json",
+      "bytes": 1547,
+      "sha256": "f0be0804c0ebd250754315cdf7c29739fefe611c0d67b7cdd662a86f175c03ea"
+    },
+    {
+      "path": "helper-identity.json",
+      "bytes": 148,
+      "sha256": "7198b9513c3ddb34f0ee57d743476899ec404e586de7ddeab5e3961d662c7fc3"
+    },
+    {
+      "path": "helper-state.json",
+      "bytes": 1291,
+      "sha256": "a88d253cf5c8d5bb0698e77dd485d8b8fa3d1692867938747ba6ef8bba8bc5ef"
+    },
+    {
+      "path": "independent-verification.json",
+      "bytes": 284,
+      "sha256": "c67c417d1638ceaf1e62c003d9d84740342c0f88a6e5794a5e442a0d5e4a283b"
+    },
+    {
+      "path": "passive-summary.json",
+      "bytes": 1390,
+      "sha256": "55ce98d541659803c613c279169ecbb7581e977171600f85055947117a1937da"
+    },
+    {
+      "path": "private-recording-hashes.json",
+      "bytes": 850,
+      "sha256": "9f39717e1bde19c1ac9c8180a0b98b0a2eee1416397159e502c8afe0e95dce4e"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 2334,
+      "sha256": "5f1431794ab111264f3e954611bddceed7562cea79f826830b7671a5b5da85cb"
+    },
+    {
+      "path": "queries.json",
+      "bytes": 2915,
+      "sha256": "5f0375a1fd2b918bd626cbd00a79fe450ad35ef102d6281d11e4351e79ae427c"
+    },
+    {
+      "path": "recovery.json",
+      "bytes": 260,
+      "sha256": "fabc1b507e1da3832c9ecf8bcb03492cc75eace32e049c39805fa2ed26ea155b"
+    },
+    {
+      "path": "tx-config-tool-provenance.json",
+      "bytes": 315,
+      "sha256": "ef28a8781ad9e3dd32c30d0911b0a59ba4f370f35d2815ea7dabe210969c0483"
+    },
+    {
+      "path": "tx-config.json",
+      "bytes": 1103,
+      "sha256": "55e678d8800151bcddad9afc4b81afc5a9d7cc20695a7d26d36bab08f575a03f"
+    }
+  ]
+}

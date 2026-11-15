@@ -1,0 +1,27 @@
+{
+  "rtbt.log": {
+    "bytes": 1335,
+    "sha256": "5d05326857411178a1c38934905cc4bfc6d501d28106eed1d3653c86b698a3aa",
+    "publication": "local ignored run only"
+  },
+  "btmon.txt": {
+    "bytes": 45015,
+    "sha256": "c7460b2d7a4ea66fd1ee8ea84dde38a3f2b636c8a81dc408277b523cc7d1fc5d",
+    "publication": "local ignored run only"
+  },
+  "kernel-tail.txt": {
+    "bytes": 14807,
+    "sha256": "001c1f47ea3c88fa1bf2d39099ed6b68ba0b0bac6b7600e6299e82742af72c25",
+    "publication": "local ignored run only"
+  },
+  "hci.btsnoop": {
+    "bytes": 4543,
+    "sha256": "867e7d897de93c28c178cc96e2139abd010ba8bf81486c82505e0134130f9d02",
+    "publication": "local ignored run only"
+  },
+  "bridge.jsonl": {
+    "bytes": 2207,
+    "sha256": "3606476af7ddee8b11e5e8b5f86b0e14e5e5e9953881f5fea0c8289796cebe13",
+    "publication": "local ignored run only"
+  }
+}

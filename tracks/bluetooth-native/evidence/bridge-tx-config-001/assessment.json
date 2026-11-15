@@ -1,0 +1,14 @@
+{
+  "evidence_class": "live-TX-configuration-process-observation-with-repeated-RX-and-telemetry-controls",
+  "trial_exit_status": 0,
+  "observer_itself_performed_radio_or_target_writes": false,
+  "surrounding_coordinator_performed_HCI_and_radio_operations": true,
+  "actual_power_table_hex": "020d1e2f3f",
+  "actual_selected_raw_power_code": 47,
+  "measured_RF_power_dbm": null,
+  "independent_RF_transmission_confirmed": false,
+  "received_advertising_reports": 5,
+  "all_11_beacon_commands_status_zero": true,
+  "all_eight_recovery_checks_passed": true,
+  "limitation": "Initialized nonzero helper power configuration observed; neither emitted power nor external reception was measured."
+}

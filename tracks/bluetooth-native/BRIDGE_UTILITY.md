@@ -49,3 +49,25 @@ sudo -n bash tracks/bluetooth-native/coordinator_trial.sh --execute \
   /absolute/path/to/evidence/build-reproduced.json new-bridge-trial \
   --bridge-utility /absolute/path/to/tracks/bluetooth-bridge
 ```
+
+## Live transmit-configuration follow-up
+
+`bridge-tx-config-001` repeated the receive/telemetry procedure and ran the
+separate bounded process observer from proprietary-GFSK commit
+`98b6bf737149237d8268da92638a00cdfcc5b830`. The observer inherited the existing
+coordinator lock through the identified helper's FD 9; it acquired no new lock,
+opened no radio and wrote no target memory. Identity, mappings and repeated
+configuration reads agreed.
+
+The helper reports RF version `0xa0`, format selector `1`, EFUSE enabled,
+power indices `3/3/3`, hardware-timer flag `0` and class-1 power table
+`02 0d 1e 2f 3f`. All selected raw codes are `0x2f`. These nonzero runtime
+table contents differ from the original ELF defaults. They establish populated
+software configuration, not physical EEPROM format, MCU application, emitted
+power in dBm or successful RF transmission.
+
+That trial also received five advertising reports in ten seconds, with matching
+BlueZ decoding, then completed all eleven BTHome advertising commands. All eight
+recovery checks passed. [Evidence](evidence/bridge-tx-config-001/) distinguishes
+the observer's read-only scope from the surrounding coordinator's actual HCI
+and radio operations. External reception of transmitted payloads is unconfirmed.

@@ -1,0 +1,8 @@
+{
+  "source_commit": "98b6bf737149237d8268da92638a00cdfcc5b830",
+  "observer_sha256": "174b265750cc6a8a019657b23d606adb5bc71587e91c813d8005fa0ac21d6afa",
+  "lock_inherited_via_existing_helper_FD9": true,
+  "new_lock_file_opened": false,
+  "target_memory_writes": false,
+  "hardware_operations_by_observer": false
+}
