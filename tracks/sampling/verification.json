@@ -1,0 +1,160 @@
+{
+  "schema": "rt3290-sampling-verification-v1",
+  "verified_utc": "2026-11-15T07:19:21.455454+00:00",
+  "base_commit": "af1870cddc0ea3c090f2a6d25e50953137b3542e",
+  "test_environment": {
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "checks": [
+    {
+      "name": "focused_synthetic_and_numerical_tests",
+      "command": [
+        "tracks/sampling/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tracks/sampling/tests",
+        "-v"
+      ],
+      "expected_returncode": 0,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_reference_files_have_timed_unique_marker_and_looping_tones (test_sampling.KnownReferenceTests.test_reference_files_have_timed_unique_marker_and_looping_tones) ... ok\ntest_rejects_frozen_and_noise (test_sampling.KnownReferenceTests.test_rejects_frozen_and_noise) ... ok\ntest_rejects_inconsistent_lane_rates (test_sampling.KnownReferenceTests.test_rejects_inconsistent_lane_rates) ... ok\ntest_rejects_insufficient_distinct_offsets_and_ambiguous_bound (test_sampling.KnownReferenceTests.test_rejects_insufficient_distinct_offsets_and_ambiguous_bound) ... ok\ntest_uniform_gapped_duplicate_and_spectral_inversion (test_sampling.KnownReferenceTests.test_uniform_gapped_duplicate_and_spectral_inversion) ... ok\ntest_controls_separate_order_from_within_word_dependence (test_sampling.LayoutDiscriminatorTests.test_controls_separate_order_from_within_word_dependence) ... ok\ntest_every_address_order_is_bijective (test_sampling.LayoutDiscriminatorTests.test_every_address_order_is_bijective) ... ok\ntest_frozen_data_has_no_valid_score (test_sampling.LayoutDiscriminatorTests.test_frozen_data_has_no_valid_score) ... ok\ntest_gain_phase_and_dc_invariance (test_sampling.LayoutDiscriminatorTests.test_gain_phase_and_dc_invariance) ... ok\ntest_gapped_and_shared_models_both_create_asymmetry (test_sampling.LayoutDiscriminatorTests.test_gapped_and_shared_models_both_create_asymmetry) ... ok\ntest_lag_sign_and_nonwrapping_edges (test_sampling.LayoutDiscriminatorTests.test_lag_sign_and_nonwrapping_edges) ... ok\ntest_recovers_synthetic_memory_interleave (test_sampling.LayoutDiscriminatorTests.test_recovers_synthetic_memory_interleave) ... ok\ntest_reject_partial_words (test_sampling.LayoutDiscriminatorTests.test_reject_partial_words) ... ok\ntest_resource_arithmetic_has_no_claimed_clock (test_sampling.LayoutDiscriminatorTests.test_resource_arithmetic_has_no_claimed_clock) ... ok\ntest_signed_lane_definition (test_sampling.LayoutDiscriminatorTests.test_signed_lane_definition) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 1.179s\n\nOK\n"
+    },
+    {
+      "name": "immutable_shared_evidence",
+      "command": [
+        "python3",
+        "tools/verify_evidence.py"
+      ],
+      "expected_returncode": 0,
+      "returncode": 0,
+      "stdout": "Verified 165 evidence files, 4 legacy/control runs, and 12 isolated captures.\nVerified 5 passive observatory sessions.\nVerified 21 RF tuning probes (15 completed snapshots); no new-band reception inferred.\n",
+      "stderr": ""
+    },
+    {
+      "name": "coordinator_wrapper_syntax",
+      "command": [
+        "bash",
+        "-n",
+        "tracks/sampling/coordinator-one-shot.sh"
+      ],
+      "expected_returncode": 0,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "coordinator_wrapper_rejects_unrequested_operation",
+      "command": [
+        "bash",
+        "tracks/sampling/coordinator-one-shot.sh"
+      ],
+      "expected_returncode": 2,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "Usage (live hardware): coordinator-one-shot.sh --execute-approved-reference BUNDLE LABEL\n"
+    },
+    {
+      "name": "recorded_unreferenced_buffer_not_mislabeled_as_clock",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "tracks/sampling/.venv/bin/python",
+        "tracks/sampling/fit_reference.py",
+        "--capture",
+        "137000=locked-capture/runs/1794724624306307477/after.bin",
+        "--capture",
+        "383000=locked-capture/runs/1794724624306307477/after.bin",
+        "--capture",
+        "911000=locked-capture/runs/1794724624306307477/after.bin"
+      ],
+      "expected_returncode": 2,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "usage: fit_reference.py [-h] --capture OFFSET_HZ=PATH\n                        [--maximum-interval-ns MAXIMUM_INTERVAL_NS]\nfit_reference.py: error: Tone coherence gate failed; no rate estimate\n"
+    }
+  ],
+  "analysis_source_and_corpus_hashes_verified": true,
+  "build": {
+    "source_sha256": {
+      "snapshot_format.py": "59f99db5e7ea42d91043f94d9b569c0027480c283c0be11d33ef82c7484e436c",
+      "locked-capture/rt3290_capture.c": "bd74934c36cbf0116fb2d357c48d2232ab74d60ab6e1246bc8931bea4b522c22",
+      "locked-capture/Makefile": "ea6ee23a96986283047acbfdd20f138e1e4bdf4de4f58c020eaf7cbec7551abb",
+      "locked-capture/offsets.h": "1e0f1119a5d1a95734efd46066cac5916f4bfa1aab2458ad23a6162698ef2e0e",
+      "locked-capture/btf-offsets.json": "441ab06e540a98f99e8b8974db72412045135a4df4b929eb12fd2a4e1b2f4b42",
+      "locked-capture/supervise_capture.py": "77aa83a6287dbb44b2dd428087c2f5d68b22dc043d6bf449d298beffe1bb7f35"
+    },
+    "loaded_or_installed": false,
+    "built": true,
+    "build_returncode": 0,
+    "module_sha256": "f095154a1e58ce12990fa87dabe9465a1e2562337637a206360ec6624a8cc5c7",
+    "command": "python3 tracks/sampling/prepare_experiment.py --build",
+    "kernel_release": "6.8.0-149-generic",
+    "build_log_sha256": "724059f37ac128d585c6efb7da5234b657a56d2eb919f0ee6850349765bb9d07",
+    "build_limits": [
+      "Compiler name warning: kernel x86_64-linux-gnu-gcc-13 versus gcc-13; both report Ubuntu 13.3.0-6ubuntu2~24.04.1, version 13.3.0.",
+      "Helper BTF generation skipped because vmlinux is unavailable. No live driver/BTF or loading validation performed."
+    ],
+    "source_copies_and_build_outputs": "ignored under tracks/sampling/.cache; not committed"
+  },
+  "reference_generator": {
+    "evidence_kind": "synthetic_reference_source_files_not_radio_reception",
+    "reference_generator_sample_rate_assumption_hz": 20000000,
+    "rt3290_sample_rate_hz": null,
+    "encoding": "little-endian float32 real then imaginary",
+    "tone_offsets_hz": [
+      137000,
+      383000,
+      911000
+    ],
+    "marker_chip_rate_hz": 2000000,
+    "marker_chip_count": 2047,
+    "marker_rng": "NumPy PCG64 seed 329015",
+    "pulse_shape": "rectangular; reference source must document any reconstruction filtering",
+    "source_sha256": "f934f01437f25ee0841c602a076fcf38a09d3ff27fe3904fe41ccf9639d1fb0b",
+    "numpy_version": "2.3.4",
+    "files": {
+      "tone_137000.cf32": {
+        "bytes": 1600000,
+        "sha256": "5da4fefaa3fdb2d0b6ca66b01e2c4fc1713507c0ce0e2c48b51f202c4b8fa753",
+        "complex_samples": 200000
+      },
+      "tone_383000.cf32": {
+        "bytes": 1600000,
+        "sha256": "81b842591bd72a3633364d37a3c04af7c5960b9884753c11a0ecf87f65af8e5b",
+        "complex_samples": 200000
+      },
+      "tone_911000.cf32": {
+        "bytes": 1600000,
+        "sha256": "a0b42c43b811a525129e39393ec6a3fdee8807682858096fb9c84b8d068906e6",
+        "complex_samples": 200000
+      },
+      "marker_bpsk.cf32": {
+        "bytes": 163760,
+        "sha256": "e86b9d16d847208734d341d109c3b62801f351423f427cf1be3a3fc28dd7c627",
+        "complex_samples": 20470
+      },
+      "marker-chips.s8": {
+        "bytes": 2047,
+        "sha256": "222e1e6a7c06619fdf7f446b7f59a269dcb44a99ef4579c8e703bc92dddba06a"
+      }
+    }
+  },
+  "capture_helper_present_at_final_readonly_check": false,
+  "live_operations_executed": false,
+  "artifact_sha256": {
+    "tracks/sampling/EXPERIMENT.md": "52d6359478ec3fa0cce88dc9c55988d97f74deae5d2dafe0c08e4f603c025094",
+    "tracks/sampling/REPORT.md": "ceb16cfc81e112ad70cff7bf440d78a5591c79354fede952d3d30b2eae8035e7",
+    "tracks/sampling/analyze.py": "ef00dad71dfbdf42efdab77bd3b3ba742ec9e10e68c6181867956c7fe7b4c5a9",
+    "tracks/sampling/coordinator-one-shot.sh": "a9d466fb1de0b3a7cc9409d5b2cd13c275ae3cac274c74d835665d43a51be60f",
+    "tracks/sampling/fit_reference.py": "f9f22bef20dce6f2cbc0d4aadc241d5dc86034184b3ce02f27edefd67a9f3176",
+    "tracks/sampling/prepare_experiment.py": "745103781a29baaabc7594a8ff950cf381d05b91fabce926d09f7b9921f43ca1",
+    "tracks/sampling/reference_waveform.py": "f934f01437f25ee0841c602a076fcf38a09d3ff27fe3904fe41ccf9639d1fb0b",
+    "tracks/sampling/requirements.txt": "18594d2c584337ab07c9d8ce86826e9bb3339a0ef72611fb213c659f89972d77",
+    "tracks/sampling/results.json": "6d13e1264888b9f16877f8d2b8a3b5075be1d68131fc971cf3388147f8e6d423",
+    "tracks/sampling/sampling_models.py": "5870a66ed1e894a76773490bc19c0240d1f1873ed841c30ae32194a06393b886",
+    "tracks/sampling/sources.json": "7b377e592c24b4bffb972626eda06bccf6c66e363d526e4f685cd38472f22798"
+  }
+}
