@@ -206,6 +206,8 @@ def execute(name, lock_fd, client_session=False):
                                       temporary_passphrase=passphrase, URL='http://10.42.113.1:8765/',
                                       session_max_seconds=180)), flush=True)
                 success = instance.client_roundtrip.wait(180)
+                if success:
+                    instance.internet_reported.wait(15)
                 result['owned_wireless_client_tested'] = success
                 result['client_transfer_events'] = instance.events
                 result['client_roundtrip_verified'] = success
@@ -215,6 +217,20 @@ def execute(name, lock_fd, client_session=False):
                 firewall = subprocess.check_output(['iptables-save', '-c'], text=True)
                 (directory / 'client-forward-counters-private.txt').write_text(firewall)
                 result['NM_forward_rule_counters'] = [line for line in firewall.splitlines() if 'nm-sh-fw-wlo1' in line and line.startswith('[')]
+                counters = result['NM_forward_rule_counters']
+                outbound = inbound = 0
+                for line in counters:
+                    match = re.match(r'\[(\d+):(\d+)\]', line)
+                    if not match or ' -j ACCEPT' not in line:
+                        continue
+                    packets = int(match[1])
+                    if ' -i wlo1 ' in line and ' -o wlo1 ' not in line:
+                        outbound += packets
+                    if ' -o wlo1 ' in line and ' -i wlo1 ' not in line:
+                        inbound += packets
+                result['forwarded_client_packets'] = dict(outbound=outbound, inbound_established=inbound)
+                result['browser_external_fetch_reported'] = instance.internet_result
+                result['internet_relay_end_to_end_verified'] = bool(success and instance.internet_result is True and inbound > 0 and outbound > 0 and result['associated_station_count'] > 0)
                 time.sleep(3)
             finally:
                 instance.shutdown(); instance.server_close(); service_thread.join(timeout=2)

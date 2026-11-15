@@ -23,7 +23,14 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def do_GET(self):
-        if self.path == '/test.bin':
+        if self.path in ('/internet-reported?ok=1', '/internet-reported?ok=0'):
+            ok = self.path.endswith('1')
+            self.server.events.append(dict(action='browser_internet_report', peer=self.client_address[0], resolved=ok))
+            if self.client_address[0] not in ('127.0.0.1', '10.42.113.1'):
+                self.server.internet_result = ok
+                self.server.internet_reported.set()
+            self.reply(200, b'{}')
+        elif self.path == '/test.bin':
             self.reply(200, REFERENCE, 'application/octet-stream')
             self.server.events.append(dict(action='download', peer=self.client_address[0], bytes=len(REFERENCE), monotonic=time.monotonic()))
         elif self.path == '/':
@@ -37,7 +44,10 @@ try{const download=await fetch('/test.bin',{cache:'no-store'});if(!download.ok)t
 const bytes=await download.arrayBuffer();out.textContent='Returning test data...';
 const upload=await fetch('/upload',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:bytes});
 const result=await upload.json();if(!upload.ok||!result.reference_matches)throw Error('Hash comparison failed');
-out.textContent='PASS: 1 MiB downloaded and returned intact.\\nSHA-256: '+result.sha256;
+out.textContent='PASS: 1 MiB downloaded and returned intact.\\nSHA-256: '+result.sha256+'\\nChecking Internet...';
+try{await fetch('https://example.com/',{mode:'no-cors',cache:'no-store',credentials:'omit'});
+await fetch('/internet-reported?ok=1');out.textContent+='\\nInternet fetch completed.';
+}catch(error){await fetch('/internet-reported?ok=0');out.textContent+='\\nInternet check failed; local transfer passed.';}
 }catch(error){out.textContent='FAILED: '+error.message;}finally{button.disabled=false;}});</script></html>'''
             self.reply(200, page.encode(), 'text/html; charset=utf-8')
         else:
@@ -83,4 +93,6 @@ def server(address, port, upload_directory):
     instance.upload_directory = Path(upload_directory)
     instance.events = []
     instance.client_roundtrip = threading.Event()
+    instance.internet_reported = threading.Event()
+    instance.internet_result = None
     return instance
