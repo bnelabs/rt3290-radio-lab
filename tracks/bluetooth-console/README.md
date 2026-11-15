@@ -55,7 +55,7 @@ launch it while another radio trial owns the common lock.
    fails this preflight. Archive its outcome before starting a phone session.
 4. Have the owned phone and a foreground BLE GATT client ready before starting
    the console session. No app installation is part of this repository track.
-5. Start one session of at most 120 seconds with a new private directory,
+5. Start one session of at most 600 seconds (default 120) with a new private directory,
    journal and summary. Inherit FD9 through the coordinator wrapper. The server
    emits a flushed `console_ready` JSON event only after advertising enable
    completes successfully. It includes the name, UUIDs and remaining serving
@@ -127,7 +127,7 @@ legacy connectable advertisement uses public addressing, channels 37/38/39,
 discoverability; this dual-mode controller does not advertise BR/EDR-unsupported.
 An empty scan response clears earlier host scan-response data.
 
-The serving deadline reserves six seconds inside the maximum 120-second process
+The serving deadline reserves six seconds inside the maximum 600-second process
 budget for cleanup. Each HCI operation has a bounded deadline. At most 256 ATT
 PDUs and 1024 private journal records (262144 bytes) are retained. Journal failure
 stops serving while allowing cleanup. All raw ATT, HCI and MGMT bytes, including

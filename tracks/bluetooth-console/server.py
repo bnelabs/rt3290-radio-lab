@@ -245,7 +245,7 @@ def main():
     parser.add_argument('--listen-preflight', action='store_true', help='Bind/listen only; no advertising or ATT session, maximum10seconds.')
     args = parser.parse_args()
     if not args.execute:
-        print(json.dumps(dict(execute=False, bluetooth_sockets_opened=False, seconds_max=10 if args.listen_preflight else 120,
+        print(json.dumps(dict(execute=False, bluetooth_sockets_opened=False, seconds_max=10 if args.listen_preflight else 600,
             transport='Linux L2CAP LE-public fixed CID4, PSM0, securityLOW', name=NAME.decode(),
             service_uuid=SERVICE_UUID, text_uuid=TEXT_UUID, value_handle=VALUE_HANDLE,
             ATT_mtu_default=23, ATT_mtu_max=64, text_limit_bytes=48,
@@ -253,8 +253,8 @@ def main():
         return
     if args.listen_preflight:
         args.seconds = min(args.seconds, 10)
-    if not (1 <= args.seconds <= 10 if args.listen_preflight else 15 <= args.seconds <= 120) or any(getattr(args, key) is None for key in ('address', 'queries', 'state', 'journal', 'summary')):
-        parser.error('Execution requires address, query/state evidence, new private journal/summary, and15..120seconds')
+    if not (1 <= args.seconds <= 10 if args.listen_preflight else 15 <= args.seconds <= 600) or any(getattr(args, key) is None for key in ('address', 'queries', 'state', 'journal', 'summary')):
+        parser.error('Execution requires address, query/state evidence, new private journal/summary, and15..600seconds')
     if args.summary.exists() or args.journal.exists():
         parser.error('Never overwrite an earlier console session')
     raise SystemExit(run(args))
