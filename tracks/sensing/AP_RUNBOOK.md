@@ -1,185 +1,196 @@
-# Temporary AP/relay — coordinator-only runbook, not executed
+# Temporary AP and owned-client workflow
 
-This is a future mutation procedure for the coordinator. The delivered
-`ap_preflight.py` never applies it. It needs an owned client, a separate console
-for recovery, and a single bounded session. AP beaconing and association transmit
-frames. No system installation, boot change, Bluetooth setup, module rebind,
-USB reconfiguration, persistent NM profile or standalone firewall policy is
-part of this procedure.
+The coordinator completed four AP activations with host-local HTTP/DNS checks;
+[the live record](LIVE_AP.md) separates those results from client/Internet
+validation. This runbook follows [ap_trial.py](ap_trial.py) and
+[file_exchange.py](file_exchange.py). The runner defaults to PLAN; `--execute`
+transmits AP traffic and is exclusively a coordinator action. Do not launch it
+as a standalone child that owns the only copy of the hardware lock.
 
-Use the internal `wlo1` only. Keep the associated `wlxd03745071a6d` untouched.
-The generated profile is a routed IPv4 sharing connection, not a bridge or a
-validated guest network. Review [the source-backed AP assessment](PHASE2_AP.md)
-first, including global sysctl and dnsmasq lease side effects.
+## Read-only planning
 
-## 1. Hold the shared lock in a coordinator root terminal
-
-Start at the managed worktree repository root. Keep this terminal alive through
-setup, experiment, cleanup and final state verification; a failed child command
-must not release the parent terminal's lock.
+From the managed worktree root:
 
 ```bash
+python3 tracks/sensing/ap_trial.py
+python3 tracks/sensing/ap_preflight.py
+```
+
+The first prints the proposed action. The preflight performs read-only queries
+and validates a profile through `nmcli --offline`; privileged firewall/supplicant
+reads may be unavailable without root. Neither command starts an AP. No system
+installation or persistent boot/profile/firewall configuration is required.
+
+## Open a parent root terminal and retain FD 9
+
+Use an interactive root terminal/PTY that stays alive after a child exits. Start
+the root shell first, then open the lock there; sudo commonly closes extra file
+descriptors when starting a new command. The commands below are future
+coordinator actions, not part of the archival/test pass.
+
+```bash
+sudo -n bash --noprofile --norc -i
+# In that root terminal, cd to this managed worktree's repository root.
 AP_REPO=$(pwd)
-AP_COMMON=$(git rev-parse --path-format=absolute --git-common-dir)
-exec {AP_LOCK_FD}>"$AP_COMMON/rt3290-hardware.lock"
-flock -n "$AP_LOCK_FD" || exit 1
+AP_COMMON=$(git -c safe.directory="$AP_REPO" rev-parse --path-format=absolute --git-common-dir)
 umask 077
-AP_SESSION=$(mktemp -d "$AP_REPO/tracks/sensing/.cache/ap-session.XXXXXX")
-python3 tracks/sensing/ap_preflight.py inventory > "$AP_SESSION/before.json"
-python3 tracks/sensing/ap_preflight.py --inventory-file "$AP_SESSION/before.json" > "$AP_SESSION/plan.json"
+exec 9>"$AP_COMMON/rt3290-hardware.lock"
+flock -n 9 || { echo 'Hardware lock is busy; stop here'; }
 ```
 
-Read the fresh plan. Stop if `blockers` is nonempty or the driver/device/channel
-context differs from the assessed machine. Inspect
-`/etc/NetworkManager/dnsmasq-shared.d/` for existing snippets before continuing;
-the preflight does not inspect their arbitrary effects. Capture any additional
-actual lease/PID paths for the installed build if they differ from the checked
-paths. Do not activate until those effects and cleanup are understood.
+Only continue after `flock` succeeds. Keep this parent terminal open through all
+setup, experiment, recovery and final review. Do not append `exec python3` or put
+the entire session in a short-lived noninteractive wrapper. The runner checks
+that both its inherited descriptor and its parent's `/proc/.../fd/9` refer to the
+shared lock inode, then locks that inherited open file description. Closing or
+crashing the child therefore leaves the parent's descriptor and lock intact.
+An actual OS-subprocess test covers that behavior. Closing/killing the parent
+terminal still loses that protection.
 
-Record `ip_forward` and `ip_dynaddr` from this session's before JSON (not the
-historical checked-in values). Confirm no other sharing session or concurrent
-network manager configuration change will occur. Existing firewall configuration
-remains in force; no flush, bulk restore or daemon restart is allowed as cleanup.
+## Run one new, bounded trial
 
-## 2. Prepare runtime-only credentials and the in-memory profile
-
-The following commands mutate state and are **not** preflight commands. They are
-for an explicitly scheduled coordinator session only. The PSK is read privately,
-never stored in the generated plan/keyfile or passed as a command-line argument.
+Choose a **new** directory name each time. Reusing a recorded name is rejected
+before activation. For AP plus host-local checks:
 
 ```bash
-AP_UUID=29d3af49-8cf3-4be4-b8c7-44a96ea79c7f
-AP_RUNTIME=$(mktemp -d /run/rt3290-ap.XXXXXX)
-read -r -s -p 'Temporary WPA2 passphrase (8-63 ASCII characters): ' AP_PSK
-printf '\n'
-# Coordinator validates passphrase length/content before writing it.
-printf '802-11-wireless-security.psk:%s\n' "$AP_PSK" > "$AP_RUNTIME/passwords"
-unset AP_PSK
-chmod 600 "$AP_RUNTIME/passwords"
+python3 tracks/sensing/ap_trial.py --execute --inherited-lock-fd 9 ap-trial-NEW
 ```
 
-Use the **exact reviewed argv array** from the fresh plan for the in-memory add:
+For an owned client and diagnostic browser page:
 
 ```bash
-python3 - "$AP_SESSION/plan.json" <<'PY'
-import json,subprocess,sys
-plan=json.load(open(sys.argv[1]))
-assert plan['mode']=='PLAN' and plan['ready_for_coordinator_review'] and not plan['blockers']
-subprocess.run(plan['future_add_profile_argv'], check=True)
-PY
+python3 tracks/sensing/ap_trial.py --execute --inherited-lock-fd 9 --client-session ap-client-NEW
 ```
 
-That array includes `save no`, `autoconnect no`, a fixed UUID, `ifname wlo1`,
-AP mode, band `bg`, channel 6, RSN/CCMP, `psk-flags 2`, shared
-`10.42.113.1/24`, `never-default yes` and disabled IPv6. Stop if creation fails.
-Do not substitute `nmcli device wifi hotspot`, which normally creates a profile
-with different persistence behavior. Do not modify any existing connection.
-
-## 3. Activate once and validate the bounded session
+The optional `--simple-test-password` flag selects the user-requested temporary
+test passphrase for a short owned-device session. It is not a production default:
 
 ```bash
-nmcli --wait 30 connection up uuid "$AP_UUID" ifname wlo1 passwd-file "$AP_RUNTIME/passwords"
-# Read-only confirmation, not another activation:
-iw dev wlo1 info
-nmcli -g GENERAL.STATE,IP4.ADDRESS device show wlo1
-iw dev wlxd03745071a6d link
-ip -4 route show default
+python3 tracks/sensing/ap_trial.py --execute --inherited-lock-fd 9 --client-session --client-wait-seconds 600 --simple-test-password ap-client-NEW
 ```
 
-If activation fails, clean up; do not retry repeatedly or alter the USB link.
-Check that `wlo1` is AP on 2437 MHz and USB retains its original association,
-primary 5200 MHz/80 MHz configuration and default route. No maximum throughput
-or RF coexistence performance is implied by that check.
+Without that option, the runner generates a temporary random PSK. The PSK is
+written only to a private mode-0600 file in a mode-0700 runtime directory. Client
+mode also prints it to the coordinator's terminal with the temporary SSID and
+local URL. Keep credentials and that terminal output out of published evidence;
+no passphrase belongs in result JSON, screenshots or the public archive.
 
-On the owned client, verify in order: the intended temporary SSID and WPA2
-handshake; a lease in `10.42.113.0/24`; router/DNS pointing at the AP; reachability
-of the AP; DNS resolution; and an owned Internet service. Record client-side
-results and timestamps, not only laptop-side counters. One known short transfer
-and a session no longer than two minutes is the initial gate. Without an owned
-client, label the result AP-activation-only and skip relay claims.
+For each execution, the code runs a fresh preflight under the lock. It requires
+the internal `rt2800pci` radio to be managed/disconnected, the protected USB
+adapter associated on 5 GHz, distinct PHYs, usable channel six, no subnet/profile
+collision, expected routing and firewall support, and reviewed supplicant AP
+capability. Existing `dnsmasq-shared.d` snippets block the automated trial.
 
-For peer isolation, a separate two-client test is required. Do not infer it from
-one client or from `ap-isolation=1`. Do not generate arbitrary injected or custom
-PHY traffic as an extension of this AP experiment.
+It creates only its own previously absent UUID with `save=no`, `autoconnect=no`,
+`ifname=wlo1`, band `bg`, channel 6, WPA2/RSN/CCMP, `psk-flags=2`,
+`10.42.113.1/24` in shared mode, `never-default=yes`, and disabled IPv6. It marks
+creation attempted before calling NM, so an uncertain add still schedules
+cleanup of that known-fresh UUID. It never changes the USB connection profile.
 
-## 4. Stop and remove only the experiment's state
+After NM activation, saved observations must show the internal AP on 2437 MHz,
+the AP address present, and the protected USB peer/interface info/default route
+retained. A host-local 1 MiB HTTP roundtrip and `localhost` DNS response follow.
+These requests go from the laptop to its own AP address and do not cross the
+radio link or demonstrate client DHCP/Internet service.
 
-Regardless of success or failure, under the same still-held lock:
+## Owned iPhone/iPad/browser session
+
+With `--client-session`, the diagnostic server then listens at
+`http://10.42.113.1:8765/` for 180 seconds by default.
+`--client-wait-seconds 600` gives the owned device a bounded ten-minute window
+(the accepted integer range is 1..600). The printed session window matches the
+requested value. On the owned device:
+
+1. Join the temporary SSID using the passphrase shown in the coordinator's
+   terminal. Keep the test Wi-Fi selected if the device reports no Internet.
+2. Open the displayed local HTTP URL and tap **Run 1 MiB roundtrip**. The page
+   downloads generated test data and uploads those same bytes; no personal file
+   is selected. The server compares it byte-for-byte with the known reference
+   and returns a SHA-256 result.
+3. For Internet-path validation, disable alternative cellular/VPN routing for
+   the test as appropriate and observe the page's separate Internet status.
+   The page attempts an external `https://example.com/` fetch, then reports its
+   outcome to the local server. This happens only during the coordinator-owned
+   browser experiment; the unit test mocks that external fetch.
+
+NetworkManager's normal sharing input chain allows DHCP/DNS but not this HTTP
+port on the observed UFW host. Client mode now temporarily inserts exactly one
+TCP/8765 accept rule into the session-owned `nm-sh-in-wlo1` chain, restricted to
+source `10.42.113.0/24`, destination `10.42.113.1`, and the
+`rt3290-file-exchange` comment. A context finalizer removes the exact rule even
+on insertion timeout or client/server errors. NM teardown then removes its own
+chain; the runner probes exact-rule absence again and refuses `finish` if that
+verification is unresolved. It never opens a general input/forward policy.
+
+The runner waits for a matching upload from an address other than the host's
+loopback/AP address, then allows another 15 seconds for the Internet report.
+It captures an associated-station count and NM forwarding packet counters.
+Current code marks its Internet acceptance condition only when the client
+roundtrip succeeds, the browser reports external-fetch completion, a station is
+present, and both outbound and established-inbound forwarding counters are
+positive. Treat that source predicate as correlated signals until the user
+confirms that alternative cellular/VPN paths were disabled; the predicate alone
+does not establish that physical condition. A report from a phone using another
+Internet path alone is insufficient.
+These are bounded diagnostic conditions, not a throughput benchmark or proof of
+every routing/endpoint detail.
+
+With no successful owned client, the result remains client/relay-unverified.
+A generated AP profile is not a transparent bridge, validated guest boundary,
+CSI path or custom-waveform transmitter. Peer isolation needs two owned clients
+and a separate enforcement test.
+
+## Automatic cleanup, then an explicit review gate
+
+The runner addresses only its own UUID with NM down/delete, independently
+attempts private-credential removal and both saved sysctl restorations, and
+waits up to four seconds for the exact tracked per-interface dnsmasq PID/start
+identities to exit. It removes only a newly created lease file after the NM
+connection is absent and the tracked process is stopped. It records failures
+instead of silently treating them as recovery.
+
+The reviewed NM source changes **both `ip_forward` and `ip_dynaddr`** during
+sharing. Restore the captured values, not an assumed zero. The completed trials
+saved/restored 1 and 0 respectively. No `/etc/sysctl*` file is written and no
+unrelated process is killed.
+
+The child writes private evidence and prints `COORDINATOR_REVIEW_PENDING`.
+While it is waiting, type review actions into the child's stdin, not as shell
+commands:
+
+* `finish` — accepted only when the full saved-state audit passes, private
+  runtime credentials are recorded removed, explicit dnsmasq-exit/absence
+  evidence is true, and none of the tracked identities remains alive.
+* `recover-empty-nat` — only after the coordinator inspects the private before
+  state and current table. All non-firewall checks must already pass. The helper
+  refuses a pre-existing IPv4 NAT table and refuses rules/objects other than the
+  allowed base-chain names. It deletes only a new rule-free `ip nat` table.
+  The four archived trials used this reviewed recovery action. It is never automatic.
+* `verify-dnsmasq-absence` — a separate coordinator-reviewed exception path that
+  scans real dnsmasq process arguments for this AP/interface and records absence;
+  it kills nothing. Empty/unknown PID capture alone cannot pass `finish`.
+
+The next loop writes a fresh after-inventory/audit. No broad firewall restore,
+`iptables -F`, `nft flush ruleset`, UFW disable, service restart or networking
+module unload is an acceptable recovery shortcut. If an action fails or the
+child exits unexpectedly, the parent keeps FD 9: inspect recorded state and
+complete targeted recovery under that lock. Do not rerun an AP automatically.
+An inherited descriptor cannot protect against loss of the parent process or a
+kernel hang; a separate recovery console must acquire/retain the shared lock
+before corrective actions.
+
+After the child exits, inspect its result and final audit in the private trial
+directory. Require all comparison checks, credential removal and process-exit
+conditions; check the child's exit status as well. A failed trial can recover
+cleanly while retaining a nonzero trial exit status. Do not release FD 9 merely
+because the child exited. Only after final verification in the parent:
 
 ```bash
-nmcli --wait 15 connection down uuid "$AP_UUID"
-nmcli connection delete uuid "$AP_UUID"
-rm -f -- "$AP_RUNTIME/passwords"
-rmdir -- "$AP_RUNTIME"
+flock -u 9
+exec 9>&-
 ```
 
-A not-active/not-found error is expected only if the corresponding earlier step
-failed; inspect actual state. Never delete a pre-existing UUID, and do not stop
-all dnsmasq or NetworkManager processes. NM should stop its own per-interface
-DHCP/DNS process and remove its own sharing rules.
-
-Restore **both** saved global sysctls after confirming no other sharing session
-has started. This block reads only the captured numeric baseline and writes
-only those two reviewed values:
-
-```bash
-python3 - "$AP_SESSION/before.json" <<'PY'
-import json,subprocess,sys
-values=json.load(open(sys.argv[1]))['sysctls']
-assert values['ip_forward'] in ('0','1') and values['ip_dynaddr'] in ('0','1','2')
-subprocess.run(['sysctl','-q','-w',
-                'net.ipv4.ip_forward='+values['ip_forward'],
-                'net.ipv4.ip_dynaddr='+values['ip_dynaddr']], check=True)
-PY
-```
-
-The initial assessment had `ip_forward=1`, so setting it unconditionally to zero
-would break the recovery contract. No sysctl file under `/etc` is written.
-
-Inspect the checked PID/lease paths against the before JSON. If a lease file was
-absent before, is now present, and the experiment's per-interface dnsmasq has
-stopped, remove **only that newly created internal-interface lease file**. If a
-file existed before, this plan should have blocked activation; do not overwrite
-or delete it. Normal NM logs and connection-tracking history are not erased.
-
-## 5. Audit before releasing the lock
-
-```bash
-python3 tracks/sensing/ap_preflight.py inventory > "$AP_SESSION/after.json"
-python3 tracks/sensing/ap_preflight.py audit --before "$AP_SESSION/before.json" --after "$AP_SESSION/after.json" > "$AP_SESSION/audit.json"
-cat "$AP_SESSION/audit.json"
-```
-
-Require `all_checks_passed=true`. This checks that no temporary UUID/active
-connection remains, the internal NIC is managed/disconnected with no IPv4
-address, USB peer/channel/mode are retained, routes/rules and sysctls match, and
-firewall rule definitions and checked auxiliary files match. The audit tool is
-read-only and cannot repair residue or certify arbitrary external state.
-
-If the firewall differs, inspect its definitions under the lock. The reviewed NM
-objects use `nm-sh-in-wlo1`, `nm-sh-fw-wlo1`, `nm-shared-wlo1` and the chosen AP
-subnet. A leftover object must be demonstrably created by this session and have
-no unrelated rules/references before the coordinator removes it. A newly created
-empty NAT table may also explain an exact-definition difference. No generic
-`iptables -F`, `iptables-restore`, `nft flush ruleset`, UFW disable, networking
-service restart or global module unload is an acceptable recovery shortcut.
-This is intentionally a manual exception path; an unexpected difference is not
-an automatic repair authorization.
-
-If the internal interface has associated elsewhere or remains AP, retain the
-lock and recover only that physical device using the recorded before state.
-Do not rebind or disconnect the active USB device. Preserve failed-state
-evidence and stop after one trial if recovery is uncertain. After reviewed
-cleanup, recapture/audit again. Release the lock only when the original state is
-verified:
-
-```bash
-# Only after the audit and any manual review pass:
-flock -u "$AP_LOCK_FD"
-exec {AP_LOCK_FD}>&-
-```
-
-An interrupted terminal, SIGKILL or kernel hang can bypass manual cleanup. The
-separate recovery console must acquire/retain the shared lock before corrective
-actions. This runbook has been reviewed as a plan; activation, client services,
-firewall/sysctl recovery and failure recovery remain live validation gates.
+Publish only redacted aggregates and private-file hashes using
+[archive_ap_trials.py](archive_ap_trials.py). Keep raw firewall/station/counter
+files and credentials private. [LIVE_AP.md](LIVE_AP.md) distinguishes actual
+host-local results, owned-client results and tests that remain unperformed.

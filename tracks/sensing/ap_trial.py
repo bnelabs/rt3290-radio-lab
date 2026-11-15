@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Coordinator-only temporary AP and bounded file-exchange trial; default PLAN."""
 import argparse
+from contextlib import contextmanager
 import fcntl
 import hashlib
 import http.client
@@ -75,9 +76,59 @@ def ap_dnsmasq_processes():
     return matches
 
 
+HTTP_RULE_SPEC = ('-s', '10.42.113.0/24', '-d', '10.42.113.1', '-p', 'tcp',
+                  '--dport', '8765', '-m', 'comment', '--comment',
+                  'rt3290-file-exchange', '-j', 'ACCEPT')
+
+
+def http_rule_argv(operation):
+    if operation not in ('-I', '-D', '-C'):
+        raise ValueError('Unsupported temporary HTTP rule operation')
+    return ['iptables', '--wait', '2', '-t', 'filter', operation,
+            'nm-sh-in-wlo1', *HTTP_RULE_SPEC]
+
+
+def http_rule_absent(run):
+    probe = run(http_rule_argv('-C'))
+    if probe.returncode not in (0, 1):
+        probe.check_returncode()
+    return probe.returncode == 1
+
+
+@contextmanager
+def temporary_http_access(run, result):
+    # Attempted is set before insertion: a timeout may occur after kernel commit.
+    result['temporary_http_rule_attempted'] = True
+    result['temporary_http_rule_removed'] = False
+    try:
+        run(http_rule_argv('-I')).check_returncode()
+        yield
+    finally:
+        try:
+            deletion = run(http_rule_argv('-D'))
+            if deletion.returncode not in (0, 1):
+                deletion.check_returncode()
+            result['temporary_http_rule_removed'] = http_rule_absent(run)
+            if not result['temporary_http_rule_removed']:
+                raise RuntimeError('Exact temporary HTTP rule remains present')
+        except Exception as error:
+            result['cleanup_errors'].append('Temporary HTTP rule cleanup: ' + str(error))
+
+
+def bounded_client_wait(value):
+    try:
+        seconds = int(value)
+    except (TypeError, ValueError):
+        raise argparse.ArgumentTypeError('Client wait must be an integer from 1 to 600')
+    if str(seconds) != str(value) or not 1 <= seconds <= 600:
+        raise argparse.ArgumentTypeError('Client wait must be an integer from 1 to 600')
+    return seconds
+
+
 def ready_to_finish(report, result, dns_processes):
     return (report['all_checks_passed'] and result.get('private_credentials_removed')
             and result.get('tracked_dnsmasq_processes_exited') is True
+            and (not result.get('temporary_http_rule_attempted') or result.get('temporary_http_rule_removed') is True)
             and not any(process_identity(pid) == start for pid, start in dns_processes))
 
 
@@ -142,7 +193,9 @@ def local_dns(ip):
                 queried_name='localhost', wireless_client_tested=False)
 
 
-def execute(name, lock_fd, client_session=False):
+def execute(name, lock_fd, client_session=False, simple_test_password=False, client_wait_seconds=180):
+    if type(client_wait_seconds) is not int or not 1 <= client_wait_seconds <= 600:
+        raise ValueError("Client wait must be an integer from 1 to 600")
     repo = HERE.parent.parent
     common = Path(subprocess.check_output(['git', '-c', 'safe.directory=' + str(repo), '-C', str(repo),
         'rev-parse', '--path-format=absolute', '--git-common-dir'], text=True).strip())
@@ -164,7 +217,7 @@ def execute(name, lock_fd, client_session=False):
     runtime = Path(tempfile.mkdtemp(prefix='rt3290-ap-', dir='/run'))
     os.chmod(runtime, 0o700)
     password_file = runtime / 'passwords'
-    passphrase = secrets.token_hex(8)
+    passphrase = '12345678' if simple_test_password else secrets.token_hex(8)
     password_file.write_text('802-11-wireless-security.psk:' + passphrase + '\n')
     os.chmod(password_file, 0o600)
     result = dict(trial=name, live_AP_activated=False, owned_wireless_client_tested=False,
@@ -197,43 +250,44 @@ def execute(name, lock_fd, client_session=False):
         result['file_exchange'] = local_transfer('10.42.113.1', directory)
         result['dns'] = local_dns('10.42.113.1')
         if client_session:
-            instance = server('10.42.113.1', 8765, directory)
-            service_thread = threading.Thread(target=instance.serve_forever, daemon=True)
-            service_thread.start()
-            try:
-                # Credentials go only to the coordinator's terminal, never result/evidence JSON.
-                print(json.dumps(dict(client_session_ready=True, SSID='RT3290-Lab',
-                                      temporary_passphrase=passphrase, URL='http://10.42.113.1:8765/',
-                                      session_max_seconds=180)), flush=True)
-                success = instance.client_roundtrip.wait(180)
-                if success:
-                    instance.internet_reported.wait(15)
-                result['owned_wireless_client_tested'] = success
-                result['client_transfer_events'] = instance.events
-                result['client_roundtrip_verified'] = success
-                station = subprocess.check_output(['iw', 'dev', 'wlo1', 'station', 'dump'], text=True)
-                (directory / 'client-stations-private.txt').write_text(station)
-                result['associated_station_count'] = len(re.findall(r'^Station ', station, re.M))
-                firewall = subprocess.check_output(['iptables-save', '-c'], text=True)
-                (directory / 'client-forward-counters-private.txt').write_text(firewall)
-                result['NM_forward_rule_counters'] = [line for line in firewall.splitlines() if 'nm-sh-fw-wlo1' in line and line.startswith('[')]
-                counters = result['NM_forward_rule_counters']
-                outbound = inbound = 0
-                for line in counters:
-                    match = re.match(r'\[(\d+):(\d+)\]', line)
-                    if not match or ' -j ACCEPT' not in line:
-                        continue
-                    packets = int(match[1])
-                    if ' -i wlo1 ' in line and ' -o wlo1 ' not in line:
-                        outbound += packets
-                    if ' -o wlo1 ' in line and ' -i wlo1 ' not in line:
-                        inbound += packets
-                result['forwarded_client_packets'] = dict(outbound=outbound, inbound_established=inbound)
-                result['browser_external_fetch_reported'] = instance.internet_result
-                result['internet_relay_end_to_end_verified'] = bool(success and instance.internet_result is True and inbound > 0 and outbound > 0 and result['associated_station_count'] > 0)
-                time.sleep(3)
-            finally:
-                instance.shutdown(); instance.server_close(); service_thread.join(timeout=2)
+            with temporary_http_access(run, result):
+                instance = server('10.42.113.1', 8765, directory)
+                service_thread = threading.Thread(target=instance.serve_forever, daemon=True)
+                service_thread.start()
+                try:
+                    # Credentials go only to the coordinator's terminal, never result/evidence JSON.
+                    print(json.dumps(dict(client_session_ready=True, SSID='RT3290-Lab',
+                                          temporary_passphrase=passphrase, URL='http://10.42.113.1:8765/',
+                                          session_max_seconds=client_wait_seconds)), flush=True)
+                    success = instance.client_roundtrip.wait(client_wait_seconds)
+                    if success:
+                        instance.internet_reported.wait(15)
+                    result['owned_wireless_client_tested'] = success
+                    result['client_transfer_events'] = instance.events
+                    result['client_roundtrip_verified'] = success
+                    station = subprocess.check_output(['iw', 'dev', 'wlo1', 'station', 'dump'], text=True)
+                    (directory / 'client-stations-private.txt').write_text(station)
+                    result['associated_station_count'] = len(re.findall(r'^Station ', station, re.M))
+                    firewall = subprocess.check_output(['iptables-save', '-c'], text=True)
+                    (directory / 'client-forward-counters-private.txt').write_text(firewall)
+                    result['NM_forward_rule_counters'] = [line for line in firewall.splitlines() if 'nm-sh-fw-wlo1' in line and line.startswith('[')]
+                    counters = result['NM_forward_rule_counters']
+                    outbound = inbound = 0
+                    for line in counters:
+                        match = re.match(r'\[(\d+):(\d+)\]', line)
+                        if not match or ' -j ACCEPT' not in line:
+                            continue
+                        packets = int(match[1])
+                        if ' -i wlo1 ' in line and ' -o wlo1 ' not in line:
+                            outbound += packets
+                        if ' -o wlo1 ' in line and ' -i wlo1 ' not in line:
+                            inbound += packets
+                    result['forwarded_client_packets'] = dict(outbound=outbound, inbound_established=inbound)
+                    result['browser_external_fetch_reported'] = instance.internet_result
+                    result['internet_relay_end_to_end_verified'] = bool(success and instance.internet_result is True and inbound > 0 and outbound > 0 and result['associated_station_count'] > 0)
+                    time.sleep(3)
+                finally:
+                    instance.shutdown(); instance.server_close(); service_thread.join(timeout=2)
         time.sleep(2)
     except BaseException as error:
         result['error'] = type(error).__name__ + ': ' + str(error)
@@ -252,6 +306,13 @@ def execute(name, lock_fd, client_session=False):
                         proc.check_returncode()
                 except Exception as error:
                     result['cleanup_errors'].append(str(error))
+        if result.get('temporary_http_rule_attempted'):
+            try:
+                # NM teardown removes the owned chain even if exact deletion failed.
+                result['temporary_http_rule_removed'] = http_rule_absent(run)
+            except Exception as error:
+                result['temporary_http_rule_removed'] = False
+                result['cleanup_errors'].append('Post-NM HTTP rule absence: ' + str(error))
         try:
             shutil.rmtree(runtime)
         except Exception as error:
@@ -311,6 +372,10 @@ def main():
     parser.add_argument('--execute', action='store_true')
     parser.add_argument('--inherited-lock-fd', type=int, default=9)
     parser.add_argument('--client-session', action='store_true')
+    parser.add_argument('--client-wait-seconds', type=bounded_client_wait, default=180,
+                        help='Owned-client window in seconds (1..600, default 180)')
+    parser.add_argument('--simple-test-password', action='store_true',
+                        help='Use 12345678 for this temporary lab session only')
     parser.add_argument('trial', nargs='?', default='ap-trial-001')
     args = parser.parse_args()
     if not args.execute:
@@ -323,7 +388,8 @@ def main():
     def interrupted(_signal, _frame):
         raise InterruptedError('Trial interrupted; parent coordinator retains the lock')
     signal.signal(signal.SIGTERM, interrupted)
-    raise SystemExit(execute(args.trial, args.inherited_lock_fd, args.client_session))
+    raise SystemExit(execute(args.trial, args.inherited_lock_fd, args.client_session,
+                            args.simple_test_password, args.client_wait_seconds))
 
 
 if __name__ == '__main__': main()

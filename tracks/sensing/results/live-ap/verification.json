@@ -1,0 +1,54 @@
+{
+  "all_final_recovery_audits_reproduced": true,
+  "archive_reproduced_from_private_evidence": true,
+  "archiver_hardware_queries": false,
+  "archiver_network_or_socket_access": false,
+  "client_identifiers_published": false,
+  "credentials_published": false,
+  "evidence_kind": "offline_archival_verification",
+  "final_recovery_checks_per_trial": 29,
+  "note": "Runtime radio actions were performed by the coordinator. This pass read stored evidence, rendered aggregates and ran offline/loopback tests. Runner revision/hash was not recorded at execution; reviewed/archival source hashes are kept separate.",
+  "private_evidence_access": "sudo -n used only to read local private trial files",
+  "private_file_count": 43,
+  "public_files_sha256": {
+    "ap-client-001/audit.json": "dd384a7bb8cea7edd44ac7bb4a0ab149eb54caefa1668b12f71cf1e387bfd029",
+    "ap-client-001/provenance.json": "4c68863ef98856bdd6803cb6345faac02dc3bef19d668bfdcd792e30092035ca",
+    "ap-client-001/result.json": "65811d13d980f3e2a445ee95e92f17c41b26257521e25de16d3042b2ac2e5210",
+    "ap-client-002/audit.json": "22b4eff5c53438ae6ea174f409a961a372adee5af4beb4d4e552c14232993e8d",
+    "ap-client-002/provenance.json": "8961098f586a383bd04bb88c061c5ab48c73d2cdeb7759eee85d9b9d963a4241",
+    "ap-client-002/result.json": "fd86362b2d245b6a1bbb99e82c2b0a84df028548aefa34eeff2bfae92f7216e2",
+    "ap-client-003/audit.json": "fb9038639b9b363272209974bd29a580e74356e8a5026c8a6a86dee942e620fa",
+    "ap-client-003/provenance.json": "12f542954ef842cd51ac3129873d349d09d61a72c82a6d64a156fb8e06412c5f",
+    "ap-client-003/result.json": "8dc675c7edbea5e9ded62741adc88416442816ffc2ca0db5a2ff2fef5cc9f60d",
+    "ap-trial-001/audit.json": "60486f4106b3027ca264d7b85810cbd44d4d193283abe81a66b559126dadd04b",
+    "ap-trial-001/provenance.json": "e0b6756be3c96c325fef6e56f6ac6b7bc3106b55a3480519bd491d2b84731e27",
+    "ap-trial-001/result.json": "66112f942fcac0b89ce8c20d43072b2b7a05b96bbd525dc2cbd3672df6658bc5",
+    "private-files.json": "78b039b19d1b2c8314676e86e4923481e38cdd1be4649fb83ac3b0ed3970a2c0"
+  },
+  "publication_matches_allowlisted_archive": true,
+  "raw_firewall_snapshots_published": false,
+  "schema": "temporary-ap-archive-verification-v1",
+  "shared_evidence_verification": {
+    "command": "python3 tools/verify_evidence.py",
+    "exit_code": 0,
+    "output": "Verified 165 evidence files, 4 legacy/control runs, and 12 isolated captures.\nVerified 5 passive observatory sessions.\nVerified 21 RF tuning probes (15 completed snapshots); no new-band reception inferred.\n"
+  },
+  "source_sha256": {
+    "ap_preflight.py": "c08d9444b8387c21a926a9dfa866cba5d0cb7182dc68ea86cdf0d631ea1b8e76",
+    "ap_trial.py": "f04ce4c748290396d14234c0f7f3a729d6d53c7fd9be36522163df0789c4d5a3",
+    "archive_ap_trials.py": "6a73cce3be89667b20218cd5c813b6ce46b2ffa16800b76dc891e72e4468077c",
+    "file_exchange.py": "b11c72094f8a2552d6c2f79e20e8ad29fa50845800e4bacd37332e0e9110463d"
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tracks/sensing/tests -v",
+    "count": 43,
+    "errors": 0,
+    "external_browser_fetch": "mocked",
+    "failures": 0,
+    "output_sha256": "e871d9a1cd52b77ca779f45af3d95eea8cacf90afb8b5d56831adeb0c6fe81c3",
+    "python_version": "3.14.7",
+    "skipped": 0,
+    "sockets": "loopback test servers only"
+  },
+  "trials_archived": 4
+}

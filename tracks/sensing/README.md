@@ -1,8 +1,14 @@
 # RF sensing and spatial measurements
 
-Phase 2: [temporary internal AP / protected USB relay preflight](PHASE2_AP.md),
-with a [coordinator-only runbook](AP_RUNBOOK.md). The executable
-[ap_preflight.py](ap_preflight.py) defaults to PLAN and has no apply mode.
+Live AP evidence: [completed coordinator trials and recovery](LIVE_AP.md).
+Four AP activations and host-local HTTP/DNS checks passed with the USB link
+preserved; owned-client/Internet results are separately labeled.
+
+Phase 2: [AP capability/preflight assessment](PHASE2_AP.md) and the current
+[parent-lock/client-session runbook](AP_RUNBOOK.md).
+[ap_preflight.py](ap_preflight.py) has no apply mode;
+[ap_trial.py](ap_trial.py) defaults to PLAN and requires explicit coordinator
+execution under a root parent retaining FD 9.
 
 First pass complete: [source-backed report and validation gates](REPORT.md).
 The RT3290 and active 5 GHz USB adapter remain separate measurement paths;

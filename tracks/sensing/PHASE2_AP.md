@@ -1,14 +1,15 @@
 # Phase 2: temporary internal AP with the USB uplink preserved
 
-The strongest practical active use case is a **routed 2.4 GHz AP on the internal
-RT3290 while the USB adapter retains its existing 5 GHz association**. The
-installed stack has the necessary advertised modes and supplicant capability;
-the proposed NetworkManager profile passes the installed `nmcli --offline`
-validator. No AP has been activated, no frames transmitted by this tooling, and
-no owned-client relay test has occurred. The executable preflight has **no apply
-mode**; the coordinator owns any later mutation.
+The internal RT3290 has now been activated as a **2.4 GHz AP while the USB
+adapter retained its existing 5 GHz association** in four completed coordinator
+trials. Host-local HTTP/DNS checks and final recovery passed; these completed trials do not
+establishes an owned wireless-client roundtrip or Internet relay. See
+[LIVE_AP.md](LIVE_AP.md) for redacted results, 29/29-check recovery audits and
+provenance. The read-only preflight below remains PLAN-only. The separate
+[coordinator runner](ap_trial.py) requires explicit execution and an inherited
+parent-held lock; [AP_RUNBOOK.md](AP_RUNBOOK.md) documents its current workflow.
 
-## Evidence from this machine
+## Initial preflight evidence from this machine
 
 [Read-only inventory](results/phase2/inventory-before.json) and
 [generated PLAN](results/phase2/ap-plan.json) record these facts with command
@@ -33,8 +34,9 @@ Installed tools: NetworkManager/nmcli **1.46.0**, iw **6.7**, wpa_supplicant
 **2.10**, dnsmasq **2.91**, iptables **1.8.10 (nf_tables)**. `hostapd` is absent.
 Root read-only D-Bus access reports `ap` among the running supplicant's
 capabilities, so absence of hostapd is not by itself a blocker to NetworkManager's
-AP path. This is stronger than an `iw` capability bit, but still does not prove
-successful AP activation or association on this card.
+AP path. These were preflight observations; later live NM activation and AP
+mode observations are separately archived. A client association/handshake
+still needs client evidence.
 
 The selected channel-six row is enabled and has no `no IR`/radar restriction in
 the current PHY report. The preflight uses the current kernel flags and does not
@@ -87,8 +89,9 @@ Ubuntu source/binary equivalence is not established.
 
 * [NM's `nmcli` manual](https://networkmanager.dev/docs/api/1.46.0/nmcli.html)
   documents `--offline` as daemon-free and `save=no` as in-memory profile creation.
-  The tool exercised the former only. The future session uses a private runtime
-  `passwd-file`, not a password in command arguments or a persistent profile.
+  The preflight exercised only the former; the later coordinator trials used
+  in-memory add/up/down/delete and a private runtime `passwd-file`, with no
+  passphrase in command arguments or public result JSON.
 * [`rt2x00lib_set_if_combinations` / interface mode setup](https://github.com/torvalds/linux/blob/v6.8/drivers/net/wireless/ralink/rt2x00/rt2x00dev.c#L1320)
   restrict the AP/mesh combination to one channel. The
   [rt2800 beacon implementation](https://github.com/torvalds/linux/blob/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800lib.c#L1411)
@@ -130,8 +133,8 @@ or delete a table containing unrelated rules merely to make an audit pass.
 
 ## End-to-end limits and other requested active functions
 
-This is a routed/NAT relay, not a transparent Wi-Fi bridge. A successful AP
-activation would establish only the first layer. An owned client must separately
+This is a proposed routed/NAT relay, not a transparent Wi-Fi bridge. The live
+AP activations established the AP mode/address and host-local service layer. An owned client must separately
 verify WPA association, DHCP address/router/DNS, reachability of the AP, DNS and
 an owned Internet endpoint through the USB route, followed by sustained transfer
 while the original USB link remains stable. The machine's own Internet access
@@ -154,7 +157,7 @@ function selected for this pass.
 
 ## Verification and next gate
 
-Thirty focused tests pass (12 added for this phase), including protection of the
+The original PLAN-only phase passed thirty focused tests (12 added then), including protection of the
 USB AP target, unknown/connected/internal states, subnet/default-route conflicts,
 policy routing, disabled/no-IR channels, duplicate profiles, existing sharing,
 missing privileged evidence, unconditional offline profile validation, firewall
@@ -166,5 +169,9 @@ profile created. An independent after-inventory and
 [recovery audit](results/phase2/no-mutation-audit.json) verify that the read-only /
 offline work left the recorded network state unchanged. See
 [verification](results/phase2/verification.json). Earlier evidence and the shared
-manifest are unchanged. [The coordinator runbook](AP_RUNBOOK.md) is the next live
-gate; it has not been executed.
+manifest remain separate from the later live evidence. The current focused
+suite has 43 tests, including the real loopback coordinator-transfer test,
+parent-lock survival, explicit dnsmasq release gate, and a diagnostic-page
+roundtrip with its external fetch mocked. No radio action is part of those
+unit tests. [The live archive](LIVE_AP.md) records completed activations and
+recovery; [the coordinator runbook](AP_RUNBOOK.md) covers the owned-client gate.
