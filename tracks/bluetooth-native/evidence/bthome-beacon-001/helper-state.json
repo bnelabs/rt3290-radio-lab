@@ -1,0 +1,51 @@
+{
+  "evidence_class": "bounded-live-helper-state-observation",
+  "adapter_field_writes": true,
+  "inferior_function_calls": false,
+  "requested_breakpoint_type": "hardware",
+  "observations": [
+    {
+      "stage": "before_capability_configuration",
+      "pc": "0x4a3916",
+      "adapter_pointer": "0x7b25f7cf6010",
+      "asic_word": "0x32900015",
+      "le_flag": 1
+    },
+    {
+      "stage": "after_event3_initialization",
+      "pc": "0x4afd42",
+      "adapter_pointer": "0x7b25f7cf6010",
+      "asic_word": "0x32900015",
+      "le_flag": 1
+    }
+  ],
+  "detached": true,
+  "mode": "measured-state-import",
+  "helper_pid": 116778,
+  "process_start_ticks": 2739621,
+  "helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "initialization_caller_return": "0x4afd42",
+  "before_import": {
+    "adapter_pointer": "0x7b25f7cf6010",
+    "asic_word": "0x32900003",
+    "le_flag": 0
+  },
+  "import_register_value": "0x32900015",
+  "requested_field_writes": [
+    {
+      "offset": "0x20",
+      "bytes": 8
+    },
+    {
+      "offset": "0x2ec6d",
+      "bytes": 1
+    }
+  ],
+  "post_initialization_scan_state": {
+    "field_0x2eb90": 0,
+    "field_0x2eb94": 0,
+    "field_0x2ebe0": 0
+  },
+  "first_stop_to_detach_seconds": 0.22614031900229747,
+  "state_import_verified": true
+}

@@ -1,0 +1,22 @@
+{
+  "evidence_class": "live-BTHome-advertising-control-and-telemetry-encoding",
+  "trial_exit_status": 0,
+  "all_11_explicit_command_statuses_zero": true,
+  "planned_payload_updates": 3,
+  "advertising_interval_ms": [
+    500,
+    510
+  ],
+  "nonconnectable_nonscannable": true,
+  "measured_battery_percent": 100,
+  "measured_CPU_control_temperature_centi_C": [
+    7700,
+    7538,
+    7225
+  ],
+  "measurement_provenance_saved": true,
+  "all_eight_recovery_checks_passed": true,
+  "independent_RF_receiver_confirmed_payload": false,
+  "limitation": "Controller accepts and completes advertising operations; exact emitted payloads have not yet been observed by an independent receiver.",
+  "USB_roam_or_HCI_failure_logged": false
+}
