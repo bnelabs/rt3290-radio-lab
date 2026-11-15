@@ -1,5 +1,9 @@
 # RF sensing and spatial measurements
 
+Phase 2: [temporary internal AP / protected USB relay preflight](PHASE2_AP.md),
+with a [coordinator-only runbook](AP_RUNBOOK.md). The executable
+[ap_preflight.py](ap_preflight.py) defaults to PLAN and has no apply mode.
+
 First pass complete: [source-backed report and validation gates](REPORT.md).
 The RT3290 and active 5 GHz USB adapter remain separate measurement paths;
 no local motion, CSI, Doppler or 3D result is claimed.

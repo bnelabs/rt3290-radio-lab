@@ -1,0 +1,62 @@
+{
+  "review_date": "2026-11-15",
+  "files": [
+    {
+      "cache_name": "nm-firewall-utils.c",
+      "url": "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/raw/1.46.0/src/core/nm-firewall-utils.c",
+      "revision": "1.46.0",
+      "sha256": "3a474dc8f59c9cecab24a4902548805b7d54f360726d6b5d86f6e37725ceb9a6",
+      "bytes": 38749,
+      "supports": "Interface-scoped sharing chains/MASQUERADE and teardown"
+    },
+    {
+      "cache_name": "nm-device.c",
+      "url": "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/raw/1.46.0/src/core/devices/nm-device.c",
+      "revision": "1.46.0",
+      "sha256": "c1bc141994f8cea819b763a338126b03d1e273abc94299695b0b89b70adfc12a",
+      "bytes": 714674,
+      "supports": "Shared initialization changes ip_forward/ip_dynaddr; teardown stops dnsmasq and removes rules"
+    },
+    {
+      "cache_name": "nm-dnsmasq-manager.c",
+      "url": "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/raw/1.46.0/src/core/dnsmasq/nm-dnsmasq-manager.c",
+      "revision": "1.46.0",
+      "sha256": "084ef9191bc3a2d00b9d59e939ea15aa97be47658114ddb0678ceceafa69325a",
+      "bytes": 11943,
+      "supports": "DHCP/DNS process and lease/PID state"
+    },
+    {
+      "cache_name": "nmcli.html",
+      "url": "https://networkmanager.dev/docs/api/1.46.0/nmcli.html",
+      "revision": "1.46.0",
+      "sha256": "163b7147c4e53ac8922dc9bfa56bb15f0c66ae20ce46de9119535ed6322b2d51",
+      "bytes": 100320,
+      "supports": "--offline, save=no, passwd-file"
+    },
+    {
+      "cache_name": "settings-ipv4.html",
+      "url": "https://networkmanager.dev/docs/api/1.46.0/settings-ipv4.html",
+      "revision": "1.46.0",
+      "sha256": "283fdba852f5f058865263bf771356e18a1fb46b71f1e019a444e5609216d2a4",
+      "bytes": 26530,
+      "supports": "shared address and never-default"
+    },
+    {
+      "cache_name": "settings-802-11-wireless.html",
+      "url": "https://networkmanager.dev/docs/api/1.46.0/settings-802-11-wireless.html",
+      "revision": "1.46.0",
+      "sha256": "42f1352c9702def21e8bf5cacf06966d5ee99b0541f88ffd9c85efaec6a23774",
+      "bytes": 12578,
+      "supports": "AP mode/band/channel/client isolation"
+    },
+    {
+      "cache_name": "settings-802-11-wireless-security.html",
+      "url": "https://networkmanager.dev/docs/api/1.46.0/settings-802-11-wireless-security.html",
+      "revision": "1.46.0",
+      "sha256": "72bcf5143dec7ec46e22189c89347bdd4ffb4635e9fa12dee578ebf2ea8f7d91",
+      "bytes": 9982,
+      "supports": "WPA/RSN/CCMP and secret flags"
+    }
+  ],
+  "note": "Pinned upstream 1.46.0 source/documents; local NM is 1.46.0 but distribution source/binary equivalence is not established. Existing Linux v6.8 pins are in sources.json. No external source bundled."
+}

@@ -1,0 +1,542 @@
+{
+  "active_profile_rows": [
+    "5b5c56db-59e8-4d5c-81d0-2194d8c27645:802-11-wireless:wlxd03745071a6d",
+    "de2f0c71-c3a0-4876-af7d-24e53cdbc436:loopback:lo"
+  ],
+  "bluetooth_pci_driver": null,
+  "commands": [
+    {
+      "argv": [
+        "iw",
+        "phy",
+        "phy4",
+        "info"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5417d8ccd4b2ee6837eec29c1fc2e374a7c514604bc13ca35536647dbe9efb36"
+    },
+    {
+      "argv": [
+        "iw",
+        "dev",
+        "wlo1",
+        "info"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "295938a26c85553c30a87a37960757123a4da86f593ed39f83c68d81d450ff84"
+    },
+    {
+      "argv": [
+        "iw",
+        "dev",
+        "wlo1",
+        "link"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8355bd37192ada177b8da220dd619d77cc71759e0d525ea687b1d22a4ea769f4"
+    },
+    {
+      "argv": [
+        "nmcli",
+        "-g",
+        "GENERAL.STATE,GENERAL.NM-MANAGED,WIFI-PROPERTIES.AP,WIFI-PROPERTIES.2GHZ,WIFI-PROPERTIES.5GHZ",
+        "device",
+        "show",
+        "wlo1"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "bed9bc92cc3b517f5e055643405398a866b99a7d9dcfab19f3b4e9938560c525"
+    },
+    {
+      "argv": [
+        "iw",
+        "phy",
+        "phy0",
+        "info"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2d7da332b2002a9c115fb981a048b9a3bb318bdcc3b946bb0cdaf3440bed97e7"
+    },
+    {
+      "argv": [
+        "iw",
+        "dev",
+        "wlxd03745071a6d",
+        "info"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "59803c8f016ed3a8dfe93146c52a09d46fe22faf775900dfee12eb121f91045a"
+    },
+    {
+      "argv": [
+        "iw",
+        "dev",
+        "wlxd03745071a6d",
+        "link"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "15d4bccb35433c9350f887e5ddbdffe49891927490cd7751803a34a553ee6185"
+    },
+    {
+      "argv": [
+        "nmcli",
+        "-g",
+        "GENERAL.STATE,GENERAL.NM-MANAGED,WIFI-PROPERTIES.AP,WIFI-PROPERTIES.2GHZ,WIFI-PROPERTIES.5GHZ",
+        "device",
+        "show",
+        "wlxd03745071a6d"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2d6d5bf9ffb745fcf6357a673c16bc7d282e6da2b25240ce4c0356cb877c1e99"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "show",
+        "table",
+        "all"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3937168c6aa734c4bd59e1a70118903f3ca3fcb10b1a0b136a932537c18f8d5c"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "rule",
+        "show"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e79a76eff86a78de4ce5d38c6277dbafbab227656214e1e116d9ac63597dbb9d"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "get",
+        "1.1.1.1"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7ac1ba9bcdad43a8772627e358ab3c81721a43ab46383310a7a7b68a2964025b"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "address",
+        "show",
+        "dev",
+        "wlo1"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "argv": [
+        "nmcli",
+        "-g",
+        "UUID",
+        "connection",
+        "show"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "941bc25b239c03931072672d5de4ed15730f090cde46984af016191618c306e5"
+    },
+    {
+      "argv": [
+        "nmcli",
+        "-t",
+        "-f",
+        "UUID,TYPE,DEVICE",
+        "connection",
+        "show",
+        "--active"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "152825d7420d1687e34cb314671149aa12f1b04be9e20650c0cb77f59475b9d6"
+    },
+    {
+      "argv": [
+        "busctl",
+        "get-property",
+        "fi.w1.wpa_supplicant1",
+        "/fi/w1/wpa_supplicant1",
+        "fi.w1.wpa_supplicant1",
+        "Capabilities"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5c74c84ad72bcce5d5356d2558117cd1b4f34a59753737e8f010737b82ca3569"
+    },
+    {
+      "argv": [
+        "NetworkManager",
+        "--print-config"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "681ef0d4780490a8de03989943f95c2e7f345d7b93834cfb48b730fe653a85e4"
+    },
+    {
+      "argv": [
+        "iptables-save"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "cd1b0d9a9d98064683acec7f7746e57a5a0f7db67e405bf6acb0e40a1c921852"
+    },
+    {
+      "argv": [
+        "ip6tables-save"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "77770dbf1c3c8419b68baf8fd0dada78c6ac4cf2456d90e0ef954045f2cac89e"
+    },
+    {
+      "argv": [
+        "nft",
+        "-j",
+        "list",
+        "ruleset"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d291cb31c7dcbb467c3b140b39c0a52e2fa4cd9dbee13cca290d876625819658"
+    },
+    {
+      "argv": [
+        "nmcli",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a57131728760ee933293af736d38176412a6e81a743f749341cccfc383478849"
+    },
+    {
+      "argv": [
+        "iw",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b3a8c41eb1f3b114be9fcc0d8979993eafcaddc0596a11e1a437e05654f031a1"
+    },
+    {
+      "argv": [
+        "dnsmasq",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "91f42baed53ccb68b8f1646708c74b55dbf99ff0631e91edef52729c4ef90e7b"
+    },
+    {
+      "argv": [
+        "wpa_supplicant",
+        "-v"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "aa706bb6aa8c68231a8440fff5b787f9ab7ad52ba010a577cbbd4fa4fa3d6598"
+    },
+    {
+      "argv": [
+        "iptables",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5ccc9c15a559839d66b6651f8f39f375de315b1cf5b733390ae73ea318b0fd84"
+    }
+  ],
+  "dnsmasq_auxiliary_files": {
+    "/run/NetworkManager/nm-dnsmasq-wlo1.pid": {
+      "exists": false,
+      "sha256": null
+    },
+    "/run/nm-dnsmasq-wlo1.pid": {
+      "exists": false,
+      "sha256": null
+    },
+    "/var/lib/NetworkManager/dnsmasq-wlo1.leases": {
+      "exists": false,
+      "sha256": null
+    }
+  },
+  "effective_uid": 0,
+  "evidence_kind": "read_only_driver_and_service_inventory",
+  "firewall_backend_configured": "iptables",
+  "firewalls": {
+    "ip6tables": {
+      "definitions_sha256": "35708190a2a99da36a9d3a0e4e071046082d21a3ca57759a1c9794f4a4cb732c",
+      "nm_shared_present": false,
+      "ufw_present": true
+    },
+    "iptables": {
+      "definitions_sha256": "f1ac6e2afe163ed561357d9cdcbe6aa6c29f5ed9de823645dfa7dd6edc76908e",
+      "nm_shared_present": false,
+      "ufw_present": true
+    },
+    "nft": {
+      "definitions_sha256": "3db8978dc8961d8bb317065be0222d72eb158fb605f21364de08d78ade022682",
+      "nm_shared_present": false,
+      "ufw_present": true
+    }
+  },
+  "hci_controllers": [],
+  "internal_ipv4_addresses": [],
+  "internet_route_lookup": [
+    {
+      "cache": [],
+      "dev": "wlxd03745071a6d",
+      "dst": "1.1.1.1",
+      "flags": [],
+      "gateway": "192.168.68.1",
+      "prefsrc": "192.168.68.65",
+      "uid": 0
+    }
+  ],
+  "netfilter_modules_loaded": [
+    "ip_tables",
+    "nf_conntrack"
+  ],
+  "note": "Route lookup is local and sends no packets. Missing privileged state stays unknown. No radio scan, profile creation or TX.",
+  "profile_uuids": [
+    "131eba0b-8289-4a2f-8ed4-ac91e8de0334",
+    "36235183-46fd-4b38-b910-b665d01ef3e9",
+    "3b6f3c9d-40d2-4972-8f65-d73d9f5d9665",
+    "5b5c56db-59e8-4d5c-81d0-2194d8c27645",
+    "6fc6197a-dc19-37ac-925c-31011ccdcb44",
+    "8911a518-fd1f-4ddc-9c65-a9df68f1a094",
+    "af1b8f53-2368-439e-afff-1f9f37dcc7f7",
+    "afd98be0-cfcd-42e5-8a04-5584e7b6acea",
+    "de2f0c71-c3a0-4876-af7d-24e53cdbc436"
+  ],
+  "radios": {
+    "internal": {
+      "connected": false,
+      "device_path": "/sys/devices/pci0000:00/0000:00:04.0/0000:02:00.0",
+      "driver": "rt2800pci",
+      "info": {
+        "center1_mhz": null,
+        "channel": null,
+        "mode": "managed",
+        "phy": "phy4",
+        "primary_frequency_mhz": null,
+        "width_mhz": null
+      },
+      "interface": "wlo1",
+      "interface_combinations": "* #{ AP, mesh point } <= 8,\n\t\t   total <= 8, #channels <= 1",
+      "interface_modes": [
+        "IBSS",
+        "managed",
+        "AP",
+        "AP/VLAN",
+        "monitor",
+        "mesh point"
+      ],
+      "nm": {
+        "GENERAL.NM-MANAGED": "yes",
+        "GENERAL.STATE": "30 (disconnected)",
+        "WIFI-PROPERTIES.2GHZ": "yes",
+        "WIFI-PROPERTIES.5GHZ": "no",
+        "WIFI-PROPERTIES.AP": "yes"
+      },
+      "operstate": "down",
+      "peer_sha256": null,
+      "phy": "phy4",
+      "selected_channel_row": "* 2437.0 MHz [6] (20.0 dBm)"
+    },
+    "upstream": {
+      "connected": true,
+      "device_path": "/sys/devices/pci0000:00/0000:00:10.1/usb7/7-1/7-1:1.0",
+      "driver": "rtw_8821au",
+      "info": {
+        "center1_mhz": 5210,
+        "channel": 40,
+        "mode": "managed",
+        "phy": "phy0",
+        "primary_frequency_mhz": 5200,
+        "width_mhz": 80
+      },
+      "interface": "wlxd03745071a6d",
+      "interface_combinations": "* #{ managed } <= 1, #{ AP, P2P-client, P2P-GO } <= 1,\n\t\t   total <= 2, #channels <= 1",
+      "interface_modes": [
+        "IBSS",
+        "managed",
+        "AP",
+        "AP/VLAN",
+        "monitor",
+        "P2P-client",
+        "P2P-GO"
+      ],
+      "nm": {
+        "GENERAL.NM-MANAGED": "yes",
+        "GENERAL.STATE": "100 (connected)",
+        "WIFI-PROPERTIES.2GHZ": "yes",
+        "WIFI-PROPERTIES.5GHZ": "yes",
+        "WIFI-PROPERTIES.AP": "yes"
+      },
+      "operstate": "up",
+      "peer_sha256": "31487e62e80ae63bfdda5f2befd3d27a730d58859dad02cb1db8cf543f0054ab",
+      "phy": "phy0",
+      "selected_channel_row": "* 2437.0 MHz [6] (20.0 dBm)"
+    }
+  },
+  "routes_v4_all_tables": [
+    {
+      "dev": "wlxd03745071a6d",
+      "dst": "default",
+      "flags": [],
+      "gateway": "192.168.68.1",
+      "metric": 601,
+      "prefsrc": "192.168.68.65",
+      "protocol": "dhcp"
+    },
+    {
+      "dev": "wlxd03745071a6d",
+      "dst": "192.168.68.0/22",
+      "flags": [],
+      "metric": 601,
+      "prefsrc": "192.168.68.65",
+      "protocol": "kernel",
+      "scope": "link"
+    },
+    {
+      "dev": "lo",
+      "dst": "127.0.0.0/8",
+      "flags": [],
+      "prefsrc": "127.0.0.1",
+      "protocol": "kernel",
+      "scope": "host",
+      "table": "local",
+      "type": "local"
+    },
+    {
+      "dev": "lo",
+      "dst": "127.0.0.1",
+      "flags": [],
+      "prefsrc": "127.0.0.1",
+      "protocol": "kernel",
+      "scope": "host",
+      "table": "local",
+      "type": "local"
+    },
+    {
+      "dev": "lo",
+      "dst": "127.255.255.255",
+      "flags": [],
+      "prefsrc": "127.0.0.1",
+      "protocol": "kernel",
+      "scope": "link",
+      "table": "local",
+      "type": "broadcast"
+    },
+    {
+      "dev": "wlxd03745071a6d",
+      "dst": "192.168.68.65",
+      "flags": [],
+      "prefsrc": "192.168.68.65",
+      "protocol": "kernel",
+      "scope": "host",
+      "table": "local",
+      "type": "local"
+    },
+    {
+      "dev": "wlxd03745071a6d",
+      "dst": "192.168.71.255",
+      "flags": [],
+      "prefsrc": "192.168.68.65",
+      "protocol": "kernel",
+      "scope": "link",
+      "table": "local",
+      "type": "broadcast"
+    }
+  ],
+  "rules_v4": [
+    {
+      "priority": 0,
+      "src": "all",
+      "table": "local"
+    },
+    {
+      "priority": 32766,
+      "src": "all",
+      "table": "main"
+    },
+    {
+      "priority": 32767,
+      "src": "all",
+      "table": "default"
+    }
+  ],
+  "schema": "temporary-ap-inventory-v1",
+  "supplicant_capabilities": [
+    "ap",
+    "ibss-rsn",
+    "p2p",
+    "interworking",
+    "pmf",
+    "mesh",
+    "fils",
+    "fils_sk_pfs",
+    "ft",
+    "sha384",
+    "owe",
+    "suiteb192"
+  ],
+  "sysctls": {
+    "ip_dynaddr": "0",
+    "ip_forward": "1"
+  },
+  "tool_sha256": "c08d9444b8387c21a926a9dfa866cba5d0cb7182dc68ea86cdf0d631ea1b8e76",
+  "tools": {
+    "dnsmasq": {
+      "path": "/usr/sbin/dnsmasq",
+      "version_line": "Dnsmasq version 2.91  Copyright (c) 2000-2025 Simon Kelley"
+    },
+    "hostapd": {
+      "path": null,
+      "version_line": null
+    },
+    "iptables": {
+      "path": "/usr/sbin/iptables",
+      "version_line": "iptables v1.8.10 (nf_tables)"
+    },
+    "iw": {
+      "path": "/usr/sbin/iw",
+      "version_line": "iw version 6.7"
+    },
+    "nmcli": {
+      "path": "/usr/bin/nmcli",
+      "version_line": "nmcli tool, version 1.46.0"
+    },
+    "wpa_supplicant": {
+      "path": "/usr/sbin/wpa_supplicant",
+      "version_line": "wpa_supplicant v2.10"
+    }
+  },
+  "utc": "2026-11-15T14:03:11.105641+00:00"
+}

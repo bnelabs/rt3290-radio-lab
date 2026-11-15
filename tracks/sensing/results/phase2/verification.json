@@ -1,0 +1,36 @@
+{
+  "base_revision": "af1870cddc0ea3c090f2a6d25e50953137b3542e",
+  "checks": {
+    "cached_primary_sources": {
+      "pinned": 7,
+      "verified": 7
+    },
+    "coordinator_shell_syntax_only": "",
+    "diff_check": "",
+    "feedback-recorded.json": "exact reproduction including input/tool SHA-256",
+    "feedback-synthetic.json": "exact reproduction including input/tool SHA-256",
+    "historical_replay": "exact reproduction including input/tool SHA-256",
+    "preserved_evidence": "Verified 165 evidence files, 4 legacy/control runs, and 12 isolated captures.\nVerified 5 passive observatory sessions.\nVerified 21 RF tuning probes (15 completed snapshots); no new-band reception inferred.\n",
+    "rt3290_difference": "exact offline reproduction",
+    "shared_manifest_sha256": "4df8d3bb5d395cccc1fe9903ebaf9912a9c5294b8bacdf7d4c676d41fac7a93a",
+    "track_scope": "tracked changes confined to tracks/sensing/",
+    "unit_tests": "test_active_usb_never_is_ap_target (test_ap_preflight.APPreflightTest.test_active_usb_never_is_ap_target) ... ok\ntest_collision_wrong_default_and_nonstandard_policy_block (test_ap_preflight.APPreflightTest.test_collision_wrong_default_and_nonstandard_policy_block) ... ok\ntest_existing_profile_and_sharing_block (test_ap_preflight.APPreflightTest.test_existing_profile_and_sharing_block) ... ok\ntest_firewall_counters_are_ignored_but_rule_change_is_not (test_ap_preflight.APPreflightTest.test_firewall_counters_are_ignored_but_rule_change_is_not) ... ok\ntest_installed_nmcli_offline_profile (test_ap_preflight.APPreflightTest.test_installed_nmcli_offline_profile) ... ok\ntest_missing_firewall_is_not_recovery_success (test_ap_preflight.APPreflightTest.test_missing_firewall_is_not_recovery_success) ... ok\ntest_offline_validation_never_omits_offline (test_ap_preflight.APPreflightTest.test_offline_validation_never_omits_offline) ... ok\ntest_plan_default_does_not_claim_live_results (test_ap_preflight.APPreflightTest.test_plan_default_does_not_claim_live_results) ... ok\ntest_recovery_audit_detects_dynaddr_and_profile_residue (test_ap_preflight.APPreflightTest.test_recovery_audit_detects_dynaddr_and_profile_residue) ... ok\ntest_same_phy_connected_internal_or_unknown_state_block (test_ap_preflight.APPreflightTest.test_same_phy_connected_internal_or_unknown_state_block) ... ok\ntest_supplicant_or_firewall_read_missing_blocks (test_ap_preflight.APPreflightTest.test_supplicant_or_firewall_read_missing_blocks) ... ok\ntest_unavailable_ap_channel_and_nm_support_block (test_ap_preflight.APPreflightTest.test_unavailable_ap_channel_and_nm_support_block) ... ok\ntest_corruption_never_counts_as_valid (test_sensing.FeedbackTest.test_corruption_never_counts_as_valid) ... ok\ntest_fcs_absent_is_not_validated (test_sensing.FeedbackTest.test_fcs_absent_is_not_validated) ... ok\ntest_known_synthetic_report_and_action_noack (test_sensing.FeedbackTest.test_known_synthetic_report_and_action_noack) ... ok\ntest_pcapng_little_big_endian_and_multiple_sections (test_sensing.FeedbackTest.test_pcapng_little_big_endian_and_multiple_sections) ... ok\ntest_pcapng_rejects_bad_framing (test_sensing.FeedbackTest.test_pcapng_rejects_bad_framing) ... ok\ntest_protection_fragmentation_and_truncation (test_sensing.FeedbackTest.test_protection_fragmentation_and_truncation) ... ok\ntest_published_corpus_regression_when_downloaded (test_sensing.FeedbackTest.test_published_corpus_regression_when_downloaded) ... ok\ntest_radiotap_lengths_and_extended_presence_alignment (test_sensing.FeedbackTest.test_radiotap_lengths_and_extended_presence_alignment) ... ok\ntest_report_controls_and_length_rejection (test_sensing.FeedbackTest.test_report_controls_and_length_rejection) ... ok\ntest_ambiguous_duplicate_survey_is_rejected (test_sensing.MeasurementTest.test_ambiguous_duplicate_survey_is_rejected) ... ok\ntest_collector_only_issues_read_queries (test_sensing.MeasurementTest.test_collector_only_issues_read_queries) ... ok\ntest_counter_difference (test_sensing.MeasurementTest.test_counter_difference) ... ok\ntest_current_channel_and_negative_noise (test_sensing.MeasurementTest.test_current_channel_and_negative_noise) ... ok\ntest_historical_in_use_not_a_current_channel (test_sensing.MeasurementTest.test_historical_in_use_not_a_current_channel) ... ok\ntest_no_association_or_no_rx_means_no_signal_change (test_sensing.MeasurementTest.test_no_association_or_no_rx_means_no_signal_change) ... ok\ntest_reset_missing_or_impossible_counters (test_sensing.MeasurementTest.test_reset_missing_or_impossible_counters) ... ok\ntest_separate_devices_and_channel_changes (test_sensing.MeasurementTest.test_separate_devices_and_channel_changes) ... ok\ntest_signal_and_chains_are_separate (test_sensing.MeasurementTest.test_signal_and_chains_are_separate) ... ok\n\n----------------------------------------------------------------------\nRan 30 tests in 0.094s\n\nOK\n",
+    "usb_difference": "exact offline reproduction"
+  },
+  "evidence_kind": "offline_verification",
+  "final_hardware_state_evidence": "results/final-state.json",
+  "live_capture_performed": false,
+  "live_coordinator_script_executed": false,
+  "note": "Final state is separately recorded read-only inventory. This verifier never accesses hardware or the network.",
+  "schema": "sensing-verification-v1",
+  "tool_sha256": {
+    "ap_preflight.py": "c08d9444b8387c21a926a9dfa866cba5d0cb7182dc68ea86cdf0d631ea1b8e76",
+    "coordinator_capture.sh": "0ec8419f2cabe3305488b101ef6c923cb6472806bbce8d91e5f9313fb755d07e",
+    "feedback.py": "0baa330a546a29805aefb6c463f0dacf346b1aa404b61c7bd51d3702c736e481",
+    "fetch_sources.py": "bd06cc01bdbe264364aa728031223ce70a2d23cc5d63ef23fb34bda6f77dd260",
+    "fixtures.py": "3f8fca201955c1b2689e24e2b7290a0cd9c4c4d5cc352e8d9bbf00d4f6cf5f43",
+    "measure.py": "506d140cfc6fd42a5390a17edcb3732bec211c6fb565599b5e6d4403aa6b9a3b",
+    "replay_recorded.py": "cfb694266181128be94aa585ae684195cbfc01f36b54f3899344e19d3cecb731",
+    "verify.py": "f0c9bb589a3d0134ac5c5bd06c17a3283f33780f8e41010c3642a56d9dc5555f"
+  }
+}
