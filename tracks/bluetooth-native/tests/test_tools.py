@@ -23,7 +23,7 @@ def complete(opcode, params):
 
 def successful_events():
     commands = bytearray(64)
-    for bit in (115, 116, 117, 202, 210, 211):
+    for bit in (115, 117, 202, 210, 211):
         commands[bit // 8] |= 1 << (bit % 8)
     return [complete(0x1001, bytes.fromhex('00 06 34 12 06 5b 00 78 56')),
             complete(0x1002, b'\x00' + commands),
@@ -46,6 +46,30 @@ class DecodeTests(unittest.TestCase):
         result = decode([])
         self.assertIsNone(result['lmp_le_controller_bit'])
         self.assertIsNone(result['le_hci_evidence_consistent'])
+
+    def test_read_commands_has_no_support_bitmap_bit(self):
+        for reserved_set in (False, True):
+            with self.subTest(reserved_set=reserved_set):
+                events = successful_events()
+                mask = bytearray.fromhex(decode(events)['responses']['read_local_commands']['values'])
+                if reserved_set:
+                    mask[14] |= 0x10
+                events[1] = complete(0x1002, b'\x00' + mask)
+                result = decode(events)
+                self.assertIsNone(result['advertised_commands']['read_local_commands'])
+                self.assertTrue(result['successful_query_responses']['read_local_commands'])
+
+    def test_recorded_local_queries_preserve_classic_profile_and_unknown_radio(self):
+        import json
+        recorded = json.loads((TRACK / 'evidence/local-query-001/queries.json').read_text())
+        result = decode(recorded['events'])
+        self.assertEqual(result['responses']['read_local_version']['values']['hci_version'], 4)
+        self.assertFalse(result['lmp_le_controller_bit'])
+        self.assertIsNone(result['advertised_commands']['read_local_commands'])
+        self.assertTrue(result['successful_query_responses']['read_local_commands'])
+        self.assertIsNone(result['le_advertisement_reception'])
+        self.assertEqual(recorded['query_errors'][0]['opcode'], '0x2003')
+        self.assertIn('0x0c', recorded['query_errors'][0]['error'])
 
     def test_unknown_command_is_not_support(self):
         events = successful_events()[:-1] + [complete(0x2003, b'\x01')]

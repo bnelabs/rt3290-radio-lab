@@ -7,9 +7,10 @@ import json
 from pathlib import Path
 import struct
 
-# Zero-based Supported_Commands bit numbers from BlueZ 5.72 monitor/packet.c.
+# Zero-based Supported_Commands bits from Core 6.0 Vol 4 Part E section 6.27.
+# Read Local Supported Commands has no bit: octet 14 bit 4 is reserved.
 COMMANDS = {0x1001: ('read_local_version', 115, 9),
-            0x1002: ('read_local_commands', 116, 65),
+            0x1002: ('read_local_commands', None, 65),
             0x1003: ('read_local_features', 117, 9),
             0x2003: ('le_read_local_features', 202, 9)}
 SCAN_COMMANDS = {'le_set_scan_parameters': 210, 'le_set_scan_enable': 211}
@@ -58,14 +59,19 @@ def decode(events):
         return None
     commands, features = payload('read_local_commands'), payload('read_local_features')
     le_features = payload('le_read_local_features')
-    supported = {name: bool(commands[bit // 8] & (1 << (bit % 8))) if commands is not None else None
+    supported = {name: bool(commands[bit // 8] & (1 << (bit % 8)))
+                 if commands is not None and bit is not None else None
                  for name, bit in {**{r[0]: r[1] for r in COMMANDS.values()}, **SCAN_COMMANDS}.items()}
+    observed = {name: rows[name]['status'] == 0 if name in rows else None
+                for name, _, _ in COMMANDS.values()}
     lmp_le = bool(features[4] & 0x40) if features is not None else None
     consistent = None
     if lmp_le is not None and commands is not None and 'le_read_local_features' in rows:
         consistent = bool(lmp_le and supported['le_read_local_features'] and le_features is not None)
     return dict(evidence_class='offline-decoding-of-supplied-events', responses=rows,
-                advertised_commands=supported, lmp_le_controller_bit=lmp_le,
+                advertised_commands=supported, successful_query_responses=observed,
+                command_bitmap_limitations={'read_local_commands': 'No assigned bit; octet 14 bit 4 is reserved.'},
+                lmp_le_controller_bit=lmp_le,
                 le_features=le_features.hex(' ') if le_features is not None else None,
                 le_hci_evidence_consistent=consistent,
                 le_advertisement_reception=None,

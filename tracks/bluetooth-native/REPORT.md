@@ -135,13 +135,16 @@ events with status byte zero.
 | Query | Opcode (OGF/OCF) | Successful return parameters | Supported_Commands index |
 | --- | --- | --- | --- |
 | Read Local Version Information | `0x1001` (`04/0001`) | status + 8 bytes: HCI version/revision, LMP version, manufacturer, subversion | octet 14 bit 3 |
-| Read Local Supported Commands | `0x1002` (`04/0002`) | status + 64 bytes | octet 14 bit 4 |
+| Read Local Supported Commands | `0x1002` (`04/0002`) | status + 64 bytes | no assigned bit; octet 14 bit 4 is reserved |
 | Read Local Supported Features | `0x1003` (`04/0003`) | status + 8 bytes; octet 4 bit 6 indicates LE controller support | octet 14 bit 5 |
 | LE Read Local Supported Features | `0x2003` (`08/0003`) | status + 8 bytes LE features | octet 25 bit 2 |
 
 Octet and bit indices above are zero-based, and fields use HCI little-endian
 encoding. Legacy LE scan parameters and enable are command-bitmap octet 26 bits 2
 and 3. HCI version alone cannot establish support for every optional feature.
+The `0x1002` bitmap entry was corrected during the coordinator's live follow-up
+against Core 6.0 Vol 4 Part E section 6.27. A successful response is separate
+evidence; its reserved bitmap position must not be interpreted as unsupported.
 
 [Upstream Linux v6.8 initialization](https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/net/bluetooth/hci_sync.c#L3243)
 reads local version/features and supported commands, then runs LE initialization
@@ -161,6 +164,8 @@ an ASIC-version word with high half `0x3290` and low half at most `0x10`, and se
 it in the other branch. This is static control-flow evidence. Mapping that word
 to the current device and taking the enabled path were **not observed**. The
 PCI configuration revision `0x00` cannot be substituted for that ASIC word.
+The later coordinator follow-up found that `BT_Initialise` subsequently clears
+the flag unconditionally, overriding this earlier branch; see [LIVE_QUERY.md](LIVE_QUERY.md).
 
 Consequently, live queries would establish what the running helper/controller
 combination exposes. They are not independent proof that the radio receives BLE.
@@ -204,5 +209,14 @@ record the checks and before/after state comparison.
 [trial script](coordinator_trial.sh) specify a single temporary-load/local-query
 trial, bounded cleanup, artifact hashes, state verification and manual recovery
 limits. A later separate controlled passive-advertising trial is described there.
-Neither procedure was executed. Leave the shared evidence manifest unchanged
+Neither procedure was executed in the first pass. Leave the shared evidence manifest unchanged
 until the coordinator reviews and integrates these results.
+
+## Coordinator live follow-up
+
+The subsequent [local-query trial](LIVE_QUERY.md) temporarily registered `hci0`
+and obtained three successful local-information replies. The original helper
+exposed the Bluetooth 2.1 profile and rejected the LE feature read. Recovery
+checks matched the original state. This is a local HCI result, not an on-air
+connection or a verdict on the silicon's LE capability. The first-pass records
+above remain historical offline evidence at commit `d0978b0`.

@@ -3,7 +3,12 @@
 **Prepared, never executed in this first pass.** The live steps belong to the
 coordinator. Read [REPORT.md](REPORT.md), the supplied helper's static audit, and
 [coordinator_trial.sh](coordinator_trial.sh) before scheduling. The compiled
-vendor driver and opaque userspace helper remain untested on this host.
+vendor driver and opaque userspace helper were not runtime-tested in that
+offline pass.
+
+The subsequent coordinator execution is now recorded in [LIVE_QUERY.md](LIVE_QUERY.md).
+It obtained local HCI replies, rejected the LE read, and recovered the baseline.
+The separate passive-advertising procedure below remains unexecuted.
 
 ## Reviewable artifact
 

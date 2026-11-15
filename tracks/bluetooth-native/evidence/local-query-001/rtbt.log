@@ -1,0 +1,22 @@
+init complete
+** recevice SIGINT signal
+bluetooth not found , try next rfkill1
+[/sys/class/rfkill/rfkill1] is existed
+open [/sys/class/rfkill/rfkill1/type] ok!
+bluetooth not found , try next rfkill2
+bluetooth not found , try next rfkill3
+bluetooth not found , try next rfkill4
+[/sys/class/rfkill/rfkill4] is existed
+open [/sys/class/rfkill/rfkill4/type] ok!
+bluetooth not found , try next rfkill5
+[/sys/class/rfkill/rfkill5] is existed
+open [/sys/class/rfkill/rfkill5/type] ok!
+type check ok at rfkill5
+name check ok,hci found at rfkill5
+try to turn bt off ..
+[/sys/class/rfkill/rfkill5/state] is state file
+open [/sys/class/rfkill/rfkill5/state] ok!
+type=[2][1]
+bluetooth on
+switch on --> bluetooth off
+try to close /dev/rtbth ..

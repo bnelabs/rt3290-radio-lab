@@ -21,10 +21,16 @@ read-only inventory and offline work, including builds without installation.
 
 [Findings and primary sources](REPORT.md) · [Coordinator procedure](COORDINATOR.md)
 
+**Coordinator follow-up:** [one temporary live local-query trial](LIVE_QUERY.md)
+registered a controller and obtained three successful HCI replies. The original
+helper exposed the Bluetooth 2.1 profile and rejected the LE read; recovery
+matched the original state. On-air Bluetooth/BLE operation remains unproven.
+
 Four pinned upstream/fork builds fail on the installed Ubuntu 6.8 headers. A
 minimal compatibility patch builds successfully, including a fresh reproduction.
-The helper/firmware dependency and actual HCI query flow are traced. No module,
-helper, discovery or HCI query ran; native Bluetooth and BLE remain unverified.
+The helper/firmware dependency and actual HCI query flow are traced. That initial
+offline pass ran no module, helper, discovery or HCI query. The later coordinator
+trial above establishes local HCI replies; on-air Bluetooth/BLE remains unverified.
 
 Read-only preflight and offline checks:
 

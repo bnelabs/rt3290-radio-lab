@@ -1,0 +1,12 @@
+{
+  "evidence_kind": "coordinator-offline-followup-verification",
+  "focused_test_command": "python3 -m unittest discover -s tracks/bluetooth-native/tests -v",
+  "focused_tests_passed": 14,
+  "reserved_bit_regression_checked": true,
+  "recorded_HCI_regression_checked": true,
+  "corrected_decode_input_sha256": "af014011e0b0e4a57cfc62e934ea0990c9bc6a73a04e54d1b818c65089456623",
+  "original_runtime_json_preserved": true,
+  "all_recovery_checks_passed": true,
+  "trial_repeated": false,
+  "first_pass_verification_commit": "d0978b0d4d3db20c970fe0637ad9df61df4eae46"
+}
