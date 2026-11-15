@@ -6,15 +6,15 @@ hardware inspection and offline work. Shared-radio experiments are scheduled
 centrally under [the stream rules](STREAM_RULES.md).
 
 All nine initial passes have been delivered as separate draft PRs. The
-coordinator reran **144 focused tests** across the latest track versions,
+coordinator reran **165 focused tests** across the latest track versions,
 including the Bluetooth live-follow-up and register-observer regressions.
-Another **13 tests** cover the separate offline Bluetooth gate study, for
-**157 passing tests** across these versions. Detailed code and evidence are
+Another **16 tests** cover the separate offline Bluetooth gate study, for
+**181 passing tests** across these versions. Detailed code and evidence are
 published in the linked PRs; this branch maintains their registry.
 
 | Completed pass | Result | Draft PR |
 | --- | --- | --- |
-| Native Bluetooth | Temporary controller answered three local queries; measured ASIC revision passes vendor LE check, but original helper disables LE; recovery passed | [#11](https://github.com/bnelabs/rt3290-radio-lab/pull/11) |
+| Native Bluetooth | Temporary measured-state import exposes LE; ten advertising reports received in a ten-second passive window; recovery passed | [#11](https://github.com/bnelabs/rt3290-radio-lab/pull/11) |
 | Raw BLE | Published-vector validator and synthetic receiver; bounded search of three recorded buffers found no accepted frame | [#8](https://github.com/bnelabs/rt3290-radio-lab/pull/8) |
 | Zigbee / Thread | Standard chip/frame validator and coherent synthetic waveform reference; raw-radio reception untested | [#10](https://github.com/bnelabs/rt3290-radio-lab/pull/10) |
 | Proprietary GFSK | Bounded ESB parser checked against published vectors and an independent decoder | [#5](https://github.com/bnelabs/rt3290-radio-lab/pull/5) |
@@ -24,23 +24,41 @@ published in the linked PRs; this branch maintains their registry.
 | Sensing | Read-only observables and offline VHT parser; 31 integrity-checked reports in a published reference capture | [#9](https://github.com/bnelabs/rt3290-radio-lab/pull/9) |
 | Backscatter | Known-message validator and timing model; external tag/exciter requirements specified | [#13](https://github.com/bnelabs/rt3290-radio-lab/pull/13) |
 
-The coordinator's first live Bluetooth trial exposed a **Bluetooth 2.1** profile
-through the original helper, with no LE support exposed. Three local information
-reads succeeded; the LE feature query returned Command Disallowed. All eight
-baseline recovery checks passed. The helper's unconditional LE-flag clear was
-then [validated offline](https://github.com/bnelabs/rt3290-radio-lab/pull/14)
-in 36 emulated cases with hardware paths stubbed.
+The [verified passive BLE result](https://github.com/bnelabs/rt3290-radio-lab/blob/b3a84f5a63c80574913f3fb9b4aa65efcad77c56/tracks/bluetooth-native/PASSIVE_BLE.md)
+is **ten advertising reports in a ten-second window**, with reported RSSI from
+**−85 to −64 dBm**. Ten distinct reported addresses are not a physical device
+count. Parameter setup, scan enable and disable all succeeded; BlueZ's separate
+decoder agrees with the count and RSSI. All eight recovery checks passed, with
+no USB roam, HCI failure or sync timeout logged in that trial. Raw third-party
+broadcast details remain local; the public evidence contains aggregates and hashes.
 
-A second original-helper trial
-[measured the Bluetooth ASIC register](https://github.com/bnelabs/rt3290-radio-lab/blob/a945aaf01929111f7c38d382fbb3dcbc17dd9286/tracks/bluetooth-native/ASIC_QUERY.md)
-as **`0x32900015`**, above the vendor source's LE revision threshold `0x0011`.
-The original helper still rejected the LE query, and all eight recovery checks
-passed again. This supports a state-preserving software experiment; no patched
-helper or physical BLE operation has been demonstrated.
+This uses an explicit temporary import of measured ASIC version `0x32900015`
+and its vendor-derived LE flag into the original helper's adapter memory. The
+original helper file/firmware stays unchanged. It exposes the Bluetooth 4.0
+profile and successful LE information replies. A permanent driver/helper fix,
+controlled-message comparison, independent RF CRC, range and reliability are
+still unverified. An earlier import-only trial recorded a USB AP roam of unknown
+cause; final-state recovery does not establish uninterrupted connectivity.
 
-No new on-air Bluetooth/BLE/Zigbee reception, out-of-band reception, continuous
-raw stream or spatial sensing result is established. The common raw-capture
-gate remains independent sample-clock, layout and RF-reference calibration.
+The initial two-instruction candidate stopped safely after exposing a wrong
+startup assumption: kernel and helper have separate state, and kernel event 3
+does not transfer the ASIC decision. The [corrected offline study](https://github.com/bnelabs/rt3290-radio-lab/pull/14)
+now checks 40 cases, including four actual event-path models; its earlier 36
+seeded cases remain conditional function experiments. A first scan procedure
+also stopped on redundant idle-disable rejection. The successful procedure
+requires observed idle state before setting passive parameters.
+
+| Practical use | Evidence and remaining work |
+| --- | --- |
+| Passive BLE activity and signal summaries | Ten live reports; packet-type/length counts and RSSI summary available in the temporary lab setup |
+| Debugging known beacons and advertised sensor values | Receive path demonstrated; needs a known transmitter/message and format-specific parsing |
+| Wi-Fi channel/activity and receive-health diagnostics | Existing utilities plus auditor for 82 saved measurement windows |
+| Coarse proximity or location comparisons | RSSI is observable; controlled repeated measurements and calibration still needed |
+| Zigbee/Thread, proprietary telemetry, other bands, backscatter and spatial sensing | Offline tools and constraints documented; live protocol results still unverified |
+
+The common Wi-Fi-side raw-capture gate remains independent sample-clock, layout
+and RF-reference calibration. Native BLE reception does not establish these
+other radio capabilities.
 
 | Stream | Uses covered | First discriminating result |
 | --- | --- | --- |

@@ -37,17 +37,19 @@
         "on_air_bluetooth_or_ble_demonstrated": false,
         "physical_asic_version_observed": "0x32900015",
         "software_le_gate_followup": {
-          "status": "offline_study_verified",
+          "status": "corrected_event_path_verified",
           "branch": "research/stream-bluetooth-gate",
           "task_id": "01a1de01-fad5-7d81-b273-1d47251e0d81",
-          "commit": "961aab348eed877d00e8949d3a90d6f72f1ac56e",
+          "commit": "782054feff5086005d463dde48f883b8d69096e7",
           "pull_request": "https://github.com/bnelabs/rt3290-radio-lab/pull/14",
-          "focused_tests_passed": 13,
-          "emulated_cases": 36,
-          "coordinator_validation": "13 focused tests and independent 36-case validator rerun successfully.",
+          "focused_tests_passed": 16,
+          "emulated_cases": 40,
+          "coordinator_validation": "16 tests and independent 40-case checker rerun successfully. Corrected actual event path: kernel/helper state is separate; two NOPs cannot transfer the kernel decision.",
           "hardware_paths_stubbed": true,
-          "native_patched_helper_executed": false,
-          "next_gate": "Review a bounded state-preserving local-HCI trial for measured revision 0x0015; record ASIC-derived adapter state and newly reachable initialization before execution. Working on-air BLE remains a separate known-beacon gate."
+          "native_patched_helper_executed": true,
+          "next_gate": "Measured-state import and opportunistic passive reception subsequently demonstrated. Implement a permanent state handoff and validate against a controlled transmitter.",
+          "conditional_seeded_cases": 36,
+          "zeroed_event_path_cases": 4
         },
         "asic_observation": {
           "status": "live_register_measurement_verified",
@@ -66,7 +68,50 @@
           "on_air_ble_reception_demonstrated": false,
           "coordinator_validation": "22 native-track tests rerun; all 12 saved trial-file hashes and observer hash verified; measured value and all eight recovery checks verified."
         }
-      }
+      },
+      "current_focused_tests_passed": 43,
+      "latest_verified_followup": {
+        "commit": "b3a84f5a63c80574913f3fb9b4aa65efcad77c56",
+        "report_url": "https://github.com/bnelabs/rt3290-radio-lab/blob/b3a84f5a63c80574913f3fb9b4aa65efcad77c56/tracks/bluetooth-native/PASSIVE_BLE.md",
+        "evidence_path": "tracks/bluetooth-native/evidence/passive-ble-002",
+        "result": "opportunistic native BLE advertising reports received",
+        "temporary_measured_state_import_used": true,
+        "original_helper_file_and_firmware_unchanged": true,
+        "permanent_driver_helper_fix_installed": false,
+        "advertising_reports_in_window": 10,
+        "distinct_reported_addresses": 10,
+        "address_count_is_not_physical_device_count": true,
+        "receive_window_seconds": 10.000831941000797,
+        "RSSI_dbm_range": [
+          -85,
+          -64
+        ],
+        "parameter_enable_disable_statuses": [
+          0,
+          0,
+          0
+        ],
+        "all_eight_recovery_checks_passed": true,
+        "independent_BlueZ_decoding_agrees": true,
+        "controlled_transmitter": false,
+        "independent_over_air_CRC_checked": false,
+        "USB_roam_during_this_trial": false,
+        "HCI_failure_or_sync_timeout_logged": false,
+        "raw_third_party_broadcasts_published": false,
+        "coordinator_validation": "43 native tests pass; live artifact hashes verified; BlueZ decoder agrees with report count and RSSI; final recovery verified.",
+        "related_evidence": [
+          "tracks/bluetooth-native/evidence/preserve-query-001",
+          "tracks/bluetooth-native/evidence/import-query-001",
+          "tracks/bluetooth-native/evidence/passive-ble-001"
+        ],
+        "earlier_import_trial_USB_roam": "Observed in import-query-001, cause unknown; final connected-state recovery is not uninterrupted connectivity."
+      },
+      "practical_uses_verified": [
+        "passive BLE advertising activity counts",
+        "legacy advertisement type and data-length statistics",
+        "reported BLE signal-level summaries"
+      ],
+      "next_gate": "Replace diagnostic debugger import with a reproducible state-transfer implementation; controlled transmitter tests before range, reliability or sensor-value claims."
     },
     {
       "id": "ble-waveform",
@@ -245,10 +290,12 @@
   ],
   "progress": {
     "first_passes_completed": 9,
-    "coordinator_rerun_latest_track_tests": 144,
+    "coordinator_rerun_latest_track_tests": 165,
     "shared_preserved_evidence_files_verified": 165,
     "integration": "Track code and evidence remain in separate draft PRs.",
-    "additional_offline_gate_tests": 13,
-    "coordinator_rerun_tests_including_gate_study": 157
+    "additional_offline_gate_tests": 16,
+    "coordinator_rerun_tests_including_gate_study": 181,
+    "latest_hardware_result": "Ten native BLE advertising reports during a ten-second passive window; temporary measured-state import; recovery passed.",
+    "bluetooth_trials_recorded": 6
   }
 }
