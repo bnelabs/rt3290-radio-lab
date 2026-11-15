@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from helper_candidate import HERE, CANDIDATE_SHA256, PATCHES, build_image
-from trace_helper import process_start, publish_json, snapshot, validate_pair
+from trace_helper import import_fields, process_start, publish_json, snapshot, validate_pair
 
 
 class CandidateTests(unittest.TestCase):
@@ -36,6 +36,24 @@ class CandidateTests(unittest.TestCase):
 
 
 class StateTests(unittest.TestCase):
+    def test_import_writes_only_measured_word_and_derived_flag(self):
+        writes = []
+        state = dict(adapter_pointer='0x100000', asic_word='0x32900003', le_flag=0)
+        asic = dict(asic_version_register_word='0x32900015', vendor_asic_gate_allows_le=True)
+        import_fields(lambda address, data: writes.append((address, data)), state, asic)
+        self.assertEqual(writes, [(0x100020, struct.pack('<Q', 0x32900015)), (0x12ec6d, b'\x01')])
+
+    def test_import_rejects_unreviewed_measurement_or_initial_state_before_writing(self):
+        state = dict(adapter_pointer='0x100000', asic_word='0x32900003', le_flag=0)
+        good = dict(asic_version_register_word='0x32900015', vendor_asic_gate_allows_le=True)
+        cases = [(state, dict(good, asic_version_register_word='0x32900010')),
+                 (state, dict(good, vendor_asic_gate_allows_le=False)),
+                 (state, dict(good, error='ioctl failed')),
+                 (dict(state, le_flag=1), good)]
+        for initial, asic in cases:
+            with self.subTest(initial=initial, asic=asic), self.assertRaises(ValueError):
+                import_fields(lambda *_: self.fail('Unexpected field write'), initial, asic)
+
     def test_identity_publication_is_complete_and_never_overwrites(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / 'identity.json'

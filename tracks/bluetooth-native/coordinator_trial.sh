@@ -14,19 +14,25 @@ queries, cleanup and final inventory. Uses the original pinned loimu helper.
 No discovery, pairing or advertising test is included. Read COORDINATOR.md first.
 An optional final --observe-asic performs one reviewed version-register READ32
 through a duplicate of the original helper's already-open descriptor.
-Alternative final --preserve-asic-and-le uses only the fixed reviewed candidate,
-records two states with hardware breakpoints, then reads the ASIC register.
+The archived --preserve-asic-and-le candidate is disabled after its failed trial.
+Alternative --import-asic-state explicitly imports measured ASIC state into the
+original helper before capability setup, then checks it after initialization.
 PLAN
     exit 0
 fi
 [[ $EUID == 0 ]] || { echo 'Need root, build report path and a new trial name' >&2; exit 2; }
 observe_asic=0
 preserve_state=0
+import_state=0
 if [[ $# == 4 && $4 == --observe-asic ]]; then
     observe_asic=1
 elif [[ $# == 4 && $4 == --preserve-asic-and-le ]]; then
     echo 'Archived candidate: event3 bypasses helper ASIC initialization; see CANDIDATE_TRIAL.md' >&2
     exit 2
+elif [[ $# == 4 && $4 == --import-asic-state ]]; then
+    observe_asic=1
+    preserve_state=1
+    import_state=1
 elif [[ $# != 3 ]]; then
     echo 'Need build report, new trial name and one reviewed optional mode' >&2; exit 2
 fi
@@ -50,7 +56,7 @@ print(module)
 PY
 )
 helper_path="$track_dir/.cache/loimu/tools/rtbt"
-if [[ $preserve_state == 1 ]]; then
+if [[ $preserve_state == 1 && $import_state == 0 ]]; then
     helper_path="$track_dir/.cache/rtbt-keep-asic-and-le"
     python3 - "$track_dir" "$helper_path" <<'PY_CANDIDATE'
 import hashlib,sys
@@ -63,6 +69,7 @@ assert hashlib.sha256(Path(sys.argv[2]).read_bytes()).hexdigest()==CANDIDATE_SHA
 PY_CANDIDATE
     command -v gdb >/dev/null
 fi
+[[ $preserve_state == 0 ]] || command -v gdb >/dev/null
 repo_dir=$(cd -- "$track_dir/../.." && pwd)
 git_common=$(git -c safe.directory="$repo_dir" -C "$repo_dir" rev-parse --path-format=absolute --git-common-dir)
 exec 9>"$git_common/rt3290-hardware.lock"
@@ -71,17 +78,21 @@ mkdir -p "$track_dir/runs"
 trial_dir="$track_dir/runs/$3"
 mkdir -m 700 "$trial_dir"  # Never overwrite an earlier trial.
 cp -- "$build_report" "$trial_dir/build.json"
-python3 - "$track_dir" "$trial_dir" "$observe_asic" "$preserve_state" <<'PY_META'
+python3 - "$track_dir" "$trial_dir" "$observe_asic" "$preserve_state" "$import_state" <<'PY_META'
 import hashlib,json,sys,subprocess
 from pathlib import Path
 track, trial = map(Path, sys.argv[1:3])
 files=['coordinator_trial.sh','query_controller.py','hci_features.py','preflight.py','observe_asic.py','sources.json','compat-6.8.0-149.patch','.cache/loimu/tools/rtbt']
 if sys.argv[4]=='1':
-    files += ['helper_candidate.py','trace_helper.py','.cache/rtbt-keep-asic-and-le','.cache/candidate-preparation.json']
+    files += ['helper_candidate.py','trace_helper.py']
+    if sys.argv[5]=='1':
+        files += ['trace_import.py']
+    else:
+        files += ['.cache/rtbt-keep-asic-and-le','.cache/candidate-preparation.json']
 sha={f:hashlib.sha256((track/f).read_bytes()).hexdigest() for f in files}
 revision=subprocess.check_output(['git','-c','safe.directory='+str(track.parent.parent),'-C',str(track),'rev-parse','HEAD'],text=True).strip()
-(trial/'provenance.json').write_text(json.dumps({'tool_commit':revision,'files_sha256':sha,'scope':'one temporary load and local queries', 'single_asic_read_requested':sys.argv[3]=='1','state_preserving_candidate':sys.argv[4]=='1'},indent=2)+'\n')
-if sys.argv[4]=='1':
+(trial/'provenance.json').write_text(json.dumps({'tool_commit':revision,'files_sha256':sha,'scope':'one temporary load and local queries', 'asic_reads_requested':2 if sys.argv[5]=='1' else int(sys.argv[3]),'state_preserving_candidate':sys.argv[4]=='1' and sys.argv[5]=='0','measured_state_import':sys.argv[5]=='1'},indent=2)+'\n')
+if sys.argv[4]=='1' and sys.argv[5]=='0':
     (trial/'candidate-preparation.json').write_bytes((track/'.cache/candidate-preparation.json').read_bytes())
 PY_META
 python3 "$track_dir/preflight.py" --output "$trial_dir/before.json"
@@ -122,18 +133,18 @@ cleanup() {
     fi
     # Recover a completed identity handoff even when startup exited before parsing it.
     if [[ $preserve_state == 1 && -z $helper_pid && -f $trial_dir/helper-identity.json ]]; then
-        helper_pid=$(python3 - "$track_dir" "$trial_dir/helper-identity.json" <<'PY_RECOVER_PID'
+        helper_pid=$(python3 - "$track_dir" "$trial_dir/helper-identity.json" "$import_state" <<'PY_RECOVER_PID'
 import hashlib,json,sys
 from pathlib import Path
 sys.path.insert(0,sys.argv[1])
 from trace_helper import process_start
-from helper_candidate import CANDIDATE_SHA256
+from helper_candidate import CANDIDATE_SHA256,ORIGINAL_SHA256
 p=json.load(open(sys.argv[2]))
 pid=p['helper_pid']
 try:
     assert isinstance(pid,int) and pid>0
     assert process_start(pid)==p['process_start_ticks']
-    assert hashlib.sha256((Path('/proc')/str(pid)/'exe').read_bytes()).hexdigest()==CANDIDATE_SHA256
+    assert hashlib.sha256((Path('/proc')/str(pid)/'exe').read_bytes()).hexdigest()==(ORIGINAL_SHA256 if sys.argv[3]=='1' else CANDIDATE_SHA256)
 except (OSError,AssertionError):
     pass
 else:
@@ -210,10 +221,12 @@ awk '$1 == 192 && $2 == "rtbth_us_char" {found=1} END {exit !found}' /proc/devic
 mknod -m 600 /dev/rtbth c 192 0
 node_created=1
 if [[ $preserve_state == 1 ]]; then
+    debugger_script="$track_dir/trace_helper.py"
+    [[ $import_state == 0 ]] || debugger_script="$track_dir/trace_import.py"
     RTBT_TRACE_TRIAL="$trial_dir" gdb -nx -nh --batch \
         -iex 'set auto-load safe-path /nonexistent' \
         -iex 'set auto-load python-scripts off' -iex 'set debuginfod enabled off' \
-        -ex "source $track_dir/trace_helper.py" --args "$helper_path" \
+        -ex "source $debugger_script" --args "$helper_path" \
         >"$trial_dir/rtbt.log" 2>&1 &
     debugger_pid=$!
     for attempt in {1..100}; do
@@ -261,23 +274,23 @@ if [[ $preserve_state == 1 ]]; then
     python3 - "$trial_dir/helper-state.json" <<'PY_STATE'
 import json,sys
 p=json.load(open(sys.argv[1]))
-assert p.get('state_preserved') and p.get('detached') and 'error' not in p
+assert (p.get('state_preserved') or p.get('state_import_verified')) and p.get('detached') and 'error' not in p
 assert len(p['observations'])==2
 PY_STATE
 fi
 if [[ $observe_asic == 1 ]]; then
     observer_args=()
-    [[ $preserve_state == 0 ]] || observer_args+=(--state-preserving-helper)
+    if [[ $preserve_state == 1 && $import_state == 0 ]]; then observer_args+=(--state-preserving-helper); fi
     python3 "$track_dir/observe_asic.py" --execute --helper-pid "$helper_pid" \
         --lock-fd 9 --output "$trial_dir/asic-register.json" "${observer_args[@]}"
 fi
 if [[ $preserve_state == 1 ]]; then
-    python3 - "$track_dir" "$trial_dir" <<'PY_COMPARE'
+    python3 - "$track_dir" "$trial_dir" "$import_state" <<'PY_COMPARE'
 import hashlib,json,sys
 from pathlib import Path
 sys.path.insert(0,sys.argv[1])
 from trace_helper import process_start
-from helper_candidate import CANDIDATE_SHA256
+from helper_candidate import CANDIDATE_SHA256,ORIGINAL_SHA256
 trial=Path(sys.argv[2])
 identity=json.loads((trial/'helper-identity.json').read_text())
 state=json.loads((trial/'helper-state.json').read_text())
@@ -285,7 +298,7 @@ asic=json.loads((trial/'asic-register.json').read_text())
 assert asic['asic_version_register_word']==state['observations'][0]['asic_word']=='0x32900015'
 assert identity['helper_pid']==asic['helper_pid']==state['helper_pid']
 assert process_start(identity['helper_pid'])==identity['process_start_ticks']
-assert hashlib.sha256((Path('/proc')/str(identity['helper_pid'])/'exe').read_bytes()).hexdigest()==CANDIDATE_SHA256
+assert hashlib.sha256((Path('/proc')/str(identity['helper_pid'])/'exe').read_bytes()).hexdigest()==(ORIGINAL_SHA256 if sys.argv[3]=='1' else CANDIDATE_SHA256)
 PY_COMPARE
 fi
 python3 "$track_dir/query_controller.py" --execute --controller "$hci" --output "$trial_dir/queries.json"
