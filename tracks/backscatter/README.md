@@ -16,3 +16,10 @@ behavior, synthetic-only results, and the next live validation gate.
 
 Hardware mutations are coordinated by the main task. This pass permits only
 read-only inventory and offline work, including builds without installation.
+
+## First-pass result
+
+See [FINDINGS.md](FINDINGS.md) for the source-backed capability map, airtime
+experiment, evidence limits, and offline commands. The standard-library tools
+and synthetic results are in this folder. [LIVE_EXPERIMENT.md](LIVE_EXPERIMENT.md)
+is the unexecuted coordinator handoff for known-message reception and recovery.

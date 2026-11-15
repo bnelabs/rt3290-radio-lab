@@ -1,0 +1,53 @@
+{
+  "baseline_advertises_1mbps": true,
+  "baseline_advertises_monitor": true,
+  "baseline_observed_at": "2026-11-15T09:59:45.089111+03:00",
+  "counts": {
+    "bad_fcs": 66,
+    "beacon": 7,
+    "control": 2,
+    "management": 10,
+    "received_records": 85,
+    "retry": 0,
+    "valid_fcs_records": 19
+  },
+  "driver_fcs_flag_clear_rate_histogram_mbps": {
+    "1.0": 14,
+    "12.0": 5
+  },
+  "inputs_sha256": {
+    "hardware/streams-baseline.json": "606b4e4f1168fbd3084497a3ac431d08f3a682f8cbb0886bd956352d866a9302",
+    "monitor-test.json": "155f0dec0a67ae8ae492335afa82265232a0fc04874ad11adfb7aba0249c9bf9",
+    "radio_observatory.py": "6ef282e3f87fc723056c7684dbfbe91fc072b001558cf4c11372748675e6c389",
+    "sessions/packet-health-and-rates.json": "fe9adea743c25bebb240e537040b283f1d7602ab41ba27395dcc9cf3439684f9"
+  },
+  "internal_adapter_state": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "30 (disconnected)\nyes"
+  },
+  "kind": "reanalysis_of_existing_aggregate_evidence",
+  "known_backscatter_packets_verified": 0,
+  "limits": [
+    "Root collector labels absence of the bad-FCS flag as valid_fcs_records.",
+    "Aggregate records omit frame bodies and do not permit FCS recomputation or known-message checks.",
+    "Reported packet RSSI is not continuous RSSI sampling or CSI.",
+    "These are earlier observations, not new hardware inventory or live reception."
+  ],
+  "observation_windows": 12,
+  "pci": {
+    "class": "0x028000",
+    "device": "0x3290",
+    "driver": "rt2800pci",
+    "enable": "1",
+    "pci_id": "0000:02:00.0",
+    "runtime_status": "active",
+    "subsystem_device": "0x18ec",
+    "subsystem_vendor": "0x103c",
+    "vendor": "0x1814"
+  },
+  "reproduce": "python3 tracks/backscatter/summarize_recorded.py",
+  "rt3290_phy": "phy4",
+  "schema": "rt3290-backscatter-recorded-summary-v1",
+  "tool_sha256": "334e2479b34367722b9375ec4a6bfa87ce5e6e4e55a1de49883f8d598077f16b"
+}

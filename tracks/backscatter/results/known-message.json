@@ -1,0 +1,97 @@
+{
+  "airtime": [
+    {
+      "fits_assumed_248us_tone": false,
+      "ppdu_duty_percent_at_assumed_10pps": 0.856,
+      "ppdu_us": 856,
+      "rate_mbps": 1.0,
+      "short_preamble": false
+    },
+    {
+      "fits_assumed_248us_tone": false,
+      "ppdu_duty_percent_at_assumed_10pps": 0.524,
+      "ppdu_us": 524,
+      "rate_mbps": 2.0,
+      "short_preamble": false
+    },
+    {
+      "fits_assumed_248us_tone": false,
+      "ppdu_duty_percent_at_assumed_10pps": 0.428,
+      "ppdu_us": 428,
+      "rate_mbps": 2.0,
+      "short_preamble": true
+    },
+    {
+      "fits_assumed_248us_tone": false,
+      "ppdu_duty_percent_at_assumed_10pps": 0.313,
+      "ppdu_us": 313,
+      "rate_mbps": 5.5,
+      "short_preamble": false
+    },
+    {
+      "fits_assumed_248us_tone": true,
+      "ppdu_duty_percent_at_assumed_10pps": 0.217,
+      "ppdu_us": 217,
+      "rate_mbps": 5.5,
+      "short_preamble": true
+    },
+    {
+      "fits_assumed_248us_tone": false,
+      "ppdu_duty_percent_at_assumed_10pps": 0.253,
+      "ppdu_us": 253,
+      "rate_mbps": 11.0,
+      "short_preamble": false
+    },
+    {
+      "fits_assumed_248us_tone": true,
+      "ppdu_duty_percent_at_assumed_10pps": 0.157,
+      "ppdu_us": 157,
+      "rate_mbps": 11.0,
+      "short_preamble": true
+    }
+  ],
+  "assumptions": {
+    "adc_iq_layout": null,
+    "adc_sample_rate_hz": null,
+    "backscatter_loss_db": null,
+    "measured_passband_mhz": null,
+    "packet_period_us": 100000,
+    "receiver_sensitivity_dbm": null,
+    "tag_turnaround_us": null,
+    "tone_window_us": 248
+  },
+  "count": 16,
+  "frames_hex": [
+    "08000000ffffffffffff0200003290010200003290010000aaaa0300000088b5525442530100112233445566778899aabbccddeeff000012005254333239302d4241434b53434154544552cd3ba28fe71d0110",
+    "08000000ffffffffffff0200003290010200003290011000aaaa0300000088b5525442530100112233445566778899aabbccddeeff010012005254333239302d4241434b534341545445520d5f8a98e63ddd41",
+    "08000000ffffffffffff0200003290010200003290012000aaaa0300000088b5525442530100112233445566778899aabbccddeeff020012005254333239302d4241434b534341545445524df2f2a1e55db9b3",
+    "08000000ffffffffffff0200003290010200003290013000aaaa0300000088b5525442530100112233445566778899aabbccddeeff030012005254333239302d4241434b534341545445528d96dab6e47d65e2",
+    "08000000ffffffffffff0200003290010200003290014000aaaa0300000088b5525442530100112233445566778899aabbccddeeff040012005254333239302d4241434b53434154544552cda803d3a29b008c",
+    "08000000ffffffffffff0200003290010200003290015000aaaa0300000088b5525442530100112233445566778899aabbccddeeff050012005254333239302d4241434b534341545445520dcc2bc4a3bbdcdd",
+    "08000000ffffffffffff0200003290010200003290016000aaaa0300000088b5525442530100112233445566778899aabbccddeeff060012005254333239302d4241434b534341545445524d6153fda0dbb82f",
+    "08000000ffffffffffff0200003290010200003290017000aaaa0300000088b5525442530100112233445566778899aabbccddeeff070012005254333239302d4241434b534341545445528d057beaa1fb647e",
+    "08000000ffffffffffff0200003290010200003290018000aaaa0300000088b5525442530100112233445566778899aabbccddeeff080012005254333239302d4241434b53434154544552cd1de1362c1773f3",
+    "08000000ffffffffffff0200003290010200003290019000aaaa0300000088b5525442530100112233445566778899aabbccddeeff090012005254333239302d4241434b534341545445520d79c9212d37afa2",
+    "08000000ffffffffffff020000329001020000329001a000aaaa0300000088b5525442530100112233445566778899aabbccddeeff0a0012005254333239302d4241434b534341545445524dd4b1182e57cb50",
+    "08000000ffffffffffff020000329001020000329001b000aaaa0300000088b5525442530100112233445566778899aabbccddeeff0b0012005254333239302d4241434b534341545445528db0990f2f771701",
+    "08000000ffffffffffff020000329001020000329001c000aaaa0300000088b5525442530100112233445566778899aabbccddeeff0c0012005254333239302d4241434b53434154544552cd8e406a6991726f",
+    "08000000ffffffffffff020000329001020000329001d000aaaa0300000088b5525442530100112233445566778899aabbccddeeff0d0012005254333239302d4241434b534341545445520dea687d68b1ae3e",
+    "08000000ffffffffffff020000329001020000329001e000aaaa0300000088b5525442530100112233445566778899aabbccddeeff0e0012005254333239302d4241434b534341545445524d4710446bd1cacc",
+    "08000000ffffffffffff020000329001020000329001f000aaaa0300000088b5525442530100112233445566778899aabbccddeeff0f0012005254333239302d4241434b534341545445528d2338536af1169d"
+  ],
+  "frequency_mhz": 2437,
+  "kind": "offline_laboratory_plan",
+  "limits": "PPDU-only timing, no measured RF/link budget or packet success prediction",
+  "message_hex": "5254333239302d4241434b53434154544552",
+  "model_sources": {
+    "airtime_function": "net/mac80211/util.c:ieee80211_frame_duration (DS branch, SIFS removed)",
+    "linux_revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+    "reference_index": "tracks/backscatter/sources.json",
+    "tone_window_paper": "https://arxiv.org/pdf/1607.04663v1",
+    "tone_window_paper_sha256": "a6e6748db580ef09fe58e515556013977d54c5c65a8cd682618cf4c2d9ef59c5"
+  },
+  "nonce_hex": "00112233445566778899aabbccddeeff",
+  "psdu_octets_including_fcs": 83,
+  "schema": "rt3290-backscatter-plan-v1",
+  "source_mac_hex": "020000329001"
+}

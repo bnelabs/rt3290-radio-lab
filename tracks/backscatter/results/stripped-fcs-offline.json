@@ -1,0 +1,201 @@
+{
+  "accepted_driver_status_only_count": 16,
+  "accepted_metadata": [
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 0,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 1,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 2,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 3,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 4,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 5,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 6,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 7,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 8,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 9,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 10,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 11,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 12,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 13,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 14,
+      "signal_dbm": -50,
+      "tsft_us": null
+    },
+    {
+      "computed_fcs_valid": null,
+      "fcs_evidence": "driver_flag_clear_only",
+      "flags": 0,
+      "frequency_mhz": 2437,
+      "rate_units": 2,
+      "sequence": 15,
+      "signal_dbm": -50,
+      "tsft_us": null
+    }
+  ],
+  "accepted_recomputed_fcs_count": 0,
+  "accepted_sequences": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "accepted_unique_count": 16,
+  "capture_sha256": "e6c98ee01a14a4997053ad83d9fb12f9e94db0636fe7fd438b9daa1173bc85c8",
+  "expected_count": 16,
+  "fcs_policy": "allow_driver_status_with_application_crc",
+  "meaning": "Frame/content validation only; capture origin and backscatter causality require external evidence",
+  "missing_sequences": [],
+  "origin": "synthetic_stripped_fcs_fixture",
+  "plan_canonical_json_sha256": "62a5bbe22b54ab8e8da3842200b0ef137ec7902808c6a51cb42f87b828058188",
+  "plan_file_sha256": "3c3f5268abbb91f42dde3a4bbe7a3b58669ffd45b307b523f1d60a8174a7f34a",
+  "records": 17,
+  "rejected_or_duplicate": {
+    "application_crc_mismatch": 1
+  },
+  "reproduce": "python3 tracks/backscatter/experiment.py demo --output tracks/backscatter/results",
+  "rf_provenance_verified": null,
+  "schema": "rt3290-backscatter-check-v1",
+  "tool_sha256": "3c1860d0a6ad612b4fa07a558364a87546f67487f5e647f0edb8822a59b24a80"
+}
