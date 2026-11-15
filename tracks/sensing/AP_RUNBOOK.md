@@ -141,6 +141,43 @@ A generated AP profile is not a transparent bridge, validated guest boundary,
 CSI path or custom-waveform transmitter. Peer isolation needs two owned clients
 and a separate enforcement test.
 
+## New file-drop section (loopback-tested, not phone-validated)
+
+The same page now has a separate **Send a file** section. In a future owned-phone
+session, choose a file no larger than 4 MiB and tap **Upload file**. The page
+shows the stored byte count, SHA-256 and a **Download saved file** link. Downloads
+use an opaque generated `.bin` name; the original filename is displayed only
+locally as text and never selects a server path.
+
+The file-drop quota is eight files / 32 MiB per server session, separate from the
+fixed diagnostic `received.bin`. Empty files count toward the eight-file limit.
+The service accepts raw `POST /drop` bytes, returns an opaque ID/size/hash/link,
+and serves `GET /drop/<ID>` only for files accepted in that session. It creates
+private mode-0700 `drop/` storage with mode-0600 files and exclusive creation;
+symlinks, replacement files and arbitrary path requests are refused. A partial
+or timed-out upload is removed without consuming quota. The upload deadline is
+ten seconds, independently of the overall AP/client window.
+
+Use file drop **before** the diagnostic **Run 1 MiB roundtrip** button if more
+time is needed: successful diagnostic completion ends the runner's client wait
+after its Internet-report grace period. File-drop uploads do not set the
+diagnostic success event or extend the bounded session. Download wanted files
+before the service stops; a restarted server does not adopt old drop storage.
+
+User-selected file bytes remain in the private session's `.cache/<trial>/drop/`
+after shutdown until the coordinator retrieves/removes them. They are not AP
+proof and must not be published with research evidence. The archival allowlist
+rejects an unreviewed drop directory. Preserve the original AP archives; clean
+only the new session's user-file directory after retaining wanted files.
+
+The new UI/API was verified using local HTTP, quota/error/path tests and a
+JavaScript fixture. AP004's owned-phone proof covers the original generated
+1 MiB diagnostic only. No phone/radio test of this new file picker is claimed.
+No new AP activation is required to reproduce the automated tests.
+[Verification](results/file-drop/verification.json) records 11 new file-drop
+tests plus all 44 prior tests passing (55 total), including FIFO replacement
+without blocking.
+
 ## Automatic cleanup, then an explicit review gate
 
 The runner addresses only its own UUID with NM down/delete, independently

@@ -7,6 +7,11 @@ off. One station and bidirectional forwarding counts corroborate the result.
 All final audits pass 29/29; USB endpoint state recovered, with roams during
 the successful trial and no uninterrupted-connectivity claim.
 
+New: a bounded **Send a file** picker and opaque-ID API, verified over loopback
+and JavaScript fixtures. [Usage and limits](AP_RUNBOOK.md#new-file-drop-section-loopback-tested-not-phone-validated);
+phone/RF validation of this new UI remains unperformed.
+[Loopback verification](results/file-drop/verification.json): 55 focused tests pass.
+
 Phase 2: [AP capability/preflight assessment](PHASE2_AP.md) and the current
 [parent-lock/client-session runbook](AP_RUNBOOK.md).
 [ap_preflight.py](ap_preflight.py) has no apply mode;

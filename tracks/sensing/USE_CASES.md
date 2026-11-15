@@ -27,3 +27,17 @@ client devices, performance and unattended operation remain separate work.
 Normal AP/relay success does not validate raw ADC layout, sample clock, a CSI
 exporter, a Bluetooth transport or custom PHY waveform control. Earlier RSSI,
 channel-counter and offline feedback tooling remains in [REPORT.md](REPORT.md).
+
+## New implementation: temporary file drop
+
+The page now provides a file picker backed by raw `POST /drop` and opaque-ID
+downloads. It accepts up to 4 MiB per file, eight files / 32 MiB per session,
+and returns size, SHA-256 and a download link. Files are created exclusively
+under private session storage; filenames and request paths cannot select host
+files. See [the file-drop workflow](AP_RUNBOOK.md#new-file-drop-section-loopback-tested-not-phone-validated).
+
+This feature has meaningful loopback HTTP and JavaScript-fixture coverage,
+including limits, concurrent uploads, interruptions, collisions and symlink/
+path rejection. It has **not** been validated with an owned phone or over RF.
+The earlier AP004 evidence remains limited to its generated 1 MiB diagnostic
+and Internet test; it is not relabeled as validation of the new picker.
