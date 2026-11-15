@@ -42,12 +42,22 @@
       "id": "proprietary-gfsk",
       "title": "Proprietary 2.4 GHz GFSK",
       "uses": "Known nRF24-like telemetry and sensor links",
-      "status": "started",
+      "status": "first_pass_complete",
       "task_id": "01a1de02-5af9-7a12-a0f4-eb77e78c890e",
       "branch": "research/stream-proprietary-gfsk",
       "artifacts": "tracks/proprietary-gfsk",
       "goal": "Select one concrete 2.4 GHz protocol supported by primary documentation, such as the nRF24 Enhanced ShockBurst packet format. Implement or validate a bounded offline framing/address/CRC experiment with independent vectors and synthetic positive/negative tests. Separate modulation compatibility, framing compatibility and hopping/address knowledge. Assess which existing capture/tuning settings could contain a known short frame under explicit bandwidth and timing assumptions, and specify the required cooperating test transmitter.",
-      "task_title": "Radio stream: Proprietary 2.4 GHz"
+      "task_title": "Radio stream: Proprietary 2.4 GHz",
+      "first_pass": {
+        "commit": "0952621fb97fbb2dd3558d3f743ae05a4eddb6ea",
+        "pull_request": "https://github.com/bnelabs/rt3290-radio-lab/pull/5",
+        "coordinator_validation": "Code and evidence inspected; all 9 focused tests rerun successfully.",
+        "focused_tests_passed": 9,
+        "independent_decoder_frame_crosschecks": 51,
+        "synthetic_combinations": 384,
+        "live_reception_demonstrated": false,
+        "next_gate": "Calibrated sample format and clock, plus a known cooperating nRF24 transmitter."
+      }
     },
     {
       "id": "spectrum",
