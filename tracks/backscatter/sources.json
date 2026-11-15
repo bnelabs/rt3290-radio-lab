@@ -1,0 +1,138 @@
+{
+  "sources": [
+    {
+      "id": "wifi-backscatter-2014",
+      "url": "https://iotwifi.cs.washington.edu/files/wifiBackscatter.pdf",
+      "location": "SIGCOMM 2014, sections 3.2-3.4 and 6",
+      "sha256": "83842ec9512b6be9c5b85145b3d40e5e508d2212c2a498c9abb2b416e73cc3e9",
+      "cache_file": "wifi-backscatter-2014.pdf",
+      "retrieved_utc": "2026-11-15"
+    },
+    {
+      "id": "passive-wifi-2016",
+      "url": "https://files.usenix.org/s3fs-public/cdn/nsdi16-paper-kellogg.pdf",
+      "location": "NSDI 2016, sections 2-5",
+      "sha256": "9205624d0ed209d34752f46508d317dbef35d57fe9e3a708784ef9778970112a",
+      "cache_file": "passive-wifi-2016.pdf",
+      "retrieved_utc": "2026-11-15"
+    },
+    {
+      "id": "interscatter-2016",
+      "url": "https://arxiv.org/pdf/1607.04663v1",
+      "location": "arXiv:1607.04663v1, sections 2.2-2.3.3",
+      "sha256": "a6e6748db580ef09fe58e515556013977d54c5c65a8cd682618cf4c2d9ef59c5",
+      "cache_file": "interscatter-2016.pdf",
+      "retrieved_utc": "2026-11-15"
+    },
+    {
+      "id": "freebee-2017",
+      "url": "https://arxiv.org/pdf/1707.02915v1",
+      "location": "arXiv:1707.02915v1, sections III and VI",
+      "sha256": "2c340fb158541e384461a910665ecae7a2b2350957eaece338b7928654997a91",
+      "cache_file": "freebee-2017.pdf",
+      "retrieved_utc": "2026-11-15"
+    },
+    {
+      "id": "linux-rt2800lib.c",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800lib.c",
+      "browse_url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800lib.c",
+      "location": "rt2800_process_rxwi; rt2800_config_filter; rt2800_agc_to_rssi",
+      "sha256": "9da4e7acda4ffccc0a975d0775277baa09d440abc05089b3205a067d664e97af",
+      "git_blob_sha1": "aaf31857ae1efb2d50d623a43be0ccdbdba9240e",
+      "cache_file": "rt2800lib.c",
+      "retrieved_utc": "2026-11-15",
+      "scope": "upstream v6.8 reference; not a byte-identical Ubuntu 6.8.0-149 source claim"
+    },
+    {
+      "id": "linux-rt2800mmio.c",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800mmio.c",
+      "browse_url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2800mmio.c",
+      "location": "rt2800mmio_fill_rxdone",
+      "sha256": "7a471914d1ac33957eac66505ed1c42ba6d378ced1eafe1862779199d8187073",
+      "git_blob_sha1": "5323acff962a38c9f9b65a0a92880b1376f4a719",
+      "cache_file": "rt2800mmio.c",
+      "retrieved_utc": "2026-11-15",
+      "scope": "upstream v6.8 reference; not a byte-identical Ubuntu 6.8.0-149 source claim"
+    },
+    {
+      "id": "linux-rt2x00dev.c",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2x00dev.c",
+      "browse_url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2x00dev.c",
+      "location": "rt2x00lib_rxdone",
+      "sha256": "78f0219215dcf32714bdd72f8ce38043f1cac86fed29d24afae19cf37c6d1c2d",
+      "git_blob_sha1": "9e7d9dbe954cf7597d08e926b670f5088a5d94e2",
+      "cache_file": "rt2x00dev.c",
+      "retrieved_utc": "2026-11-15",
+      "scope": "upstream v6.8 reference; not a byte-identical Ubuntu 6.8.0-149 source claim"
+    },
+    {
+      "id": "linux-rt2x00queue.c",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2x00queue.c",
+      "browse_url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/drivers/net/wireless/ralink/rt2x00/rt2x00queue.c",
+      "location": "rt2x00queue_create_tx_descriptor",
+      "sha256": "c94590beec75b61e97f6cb78373189e7e92e3d1f6eab02fe70d07e8cdf8a345e",
+      "git_blob_sha1": "013003777fee1983f960203ced77f279dcec4867",
+      "cache_file": "rt2x00queue.c",
+      "retrieved_utc": "2026-11-15",
+      "scope": "upstream v6.8 reference; not a byte-identical Ubuntu 6.8.0-149 source claim"
+    },
+    {
+      "id": "linux-util.c",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/e8f897f4afef0031fe618a8e94127a0934896aba/net/mac80211/util.c",
+      "browse_url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/net/mac80211/util.c",
+      "location": "ieee80211_frame_duration, lines 112-166",
+      "sha256": "09cf229196566a99769cd475f2276e24fdc65efe46baddd5c8da6012abb7471b",
+      "git_blob_sha1": "643c54855be6c38fe47bd7c1ff4bb6fc8e318c57",
+      "cache_file": "util.c",
+      "retrieved_utc": "2026-11-15",
+      "scope": "upstream v6.8 reference; not a byte-identical Ubuntu 6.8.0-149 source claim"
+    },
+    {
+      "id": "linux-if_ether.h",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/e8f897f4afef0031fe618a8e94127a0934896aba/include/uapi/linux/if_ether.h",
+      "browse_url": "https://github.com/torvalds/linux/blob/e8f897f4afef0031fe618a8e94127a0934896aba/include/uapi/linux/if_ether.h",
+      "location": "ETH_P_802_EX1",
+      "sha256": "4a352ac1313b891cf8028eab09077baba664a99cdf33025ccd8ba548e19f02a5",
+      "git_blob_sha1": "69e0457eb2000dfda7b96fd4b1daff93f7970f9f",
+      "cache_file": "if_ether.h",
+      "retrieved_utc": "2026-11-15",
+      "scope": "upstream v6.8 reference; not a byte-identical Ubuntu 6.8.0-149 source claim"
+    },
+    {
+      "id": "webee-2017",
+      "url": "https://experts.umn.edu/en/publications/webee-physical-layer-cross-technology-communication-via-emulation/",
+      "doi": "10.1145/3117811.3117816",
+      "location": "Authors institutional abstract; primary-paper indexed section 4 excerpt at original PDF URL",
+      "sha256": null,
+      "retrieved_utc": "2026-11-15",
+      "limit": "Original https://www-users.cse.umn.edu/~tianhe/Papers/WEBee.pdf returned HTTP 404. No full PDF hashed; detailed RT3290 port not implemented."
+    },
+    {
+      "id": "radiotap-flags",
+      "url": "https://radiotap.org/fields/Flags.html",
+      "location": "FCS included 0x10, data padding 0x20, bad FCS 0x40",
+      "sha256": null,
+      "retrieved_utc": "2026-11-15"
+    },
+    {
+      "id": "radiotap-rate",
+      "url": "https://radiotap.org/fields/Rate.html",
+      "location": "Field 2, 500 kbit/s units",
+      "sha256": null,
+      "retrieved_utc": "2026-11-15"
+    },
+    {
+      "id": "radiotap-channel",
+      "url": "https://radiotap.org/fields/Channel.html",
+      "location": "Field 3, two-byte aligned frequency and flags",
+      "sha256": null,
+      "retrieved_utc": "2026-11-15"
+    }
+  ]
+}
