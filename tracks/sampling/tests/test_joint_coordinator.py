@@ -8,7 +8,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from joint_coordinator import (ASIC_REGISTER, ASIC_WORD, BT_CONTROL_REGISTER,
                                Configuration, DTM_END_H4, DTM_START_H4,
-                               InertBackend, current_source_gate, run_joint,
+                               InertBackend, run_joint,
                                validate_disabled_readback)
 
 
@@ -17,19 +17,19 @@ def operations(result):
 
 
 class JointLifecycleTests(unittest.TestCase):
-    def test_normal_sequence_off_on_then_all_shutdown_before_rebind(self):
+    def test_normal_sequence_prepare_idle_one_on_then_bt_off_before_v5_unload(self):
         result = run_joint(InertBackend())
         self.assertTrue(result['success'])
         self.assertTrue(result['recovered'])
         self.assertFalse(result['hardware_actions_performed'])
-        self.assertEqual([c['label'] for c in result['captures']], ['OFF', 'ON'])
+        self.assertEqual([c['label'] for c in result['captures']], ['ON'])
         order = operations(result)
-        required = ['verify_inherited_lock', 'baseline', 'wifi_prepare_unbound',
-                    'bluetooth_start_idle_bridge', 'borrow_existing_control_fd',
-                    'capture_OFF', 'arm_stop_watchdog', 'dtm_start', 'capture_ON',
+        required = ['verify_inherited_lock', 'baseline', 'wifi_prepare_bound',
+                    'capture_prepare_idle', 'bluetooth_start_idle_bridge', 'borrow_existing_control_fd',
+                    'arm_stop_watchdog', 'dtm_start', 'capture_ON',
                     'test_end', 'hci_close', 'helper_exit', 'read_disabled_control',
                     'close_borrowed_descriptor', 'wait_capture_returned',
-                    'capture_module_unload', 'bluetooth_module_shutdown', 'wifi_rebind',
+                    'bluetooth_module_shutdown', 'capture_module_unload', 'wifi_rebind',
                     'verify_baseline', 'parent_lock_retained']
         self.assertEqual(sorted(required, key=order.index), required)
         self.assertTrue(result['source_disable_readback']['BT_EN_clear'])
@@ -40,10 +40,28 @@ class JointLifecycleTests(unittest.TestCase):
         self.assertFalse(result['success'])
         self.assertTrue(result['recovered'])
         order = operations(result)
-        for stage in ('test_end', 'hci_close', 'helper_exit', 'read_disabled_control',
+        for stage in ('test_end', 'hci_close', 'read_disabled_control', 'helper_exit',
                       'bluetooth_module_shutdown', 'wifi_rebind'):
             self.assertIn(stage, order)
         self.assertNotIn('capture_ON', order)
+
+    def test_late_helper_mutation_is_observed_by_postexit_proof(self):
+        class MutatesDuringExit(InertBackend):
+            def helper_exit(self):
+                super().helper_exit()
+                self.bt_en=1
+        result=run_joint(MutatesDuringExit())
+        self.assertTrue(result['manual_recovery_required'])
+        self.assertIsNone(result['source_disable_readback'])
+        self.assertNotIn('capture_module_unload',operations(result))
+        self.assertNotIn('wifi_rebind',operations(result))
+        self.assertLess(operations(result).index('helper_exit'),operations(result).index('read_disabled_control'))
+
+    def test_failed_helper_exit_never_accepts_earlier_en_zero(self):
+        result=run_joint(InertBackend(fault='helper_exit'))
+        self.assertNotIn('read_disabled_control',operations(result))
+        self.assertIsNone(result['source_disable_readback'])
+        self.assertNotIn('capture_module_unload',operations(result))
 
     def test_stop_error_does_not_skip_hci_close_and_source_readback(self):
         result = run_joint(InertBackend(fault='test_end'))
@@ -91,8 +109,8 @@ class JointLifecycleTests(unittest.TestCase):
         self.assertTrue(result['success'])
         watchdog_stop = next(e for e in result['events'] if e['operation'] == 'test_end' and e['reason'] == 'watchdog')
         close = next(e for e in result['events'] if e['operation'] == 'hci_close')
-        self.assertEqual(watchdog_stop['simulated_time_ms'], 150)
-        self.assertEqual(close['simulated_time_ms'], 150)
+        self.assertEqual(watchdog_stop['simulated_time_ms'], 50)
+        self.assertEqual(close['simulated_time_ms'], 50)
         on_return = next(e for e in result['events'] if e['operation'] == 'capture_returned_ON')
         self.assertGreater(on_return['simulated_time_ms'], close['simulated_time_ms'])
 
@@ -105,7 +123,7 @@ class JointLifecycleTests(unittest.TestCase):
                 self.assertNotIn('wifi_rebind', operations(result))
 
     def test_capture_preparation_failure_before_bt_needs_no_fake_bt_stop_proof(self):
-        result = run_joint(InertBackend(fault='wifi_prepare_unbound'))
+        result = run_joint(InertBackend(fault='wifi_prepare_bound'))
         self.assertTrue(result['recovered'])
         self.assertFalse(result['success'])
         self.assertNotIn('bluetooth_start_idle_bridge', operations(result))
@@ -127,20 +145,63 @@ class JointLifecycleTests(unittest.TestCase):
         self.assertEqual(result['errors'][0]['stage'], 'experiment')
 
     def test_no_unreviewed_rf_packet_or_capture_configuration(self):
-        self.assertEqual(DTM_START_H4.hex(), '011e20030c0000')
+        self.assertEqual(DTM_START_H4.hex(), '011e2003110000')
         self.assertEqual(DTM_END_H4.hex(), '011f2000')
-        for configuration in (Configuration(rf_channel=17), Configuration(payload_length=16),
-                              Configuration(wifi_channel=6), Configuration(source_window_ms=500)):
+        for configuration in (Configuration(rf_channel=12), Configuration(payload_length=16),
+                              Configuration(wifi_channel=4), Configuration(source_window_ms=500)):
             with self.assertRaises(ValueError):
                 run_joint(InertBackend(), configuration)
 
+    def test_every_fault_boundary_preserves_stop_and_restore_order(self):
+        boundaries = ['wifi_prepare_bound','capture_prepare_idle','bluetooth_start_idle_bridge',
+                      'borrow_existing_control_fd','arm_stop_watchdog','dtm_start',
+                      'capture_returned_ON','test_end','cancel_watchdog','hci_close',
+                      'read_disabled_control','helper_exit','close_borrowed_descriptor',
+                      'wait_capture_returned','bluetooth_module_shutdown','capture_module_unload',
+                      'wifi_rebind','verify_baseline']
+        for boundary in boundaries:
+            with self.subTest(boundary=boundary):
+                result=run_joint(InertBackend(fault=boundary))
+                self.assertFalse(result['success'])
+                order=operations(result)
+                if 'bluetooth_start_idle_bridge' in order:
+                    self.assertIn('test_end',order);self.assertIn('hci_close',order)
+                if 'capture_module_unload' in order and 'bluetooth_start_idle_bridge' in order:
+                    self.assertIsNotNone(result['source_disable_readback'])
+                    self.assertLess(order.index('bluetooth_module_shutdown'),order.index('capture_module_unload'))
+                if 'wifi_rebind' in order and 'capture_prepare_idle' in order:
+                    self.assertLess(order.index('capture_module_unload'),order.index('wifi_rebind'))
+                self.assertEqual(order[-1],'parent_lock_retained')
+
 
 class SourceAndProofTests(unittest.TestCase):
-    def test_current_v4_hard_blockers_have_exact_pinned_lines(self):
-        gate = current_source_gate()
-        self.assertFalse(gate['ready_for_requested_native_sequence'])
-        self.assertEqual([r['line'] for r in gate['blockers']], [193, 197, 220, 233, 26, 175])
-        self.assertTrue(all(r['sha256'] == r['reviewed_sha256'] for r in gate['sources']))
+    def test_prepare_failure_never_starts_bt_and_unloads_before_resume(self):
+        result = run_joint(InertBackend(fault='capture_prepare_idle'))
+        self.assertTrue(result['recovered'])
+        order = operations(result)
+        self.assertNotIn('bluetooth_start_idle_bridge', order)
+        self.assertLess(order.index('capture_module_unload'), order.index('wifi_rebind'))
+
+    def test_off_control_uses_one_trigger_and_no_dtm_command(self):
+        result = run_joint(InertBackend(), Configuration(control_off=True))
+        self.assertTrue(result['success'])
+        self.assertEqual([c['label'] for c in result['captures']], ['OFF'])
+        self.assertNotIn('dtm_start', operations(result))
+        self.assertNotIn('arm_stop_watchdog', operations(result))
+        self.assertIn('test_end', operations(result))
+
+    def test_trigger_failure_returns_without_restore_then_bt_stop_before_unload(self):
+        class FailedTrigger(InertBackend):
+            def capture(self,label):
+                self.event('capture_' + label, PHY_restore=False)
+                raise RuntimeError('actual trigger returned failure; module still loaded')
+        result = run_joint(FailedTrigger())
+        self.assertTrue(result['recovered'])
+        self.assertFalse(result['success'])
+        order = operations(result)
+        self.assertLess(order.index('read_disabled_control'), order.index('capture_module_unload'))
+        self.assertLess(order.index('bluetooth_module_shutdown'), order.index('capture_module_unload'))
+        self.assertLess(order.index('capture_module_unload'), order.index('wifi_rebind'))
 
     def test_stop_proof_requires_identity_and_en_zero_but_not_rf_en_zero(self):
         good = validate_disabled_readback({ASIC_REGISTER: ASIC_WORD, BT_CONTROL_REGISTER: 4})
@@ -154,13 +215,21 @@ class SourceAndProofTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_disabled_readback(reads)
 
-    def test_execute_refuses_from_source_before_any_device_backend(self):
+    def test_execute_requires_explicit_bundle_and_output_before_live_adapter(self):
         tool = Path(__file__).resolve().parents[1] / 'joint_coordinator.py'
         result = subprocess.run([sys.executable, str(tool), '--execute'], text=True, capture_output=True)
         self.assertEqual(result.returncode, 2)
-        report = json.loads(result.stdout)
-        self.assertEqual(report['mode'], 'execution_refused_before_lock_device_or_sysfs_access')
-        self.assertFalse(report['source_commands_sent'])
+        self.assertIn('--execute requires --bundle and NEW --output', result.stderr)
+
+    def test_default_plan_bound_channel6_and_deferred_one_shot(self):
+        tool = Path(__file__).resolve().parents[1] / 'joint_coordinator.py'
+        result = subprocess.run([sys.executable, str(tool)], text=True, capture_output=True, check=True)
+        plan = json.loads(result.stdout)
+        self.assertTrue(plan['wifi_stays_bound'])
+        self.assertTrue(plan['v5_prepare_before_BT'])
+        self.assertEqual(plan['captures_per_lifecycle'], 1)
+        self.assertEqual(plan['DTM_start_H4'], '011e2003110000')
+        self.assertFalse(plan['source_commands_sent'])
 
 
 if __name__ == '__main__':
