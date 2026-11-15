@@ -19,6 +19,8 @@ Alternative --import-asic-state explicitly imports measured ASIC state into the
 original helper before capability setup, then checks it after initialization.
 Alternative --passive-ble adds one ten-second passive listen after that procedure.
 Alternative --bthome-beacon publishes three bounded nonconnectable telemetry updates.
+Alternative --bridge-utility /absolute/path/to/tracks/bluetooth-bridge replaces
+debugger import with the pinned process-local bridge, then tests RX and telemetry.
 PLAN
     exit 0
 fi
@@ -28,6 +30,8 @@ preserve_state=0
 import_state=0
 passive_ble=0
 bthome_beacon=0
+use_bridge=0
+bridge_dir=
 if [[ $# == 4 && $4 == --observe-asic ]]; then
     observe_asic=1
 elif [[ $# == 4 && $4 == --preserve-asic-and-le ]]; then
@@ -47,6 +51,23 @@ elif [[ $# == 4 && $4 == --bthome-beacon ]]; then
     preserve_state=1
     import_state=1
     bthome_beacon=1
+elif [[ $# == 5 && $4 == --bridge-utility ]]; then
+    observe_asic=1
+    preserve_state=1
+    import_state=1
+    passive_ble=1
+    bthome_beacon=1
+    use_bridge=1
+    bridge_dir=$(realpath -- "$5")
+    python3 - "$bridge_dir" <<'PY_BRIDGE'
+import hashlib,json,subprocess,sys
+from pathlib import Path
+p=Path(sys.argv[1]);repo=p.parent.parent
+revision=subprocess.check_output(['git','-c','safe.directory='+str(repo),'-C',str(p),'rev-parse','HEAD'],text=True).strip()
+assert revision=='fcc35ab08b83a0b4830c4bcebbb8b7ed7b53ba2a'
+subprocess.run(['git','-c','safe.directory='+str(repo),'-C',str(repo),'diff','--quiet','HEAD','--','tracks/bluetooth-bridge'],check=True)
+assert hashlib.sha256((p/'.cache/bridge.so').read_bytes()).hexdigest()=='a0aa3a243f668531fc575997f9087488291b621f6577f2d19dbd48544eb72c6b'
+PY_BRIDGE
 elif [[ $# != 3 ]]; then
     echo 'Need build report, new trial name and one reviewed optional mode' >&2; exit 2
 fi
@@ -83,7 +104,7 @@ assert hashlib.sha256(Path(sys.argv[2]).read_bytes()).hexdigest()==CANDIDATE_SHA
 PY_CANDIDATE
     command -v gdb >/dev/null
 fi
-[[ $preserve_state == 0 ]] || command -v gdb >/dev/null
+[[ $preserve_state == 0 || $use_bridge == 1 ]] || command -v gdb >/dev/null
 repo_dir=$(cd -- "$track_dir/../.." && pwd)
 git_common=$(git -c safe.directory="$repo_dir" -C "$repo_dir" rev-parse --path-format=absolute --git-common-dir)
 exec 9>"$git_common/rt3290-hardware.lock"
@@ -92,7 +113,7 @@ mkdir -p "$track_dir/runs"
 trial_dir="$track_dir/runs/$3"
 mkdir -m 700 "$trial_dir"  # Never overwrite an earlier trial.
 cp -- "$build_report" "$trial_dir/build.json"
-python3 - "$track_dir" "$trial_dir" "$observe_asic" "$preserve_state" "$import_state" "$passive_ble" "$bthome_beacon" <<'PY_META'
+python3 - "$track_dir" "$trial_dir" "$observe_asic" "$preserve_state" "$import_state" "$passive_ble" "$bthome_beacon" "$use_bridge" "$bridge_dir" <<'PY_META'
 import hashlib,json,sys,subprocess
 from pathlib import Path
 track, trial = map(Path, sys.argv[1:3])
@@ -110,6 +131,13 @@ if sys.argv[4]=='1':
 sha={f:hashlib.sha256((track/f).read_bytes()).hexdigest() for f in files}
 revision=subprocess.check_output(['git','-c','safe.directory='+str(track.parent.parent),'-C',str(track),'rev-parse','HEAD'],text=True).strip()
 (trial/'provenance.json').write_text(json.dumps({'tool_commit':revision,'files_sha256':sha,'scope':'one temporary load and one selected capability experiment', 'asic_reads_requested':2 if sys.argv[5]=='1' else int(sys.argv[3]),'state_preserving_candidate':sys.argv[4]=='1' and sys.argv[5]=='0','measured_state_import':sys.argv[5]=='1','passive_ble_listen_requested':sys.argv[6]=='1','bthome_beacon_requested':sys.argv[7]=='1','raw_HCI_trace_contains_third_party_broadcasts':sys.argv[6]=='1'},indent=2)+'\n')
+if sys.argv[8]=='1':
+    bridge=Path(sys.argv[9])
+    data=json.loads((trial/'provenance.json').read_text())
+    data['debugger_used']=False
+    data['bridge_source_commit']='fcc35ab08b83a0b4830c4bcebbb8b7ed7b53ba2a'
+    data['bridge_files_sha256']={f:hashlib.sha256((bridge/f).read_bytes()).hexdigest() for f in ['launch.py','report.py','build.py','preload.c','policy.h','.cache/bridge.so','.cache/bridge.json']}
+    (trial/'provenance.json').write_text(json.dumps(data,indent=2)+'\n')
 if sys.argv[4]=='1' and sys.argv[5]=='0':
     (trial/'candidate-preparation.json').write_bytes((track/'.cache/candidate-preparation.json').read_bytes())
 PY_META
@@ -238,7 +266,12 @@ insmod "$module_path"
 awk '$1 == 192 && $2 == "rtbth_us_char" {found=1} END {exit !found}' /proc/devices
 mknod -m 600 /dev/rtbth c 192 0
 node_created=1
-if [[ $preserve_state == 1 ]]; then
+if [[ $use_bridge == 1 ]]; then
+    python3 "$bridge_dir/launch.py" --execute --helper "$helper_path" \
+        --build-report "$build_report" --log "$trial_dir/bridge.jsonl" \
+        >"$trial_dir/rtbt.log" 2>&1 &
+    helper_pid=$!
+elif [[ $preserve_state == 1 ]]; then
     debugger_script="$track_dir/trace_helper.py"
     [[ $import_state == 0 ]] || debugger_script="$track_dir/trace_import.py"
     RTBT_TRACE_TRIAL="$trial_dir" gdb -nx -nh --batch \
@@ -281,7 +314,15 @@ for path in /sys/class/rfkill/rfkill*; do
     rfkill unblock "${path##*rfkill}"
 done
 timeout -k 2 8 hciconfig "$hci" up
-if [[ $preserve_state == 1 ]]; then
+if [[ $use_bridge == 1 ]]; then
+    python3 "$bridge_dir/report.py" "$trial_dir/bridge.jsonl" --output "$trial_dir/helper-state.json"
+    python3 - "$trial_dir/helper-state.json" "$trial_dir/helper-identity.json" "$helper_pid" <<'PY_BRIDGE_ID'
+import json,sys
+from pathlib import Path
+p=json.load(open(sys.argv[1]));assert p['state_import_verified'] and p['helper_pid']==int(sys.argv[3]) and p['debugger_used'] is False
+Path(sys.argv[2]).write_text(json.dumps({k:p[k] for k in ['helper_pid','process_start_ticks','helper_sha256']},indent=2)+'\n')
+PY_BRIDGE_ID
+elif [[ $preserve_state == 1 ]]; then
     for attempt in {1..50}; do
         kill -0 "$debugger_pid" 2>/dev/null || break
         sleep 0.1
