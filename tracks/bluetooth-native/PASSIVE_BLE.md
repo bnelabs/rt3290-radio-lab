@@ -25,6 +25,11 @@ counts. Device names, addresses and payloads are omitted. Full raw HCI/btmon
 recordings may contain third-party broadcasts and remain in ignored local runs;
 their hashes can be recorded without publishing their contents.
 
+The ten-second receive window begins after the enable completion. Reports during
+command waits are counted separately by phase; actual window length and the
+enable-attempt-to-disable-completion interval are recorded. Overall totals can
+therefore include reports outside the requested ten-second receive window.
+
 ```bash
 python3 tracks/bluetooth-native/passive_ble.py
 sudo -n bash tracks/bluetooth-native/coordinator_trial.sh --execute \

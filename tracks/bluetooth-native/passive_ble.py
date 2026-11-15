@@ -53,6 +53,8 @@ class Totals:
         self.types, self.lengths = Counter(), Counter()
         self.rssi = []
         self.malformed = 0
+        self.phase = 'unspecified'
+        self.phase_counts = Counter()
 
     def add(self, frame):
         try:
@@ -62,6 +64,7 @@ class Totals:
             return
         for row in rows:
             self.reports += 1
+            self.phase_counts[self.phase] += 1
             self.addresses.add((row['address_type'], row['address']))
             self.types[row['event_type']] += 1
             self.lengths[len(row['data'])] += 1
@@ -73,6 +76,8 @@ class Totals:
                     address_count_is_not_physical_device_count=True,
                     event_type_counts=dict(self.types), data_length_counts=dict(self.lengths),
                     malformed_events=self.malformed,
+                    report_counts_by_phase=dict(self.phase_counts),
+                    receive_window_advertising_reports=self.phase_counts['receive_window'],
                     rssi_dbm_range=[min(self.rssi), max(self.rssi)] if self.rssi else None,
                     names_addresses_and_payloads_omitted=True,
                     controlled_transmitter=False, independent_RF_CRC_checked=False)
@@ -90,6 +95,8 @@ def command(sock, opcode, parameters, totals, responses):
         frame = sock.recv(260)
         totals.add(frame)
         if len(frame) >= 7 and frame[:2] == b'\x04\x0e' and frame[2] == len(frame) - 3 and int.from_bytes(frame[4:6], 'little') == opcode:
+            if len(frame) != 7:
+                raise ValueError('Scan command completion must contain exactly one status byte')
             responses.append(dict(opcode=hex(opcode), parameters=parameters.hex(' '), response=frame.hex(' ')))
             if frame[6]:
                 raise RuntimeError(f'Command {opcode:#x} returned status {frame[6]:#x}')
@@ -116,29 +123,40 @@ def collect(controller, queries, output, lock_fd):
     totals = Totals()
     result = dict(evidence_class='live-opportunistic-passive-LE-listen',
                   observed_at=datetime.datetime.now().astimezone().isoformat(),
-                  scan_type=0, interval_ms=100, window_ms=30, duration_seconds=10,
+                  scan_type=0, interval_ms=100, window_ms=30, requested_receive_window_seconds=10,
+                  counting_scope='All command waits plus receive window, with separate phase counts',
                   command_responses=[], scan_disable_succeeded=False)
     try:
         with socket.socket(socket.AF_BLUETOOTH, socket.SOCK_RAW, socket.BTPROTO_HCI) as sock:
             sock.setsockopt(0, 2, struct.pack('@IIIH2x', 1 << 4, (1 << 14) | (1 << 15), 1 << (62 - 32), 0))
             sock.bind((int(controller[3:]),))
             attempted = False
+            enable_started = None
             try:
+                totals.phase = 'initial_disable_wait'
                 command(sock, 0x200c, b'\x00\x01', totals, result['command_responses'])
+                totals.phase = 'parameter_wait'
                 command(sock, 0x200b, PARAMETERS, totals, result['command_responses'])
                 attempted = True
+                totals.phase = 'enable_wait'
+                enable_started = time.monotonic()
                 command(sock, 0x200c, b'\x01\x01', totals, result['command_responses'])
-                deadline = time.monotonic() + 10
+                totals.phase = 'receive_window'
+                window_started = time.monotonic()
+                deadline = window_started + 10
                 while time.monotonic() < deadline:
                     sock.settimeout(max(0.001, deadline - time.monotonic()))
                     try:
                         totals.add(sock.recv(260))
                     except socket.timeout:
                         break
+                result['actual_receive_window_seconds'] = time.monotonic() - window_started
             finally:
                 if attempted:
+                    totals.phase = 'disable_wait'
                     command(sock, 0x200c, b'\x00\x01', totals, result['command_responses'])
                     result['scan_disable_succeeded'] = True
+                    result['enable_attempt_to_disable_complete_seconds'] = time.monotonic() - enable_started
     except (OSError, RuntimeError, ValueError) as error:
         result['error'] = str(error)
     finally:

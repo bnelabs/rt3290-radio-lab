@@ -37,11 +37,15 @@ class PassiveTests(unittest.TestCase):
 
     def test_aggregate_omits_identifiers_and_payloads(self):
         totals = Totals()
+        totals.phase = 'receive_window'
         totals.add(frame(report(data=b'PRIVATE_NAME')))
+        totals.phase = 'disable_wait'
         totals.add(frame(report(data=b'PRIVATE_NAME')))
         value = totals.result()
         self.assertEqual(value['advertising_reports'], 2)
         self.assertEqual(value['distinct_reported_addresses'], 1)
+        self.assertEqual(value['receive_window_advertising_reports'], 1)
+        self.assertEqual(value['report_counts_by_phase'], {'receive_window': 1, 'disable_wait': 1})
         self.assertEqual(value['rssi_dbm_range'], [-65, -65])
         self.assertNotIn('PRIVATE_NAME', json.dumps(value))
         self.assertNotIn('010203040506', json.dumps(value))
@@ -72,6 +76,14 @@ class PassiveTests(unittest.TestCase):
         command(sock, 0x200b, PARAMETERS, Totals(), responses)
         self.assertEqual(sock.sent, [b'\x01\x0b\x20\x07' + PARAMETERS])
         self.assertEqual(len(responses), 1)
+
+    def test_matching_completion_with_extra_return_bytes_is_rejected(self):
+        class ExtraReply:
+            def sendall(self, _): pass
+            def settimeout(self, _): pass
+            def recv(self, _): return bytes.fromhex('04 0e 05 01 0b 20 00 ff')
+        with self.assertRaises(ValueError):
+            command(ExtraReply(), 0x200b, PARAMETERS, Totals(), [])
 
     def test_saved_import_queries_establish_LE_HCI_only(self):
         path = Path(__file__).resolve().parents[1] / 'evidence/import-query-001/queries.json'
