@@ -1,0 +1,15 @@
+diff --git a/rtbth_core_us.c b/rtbth_core_us.c
+--- a/rtbth_core_us.c
++++ b/rtbth_core_us.c
+@@ -1189,3 +1189,10 @@
+ void rtbth_us_pci32_read(unsigned long addr, unsigned int *pval){
+-    RT_IO_READ32(gpAd, addr, pval);
++    /* Fixed read-only stop evidence remains readable after cached BT_EN=0.
++     * Keep every other address on the original enabled-function read path.
++     * The enclosing ioctl still requires CAP_SYS_RAWIO. No write path changes.
++     */
++    if (addr == ASIC_VER_CSR || addr == BT_FUN_CTRL)
++        RT_IO_FORCE_READ32(gpAd, addr, pval);
++    else
++        RT_IO_READ32(gpAd, addr, pval);
+ }
