@@ -1,8 +1,11 @@
 # RF sensing and spatial measurements
 
-Live AP evidence: [completed coordinator trials and recovery](LIVE_AP.md).
-Four AP activations and host-local HTTP/DNS checks passed with the USB link
-preserved; owned-client/Internet results are separately labeled.
+Live AP evidence: [five coordinator trials](LIVE_AP.md) and
+[demonstrated uses](USE_CASES.md). The fifth trial passed an owned-phone 1 MiB
+roundtrip and functional Internet relay check with user-confirmed Cellular Data
+off. One station and bidirectional forwarding counts corroborate the result.
+All final audits pass 29/29; USB endpoint state recovered, with roams during
+the successful trial and no uninterrupted-connectivity claim.
 
 Phase 2: [AP capability/preflight assessment](PHASE2_AP.md) and the current
 [parent-lock/client-session runbook](AP_RUNBOOK.md).

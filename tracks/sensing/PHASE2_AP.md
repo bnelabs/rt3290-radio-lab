@@ -1,13 +1,18 @@
 # Phase 2: temporary internal AP with the USB uplink preserved
 
-The internal RT3290 has now been activated as a **2.4 GHz AP while the USB
-adapter retained its existing 5 GHz association** in four completed coordinator
-trials. Host-local HTTP/DNS checks and final recovery passed; these completed trials do not
-establishes an owned wireless-client roundtrip or Internet relay. See
-[LIVE_AP.md](LIVE_AP.md) for redacted results, 29/29-check recovery audits and
-provenance. The read-only preflight below remains PLAN-only. The separate
-[coordinator runner](ap_trial.py) requires explicit execution and an inherited
-parent-held lock; [AP_RUNBOOK.md](AP_RUNBOOK.md) documents its current workflow.
+The internal RT3290 has now been activated as a **2.4 GHz AP alongside the USB
+5 GHz uplink** in five coordinator trials. In `ap-client-004`, the user confirmed
+joining with Cellular Data off and File/Internet PASS. A known 1 MiB client
+roundtrip, one station and 2,212 outbound / 4,193 established-inbound packets
+corroborate a bounded functional relay result. All final recovery audits pass
+29/29. USB endpoint state recovered, but private diagnostics record roams during
+this trial, so continuous connectivity is not claimed.
+
+See [LIVE_AP.md](LIVE_AP.md) for redacted results and recorded runtime provenance,
+and [USE_CASES.md](USE_CASES.md) for demonstrated functions. The earlier four
+trials proved host-local services only. The preflight remains PLAN-only; the
+separate [runner](ap_trial.py) needs explicit coordinator execution beneath a
+parent-held lock. [AP_RUNBOOK.md](AP_RUNBOOK.md) follows that workflow.
 
 ## Initial preflight evidence from this machine
 
@@ -138,7 +143,8 @@ AP activations established the AP mode/address and host-local service layer. An 
 verify WPA association, DHCP address/router/DNS, reachability of the AP, DNS and
 an owned Internet endpoint through the USB route, followed by sustained transfer
 while the original USB link remains stable. The machine's own Internet access
-is not proof of forwarding for the client. We have no owned-client results.
+is not proof of forwarding for the client. The fifth trial supplies the bounded owned-client result above; detailed
+client DHCP/DNS protocol exchanges were not separately captured.
 
 `ap-isolation=1` requests peer separation; enforcement needs two owned clients.
 NAT and this property do not by themselves isolate clients from the laptop's
@@ -170,7 +176,7 @@ profile created. An independent after-inventory and
 offline work left the recorded network state unchanged. See
 [verification](results/phase2/verification.json). Earlier evidence and the shared
 manifest remain separate from the later live evidence. The current focused
-suite has 43 tests, including the real loopback coordinator-transfer test,
+suite has 44 tests, including the real loopback coordinator-transfer test,
 parent-lock survival, explicit dnsmasq release gate, and a diagnostic-page
 roundtrip with its external fetch mocked. No radio action is part of those
 unit tests. [The live archive](LIVE_AP.md) records completed activations and

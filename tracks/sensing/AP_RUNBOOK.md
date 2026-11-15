@@ -1,6 +1,7 @@
 # Temporary AP and owned-client workflow
 
-The coordinator completed four AP activations with host-local HTTP/DNS checks;
+The coordinator completed five AP activations; the fifth also passed an owned-
+phone roundtrip and functional Internet relay check with Cellular Data off;
 [the live record](LIVE_AP.md) separates those results from client/Internet
 validation. This runbook follows [ap_trial.py](ap_trial.py) and
 [file_exchange.py](file_exchange.py). The runner defaults to PLAN; `--execute`
@@ -165,7 +166,7 @@ commands:
   state and current table. All non-firewall checks must already pass. The helper
   refuses a pre-existing IPv4 NAT table and refuses rules/objects other than the
   allowed base-chain names. It deletes only a new rule-free `ip nat` table.
-  The four archived trials used this reviewed recovery action. It is never automatic.
+  The five archived trials used this reviewed recovery action. It is never automatic.
 * `verify-dnsmasq-absence` — a separate coordinator-reviewed exception path that
   scans real dnsmasq process arguments for this AP/interface and records absence;
   it kills nothing. Empty/unknown PID capture alone cannot pass `finish`.
@@ -189,6 +190,13 @@ because the child exited. Only after final verification in the parent:
 flock -u 9
 exec 9>&-
 ```
+
+The successful fifth session also had a separate coordinator diagnostic monitor
+created and removed; phone joining afterward does not establish a causal fix.
+Its packet capture failed with permission denied, and USB roams appeared in the
+private journal. This monitor is not a required or automatic step in the runner.
+Preserved endpoint snapshots and a final passing audit do not prove continuous
+USB connectivity. Keep such interventions in runtime/diagnostic provenance.
 
 Publish only redacted aggregates and private-file hashes using
 [archive_ap_trials.py](archive_ap_trials.py). Keep raw firewall/station/counter

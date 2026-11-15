@@ -21,10 +21,12 @@ import ap_preflight as ap
 TRACK = Path(__file__).resolve().parent
 REPO = TRACK.parents[1]
 REVIEW_REVISION = 'e00730eae342183f6cb89eced0f85b48af4da698'
-TRIALS = ('ap-trial-001', 'ap-client-001', 'ap-client-002', 'ap-client-003')
+TRIALS = ('ap-trial-001', 'ap-client-001', 'ap-client-002', 'ap-client-003', 'ap-client-004')
 FILES = {'before.json', 'active.json', 'after.json', 'plan.json', 'audit.json', 'result.json',
          'firewall-before-private.json', 'firewall-after-private.json', 'received.bin',
-         'client-stations-private.txt', 'client-forward-counters-private.txt', 'coordinator-http-rule.json'}
+         'client-stations-private.txt', 'client-forward-counters-private.txt', 'coordinator-http-rule.json',
+         'coordinator-runtime.json', 'user-confirmation.json', 'join-diagnostic-private.log',
+         'auth-diagnostic-tool-private.log', 'auth-diagnostic-metadata.json'}
 REFERENCE_SHA256 = hashlib.sha256(bytes(range(256)) * 4096).hexdigest()
 RECOVERY_ACTION = 'Removed only a new rule-free IPv4 NAT table after coordinator review'
 
@@ -48,6 +50,26 @@ def source_provenance():
     return {'reviewed_source_revision': REVIEW_REVISION, 'reviewed_source_files': files,
             'runtime_ap_trial_revision': None, 'runtime_ap_trial_sha256': None,
             'note': 'The private trials did not record a runner revision/hash at execution. Reviewed source is pinned separately; its exact runtime identity is not retroactively asserted.'}
+
+
+def recorded_runtime(record):
+    commit = record.get('source_commit')
+    require(isinstance(commit, str) and re.fullmatch(r'[0-9a-f]{40}', commit), 'Invalid recorded runtime commit')
+    require(record.get('credentials_recorded') is False, 'Runtime metadata needs credential review')
+    hashes = {}
+    for name in ('ap_trial.py', 'file_exchange.py', 'ap_preflight.py'):
+        digest = record['files_sha256'].get(name)
+        require(isinstance(digest, str) and re.fullmatch(r'[0-9a-f]{64}', digest), 'Invalid recorded source hash')
+        data = subprocess.check_output(['git', '-c', 'safe.directory=' + str(REPO), '-C', str(REPO),
+                                        'show', commit + ':tracks/sensing/' + name])
+        require(sha(data) == digest, 'Recorded runtime source does not match pinned commit')
+        hashes[name] = digest
+    wait = record.get('client_wait_seconds')
+    require(type(wait) is int and 1 <= wait <= 1800, 'Invalid recorded client window')
+    return {'runtime_ap_trial_revision': commit, 'runtime_ap_trial_sha256': hashes['ap_trial.py'],
+            'recorded_runtime_source_sha256': hashes, 'recorded_client_wait_seconds': wait,
+            'runtime_source_hashes_verified_against_commit': True,
+            'note': 'Coordinator-recorded runtime commit/source hashes are preserved and verified against Git. Credentials, free-text mode and optional password-selector metadata are not published.'}
 
 
 def trial_archive(name, source, wifi_only_confirmed=False):
@@ -97,10 +119,27 @@ def trial_archive(name, source, wifi_only_confirmed=False):
         for tool, data in firewall.items():
             normalized = json.dumps(ap.normalize_nft(json.loads(data)), sort_keys=True) if tool == 'nft' else ap.normalize_iptables(data)
             require(sha(normalized.encode()) == inventory['firewalls'][tool]['definitions_sha256'], 'Private firewall snapshot/inventory mismatch')
+    runtime = recorded_runtime(read('coordinator-runtime.json')) if 'coordinator-runtime.json' in raw else {}
+    confirmation = read('user-confirmation.json') if 'user-confirmation.json' in raw else None
+    confirmation_keys = ('SSID_visible', 'joined_lab_AP', 'Cellular_Data_off_confirmed_by_answer_context',
+                         'browser_file_roundtrip_PASS', 'browser_Internet_PASS')
+    confirmation_booleans = {key: confirmation.get(key) is True for key in confirmation_keys} if confirmation is not None else None
+    confirmed = bool(wifi_only_confirmed and (confirmation_booleans is None or all(confirmation_booleans.values())))
+    diagnostics = 'join-diagnostic-private.log' in raw
+    capture_metadata = read('auth-diagnostic-metadata.json') if 'auth-diagnostic-metadata.json' in raw else None
     events = Counter()
     for event in result.get('client_transfer_events', []):
         action = event.get('action')
         events[action if action in ('download', 'upload', 'browser_internet_report') else 'other'] += 1
+    non_host_downloads = {e.get('peer') for e in result.get('client_transfer_events', []) if e.get('action') == 'download' and e.get('bytes') == 1048576 and e.get('peer') not in (None, '127.0.0.1', '10.42.113.1')}
+    non_host_uploads = {e.get('peer') for e in result.get('client_transfer_events', []) if e.get('action') == 'upload' and e.get('bytes') == 1048576 and e.get('reference_matches') is True and e.get('sha256') == REFERENCE_SHA256 and e.get('peer') not in (None, '127.0.0.1', '10.42.113.1')}
+    roundtrip_peers = non_host_downloads & non_host_uploads
+    forwarding = result.get('forwarded_client_packets') or {}
+    relay_verified = bool(result['internet_relay_end_to_end_verified'] and confirmed
+                          and result.get('client_roundtrip_verified') is True and roundtrip_peers
+                          and result.get('associated_station_count', 0) > 0
+                          and forwarding.get('outbound', 0) > 0 and forwarding.get('inbound_established', 0) > 0
+                          and result.get('browser_external_fetch_reported') is True)
     internal = active['radios']['internal']
     protected_peer = before['radios']['upstream']['peer_sha256']
     ap_address_present = any(item.get('local') == '10.42.113.1' and item.get('prefixlen') == 24
@@ -133,15 +172,21 @@ def trial_archive(name, source, wifi_only_confirmed=False):
                            'browser_external_fetch_reported': result.get('browser_external_fetch_reported'),
                            'owned_wireless_client_tested': result['owned_wireless_client_tested'],
                            'runner_correlated_internet_signals_passed': result['internet_relay_end_to_end_verified'],
-                           'user_confirmed_alternative_network_paths_disabled': True if wifi_only_confirmed else None,
-                           'internet_relay_end_to_end_verified': bool(result['internet_relay_end_to_end_verified'] and wifi_only_confirmed),
+                           'user_confirmed_alternative_network_paths_disabled': True if confirmed and confirmation is None else None,
+                           'user_confirmed_cellular_data_off': True if confirmed else None,
+                           'user_confirmation_booleans': confirmation_booleans,
+                           'internet_relay_end_to_end_verified': relay_verified,
+                           'reference_roundtrip_consistent_non_host_peer_count': len(roundtrip_peers),
                            'non_host_event_peer_count': len({event.get('peer') for event in result.get('client_transfer_events', []) if event.get('peer') not in (None, '127.0.0.1', '10.42.113.1')})},
         'protected_usb': {'driver': active['radios']['upstream']['driver'],
                           'primary_frequency_mhz': active['radios']['upstream']['info']['primary_frequency_mhz'],
                           'width_mhz': active['radios']['upstream']['info']['width_mhz'],
                           'same_peer_before_active_after': protected_peer == active['radios']['upstream']['peer_sha256'] == after['radios']['upstream']['peer_sha256'],
                           'same_interface_info_before_active_after': before['radios']['upstream']['info'] == active['radios']['upstream']['info'] == after['radios']['upstream']['info'],
-                          'default_route_preserved_at_active_snapshot': default_usb},
+                          'default_route_preserved_at_active_snapshot': default_usb,
+                          'continuous_connection_verified': False,
+                          'coordinator_reported_roams_during_trial': True if diagnostics else None,
+                          'roam_cause': None},
         'recovery': {'all_checks_passed': True, 'check_count': len(audit['checks']),
                      'private_runtime_credentials_removed_recorded': result['private_credentials_removed'],
                      'tracked_dnsmasq_processes_exited_recorded': result['tracked_dnsmasq_processes_exited'],
@@ -155,6 +200,12 @@ def trial_archive(name, source, wifi_only_confirmed=False):
                      'final_internal_mode': after['radios']['internal']['info']['mode'],
                      'final_internal_connected': after['radios']['internal']['connected'],
                      'final_internal_ipv4_address_count': len(after['internal_ipv4_addresses'])},
+        'diagnostics': {'join_journal_preserved_privately': diagnostics,
+                        'temporary_monitor_created_then_removed_coordinator_report': True if diagnostics else None,
+                        'monitor_activity_caused_phone_join': None,
+                        'packet_capture_tool_returncode': capture_metadata.get('returncode') if capture_metadata else None,
+                        'packet_capture_tool_permission_denied': b'permission denied' in raw.get('auth-diagnostic-tool-private.log', b'').lower(),
+                        'independent_RF_packet_capture_published': False},
         'mutation_command_exit_statuses': commands,
         'limits': ['Host-local service checks are distinct from non-host client event/counter results',
                    'A browser Internet result is correlated with station/forwarding state by the runner; it is not an endpoint packet trace',
@@ -171,13 +222,15 @@ def trial_archive(name, source, wifi_only_confirmed=False):
                   'private_cache_relative_directory': '.cache/' + name,
                   'private_evidence_sha256': {row['name']: row['sha256'] for row in private_files},
                   'recorded_inventory_tool_sha256': before['tool_sha256'],
-                  'archiver_sha256': sha(Path(__file__).read_bytes()), **source,
+                  'archiver_sha256': sha(Path(__file__).read_bytes()), **source, **runtime,
                   'offline_checks': {'final_audit_exactly_reproduced': True, 'private_firewall_before_after_hashes_match_inventories': True,
                                      'known_payload_rehashed': True, 'recorded_mutation_and_rule_probe_statuses_expected': True},
                   'coordinator_attestation': {'parent_FD9_lock_retained_until_reviewed_finish': True,
                                               'parent_lock_released_after_final_audit': True,
                                               'initial_recovery_difference_was_only_a_new_empty_ip_nat_table': True if RECOVERY_ACTION in result.get('reviewed_recovery_actions', []) else None,
-                                              'user_confirmed_alternative_network_paths_disabled': True if wifi_only_confirmed else None},
+                                              'user_confirmed_cellular_data_off': True if confirmed else None,
+                                              'USB_roams_during_trial': True if diagnostics else None,
+                                              'temporary_monitor_created_then_removed': True if diagnostics else None},
                   'intermediate_failed_audit_snapshot_in_private_directory': False,
                   'redaction': {'method': 'Explicit field allowlist; raw command outputs and event identities omitted',
                                 'omitted': ['credentials and runtime credential paths', 'raw firewall snapshots/counters',
