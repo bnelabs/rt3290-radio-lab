@@ -1,0 +1,34 @@
+{
+  "evidence_kind": "offline-observer-verification-no-live-target",
+  "focused_tests_passed": 28,
+  "new_observer_tests": 7,
+  "focused_test_command": "python3 -m unittest discover -s tracks/proprietary-gfsk/tests -v",
+  "default_plan_executed": true,
+  "execute_mode_run_against_live_helper": false,
+  "pinned_elf_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "symbol_address_and_size_checks": {
+    "gTxPwrTable": {
+      "address": 7349656,
+      "size": 8,
+      "kind": "B"
+    },
+    "gTxPwrTable3290_class1": {
+      "address": 7291272,
+      "size": 5,
+      "kind": "D"
+    },
+    "gTxPwrTable3290_class2": {
+      "address": 7291277,
+      "size": 4,
+      "kind": "D"
+    }
+  },
+  "elf_ranges_checked": true,
+  "source_hashes": {
+    "observe_native_tx.py": "174b265750cc6a8a019657b23d606adb5bc71587e91c813d8005fa0ac21d6afa",
+    "test_observe_native_tx.py": "3b5d0a08f54ea7a5e287ae5ae41b674c8505ca56fb17d6a779f3e6531a246e57",
+    "OBSERVER.md": "90c807257e96c894cb8906171902f542dcf22e9acf5687a25a0d46960845684d"
+  },
+  "prior_results_byte_identical_to": "c36de6a",
+  "shared_evidence_verifier_passed": true
+}

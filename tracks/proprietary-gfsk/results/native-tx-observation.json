@@ -1,0 +1,134 @@
+{
+  "schema": "rtbt-le-tx-config-interpretation-v1",
+  "evidence_kind": "coordinator-live-process-configuration-with-pinned-static-interpretation",
+  "run_id": "bridge-tx-config-001",
+  "observation_performed_by": "coordinator-in-existing-locked-native-bridge-utility-session",
+  "analysis_stream_live_process_or_hardware_access": false,
+  "observer_target_memory_writes": false,
+  "observer_hci_register_eeprom_or_radio_operations": false,
+  "surrounding_coordinator_trial_hci_and_rf_commands": true,
+  "coordinator_cleanup_report": {
+    "source": "coordinator-message-after-trial",
+    "trial_exit_status": 0,
+    "recovery_checks_passed": 8,
+    "recovery_checks_total": 8,
+    "shared_lock_released": true
+  },
+  "inputs": [
+    {
+      "path": "results/bridge-tx-config-001/tx-config.json",
+      "sha256": "55e678d8800151bcddad9afc4b81afc5a9d7cc20695a7d26d36bab08f575a03f",
+      "coordinator_archive_path": "tracks/bluetooth-native/evidence/bridge-tx-config-001/tx-config.json"
+    },
+    {
+      "path": "results/bridge-tx-config-001/tx-config-tool-provenance.json",
+      "sha256": "ef28a8781ad9e3dd32c30d0911b0a59ba4f370f35d2815ea7dabe210969c0483",
+      "coordinator_archive_path": "tracks/bluetooth-native/evidence/bridge-tx-config-001/tx-config-tool-provenance.json"
+    }
+  ],
+  "source_pins": {
+    "upstream_revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+    "helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+    "observer_source_commit": "98b6bf737149237d8268da92638a00cdfcc5b830",
+    "observer_sha256": "174b265750cc6a8a019657b23d606adb5bc71587e91c813d8005fa0ac21d6afa",
+    "static_audit": "results/native-tx-audit.json",
+    "static_audit_sha256": "23616481afd62bc24f1163b0415dc46bf64ff7fc643267b3adf3555274f77ec8",
+    "static_model": "native_tx_model.py",
+    "static_model_sha256": "bc3d5b3a6d1ea87a1a1b8378e623d0685ffa8a278ace2856c5d151af28f6e729"
+  },
+  "observation_guards": {
+    "identity_and_mapping_guards_passed": true,
+    "exclusive_inherited_fd9_verified": true,
+    "repeated_snapshot_equal": true,
+    "process_identifiers_included": false
+  },
+  "observed_configuration": {
+    "rf_version_raw": 160,
+    "eeprom_format_version_raw": 1,
+    "use_efuse": true,
+    "power_indices": {
+      "scan_and_test": 3,
+      "advertising": 3,
+      "initiator": 3
+    },
+    "hardware_timer_flag_raw": 0,
+    "power_table_class": "class1",
+    "power_table_bytes_hex": "020d1e2f3f",
+    "selected_codes_raw": {
+      "scan_and_test": 47,
+      "advertising": 47,
+      "initiator": 47
+    },
+    "measured_power_dbm": null
+  },
+  "source_comparison": {
+    "rf_version": {
+      "source_initialized_raw": 160,
+      "observed_raw": 160,
+      "matches": true
+    },
+    "helper_eeprom_format": {
+      "source_initialized_raw": 1,
+      "observed_raw": 1,
+      "matches": true,
+      "physical_eeprom_version": null
+    },
+    "efuse_selection": {
+      "observed": true,
+      "source_meaning": "helper bUseEfuse selects the EFUSE read branch; this snapshot does not read calibration words or return status"
+    },
+    "power_indices": {
+      "source_initialized_raw": {
+        "scan_and_test": 3,
+        "advertising": 3,
+        "initiator": 3
+      },
+      "observed_matches": true
+    },
+    "hardware_timer_flag": {
+      "source_event3_default_raw": 0,
+      "observed_raw": 0,
+      "source_selected_path": "implemented software timer fallback",
+      "timer_execution_or_latency_measured": false
+    },
+    "selected_class1_table": {
+      "elf_default_hex": "040c1c2c3c",
+      "observed_hex": "020d1e2f3f",
+      "changed_byte_count": 5,
+      "all_entries_nonzero": true,
+      "elf_default_index3_raw": 44,
+      "observed_index3_raw": 47,
+      "static_interpretation": "consistent with nonzero-format class-1 calibration overrides; calibration input words and their read status were not observed"
+    },
+    "advertising_lookup": {
+      "source_index_offset": "0x2eb41",
+      "source_table_lookup_sites": [
+        "0x43548c",
+        "0x435497",
+        "0x4354a1"
+      ],
+      "source_mcu_image_store_site": "0x4354a8",
+      "source_mcu_image_offset": "0x24",
+      "observed_software_selection_raw": 47,
+      "live_link_serialization_observed": false
+    }
+  },
+  "resolved_for_this_snapshot": [
+    "RF version, helper EEPROM format and EFUSE selection fields",
+    "all three LE power indices",
+    "private hardware timer flag",
+    "selected class and bounded post-initialization software power table"
+  ],
+  "unknowns": {
+    "physical_eeprom_version": null,
+    "calibration_words_or_read_status": null,
+    "actual_advertiser_physical_link_index": null,
+    "live_mcu_tx_power_byte": null,
+    "clock_progression_or_timer_latency": null,
+    "measured_tx_power_dbm": null,
+    "rf_transmission_verified": false
+  },
+  "additional_state_import_or_rf_fix_proposed": false,
+  "limits": "The observer operation is read-only and bounded; the surrounding coordinator session performed native HCI/RF operations. Repeated matching snapshots establish bounded process-state consistency, not an atomic controller snapshot, MCU application, calibrated power, or on-air reception. Prior static result artifacts are retained unchanged.",
+  "coordinator_archive_commit": "b3f2078222c75d3d88aba18ebe8d5bd57bdc1098"
+}

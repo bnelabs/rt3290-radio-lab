@@ -1,0 +1,32 @@
+{
+  "review_date": "2026-11-15",
+  "upstream_revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+  "binary_path": "tools/rtbt",
+  "binary_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "upstream_source_file_hashes": "native_references.json",
+  "local_source_checkout": "Existing source/cache in the native stream was read only. Analysis uses identical pristine Git blobs cached in this track.",
+  "coordinator_context": {
+    "kind": "supplied-and-existing-published-observations-not-reproduced",
+    "native_branch_commit_when_read": "a0e1b457679b4b81ae0c2fcfc5675d3d968b9ee9",
+    "bridge_source_commit": "fcc35ab08b83a0b4830c4bcebbb8b7ed7b53ba2a",
+    "files": [
+      {
+        "path": "tracks/bluetooth-native/evidence/bridge-console-001/helper-state.json",
+        "sha256": "d4d5dae9934332f8862615666ec0b1696d44e14d52994d3a3c94882b0dd14b62"
+      },
+      {
+        "path": "tracks/bluetooth-native/evidence/bridge-console-001/advertiser-host-state.json",
+        "sha256": "e3041c7d5da0e14c97c80b4e07a7f43a2d377c4688ffcfc14d62e75c4099680a"
+      },
+      {
+        "path": "tracks/bluetooth-native/evidence/bridge-console-001/advertiser-payload-state.json",
+        "sha256": "5c5ba424017bc927a54216010b676dc71699d01720019ee321f0cb63c16ae0d4"
+      },
+      {
+        "path": "tracks/bluetooth-native/evidence/bridge-console-001/provenance.json",
+        "sha256": "71a86c11385cb7056b626c030b04b86822529d4095563dbedfc8c45658b1d76e"
+      }
+    ],
+    "limits": "MCU callback and host active state do not establish on-air transmit power or a receiver observation. Phone timing/overlap uncertain; no confirmed negative RF result."
+  }
+}

@@ -1,0 +1,590 @@
+{
+  "schema": "rtbt-le-tx-dependency-audit-v1",
+  "evidence_kind": "static-source-binary-and-synthetic-data-flow",
+  "hardware_or_native_helper_execution": false,
+  "additional_state_import_or_fix_proposed": false,
+  "upstream_revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+  "binary_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "instruction_evidence": [
+    {
+      "symbol": "main",
+      "address": "0x4b042c",
+      "size": 220,
+      "symbol_sha256": "97e7317acb09d6cf589690eaeb9aabc607ea584aaced718604f70ebd3842ade9",
+      "sites": [
+        {
+          "address": "0x4b04d4",
+          "instruction": "mov    esi,0x2ecc0"
+        },
+        {
+          "address": "0x4b04dc",
+          "instruction": "call   4b21f8 <RtlZeroMemory>"
+        }
+      ]
+    },
+    {
+      "symbol": "RtbtCoreThread",
+      "address": "0x4af9b9",
+      "size": 2061,
+      "symbol_sha256": "688b3eb1a5cd02a0a89439c098598aef9639559ad49446f95bfcb10fd2338a16",
+      "sites": [
+        {
+          "address": "0x4afd3d",
+          "instruction": "call   4a37be <BT_Initialise>"
+        }
+      ]
+    },
+    {
+      "symbol": "BT_Initialise",
+      "address": "0x4a37be",
+      "size": 558,
+      "symbol_sha256": "f7030eaaaf7fdecbcd0eea20f21748cd7ff0f2dd17a5bd7617eef4395b74e075",
+      "sites": [
+        {
+          "address": "0x4a3850",
+          "instruction": "mov    BYTE PTR [rax+0x2a],dl"
+        },
+        {
+          "address": "0x4a388b",
+          "instruction": "mov    BYTE PTR [rax+0x29],0x1"
+        },
+        {
+          "address": "0x4a3893",
+          "instruction": "mov    BYTE PTR [rax+0x28],0xa0"
+        },
+        {
+          "address": "0x4a38a6",
+          "instruction": "mov    QWORD PTR [rax+0x20],0x32900003"
+        },
+        {
+          "address": "0x4a38b2",
+          "instruction": "mov    DWORD PTR [rax+0x2ec00],0xfe010307"
+        },
+        {
+          "address": "0x4a38f6",
+          "instruction": "mov    BYTE PTR [rax+0x2ec6d],0x0"
+        },
+        {
+          "address": "0x4a392e",
+          "instruction": "call   4a4552 <LECFG_Initialise>"
+        },
+        {
+          "address": "0x4a39b4",
+          "instruction": "call   401056 <RADIO_Initialise>"
+        }
+      ]
+    },
+    {
+      "symbol": "RADIO_Initialise",
+      "address": "0x401056",
+      "size": 148,
+      "symbol_sha256": "4a86dcbe5a71cb01767c2e52081af11747297107acdb5c86d4d7c0d394302e7f",
+      "sites": [
+        {
+          "address": "0x401066",
+          "instruction": "movzx  eax,BYTE PTR [rax+0x28]"
+        },
+        {
+          "address": "0x40106e",
+          "instruction": "mov    QWORD PTR [rip+0x301517],0x4b3320        # 702590 <pRadioFunc>"
+        },
+        {
+          "address": "0x4010bf",
+          "instruction": "call   rdx"
+        }
+      ]
+    },
+    {
+      "symbol": "RF_Initialise_3290",
+      "address": "0x402810",
+      "size": 3093,
+      "symbol_sha256": "25de373e08e3ab5997607930ccad8b4b2cc90a85594b3ade42e2b3f7bc880cdf",
+      "sites": [
+        {
+          "address": "0x402bf3",
+          "instruction": "call   4a9270 <Bth_EEPROM_READ16>"
+        },
+        {
+          "address": "0x402c3b",
+          "instruction": "movzx  eax,BYTE PTR [rax+0x29]"
+        },
+        {
+          "address": "0x402cf5",
+          "instruction": "cmp    WORD PTR [rbp-0xa],0xe00"
+        },
+        {
+          "address": "0x402d05",
+          "instruction": "mov    WORD PTR [rbp-0xa],0xcec"
+        },
+        {
+          "address": "0x402d5a",
+          "instruction": "lea    rdx,[rax+0x775c]"
+        },
+        {
+          "address": "0x402d76",
+          "instruction": "lea    rdx,[rax+0x775d]"
+        },
+        {
+          "address": "0x402de2",
+          "instruction": "add    rax,0xf020"
+        },
+        {
+          "address": "0x402e2f",
+          "instruction": "call   4a9270 <Bth_EEPROM_READ16>"
+        },
+        {
+          "address": "0x402f08",
+          "instruction": "call   4a9270 <Bth_EEPROM_READ16>"
+        },
+        {
+          "address": "0x402f53",
+          "instruction": "mov    BYTE PTR [rip+0x2f122f],al        # 6f4188 <gTxPwrTable3290_class1>"
+        },
+        {
+          "address": "0x402f95",
+          "instruction": "mov    BYTE PTR [rip+0x2f11f0],al        # 6f418b <gTxPwrTable3290_class1+0x3>"
+        },
+        {
+          "address": "0x402fcd",
+          "instruction": "mov    QWORD PTR [rip+0x2ff5c0],0x6f4188        # 702598 <gTxPwrTable>"
+        },
+        {
+          "address": "0x402fe0",
+          "instruction": "mov    QWORD PTR [rip+0x2ff5ad],0x6f418d        # 702598 <gTxPwrTable>"
+        },
+        {
+          "address": "0x403320",
+          "instruction": "movzx  eax,BYTE PTR [rax+0x2ec6d]"
+        },
+        {
+          "address": "0x40337a",
+          "instruction": "add    rax,0x954"
+        }
+      ]
+    },
+    {
+      "symbol": "LECFG_Initialise",
+      "address": "0x4a4552",
+      "size": 705,
+      "symbol_sha256": "ed138ba0a4ce8be7c2197cea8a66eea74f8b8d976084e4dcd526a4df974f1579",
+      "sites": [
+        {
+          "address": "0x4a46fc",
+          "instruction": "mov    BYTE PTR [rax+0x2eb40],0x3"
+        },
+        {
+          "address": "0x4a4707",
+          "instruction": "mov    BYTE PTR [rax+0x2eb41],0x3"
+        },
+        {
+          "address": "0x4a4712",
+          "instruction": "mov    BYTE PTR [rax+0x2eb42],0x3"
+        }
+      ]
+    },
+    {
+      "symbol": "_PLINK_NewLEAdv",
+      "address": "0x435306",
+      "size": 448,
+      "symbol_sha256": "f0d8a5f5191c84d7f613cf60853a93ea1333642d49ff38a6bc268b164d3ee7f2",
+      "sites": [
+        {
+          "address": "0x4353a7",
+          "instruction": "movzx  edx,BYTE PTR [rax+0x2eb41]"
+        },
+        {
+          "address": "0x43548c",
+          "instruction": "mov    rdx,QWORD PTR [rip+0x2cd105]        # 702598 <gTxPwrTable>"
+        },
+        {
+          "address": "0x435497",
+          "instruction": "movzx  eax,BYTE PTR [rax+0x4]"
+        },
+        {
+          "address": "0x4354a1",
+          "instruction": "movzx  edx,BYTE PTR [rax]"
+        },
+        {
+          "address": "0x4354a8",
+          "instruction": "mov    BYTE PTR [rax+0x24],dl"
+        }
+      ]
+    },
+    {
+      "symbol": "_PLINK_NewLETest",
+      "address": "0x435686",
+      "size": 389,
+      "symbol_sha256": "09126019b5abe950c6d0d2eb0957e6d4409a768788f1966421bd8bdb65b42776",
+      "sites": [
+        {
+          "address": "0x4356e5",
+          "instruction": "movzx  edx,BYTE PTR [rax+0x2eb40]"
+        },
+        {
+          "address": "0x4357c8",
+          "instruction": "mov    rdx,QWORD PTR [rip+0x2ccdc9]        # 702598 <gTxPwrTable>"
+        },
+        {
+          "address": "0x4357e4",
+          "instruction": "mov    BYTE PTR [rax+0x24],dl"
+        }
+      ]
+    },
+    {
+      "symbol": "_PLINK_WriteMcuLink",
+      "address": "0x435ca7",
+      "size": 64,
+      "symbol_sha256": "a04ab874e9a75f866c32bfb744fb507344d2689308c5b15c6650586b1ad2bb5c",
+      "sites": [
+        {
+          "address": "0x435cc3",
+          "instruction": "movzx  eax,BYTE PTR [rax+0x2]"
+        },
+        {
+          "address": "0x435cca",
+          "instruction": "add    eax,0x390"
+        },
+        {
+          "address": "0x435ccf",
+          "instruction": "shl    eax,0x6"
+        }
+      ]
+    },
+    {
+      "symbol": "LINK_NewLEAdv",
+      "address": "0x42e15a",
+      "size": 535,
+      "symbol_sha256": "e88a79eb5357027a1d674a1c1f0d1727fdeb7013f5b04774e74971073fc3fadf",
+      "sites": [
+        {
+          "address": "0x42e1e9",
+          "instruction": "call   435306 <_PLINK_NewLEAdv>"
+        },
+        {
+          "address": "0x42e2a7",
+          "instruction": "call   435ca7 <_PLINK_WriteMcuLink>"
+        }
+      ]
+    },
+    {
+      "symbol": "LINK_NewLETxTest",
+      "address": "0x42e645",
+      "size": 426,
+      "symbol_sha256": "7c454e2f3d8380d71d6869e41cf9504f98736f91870085a488e9db8a73c8cb98",
+      "sites": [
+        {
+          "address": "0x42e694",
+          "instruction": "call   435686 <_PLINK_NewLETest>"
+        },
+        {
+          "address": "0x42e752",
+          "instruction": "call   435ca7 <_PLINK_WriteMcuLink>"
+        }
+      ]
+    },
+    {
+      "symbol": "LCCMD_LEAdvertiseRequest",
+      "address": "0x426115",
+      "size": 883,
+      "symbol_sha256": "691783adccd8eb70e3358b63b1f05bd0472820a5c43b154e355b294bfb91efc9",
+      "sites": [
+        {
+          "address": "0x4261ad",
+          "instruction": "mov    esi,0x30"
+        },
+        {
+          "address": "0x4262e9",
+          "instruction": "call   41f1a7 <LLINK_ReadMasterPicoClock>"
+        },
+        {
+          "address": "0x4262f7",
+          "instruction": "mov    DWORD PTR [rbp-0x44],0x4"
+        },
+        {
+          "address": "0x426311",
+          "instruction": "and    eax,0xfffffffc"
+        }
+      ]
+    },
+    {
+      "symbol": "PNET_Initialise",
+      "address": "0x436990",
+      "size": 375,
+      "symbol_sha256": "6327307d22f5b4f2ebf5deca194cb4a91ae23c659038e8f378991c3bebf21551",
+      "sites": [
+        {
+          "address": "0x4369ee",
+          "instruction": "mov    WORD PTR [rax+0x61b4],0x620"
+        }
+      ]
+    },
+    {
+      "symbol": "LLINK_ReadMasterPicoClock",
+      "address": "0x42bd35",
+      "size": 129,
+      "symbol_sha256": "9edd4cef7ad8bcd466158e02a150acb09dd532c5417b50ac6e97692b832fdc08",
+      "sites": [
+        {
+          "address": "0x41f1e8",
+          "instruction": "movzx  eax,WORD PTR [rax+0xd914]"
+        },
+        {
+          "address": "0x41f204",
+          "instruction": "call   4b2604 <RT_PCI_IO_READ32>"
+        }
+      ]
+    },
+    {
+      "symbol": "BthInitializeAsic",
+      "address": "0x40afb0",
+      "size": 1198,
+      "symbol_sha256": "ff2e3a410a8ae0066ec625a3a785d8fd927a79c145e149be33a27af99ede319a",
+      "sites": [
+        {
+          "address": "0x40b363",
+          "instruction": "mov    BYTE PTR [rax+0x2ec6d],0x1"
+        },
+        {
+          "address": "0x40b413",
+          "instruction": "mov    BYTE PTR [rax+0x2ec6e],0x1"
+        }
+      ]
+    },
+    {
+      "symbol": "BthInitializeAdapter",
+      "address": "0x4ad2e0",
+      "size": 98,
+      "symbol_sha256": "f226ab2962cce32df45ac72d7cddceb2468dab0d06541f2d3cbb543023d8de3b",
+      "sites": [
+        {
+          "address": "0x4ad311",
+          "instruction": "call   40afb0 <BthInitializeAsic>"
+        },
+        {
+          "address": "0x4ad31d",
+          "instruction": "call   4a37be <BT_Initialise>"
+        }
+      ]
+    },
+    {
+      "symbol": "DM_Enlist_Timer",
+      "address": "0x49b7b7",
+      "size": 287,
+      "symbol_sha256": "b8b56a470f49d22b0e468c761a337857aa955c48ff94728508ae56992de3f0d5",
+      "sites": [
+        {
+          "address": "0x49b865",
+          "instruction": "movzx  eax,BYTE PTR [rax+0x2ec6e]"
+        },
+        {
+          "address": "0x49b86e",
+          "instruction": "je     49b8d4 <DM_Enlist_Timer+0x11d>"
+        },
+        {
+          "address": "0x49b88c",
+          "instruction": "call   40aa9c <Tmr_Start_Timer>"
+        }
+      ]
+    },
+    {
+      "symbol": "DM_Handle_Timer_Interrupt",
+      "address": "0x49be08",
+      "size": 515,
+      "symbol_sha256": "5605e061699679f403a1f9b932a60134fb06f534c93a8c02242cb49e80d110ba",
+      "sites": [
+        {
+          "address": "0x49be1c",
+          "instruction": "movzx  eax,BYTE PTR [rax+0x2ec6e]"
+        },
+        {
+          "address": "0x49be25",
+          "instruction": "je     49c008 <DM_Handle_Timer_Interrupt+0x200>"
+        }
+      ]
+    },
+    {
+      "symbol": "RtbtSetCoreIdleTime",
+      "address": "0x4af4f9",
+      "size": 231,
+      "symbol_sha256": "3860c5c254d3c103bb097b5f2d5ab76879f6d99e1c224a72fc848391dc022ea9",
+      "sites": [
+        {
+          "address": "0x4af52f",
+          "instruction": "movzx  eax,BYTE PTR [rax+0x2ec6e]"
+        },
+        {
+          "address": "0x4af538",
+          "instruction": "je     4af562 <RtbtSetCoreIdleTime+0x69>"
+        },
+        {
+          "address": "0x4af5d6",
+          "instruction": "call   4b244d <KeSetTimer>"
+        }
+      ]
+    },
+    {
+      "symbol": "LLCFG_ReadAdvertisingChannelTxPower",
+      "address": "0x4a58a2",
+      "size": 129,
+      "symbol_sha256": "a83e047d02e886af8dd5bcdc3e0282ff3db4f3f2d626e04ec6fa197eb58ff8cf",
+      "sites": [
+        {
+          "address": "0x4a58e8",
+          "instruction": "lea    rcx,[rax+0x2eb41]"
+        }
+      ]
+    },
+    {
+      "symbol": "Bth_EEPROM_READ16",
+      "address": "0x4a9270",
+      "size": 632,
+      "symbol_sha256": "505401c6e594d457537972ce51e59774bd1404bb495b1dc20c5802e5e57ccd33",
+      "sites": [
+        {
+          "address": "0x4a945e",
+          "instruction": "movzx  eax,BYTE PTR [rax+0x2a]"
+        }
+      ]
+    }
+  ],
+  "source_anchors": [
+    {
+      "path": "rtbth_core_init.c",
+      "line": 1015,
+      "anchor": "pAd->bUseEfuse = (BOOLEAN)eFuseCtrl.field.SEL_EFUSE"
+    },
+    {
+      "path": "rtbth_core_init.c",
+      "line": 1039,
+      "anchor": "pAd->EEPROMVersion = ucValue"
+    },
+    {
+      "path": "rtbth_core_init.c",
+      "line": 1055,
+      "anchor": "pAd->RFVersion = RFIC_3290"
+    },
+    {
+      "path": "rtbth_hlpr_hw.c",
+      "line": 139,
+      "anchor": "pAd->bHwTimerSupported = TRUE"
+    },
+    {
+      "path": "rtbth_hlpr_hw.c",
+      "line": 136,
+      "anchor": "CmbCtrl.field.AuxOpt |= AUX_OPT_INTF_CLK_MASK"
+    },
+    {
+      "path": "include/rt3298_iomap.h",
+      "line": 1672,
+      "anchor": "UINT8       TxPwr;  // Bit 0:5"
+    },
+    {
+      "path": "include/rt3298_iomap.h",
+      "line": 1755,
+      "anchor": "#define LC_ANTENNA_MODE"
+    }
+  ],
+  "initial_power_tables": [
+    {
+      "symbol": "gTxPwrTable3290_class1",
+      "address": "0x6f4188",
+      "initial_bytes_hex": "040c1c2c3c",
+      "sha256": "bbb23ff5b823daf192dd0990dd3517497a9204e89ec7d9413264d123ec3d408e",
+      "meaning": "ELF defaults, not post-EEPROM or observed RF power"
+    },
+    {
+      "symbol": "gTxPwrTable3290_class2",
+      "address": "0x6f418d",
+      "initial_bytes_hex": "040c1c2c",
+      "sha256": "d928ee74e37d0efe91f42950b708597123fc3aeb1a726f2a7f79887f8c37eb8d",
+      "meaning": "ELF defaults, not post-EEPROM or observed RF power"
+    }
+  ],
+  "radio_init_function_pointer": "0x402810",
+  "synthetic_eeprom_cases": {
+    "all_blank_new_format": {
+      "kind": "synthetic-EEPROM-branch-model-not-live-state",
+      "eeprom_version_assumed": 1,
+      "requested_class_from_words": 1,
+      "selected_class": 1,
+      "class1_hex": "040c1c2c3c",
+      "class2_hex": "040c1c2c",
+      "selected_table_hex": "040c1c2c3c",
+      "index3_code_raw": 44,
+      "physical_power_dbm": null
+    },
+    "all_blank_old_format": {
+      "kind": "synthetic-EEPROM-branch-model-not-live-state",
+      "eeprom_version_assumed": 0,
+      "requested_class_from_words": 1,
+      "selected_class": 1,
+      "class1_hex": "0008182838",
+      "class2_hex": "040c1c2c",
+      "selected_table_hex": "0008182838",
+      "index3_code_raw": 40,
+      "physical_power_dbm": null
+    },
+    "zero_words_new_format": {
+      "kind": "synthetic-EEPROM-branch-model-not-live-state",
+      "eeprom_version_assumed": 1,
+      "requested_class_from_words": 0,
+      "selected_class": 1,
+      "class1_hex": "0000000000",
+      "class2_hex": "040c1c2c",
+      "selected_table_hex": "0000000000",
+      "index3_code_raw": 0,
+      "physical_power_dbm": null
+    },
+    "class1_explicit_new_format": {
+      "kind": "synthetic-EEPROM-branch-model-not-live-state",
+      "eeprom_version_assumed": 1,
+      "requested_class_from_words": 1,
+      "selected_class": 1,
+      "class1_hex": "0412233445",
+      "class2_hex": "040c1c2c",
+      "selected_table_hex": "0412233445",
+      "index3_code_raw": 52,
+      "physical_power_dbm": null
+    },
+    "class2_old_format_low_bits6": {
+      "kind": "synthetic-EEPROM-branch-model-not-live-state",
+      "eeprom_version_assumed": 0,
+      "requested_class_from_words": 2,
+      "selected_class": 2,
+      "class1_hex": "040c1c2c3c",
+      "class2_hex": "060e1e2e",
+      "selected_table_hex": "060e1e2e",
+      "index3_code_raw": 46,
+      "physical_power_dbm": null
+    },
+    "class2_new_format": {
+      "kind": "synthetic-EEPROM-branch-model-not-live-state",
+      "eeprom_version_assumed": 1,
+      "requested_class_from_words": 2,
+      "selected_class": 2,
+      "class1_hex": "0412233445",
+      "class2_hex": "040c1c2c",
+      "selected_table_hex": "040c1c2c",
+      "index3_code_raw": 44,
+      "physical_power_dbm": null
+    }
+  },
+  "unknowns": {
+    "post_initialization_power_table_bytes": null,
+    "live_advertiser_phy_index": null,
+    "live_mcu_tx_power_byte": null,
+    "actual_eeprom_version": null,
+    "actual_eeprom_calibration_words": null,
+    "measured_tx_power_dbm": null,
+    "antenna_or_pa_fault": null,
+    "native_clock_progression_during_advertising": null
+  },
+  "source_hashes": {
+    "native_tx_audit.py": "87c3b2b7c621171bf8561e38f94af6cc55676e007f5dd21e791386ae9cdb3ba7",
+    "native_tx_model.py": "bc3d5b3a6d1ea87a1a1b8378e623d0685ffa8a278ace2856c5d151af28f6e729",
+    "native_tx_references.json": "03e6209e9d81a1e05d30b18d6b79768692dc864ee726240c92a613d7d2bcd110",
+    "test_native_tx_model.py": "1ba72653b4ef0ccb2d883253ddf5d5538b0d8632d1f988ccecf6b663cee69c54",
+    "native_audit.py": "81f35d596828e7aa08b258e8a5bf663ee989bf6c02e07e67768964662db793a5"
+  },
+  "reproduce": "python3 tracks/proprietary-gfsk/native_tx_audit.py"
+}

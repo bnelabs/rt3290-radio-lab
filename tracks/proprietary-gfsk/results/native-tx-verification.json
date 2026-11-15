@@ -1,0 +1,23 @@
+{
+  "evidence_kind": "offline-native-TX-dependency-audit-verification",
+  "focused_test_command": "python3 -m unittest discover -s tracks/proprietary-gfsk/tests -v",
+  "focused_test_log": "test_exact_center_and_edge (test_assess.ConditionalModels.test_exact_center_and_edge) ... ok\ntest_short_frame_and_lane_counterexample (test_assess.ConditionalModels.test_short_frame_and_lane_counterexample) ... ok\ntest_crc_against_long_division (test_esb.ESBTests.test_crc_against_long_division) ... ok\ntest_external_vectors (test_esb.ESBTests.test_external_vectors) ... ok\ntest_framing_and_known_content_negatives (test_esb.ESBTests.test_framing_and_known_content_negatives) ... ok\ntest_independent_static_example_rejected (test_esb.ESBTests.test_independent_static_example_rejected) ... ok\ntest_noise_frozen_and_limits (test_esb.ESBTests.test_noise_frozen_and_limits) ... ok\ntest_single_bit_errors_and_truncation (test_esb.ESBTests.test_single_bit_errors_and_truncation) ... ok\ntest_synthetic_matrix (test_esb.ESBTests.test_synthetic_matrix) ... ok\ntest_all_40_native_channel_centers (test_native_model.NativeModels.test_all_40_native_channel_centers) ... ok\ntest_descriptor_frozen_little_endian_words (test_native_model.NativeModels.test_descriptor_frozen_little_endian_words) ... ok\ntest_dtm_sync_independent_core_vector (test_native_model.NativeModels.test_dtm_sync_independent_core_vector) ... ok\ntest_matching_sync_does_not_fix_header_or_tail (test_native_model.NativeModels.test_matching_sync_does_not_fix_header_or_tail) ... ok\ntest_normal_ble_dewhitening_changes_esb_interpretation (test_native_model.NativeModels.test_normal_ble_dewhitening_changes_esb_interpretation) ... ok\ntest_whitening_independent_core37_vector (test_native_model.NativeModels.test_whitening_independent_core37_vector) ... ok\ntest_blank_format_and_zero_read_distinction (test_native_tx_model.NativeTxModels.test_blank_format_and_zero_read_distinction) ... ok\ntest_class2_branch_uses_its_own_table (test_native_tx_model.NativeTxModels.test_class2_branch_uses_its_own_table) ... ok\ntest_clock_wrap_and_physical_not_logical_index (test_native_tx_model.NativeTxModels.test_clock_wrap_and_physical_not_logical_index) ... ok\ntest_inputs_remain_bounded (test_native_tx_model.NativeTxModels.test_inputs_remain_bounded) ... ok\ntest_new_format_independent_literal_word_vector (test_native_tx_model.NativeTxModels.test_new_format_independent_literal_word_vector) ... ok\ntest_reference_clamp_boundaries (test_native_tx_model.NativeTxModels.test_reference_clamp_boundaries) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 0.456s\n\nOK\n",
+  "old_results_byte_identical_to_commit": "37b7cc5",
+  "old_result_paths_checked": [
+    "tracks/proprietary-gfsk/results/assessment.json",
+    "tracks/proprietary-gfsk/results/crosscheck.json",
+    "tracks/proprietary-gfsk/results/native-audit.json",
+    "tracks/proprietary-gfsk/results/native-verification.json",
+    "tracks/proprietary-gfsk/results/verification.json"
+  ],
+  "hardware_native_helper_or_firmware_execution": false,
+  "state_import_or_register_fix_added": false,
+  "new_audit_result_sha256": "23616481afd62bc24f1163b0415dc46bf64ff7fc643267b3adf3555274f77ec8",
+  "source_hashes": {
+    "native_tx_audit.py": "87c3b2b7c621171bf8561e38f94af6cc55676e007f5dd21e791386ae9cdb3ba7",
+    "native_tx_model.py": "bc3d5b3a6d1ea87a1a1b8378e623d0685ffa8a278ace2856c5d151af28f6e729",
+    "native_tx_references.json": "03e6209e9d81a1e05d30b18d6b79768692dc864ee726240c92a613d7d2bcd110",
+    "NATIVE_TX_STATE.md": "4517f6630ed50df206cddaac9ed3e944bbf86a32b90862d9240bb374cb805c18",
+    "test_native_tx_model.py": "1ba72653b4ef0ccb2d883253ddf5d5538b0d8632d1f988ccecf6b663cee69c54"
+  }
+}

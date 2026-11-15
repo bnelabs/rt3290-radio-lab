@@ -1,0 +1,41 @@
+{
+  "evidence_kind": "offline-verification",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [GCC 13.3.0]",
+  "focused_test_command": "python3 -m unittest discover -s tracks/proprietary-gfsk/tests -v",
+  "focused_test_log": "test_exact_center_and_edge (test_assess.ConditionalModels.test_exact_center_and_edge) ... ok\ntest_short_frame_and_lane_counterexample (test_assess.ConditionalModels.test_short_frame_and_lane_counterexample) ... ok\ntest_crc_against_long_division (test_esb.ESBTests.test_crc_against_long_division) ... ok\ntest_external_vectors (test_esb.ESBTests.test_external_vectors) ... ok\ntest_framing_and_known_content_negatives (test_esb.ESBTests.test_framing_and_known_content_negatives) ... ok\ntest_independent_static_example_rejected (test_esb.ESBTests.test_independent_static_example_rejected) ... ok\ntest_noise_frozen_and_limits (test_esb.ESBTests.test_noise_frozen_and_limits) ... ok\ntest_single_bit_errors_and_truncation (test_esb.ESBTests.test_single_bit_errors_and_truncation) ... ok\ntest_synthetic_matrix (test_esb.ESBTests.test_synthetic_matrix) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.692s\n\nOK\n",
+  "cli_checks": [
+    {
+      "check": "positive",
+      "exit_status": 0,
+      "expected_status": 0,
+      "passed": true
+    },
+    {
+      "check": "wrong-known-content",
+      "exit_status": 1,
+      "expected_status": 1,
+      "passed": true
+    },
+    {
+      "check": "inverted-positive",
+      "exit_status": 0,
+      "expected_status": 0,
+      "passed": true
+    },
+    {
+      "check": "malformed",
+      "exit_status": 2,
+      "expected_status": 2,
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "tracks/proprietary-gfsk/assess.py": "8b87e1ef81f5eff8d1b44769bffa1d2104f5ac65658ddec403372e7cc7e23d1c",
+    "tracks/proprietary-gfsk/crosscheck.py": "c312986eeba2f4a7b471d1ef35f752088e059a8f30d7ba1d3853aa0cc4a92225",
+    "tracks/proprietary-gfsk/esb.py": "1e23ef737377d822cb3a3169e50f8cb96412498bce34193224ed0b9a298ac7a4",
+    "tracks/proprietary-gfsk/fetch_references.py": "4b4554bcd1b00f10349c42752bf8b97bfb9b3e32cb71c1024571d07ae7ee7b4f",
+    "tracks/proprietary-gfsk/tests/test_assess.py": "4be0b49f19bdd2d781774965756c211bfa237b7036e1c0c7d64feac92307b21b",
+    "tracks/proprietary-gfsk/tests/test_esb.py": "974df33099a5fe728a0aab17247bf35f28a329179d62324ac1ceeb990b70c250"
+  },
+  "hardware_commands_executed": false
+}
