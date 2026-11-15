@@ -12,6 +12,12 @@ path. Normal BLE scanning still has incompatible address/header/CRC processing;
 CRC-error DMA delivery and complete ESB bits remain unproved. The follow-up has
 15 passing offline tests and performs no native or hardware operation.
 
+**LE transmit-state follow-up:** [the power/calibration dependency audit](NATIVE_TX_STATE.md)
+shows that event-3 initialization does run RT3290 RF setup and initializes LE
+power indices. It identifies a hardcoded EEPROM format and a separate timer
+fallback without proposing a state patch. The latest suite has 21 passing tests;
+all prior result artifacts are retained unchanged.
+
 [The findings](FINDINGS.md) separate documented protocol behavior, software
 validation, recorded capture inventory, and conditional bandwidth/timing models.
 [The cooperating experiment](EXPERIMENT.md) specifies the transmitter, reception
