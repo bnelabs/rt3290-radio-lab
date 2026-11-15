@@ -1,0 +1,373 @@
+{
+  "evidence_kind": "read_only_final_inventory",
+  "observations": [
+    {
+      "boot_id_sha256": "1b9a4275367ae0271b78f88a254651399181b655c206561e14dab1efc21219b1",
+      "capabilities": {
+        "frequencies_mhz": [
+          2412,
+          2417,
+          2422,
+          2427,
+          2432,
+          2437,
+          2442,
+          2447,
+          2452,
+          2457,
+          2462,
+          2467,
+          2472,
+          2484
+        ],
+        "monitor_advertised": true,
+        "mu_beamformee_advertised": false,
+        "su_beamformee_advertised": false,
+        "vht_advertised": false
+      },
+      "commands": {
+        "info_after": {
+          "argv": [
+            "iw",
+            "dev",
+            "wlo1",
+            "info"
+          ],
+          "empty_stdout": false,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "295938a26c85553c30a87a37960757123a4da86f593ed39f83c68d81d450ff84"
+        },
+        "info_before": {
+          "argv": [
+            "iw",
+            "dev",
+            "wlo1",
+            "info"
+          ],
+          "empty_stdout": false,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "295938a26c85553c30a87a37960757123a4da86f593ed39f83c68d81d450ff84"
+        },
+        "phy": {
+          "argv": [
+            "iw",
+            "phy",
+            "phy4",
+            "info"
+          ],
+          "empty_stdout": false,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "5417d8ccd4b2ee6837eec29c1fc2e374a7c514604bc13ca35536647dbe9efb36"
+        },
+        "stations": {
+          "argv": [
+            "iw",
+            "dev",
+            "wlo1",
+            "station",
+            "dump"
+          ],
+          "empty_stdout": true,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "survey": {
+          "argv": [
+            "iw",
+            "dev",
+            "wlo1",
+            "survey",
+            "dump"
+          ],
+          "empty_stdout": false,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "b28be2856c08b590f73513023f35b93e4552ccaa008f96464af6e7829d28c171"
+        }
+      },
+      "device_path": "/sys/devices/pci0000:00/0000:00:04.0/0000:02:00.0",
+      "driver": "rt2800pci",
+      "evidence_kind": "read_only_driver_observation",
+      "info": {
+        "center1_mhz": null,
+        "channel": null,
+        "mode": "managed",
+        "phy": "phy4",
+        "primary_frequency_mhz": null,
+        "width_mhz": null
+      },
+      "info_stable_during_query": true,
+      "interface": "wlo1",
+      "iq_layout": null,
+      "kernel_release": "6.8.0-149-generic",
+      "monotonic_ns": 2792471862332,
+      "motion_label": null,
+      "note": "Sequential queries, not an atomic snapshot. Empty successful survey is not zero occupancy. No raw/CSI data collected.",
+      "operstate": "down",
+      "phase_coherence": null,
+      "position_m": null,
+      "query_duration_ns": 25338651,
+      "radio_label": "internal-rt3290",
+      "sample_rate_hz": null,
+      "schema": "sensing-observation-v1",
+      "stations": [],
+      "survey": [
+        {
+          "active_ms": 2243947,
+          "busy_ms": 285564,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2412,
+          "noise_dbm": null
+        },
+        {
+          "active_ms": 1669,
+          "busy_ms": 236,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2417,
+          "noise_dbm": null
+        },
+        {
+          "active_ms": 1668,
+          "busy_ms": 121,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2422,
+          "noise_dbm": null
+        },
+        {
+          "active_ms": 1665,
+          "busy_ms": 193,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2427,
+          "noise_dbm": null
+        },
+        {
+          "active_ms": 1668,
+          "busy_ms": 530,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2432,
+          "noise_dbm": null
+        },
+        {
+          "active_ms": 1664,
+          "busy_ms": 617,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2437,
+          "noise_dbm": null
+        },
+        {
+          "active_ms": 1665,
+          "busy_ms": 574,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2442,
+          "noise_dbm": null
+        },
+        {
+          "active_ms": 1669,
+          "busy_ms": 178,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2447,
+          "noise_dbm": null
+        },
+        {
+          "active_ms": 1664,
+          "busy_ms": 113,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2452,
+          "noise_dbm": null
+        },
+        {
+          "active_ms": 1668,
+          "busy_ms": 191,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2457,
+          "noise_dbm": null
+        },
+        {
+          "active_ms": 1666,
+          "busy_ms": 394,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2462,
+          "noise_dbm": null
+        },
+        {
+          "active_ms": 1669,
+          "busy_ms": 161,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2467,
+          "noise_dbm": null
+        },
+        {
+          "active_ms": 1667,
+          "busy_ms": 128,
+          "driver_in_use_flag": true,
+          "frequency_mhz": 2472,
+          "noise_dbm": null
+        }
+      ],
+      "tool_sha256": "506d140cfc6fd42a5390a17edcb3732bec211c6fb565599b5e6d4403aa6b9a3b",
+      "utc": "2026-11-15T07:14:50.069391+00:00"
+    },
+    {
+      "boot_id_sha256": "1b9a4275367ae0271b78f88a254651399181b655c206561e14dab1efc21219b1",
+      "capabilities": {
+        "frequencies_mhz": [
+          2412,
+          2417,
+          2422,
+          2427,
+          2432,
+          2437,
+          2442,
+          2447,
+          2452,
+          2457,
+          2462,
+          2467,
+          2472,
+          2484,
+          5180,
+          5200,
+          5220,
+          5240,
+          5260,
+          5280,
+          5300,
+          5320,
+          5500,
+          5520,
+          5540,
+          5560,
+          5580,
+          5600,
+          5620,
+          5640,
+          5660,
+          5680,
+          5700,
+          5720,
+          5745,
+          5765,
+          5785,
+          5805,
+          5825
+        ],
+        "monitor_advertised": true,
+        "mu_beamformee_advertised": true,
+        "su_beamformee_advertised": true,
+        "vht_advertised": true
+      },
+      "commands": {
+        "info_after": {
+          "argv": [
+            "iw",
+            "dev",
+            "wlxd03745071a6d",
+            "info"
+          ],
+          "empty_stdout": false,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "59803c8f016ed3a8dfe93146c52a09d46fe22faf775900dfee12eb121f91045a"
+        },
+        "info_before": {
+          "argv": [
+            "iw",
+            "dev",
+            "wlxd03745071a6d",
+            "info"
+          ],
+          "empty_stdout": false,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "59803c8f016ed3a8dfe93146c52a09d46fe22faf775900dfee12eb121f91045a"
+        },
+        "phy": {
+          "argv": [
+            "iw",
+            "phy",
+            "phy0",
+            "info"
+          ],
+          "empty_stdout": false,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "2d7da332b2002a9c115fb981a048b9a3bb318bdcc3b946bb0cdaf3440bed97e7"
+        },
+        "stations": {
+          "argv": [
+            "iw",
+            "dev",
+            "wlxd03745071a6d",
+            "station",
+            "dump"
+          ],
+          "empty_stdout": false,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "57ffbf1211131aa488bd810b5df548f0d0601b0c743823bccb1b9eb6c2f07a2a"
+        },
+        "survey": {
+          "argv": [
+            "iw",
+            "dev",
+            "wlxd03745071a6d",
+            "survey",
+            "dump"
+          ],
+          "empty_stdout": true,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "device_path": "/sys/devices/pci0000:00/0000:00:10.1/usb7/7-1/7-1:1.0",
+      "driver": "rtw_8821au",
+      "evidence_kind": "read_only_driver_observation",
+      "info": {
+        "center1_mhz": 5210,
+        "channel": 40,
+        "mode": "managed",
+        "phy": "phy0",
+        "primary_frequency_mhz": 5200,
+        "width_mhz": 80
+      },
+      "info_stable_during_query": true,
+      "interface": "wlxd03745071a6d",
+      "iq_layout": null,
+      "kernel_release": "6.8.0-149-generic",
+      "monotonic_ns": 2792503241020,
+      "motion_label": null,
+      "note": "Sequential queries, not an atomic snapshot. Empty successful survey is not zero occupancy. No raw/CSI data collected.",
+      "operstate": "up",
+      "phase_coherence": null,
+      "position_m": null,
+      "query_duration_ns": 22958348,
+      "radio_label": "usb-rtl8811au",
+      "sample_rate_hz": null,
+      "schema": "sensing-observation-v1",
+      "stations": [
+        {
+          "associated_at_boottime_seconds": 1519.735,
+          "connected_seconds": 1274,
+          "inactive_ms": 15,
+          "peer_sha256": "31487e62e80ae63bfdda5f2befd3d27a730d58859dad02cb1db8cf543f0054ab",
+          "reported_chain_signal_dbm": [
+            -52
+          ],
+          "reported_signal_avg_dbm": -53,
+          "reported_signal_dbm": -52,
+          "rx_packets": 176943,
+          "signal_semantics": "cached last/averaged received-packet driver estimates; no sampling or calibration guarantee"
+        }
+      ],
+      "survey": [],
+      "tool_sha256": "506d140cfc6fd42a5390a17edcb3732bec211c6fb565599b5e6d4403aa6b9a3b",
+      "utc": "2026-11-15T07:14:50.098398+00:00"
+    }
+  ],
+  "original_link_identity_frequency_and_modes_retained": true
+}

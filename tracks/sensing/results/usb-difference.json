@@ -1,0 +1,20 @@
+{
+  "active_ms": null,
+  "busy_ms": null,
+  "busy_percent": null,
+  "elapsed_seconds": 1.071567896,
+  "motion_label": null,
+  "position_m": null,
+  "primary_frequency_mhz": 5200,
+  "reason": "current_channel_survey_missing_or_ambiguous",
+  "schema": "sensing-difference-v1",
+  "station_differences": [
+    {
+      "association_continuity_verified": true,
+      "peer_sha256": "31487e62e80ae63bfdda5f2befd3d27a730d58859dad02cb1db8cf543f0054ab",
+      "reported_signal_change_db": 4,
+      "rx_packets_delta": 65
+    }
+  ],
+  "valid": false
+}

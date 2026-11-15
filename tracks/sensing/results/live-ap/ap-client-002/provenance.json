@@ -1,0 +1,66 @@
+{
+  "archiver_sha256": "6a73cce3be89667b20218cd5c813b6ce46b2ffa16800b76dc891e72e4468077c",
+  "coordinator_attestation": {
+    "initial_recovery_difference_was_only_a_new_empty_ip_nat_table": true,
+    "parent_FD9_lock_retained_until_reviewed_finish": true,
+    "parent_lock_released_after_final_audit": true,
+    "user_confirmed_alternative_network_paths_disabled": null
+  },
+  "intermediate_failed_audit_snapshot_in_private_directory": false,
+  "note": "The private trials did not record a runner revision/hash at execution. Reviewed source is pinned separately; its exact runtime identity is not retroactively asserted.",
+  "offline_checks": {
+    "final_audit_exactly_reproduced": true,
+    "known_payload_rehashed": true,
+    "private_firewall_before_after_hashes_match_inventories": true,
+    "recorded_mutation_and_rule_probe_statuses_expected": true
+  },
+  "private_cache_relative_directory": ".cache/ap-client-002",
+  "private_evidence_sha256": {
+    "active.json": "78f2cb64a9895f1bf9ed29f45ad3bf4f6b39faba90d1fac9246562147b27b79d",
+    "after.json": "db7f645728af10f69a129bf0acf8834218598b3c8537ba3c3d634e4b55db1619",
+    "audit.json": "91b6c14ff53d23a21a033c832b37182ae16b3ddd6b97fd5a94f6051c000491ff",
+    "before.json": "427f3a30f8faf4aef86ced37ff9c3896f794487c5c56f57c7e542beb494d3838",
+    "client-forward-counters-private.txt": "f82a11eb68e7c8f665aa69b05f4b1b973f73aca643c4400d2eb50c78bd938984",
+    "client-stations-private.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coordinator-http-rule.json": "5db3e33e7b9bb2a11e6a66829f13c073763f7e54fc7b27fe2142f612f859ba9d",
+    "firewall-after-private.json": "f1d823498ce02951dbb657d7fcda6b6d594390e54cb19449e6b205543410eb52",
+    "firewall-before-private.json": "8fd8f5bbfbf3a1f8f8c0e65191ea8e6e6e02a8f1c1d2fd713083adeb5dd37409",
+    "plan.json": "63a0950f7c38dcfef5339bd13b3d1cfcbf4bf561af0439afbf2430ae0bfcceb1",
+    "received.bin": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+    "result.json": "ec957bffea7a6ab92574dc54d17bad3ff774610871d7784710d0752b9fa5c153"
+  },
+  "recorded_inventory_tool_sha256": "c08d9444b8387c21a926a9dfa866cba5d0cb7182dc68ea86cdf0d631ea1b8e76",
+  "redaction": {
+    "method": "Explicit field allowlist; raw command outputs and event identities omitted",
+    "omitted": [
+      "credentials and runtime credential paths",
+      "raw firewall snapshots/counters",
+      "MACs, peer hashes and client event addresses",
+      "connection UUIDs and local process identities",
+      "unrelated routes, addresses, SSIDs and device paths"
+    ]
+  },
+  "reviewed_source_files": {
+    "tracks/sensing/ap_preflight.py": {
+      "archival_worktree_sha256": "c08d9444b8387c21a926a9dfa866cba5d0cb7182dc68ea86cdf0d631ea1b8e76",
+      "reviewed_revision_sha256": "c08d9444b8387c21a926a9dfa866cba5d0cb7182dc68ea86cdf0d631ea1b8e76"
+    },
+    "tracks/sensing/ap_trial.py": {
+      "archival_worktree_sha256": "f04ce4c748290396d14234c0f7f3a729d6d53c7fd9be36522163df0789c4d5a3",
+      "reviewed_revision_sha256": "27e011b6f75f9d71835f7bfb818dd7e0463e2535125cd1ac83cfe27b04ad8cb7"
+    },
+    "tracks/sensing/file_exchange.py": {
+      "archival_worktree_sha256": "b11c72094f8a2552d6c2f79e20e8ad29fa50845800e4bacd37332e0e9110463d",
+      "reviewed_revision_sha256": "b11c72094f8a2552d6c2f79e20e8ad29fa50845800e4bacd37332e0e9110463d"
+    },
+    "tracks/sensing/measure.py": {
+      "archival_worktree_sha256": "506d140cfc6fd42a5390a17edcb3732bec211c6fb565599b5e6d4403aa6b9a3b",
+      "reviewed_revision_sha256": "506d140cfc6fd42a5390a17edcb3732bec211c6fb565599b5e6d4403aa6b9a3b"
+    }
+  },
+  "reviewed_source_revision": "e00730eae342183f6cb89eced0f85b48af4da698",
+  "runtime_ap_trial_revision": null,
+  "runtime_ap_trial_sha256": null,
+  "schema": "temporary-ap-public-provenance-v1",
+  "trial": "ap-client-002"
+}

@@ -1,0 +1,79 @@
+{
+  "archiver_sha256": "008965771898fe196c7d8e151852d70d460f99fb21cf6d8acdc12007f3ce422d",
+  "coordinator_attestation": {
+    "USB_roams_during_trial": true,
+    "initial_recovery_difference_was_only_a_new_empty_ip_nat_table": true,
+    "parent_FD9_lock_retained_until_reviewed_finish": true,
+    "parent_lock_released_after_final_audit": true,
+    "temporary_monitor_created_then_removed": true,
+    "user_confirmed_cellular_data_off": true
+  },
+  "intermediate_failed_audit_snapshot_in_private_directory": false,
+  "note": "Coordinator-recorded runtime commit/source hashes are preserved and verified against Git. Credentials, free-text mode and optional password-selector metadata are not published.",
+  "offline_checks": {
+    "final_audit_exactly_reproduced": true,
+    "known_payload_rehashed": true,
+    "private_firewall_before_after_hashes_match_inventories": true,
+    "recorded_mutation_and_rule_probe_statuses_expected": true
+  },
+  "private_cache_relative_directory": ".cache/ap-client-004",
+  "private_evidence_sha256": {
+    "active.json": "f7907bff198b5a0ec69aeeb2f9c88f6325151e258e1fdf64368e4e4111e99111",
+    "after.json": "6844fe9b5c8c9b51bf8b339337eabbca9e925fac371891abec742b8b13707b5f",
+    "audit.json": "91b6c14ff53d23a21a033c832b37182ae16b3ddd6b97fd5a94f6051c000491ff",
+    "auth-diagnostic-metadata.json": "7f468882ae9e0e832d7375b24829fbeaf72c302e68ab6f907ecdecd42920e7ae",
+    "auth-diagnostic-tool-private.log": "1de74ae7faf812648bb4e97d1c94707544924b66d4534c64e92b80a11e02debd",
+    "before.json": "c286967e6912adf0925ae1164b26ee631c9d9706e1742b18a1fc49b04b0c2360",
+    "client-forward-counters-private.txt": "5ecff804ce2d9e9069524bb0238af6ff1ac7acf373700896b3e5174f11017aa9",
+    "client-stations-private.txt": "30303b0fad4eb5c15f0f7400f4231e92ea15ee4110d81c4df65a1b8dbb085946",
+    "coordinator-runtime.json": "c0c72c5c49622a73aa8564d81dd42182f755e1866e3e3214e2dc0dbe230961cb",
+    "firewall-after-private.json": "4f0f23f33469fc48d3379154217f7c2f72975e3c665db090cc067469d67cd49e",
+    "firewall-before-private.json": "244676a2968fdacfa421a6ce3825cf9a884f92e9ae5cf63aab7e4565088e0ded",
+    "join-diagnostic-private.log": "847fc49a8a2cc836aabf5c77713cc9abb168a6eaa08b5d06c98ae293677a1119",
+    "plan.json": "614587464d2133bd2b0d745f17b640c07204e0e80cf39b4ce7f1b66a49a968cc",
+    "received.bin": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+    "result.json": "1ca75e91589f3d8a6ce23efbd074bfc19f2370403aaa5c168930efde1a8f5cd7",
+    "user-confirmation.json": "9b6c37c3f68570d31508fb438bf1bb9f2839b1a4f21d9e1bbf0ba1e1f70b2742"
+  },
+  "recorded_client_wait_seconds": 1800,
+  "recorded_inventory_tool_sha256": "c08d9444b8387c21a926a9dfa866cba5d0cb7182dc68ea86cdf0d631ea1b8e76",
+  "recorded_runtime_source_sha256": {
+    "ap_preflight.py": "c08d9444b8387c21a926a9dfa866cba5d0cb7182dc68ea86cdf0d631ea1b8e76",
+    "ap_trial.py": "29cc50574ac7f2fef011cd01ab35ff91f04f86528f5a1813b8e97b0b825d27f6",
+    "file_exchange.py": "b11c72094f8a2552d6c2f79e20e8ad29fa50845800e4bacd37332e0e9110463d"
+  },
+  "redaction": {
+    "method": "Explicit field allowlist; raw command outputs and event identities omitted",
+    "omitted": [
+      "credentials and runtime credential paths",
+      "raw firewall snapshots/counters",
+      "MACs, peer hashes and client event addresses",
+      "connection UUIDs and local process identities",
+      "unrelated routes, addresses, SSIDs and device paths"
+    ]
+  },
+  "reviewed_source_files": {
+    "tracks/sensing/ap_preflight.py": {
+      "archival_worktree_sha256": "c08d9444b8387c21a926a9dfa866cba5d0cb7182dc68ea86cdf0d631ea1b8e76",
+      "reviewed_revision_sha256": "c08d9444b8387c21a926a9dfa866cba5d0cb7182dc68ea86cdf0d631ea1b8e76"
+    },
+    "tracks/sensing/ap_trial.py": {
+      "archival_worktree_sha256": "29cc50574ac7f2fef011cd01ab35ff91f04f86528f5a1813b8e97b0b825d27f6",
+      "reviewed_revision_sha256": "27e011b6f75f9d71835f7bfb818dd7e0463e2535125cd1ac83cfe27b04ad8cb7"
+    },
+    "tracks/sensing/file_exchange.py": {
+      "archival_worktree_sha256": "b11c72094f8a2552d6c2f79e20e8ad29fa50845800e4bacd37332e0e9110463d",
+      "reviewed_revision_sha256": "b11c72094f8a2552d6c2f79e20e8ad29fa50845800e4bacd37332e0e9110463d"
+    },
+    "tracks/sensing/measure.py": {
+      "archival_worktree_sha256": "506d140cfc6fd42a5390a17edcb3732bec211c6fb565599b5e6d4403aa6b9a3b",
+      "reviewed_revision_sha256": "506d140cfc6fd42a5390a17edcb3732bec211c6fb565599b5e6d4403aa6b9a3b"
+    }
+  },
+  "reviewed_source_revision": "e00730eae342183f6cb89eced0f85b48af4da698",
+  "runtime_ap_trial_revision": "e5e26573c6c4d002bd6910b2d14177ab0dd187a1",
+  "runtime_ap_trial_sha256": "29cc50574ac7f2fef011cd01ab35ff91f04f86528f5a1813b8e97b0b825d27f6",
+  "runtime_source_hashes_verified_against_commit": true,
+  "schema": "temporary-ap-public-provenance-v1",
+  "trial": "ap-client-004"
+}

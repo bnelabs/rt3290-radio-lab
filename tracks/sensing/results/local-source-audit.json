@@ -1,0 +1,88 @@
+{
+  "evidence_kind": "read_only_source_and_module_inventory",
+  "local_source_revision": null,
+  "source_module_correspondence_verified": false,
+  "note": "Installed DKMS directory has no Git metadata. File and module hashes identify inspected artifacts; do not establish source/binary correspondence.",
+  "files": [
+    {
+      "path": "/usr/src/rtw88-0.6/main.c",
+      "bytes": 71198,
+      "sha256": "85f0d42a0fb2a97a96bdec2ac462e7587dac9c15d3232067dfaf8dddc4a817d7"
+    },
+    {
+      "path": "/usr/src/rtw88-0.6/rtw8821a.c",
+      "bytes": 36775,
+      "sha256": "bf2df050e8467385f94c7a6fdbdf1490773a66bbaff98d7e541b55372317e46d"
+    },
+    {
+      "path": "/usr/src/rtw88-0.6/rx.c",
+      "bytes": 10022,
+      "sha256": "6f128cbfa705bd4ad8770623a5a6c5743803d889ee9fdfacfb366573c1c532d2"
+    },
+    {
+      "path": "/usr/src/rtw88-0.6/mac80211.c",
+      "bytes": 28325,
+      "sha256": "7a4918c3299600c1b5abc24419eb015b055d08915d006528bb1075f274fae40d"
+    },
+    {
+      "path": "/usr/src/rtw88-0.6/bf.c",
+      "bytes": 12653,
+      "sha256": "bd364e300e7b754550f6a8e6004d582fee4dc9b34a4c7e4b8289f7ce11d8f26b"
+    },
+    {
+      "path": "/usr/src/rtw88-0.6/main.h",
+      "bytes": 54454,
+      "sha256": "b5cc60af7981db4b4cdd34ecad7c624e19e86515dbb262a8606dd246a6cb8787"
+    },
+    {
+      "path": "/usr/src/rtw88-0.6/dkms.conf",
+      "bytes": 1030,
+      "sha256": "444c1a3b4d23c81150d77d02c71e52984d6adeeb4d60bb16d8c98aedae31f663"
+    }
+  ],
+  "modules": [
+    {
+      "module": "rtw_8821au",
+      "path": "/lib/modules/6.8.0-149-generic/updates/dkms/rtw_8821au.ko.zst",
+      "compressed_file_sha256": "e3b435d9dca19481787af41266535b3e6bd40c73450c22d7258595c5edc11534",
+      "srcversion": "0742155A7878879A21F5D40"
+    },
+    {
+      "module": "rtw_8821a",
+      "path": "/lib/modules/6.8.0-149-generic/updates/dkms/rtw_8821a.ko.zst",
+      "compressed_file_sha256": "1f973cdcff30905b0df04ebe31bc4358c5ddfd00481f699c1266fc4652e6bfdb",
+      "srcversion": "2691B7AD6C3425BC13F87BB"
+    },
+    {
+      "module": "rtw_core",
+      "path": "/lib/modules/6.8.0-149-generic/updates/dkms/rtw_core.ko.zst",
+      "compressed_file_sha256": "d0ad6eef11c8d036e10dec67a4c60d1c6e1ab9cdf35da5914cbecd6d890017cf",
+      "srcversion": "641DCDBA5D60580F01574FE"
+    },
+    {
+      "module": "rtw_88xxa",
+      "path": "/lib/modules/6.8.0-149-generic/updates/dkms/rtw_88xxa.ko.zst",
+      "compressed_file_sha256": "d58f7797d431b9c2363a237d173477bd47440a78e2a30dacea6cb7ad6fad8c27",
+      "srcversion": "A476FAEDD41DF0F8261C9E7"
+    },
+    {
+      "module": "rt2800pci",
+      "path": "/lib/modules/6.8.0-149-generic/kernel/drivers/net/wireless/ralink/rt2x00/rt2800pci.ko.zst",
+      "compressed_file_sha256": "80a30ccbc6f0f01fd48a90c4d964d140ccd004782a852c65ec7626462d86bb11",
+      "srcversion": "C8FE1FEDE8464145DB05BFD"
+    },
+    {
+      "module": "rt2800lib",
+      "path": "/lib/modules/6.8.0-149-generic/kernel/drivers/net/wireless/ralink/rt2x00/rt2800lib.ko.zst",
+      "compressed_file_sha256": "87f22233306275d2f53dc169e0db2930c5a42bf43fc1c3ef4626fc33c3588d24",
+      "srcversion": "151943BAACCCC86195C4B0F"
+    }
+  ],
+  "observed_bf_parameter": "Y",
+  "findings": {
+    "main.c": "rtw_init_vht_cap advertises SU/MU beamformee unconditionally in this local source",
+    "rtw8821a.c": "config_bfee=NULL; cfg_csi_rate=NULL; csi_buf_pg_num=0; bfer slot counts absent in hardware spec",
+    "rx.c": "signal/chain_signal, rate, width, frequency and tsf_low metadata; no complex channel vector exported in inspected path",
+    "mac80211.c": "monitor filter flags supported; no get_survey callback in local ops table"
+  }
+}

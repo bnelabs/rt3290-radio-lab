@@ -1,0 +1,110 @@
+{
+  "ap": {
+    "activation_succeeded": true,
+    "driver": "rt2800pci",
+    "in_memory_profile_requested": true,
+    "independent_beacon_or_handshake_capture_published": false,
+    "ipv4_cidr": "10.42.113.1/24",
+    "mode_observed": "AP",
+    "primary_frequency_mhz": 2437,
+    "security_requested": "WPA2/RSN/CCMP",
+    "wireless_handshake_independently_captured": false
+  },
+  "client_session": {
+    "browser_external_fetch_reported": null,
+    "client_roundtrip_verified": false,
+    "enabled": true,
+    "event_counts": {},
+    "forwarded_packet_counts": {
+      "inbound_established": 0,
+      "outbound": 0
+    },
+    "internet_relay_end_to_end_verified": false,
+    "non_host_event_peer_count": 0,
+    "observed_associated_station_count": 0,
+    "owned_wireless_client_tested": false,
+    "runner_correlated_internet_signals_passed": false,
+    "user_confirmed_alternative_network_paths_disabled": null
+  },
+  "evidence_kind": "coordinator_live_AP_activation_with_host_local_service_checks",
+  "host_local_dns": {
+    "answer_count": 1,
+    "queried_name": "localhost",
+    "rcode": 0,
+    "response_received": true,
+    "wireless_client_tested": false
+  },
+  "host_local_http": {
+    "bytes_each_direction": 1048576,
+    "passed": true,
+    "path": "Host TCP to its own AP IPv4 address; wireless hop was not tested",
+    "received_payload_hash_rechecked_offline": true,
+    "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"
+  },
+  "limits": [
+    "Host-local service checks are distinct from non-host client event/counter results",
+    "A browser Internet result is correlated with station/forwarding state by the runner; it is not an endpoint packet trace",
+    "No independently captured WPA handshake or beacon is published",
+    "Final audit is a recorded state comparison; not an atomic snapshot or guarantee for future runs"
+  ],
+  "mutation_command_exit_statuses": [
+    {
+      "operation": "nmcli.connection.add",
+      "returncode": 0
+    },
+    {
+      "operation": "nmcli.connection.up",
+      "returncode": 0
+    },
+    {
+      "operation": "nmcli.connection.down",
+      "returncode": 0
+    },
+    {
+      "operation": "nmcli.connection.delete",
+      "returncode": 0
+    },
+    {
+      "operation": "restore_saved_sysctls",
+      "returncode": 0
+    }
+  ],
+  "observed_utc": {
+    "active": "2026-11-15T15:07:50.969802+00:00",
+    "before": "2026-11-15T15:07:49.779745+00:00",
+    "recovered": "2026-11-15T15:11:44.631509+00:00"
+  },
+  "protected_usb": {
+    "default_route_preserved_at_active_snapshot": true,
+    "driver": "rtw_8821au",
+    "primary_frequency_mhz": 5200,
+    "same_interface_info_before_active_after": true,
+    "same_peer_before_active_after": true,
+    "width_mhz": 80
+  },
+  "recovery": {
+    "after_sysctls": {
+      "ip_dynaddr": "0",
+      "ip_forward": "1"
+    },
+    "all_checks_passed": true,
+    "before_sysctls": {
+      "ip_dynaddr": "0",
+      "ip_forward": "1"
+    },
+    "check_count": 29,
+    "cleanup_error_count": 0,
+    "coordinator_http_rule_sidecar_present": true,
+    "final_internal_connected": false,
+    "final_internal_ipv4_address_count": 0,
+    "final_internal_mode": "managed",
+    "new_rule_free_nat_table_removed_after_coordinator_review": true,
+    "private_runtime_credentials_removed_recorded": true,
+    "temporary_http_rule_absent_verified_by_runner": null,
+    "temporary_http_rule_comment_absent_in_final_firewall_snapshots": true,
+    "tracked_dnsmasq_identity_count": 1,
+    "tracked_dnsmasq_processes_exited_recorded": true
+  },
+  "schema": "temporary-ap-public-result-v1",
+  "trial": "ap-client-002"
+}

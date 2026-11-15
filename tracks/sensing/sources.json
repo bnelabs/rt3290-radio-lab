@@ -1,0 +1,69 @@
+{
+  "review_date": "2026-11-15",
+  "note": "Remote primary-source contents are ignored; exact bytes pinned by SHA-256. Linux v6.8 is not asserted to equal the running Ubuntu source.",
+  "files": [
+    {
+      "id": "linux-rt2800lib",
+      "cache_name": "rt2800lib.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800lib.c",
+      "revision": "v6.8",
+      "bytes": 391308,
+      "sha256": "9da4e7acda4ffccc0a975d0775277baa09d440abc05089b3205a067d664e97af",
+      "supports": "rt2800_agc_to_rssi / rt2800_process_rxwi / rt2800_get_survey"
+    },
+    {
+      "id": "linux-rx-status",
+      "cache_name": "rt2x00dev.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2x00dev.c",
+      "revision": "v6.8",
+      "bytes": 41759,
+      "sha256": "78f0219215dcf32714bdd72f8ce38043f1cac86fed29d24afae19cf37c6d1c2d",
+      "supports": "RX metadata path, not CSI export"
+    },
+    {
+      "id": "linux-vht-action",
+      "cache_name": "ieee80211.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/include/linux/ieee80211.h",
+      "revision": "v6.8",
+      "bytes": 169636,
+      "sha256": "638035bcc1e7d00aec5bb4ce27a6a1f463fb167bc6ba674daa6de611f087dbe9",
+      "supports": "Action category 21 / compressed BF action 0; Action No Ack subtype"
+    },
+    {
+      "id": "wireshark-vht",
+      "cache_name": "packet-ieee80211.c",
+      "url": "https://gitlab.com/wireshark/wireshark/-/raw/v4.4.0/epan/dissectors/packet-ieee80211.c",
+      "revision": "v4.4.0",
+      "bytes": 2335091,
+      "sha256": "7e8106cc2e3414802ea5c5fe387925046e0521f399c4c004f1cc53ff5240ce8c",
+      "supports": "add_ff_vht_compressed_beamforming_report: fields, Ns table, codebooks, SNR, expected angle count"
+    },
+    {
+      "id": "wibfi-main",
+      "cache_name": "wibfi-main.py",
+      "url": "https://raw.githubusercontent.com/kfoysalhaque/Wi-BFI/47ca7f842d6efdff2f83b981a7c119327e8dc2d6/main.py",
+      "revision": "47ca7f842d6efdff2f83b981a7c119327e8dc2d6",
+      "bytes": 12685,
+      "sha256": "70f99672d54cef7c7aca670a3798e34eaad663133ea01d82c9d8ea57e095dd37",
+      "supports": "Pyshark/tshark filtering and angle reconstruction assumptions"
+    },
+    {
+      "id": "wibfi-utils",
+      "cache_name": "wibfi-utils.py",
+      "url": "https://raw.githubusercontent.com/kfoysalhaque/Wi-BFI/47ca7f842d6efdff2f83b981a7c119327e8dc2d6/utils.py",
+      "revision": "47ca7f842d6efdff2f83b981a7c119327e8dc2d6",
+      "bytes": 1204,
+      "sha256": "31402e0cb3cd227b41e4c6623609c74abf540eee573aa291cee890ce2ada242e",
+      "supports": "Auxiliary implementation inspected"
+    },
+    {
+      "id": "wibfi-recording",
+      "cache_name": "11ac_SU_3x1_40.pcapng",
+      "url": "https://raw.githubusercontent.com/kfoysalhaque/Wi-BFI/47ca7f842d6efdff2f83b981a7c119327e8dc2d6/traces/11ac_SU_3x1_40.pcapng",
+      "revision": "47ca7f842d6efdff2f83b981a7c119327e8dc2d6",
+      "bytes": 247720,
+      "sha256": "5607cc198383ee33739a231976032880a725354455ffb860c3c2105428fe5109",
+      "supports": "Third-party corpus; not local capture or known motion ground truth"
+    }
+  ]
+}

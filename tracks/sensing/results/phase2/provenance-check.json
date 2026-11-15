@@ -1,0 +1,19 @@
+{
+  "evidence_kind": "offline_reproduction_and_read_only_comparison",
+  "exact_saved_plan_reproduced": true,
+  "live_ap_or_client_test_performed": false,
+  "nm_offline_only": true,
+  "no_mutation_audit_passed": true,
+  "phase2_sources_verified": 7,
+  "reproduction_command": "python3 tracks/sensing/ap_preflight.py --inventory-file tracks/sensing/results/phase2/inventory-before.json",
+  "results_sha256": {
+    "ap-plan.json": "5c9b5a55e4545b5dd2271b7d0377c32fec95a51c65b8bb08422e5288a5580338",
+    "inventory-after.json": "0cf90d12ac33f9d74d974f4171e9a613a9342977266fc24bc3cda1023295063e",
+    "inventory-before.json": "dade772b487159d7f0d477ce5f6b7814efdc6c88a6dd6352ef66789338371897",
+    "no-mutation-audit.json": "91b6c14ff53d23a21a033c832b37182ae16b3ddd6b97fd5a94f6051c000491ff",
+    "verification.json": "108e25ee1842101ca3985ad3af244834876f082ac79294a2dee642ebb445a623"
+  },
+  "schema": "temporary-ap-provenance-v1",
+  "source_manifest_sha256": "86d9a224bb9720b3c9d3a16749d0f64fd4c59ebc1fb2a885b5f451eeb6742eab",
+  "tool_sha256": "c08d9444b8387c21a926a9dfa866cba5d0cb7182dc68ea86cdf0d631ea1b8e76"
+}
