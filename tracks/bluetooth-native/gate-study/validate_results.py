@@ -30,6 +30,24 @@ def validate(result):
         seen.add(key)
         asic = int(seed['asic_word'], 16)
         enabled = seed['le_flag']
+        require(mode in ('tables-only', 'BT_Initialise', 'BthInitializeAdapter', 'event3-zeroed-helper'), 'Unknown model')
+        if mode == 'event3-zeroed-helper':
+            require(case['model_class'] == 'event3-separate-zeroed-helper', 'Unlabeled event model')
+            require(asic == enabled == 0, 'Event model must not seed the kernel ASIC decision')
+            require(variant in ('original', 'keep-asic-and-le'), 'Unexpected event variant')
+            path = case['event_path']
+            require(path['event_number'] == 3 and path['kernel_state_transferred'] is False, 'Wrong event handshake model')
+            require(path['stop_before_sync_ioctl'] == '0x4afd42', 'Event model ran beyond the reviewed branch')
+            require(path['actual_guest_ranges'] == [['0x4afc20', '0x4afc42'], ['0x4afcdf', '0x4afd42']], 'Wrong event code fragments')
+            require(case['executed_entries'][:3] == ['RtbtCoreThread:event-dispatch', 'RtbtCoreThread:INIT_COREINIT_EVENT', 'BT_Initialise'], 'Direct event call not executed')
+            require(not {'BthInitializeAdapter', 'BthInitializeAsic'} & set(case['executed_entries']), 'Event model incorrectly runs the helper ASIC initializer')
+            snapshots = path['snapshots']
+            require([s['pc'] for s in snapshots] == ['0x4afd3d', '0x4a3916', '0x4afd42'], 'Wrong observation boundaries')
+            word = '0x32900003' if variant == 'original' else '0x0'
+            require([s['asic_word'] for s in snapshots] == ['0x0', word, word], 'Wrong event ASIC history')
+            require(all(s['le_flag'] == 0 and s['adapter_pointer'] == '0x10000000' for s in snapshots), 'Unexpected LE state transfer')
+        else:
+            require(case['model_class'] == 'conditional-seeded-function-model', 'Unlabeled conditional model')
         if mode == 'BthInitializeAdapter':
             require(asic in (0x32900002, 0x32900003, 0x32900010, 0x32900011, 0x3290001d), 'Unexpected modeled ASIC')
             enabled = int((asic & 0xffff) > 0x10)
@@ -51,15 +69,18 @@ def validate(result):
         else:
             require(not dispatch['events'], 'Disabled gate reached the completion handler')
         require(case['on_air_reception'] is None, 'Emulation cannot establish radio reception')
-    require(len(seen) == 36, 'Expected 18 distinct scenarios per helper')
+    require(len(seen) == 40, 'Expected 18 conditional plus two event scenarios per helper')
+    require(result['model_counts'] == {'conditional-seeded-function-model': 36, 'event3-separate-zeroed-helper': 4}, 'Wrong model counts')
     for helper in EXPECTED_HASHES:
         for mode, variant, flag, asic in (
             [('tables-only', 'original', f, 0x3290001d) for f in (0, 1)] +
             [('BT_Initialise', v, f, 0x3290001d) for v in ('original', 'keep-le', 'keep-asic-and-le') for f in (0, 1)] +
-            [('BthInitializeAdapter', v, 0, a) for v in ('original', 'keep-asic-and-le') for a in (0x32900002, 0x32900003, 0x32900010, 0x32900011, 0x3290001d)]
+            [('BthInitializeAdapter', v, 0, a) for v in ('original', 'keep-asic-and-le') for a in (0x32900002, 0x32900003, 0x32900010, 0x32900011, 0x3290001d)] +
+            [('event3-zeroed-helper', v, 0, 0) for v in ('original', 'keep-asic-and-le')]
         ):
             require((helper, mode, variant, flag, hex(asic)) in seen, 'Missing required matrix cell')
     return {'passed': True, 'cases': len(seen), 'helpers': len(EXPECTED_HASHES),
+            'conditional_seeded_cases': 36, 'zeroed_event_cases': 4,
             'native_helper_executed': False, 'hardware_accessed': False}
 
 

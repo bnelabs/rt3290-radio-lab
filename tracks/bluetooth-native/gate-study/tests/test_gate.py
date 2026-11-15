@@ -73,6 +73,41 @@ class GateTests(unittest.TestCase):
                     self.assertEqual(result['initialized']['asic_word'], hex(asic))
                     self.assertEqual(result['dispatch']['return_status'], 0 if enabled else 0x0c)
 
+    def test_event3_direct_call_cannot_inherit_the_kernel_asic_decision(self):
+        for image in (self.data, self.newer):
+            for variant in ('original', 'keep-asic-and-le'):
+                with self.subTest(variant=variant, helper=image[-16:]):
+                    result = scenario(image, variant, 0, 'event3-zeroed-helper', asic=0)
+                    self.assertEqual(result['executed_entries'][:3], [
+                        'RtbtCoreThread:event-dispatch', 'RtbtCoreThread:INIT_COREINIT_EVENT', 'BT_Initialise'])
+                    self.assertNotIn('BthInitializeAdapter', result['executed_entries'])
+                    self.assertNotIn('BthInitializeAsic', result['executed_entries'])
+                    snapshots = result['event_path']['snapshots']
+                    self.assertEqual([s['pc'] for s in snapshots], ['0x4afd3d', '0x4a3916', '0x4afd42'])
+                    final_word = '0x32900003' if variant == 'original' else '0x0'
+                    self.assertEqual([s['asic_word'] for s in snapshots], ['0x0', final_word, final_word])
+                    self.assertEqual([s['le_flag'] for s in snapshots], [0, 0, 0])
+                    self.assertFalse(result['event_path']['kernel_state_transferred'])
+                    self.assertEqual(result['initialized']['hci_version'], 4)
+                    self.assertEqual(result['dispatch']['return_status'], 0x0c)
+                    self.assertEqual(result['dispatch']['events'], [])
+
+    def test_event_model_rejects_injected_asic_state_or_flag(self):
+        for asic, flag in ((0x32900015, 0), (0, 1), (0x32900015, 1)):
+            with self.subTest(asic=asic, flag=flag), self.assertRaises(ValueError):
+                scenario(self.data, 'keep-asic-and-le', flag, 'event3-zeroed-helper', asic=asic)
+        machine = GateMachine(self.data, asic=0, initialization='zeroed-event-adapter')
+        machine.put(ADAPTER + ASIC_WORD, struct.pack('<Q', 0x32900015))
+        with self.assertRaises(ValueError):
+            machine.event3_initialize()
+
+    def test_event_branch_stops_before_kernel_sync_and_stubs_allocations(self):
+        result = scenario(self.data, 'original', 0, 'event3-zeroed-helper', asic=0)
+        allocations = [c for c in result['stubs'] if c['name'] == 'ral_mem_alloc']
+        self.assertEqual([c['arguments'][:2] for c in allocations], [['0x200', '0x1'], ['0x3f', '0x1']])
+        self.assertEqual(result['event_path']['stop_before_sync_ioctl'], '0x4afd42')
+        self.assertFalse(any(c['name'] in ('RT_PCI_IO_READ32', 'RT_PCI_IO_WRITE32') for c in result['stubs']))
+
     def test_enabled_setup_still_attempts_three_register_writes(self):
         result = scenario(self.data, 'original', 1, 'tables-only')
         writes = [(c['omitted_register_offset'], c['omitted_value']) for c in result['stubs'] if c['name'] == 'RT_PCI_IO_WRITE32']

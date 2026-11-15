@@ -9,7 +9,7 @@ import struct
 
 import unicorn
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_64, UC_HOOK_CODE, UC_HOOK_MEM_WRITE, UC_PROT_READ, UC_PROT_EXEC
-from unicorn.x86_const import UC_X86_REG_RIP, UC_X86_REG_RSP, UC_X86_REG_RAX, UC_X86_REG_RDI, UC_X86_REG_RSI, UC_X86_REG_RDX, UC_X86_REG_FS_BASE
+from unicorn.x86_const import UC_X86_REG_RIP, UC_X86_REG_RSP, UC_X86_REG_RBP, UC_X86_REG_RAX, UC_X86_REG_RDI, UC_X86_REG_RSI, UC_X86_REG_RDX, UC_X86_REG_FS_BASE
 
 HERE = Path(__file__).resolve().parent
 PIN = 'dea896a66a21c713d4a0b77a0ebc45a891234f21'
@@ -22,6 +22,8 @@ STACK, STACK_SIZE = 0x20000000, 0x20000
 TLS, STOP = 0x30000000, 0x40000000
 MMIO = 0x50000000  # Deliberately unmapped. Only explicit stubs may handle it.
 LE_FLAG, ASIC_WORD, PCI_CTRL = 0x2ec6d, 0x20, 0x2ec00
+EVENT_DISPATCH, EVENT3_ENTRY, EVENT3_RETURN = 0x4afc20, 0x4afcdf, 0x4afd42
+EVENT_FRAGMENTS = ((EVENT_DISPATCH, 0x4afc42), (EVENT3_ENTRY, EVENT3_RETURN))
 PATCHES = {
     'keep-le': [(0x4a38f6, bytes.fromhex('c6 80 6d ec 02 00 00'))],
     'keep-asic-and-le': [(0x4a38a6, bytes.fromhex('48 c7 40 20 03 00 90 32')),
@@ -92,11 +94,16 @@ class Elf:
 
 
 class GateMachine:
-    def __init__(self, data, variant='original', flag=0, asic=0x3290001d, canary=0x1122334455667788):
+    def __init__(self, data, variant='original', flag=0, asic=0x3290001d, canary=0x1122334455667788,
+                 initialization='seeded'):
         if sha(data) not in HELPERS.values():
             raise ValueError('Helper SHA-256 is not one of the pinned inputs')
         if flag not in (0, 1) or variant not in ('original', *PATCHES):
             raise ValueError('Invalid synthetic flag or variant')
+        if initialization not in ('seeded', 'zeroed-event-adapter'):
+            raise ValueError('Invalid adapter initialization')
+        if initialization == 'zeroed-event-adapter' and (flag or asic):
+            raise ValueError('The event-path adapter must begin zeroed, without ASIC/flag seeds')
         self.original_sha, self.elf = sha(data), Elf(data)
         modified = bytearray(data)
         self.patches = []
@@ -109,6 +116,9 @@ class GateMachine:
         self.guest_image_sha = sha(modified)
         self.variant, self.calls, self.events, self.steps = variant, [], [], 0
         self.entries = []
+        self.event3_active, self.event3_snapshots = False, []
+        self.initialization = initialization
+        self.mmio_base = MMIO if initialization == 'seeded' else 0
         self.stopped = False
         self.uc = Uc(UC_ARCH_X86, UC_MODE_64)
         for load in self.elf.loads:
@@ -122,10 +132,11 @@ class GateMachine:
             self.uc.mem_map(address, size)
         self.uc.reg_write(UC_X86_REG_FS_BASE, TLS)
         self.put(TLS + 0x28, struct.pack('<Q', canary))
-        self.put(ADAPTER, struct.pack('<Q', MMIO))
-        self.put(ADAPTER + ASIC_WORD, struct.pack('<Q', asic))
-        self.put(ADAPTER + LE_FLAG, bytes([flag]))
-        self.put(ADAPTER + PCI_CTRL, struct.pack('<Q', 1))
+        if initialization == 'seeded':
+            self.put(ADAPTER, struct.pack('<Q', MMIO))
+            self.put(ADAPTER + ASIC_WORD, struct.pack('<Q', asic))
+            self.put(ADAPTER + LE_FLAG, bytes([flag]))
+            self.put(ADAPTER + PCI_CTRL, struct.pack('<Q', 1))
         self.allowed = []
         self.named_entries = {}
         for name in EXECUTED:
@@ -136,9 +147,11 @@ class GateMachine:
         # duplicate local names require address-specific ranges from pinned ELF.
         for va, size in ((0x40edf5, 0x3f), (0x4a4520, 0x32)):
             self.allowed.append((va, va + size))
+        self.allowed.extend(EVENT_FRAGMENTS)
         self.stubs = {self.elf.symbol(name)[0]: name for name in OMITTED}
         for name in ('RtlCopyMemory', 'RtlFillMemory', 'Bth_EEPROM_READ16',
-                     'RT_PCI_IO_READ32', 'RT_PCI_IO_WRITE32', 'EG_Generate_Command_Complete_Event'):
+                     'RT_PCI_IO_READ32', 'RT_PCI_IO_WRITE32', 'EG_Generate_Command_Complete_Event',
+                     'ral_mem_alloc'):
             self.stubs[self.elf.symbol(name)[0]] = name
         self.uc.hook_add(UC_HOOK_CODE, self._instruction)
         self.uc.hook_add(UC_HOOK_MEM_WRITE, self._write)
@@ -162,6 +175,17 @@ class GateMachine:
 
     def _instruction(self, uc, address, size, _):
         self.steps += 1
+        if self.event3_active:
+            stages = {0x4afd3d: 'before_direct_BT_Initialise',
+                      0x4a3916: 'before_capability_configuration',
+                      EVENT3_RETURN: 'after_BT_Initialise_before_SYNC'}
+            if address in stages:
+                self.event3_snapshots.append(dict(stage=stages[address], pc=hex(address),
+                                                  **self.gate_state()))
+            if address == EVENT3_RETURN:
+                self.stopped = True
+                uc.emu_stop()
+                return
         if address == STOP:
             self.stopped = True
             uc.emu_stop()
@@ -187,15 +211,21 @@ class GateMachine:
                 value = {0x1a: 0x1100, 0x1c: 0x3322, 0x1e: 0x5544}.get(rsi, 0xffff)
                 call['synthetic_return'] = value
             elif name == 'RT_PCI_IO_READ32':
-                if not MMIO <= rdi < MMIO + 0x20000:
+                if not self.mmio_base <= rdi < self.mmio_base + 0x20000:
                     raise ScopeViolation('Unexpected synthetic register address')
                 self.put(rsi, struct.pack('<I', 0))
                 call['synthetic_returned_word'] = 0
             elif name == 'RT_PCI_IO_WRITE32':
-                if not MMIO <= rdi < MMIO + 0x20000:
+                if not self.mmio_base <= rdi < self.mmio_base + 0x20000:
                     raise ScopeViolation('Unexpected synthetic register address')
-                call['omitted_register_offset'] = hex(rdi - MMIO)
+                call['omitted_register_offset'] = hex(rdi - self.mmio_base)
                 call['omitted_value'] = rsi & 0xffffffff
+            elif name == 'ral_mem_alloc':
+                if not self.event3_active or rdi not in (0x200, 0x3f) or rsi != 1:
+                    raise ScopeViolation('Unexpected event-branch allocation')
+                value = ADAPTER + (0x35000 if rdi == 0x200 else 0x36000)
+                self.put(value, bytes(rdi))
+                call['synthetic_allocation'] = hex(value)
             elif name == 'EG_Generate_Command_Complete_Event':
                 opcode = struct.unpack('<H', uc.mem_read(rsi, 2))[0]
                 units, payload, ptr = [], bytearray(), rdx
@@ -241,6 +271,37 @@ class GateMachine:
                     lmp_features=read(0x2ea38, 8).hex(' '), le_features=read(0x2ea80, 8).hex(' '),
                     commands_pointer=hex(commands_ptr), supported_commands=commands.hex(' ') if commands else None)
 
+    def gate_state(self):
+        return dict(adapter_pointer=hex(ADAPTER),
+                    asic_word=hex(struct.unpack('<Q', self.uc.mem_read(ADAPTER + ASIC_WORD, 8))[0]),
+                    le_flag=bytes(self.uc.mem_read(ADAPTER + LE_FLAG, 1))[0])
+
+    def event3_initialize(self):
+        """Run the actual event dispatch/INIT branch; stop before its SYNC ioctl.
+
+        The kernel event read, main allocation/zeroing, and preceding LM/queue
+        setup are modeled, not executed. No kernel adapter fields are imported.
+        """
+        if self.initialization != 'zeroed-event-adapter':
+            raise ValueError('Event 3 requires the separately zeroed helper adapter')
+        if any(self.uc.mem_read(ADAPTER, 0x2ecc0)):
+            raise ValueError('Unexpected nonzero state before modeled event receipt')
+        rbp = STACK + STACK_SIZE - 0x100
+        self.put(rbp - 0x38, struct.pack('<Q', ADAPTER))
+        self.put(rbp - 0x18, struct.pack('<I', 3))
+        self.put(rbp - 0xc, struct.pack('<I', 4))
+        self.uc.reg_write(UC_X86_REG_RBP, rbp)
+        self.uc.reg_write(UC_X86_REG_RSP, rbp - 0x40)
+        self.named_entries.update({EVENT_DISPATCH: 'RtbtCoreThread:event-dispatch',
+                                   EVENT3_ENTRY: 'RtbtCoreThread:INIT_COREINIT_EVENT'})
+        self.event3_active, self.stopped = True, False
+        try:
+            self.uc.emu_start(EVENT_DISPATCH, EVENT3_RETURN + 1, timeout=2_000_000, count=50_000)
+            if not self.stopped:
+                raise ScopeViolation('Event initialization instruction/time limit reached')
+        finally:
+            self.event3_active = False
+
     def dispatch(self, opcode=0x2003, length=0):
         before = len(self.events)
         # The dispatcher expects opcode | parameter-length << 16, not H4 bytes.
@@ -249,21 +310,33 @@ class GateMachine:
 
 
 def scenario(data, variant, flag, mode, asic=0x3290001d):
-    machine = GateMachine(data, variant, flag, asic)
+    event_path = mode == 'event3-zeroed-helper'
+    machine = GateMachine(data, variant, flag, asic,
+                          initialization='zeroed-event-adapter' if event_path else 'seeded')
     if mode == 'tables-only':
         machine.call('BTCFG_Initialise', ADAPTER)
         machine.call('LECFG_Initialise', ADAPTER)
     elif mode in ('BT_Initialise', 'BthInitializeAdapter'):
         machine.call(mode, ADAPTER)
+    elif event_path:
+        machine.event3_initialize()
     else:
         raise ValueError('Invalid mode')
     initialized = machine.state()
     dispatched = machine.dispatch()
-    return dict(helper_sha256=sha(data), guest_image_sha256=machine.guest_image_sha,
+    result = dict(helper_sha256=sha(data), guest_image_sha256=machine.guest_image_sha,
                 variant=variant, mode=mode, synthetic_seed=dict(le_flag=flag, asic_word=hex(asic)),
+                model_class='event3-separate-zeroed-helper' if event_path else 'conditional-seeded-function-model',
                 initialized=initialized, dispatch=dispatched, patches=machine.patches,
                 executed_entries=machine.entries, instruction_count=machine.steps,
                 stubs=machine.calls, on_air_reception=None)
+    if event_path:
+        result['event_path'] = dict(event_number=3, kernel_state_transferred=False,
+                                   helper_adapter_initialization='zeroed; no ASIC word or LE flag seed',
+                                   actual_guest_ranges=[[hex(lo), hex(hi)] for lo, hi in EVENT_FRAGMENTS],
+                                   stop_before_sync_ioctl=hex(EVENT3_RETURN),
+                                   snapshots=machine.event3_snapshots)
+    return result
 
 
 def study(paths):
@@ -277,6 +350,11 @@ def study(paths):
         for asic in (0x32900002, 0x32900003, 0x32900010, 0x32900011, 0x3290001d):
             for variant in ('original', 'keep-asic-and-le'):
                 cases.append(scenario(image, variant, 0, 'BthInitializeAdapter', asic))
+    # Preserve all prior 36 conditional cases, then append the event route that
+    # the coordinator's native trial actually reached. The kernel is not run.
+    for image in images:
+        for variant in ('original', 'keep-asic-and-le'):
+            cases.append(scenario(image, variant, 0, 'event3-zeroed-helper', asic=0))
     elf = Elf(images[0])
     input_sources = {
         HELPERS['original']: dict(repository='https://github.com/loimu/rtbth-dkms', revision=PIN),
@@ -297,6 +375,11 @@ def study(paths):
                 hardware_accessed=False, firmware_executed=False,
                 symbols={n:dict(address=hex(elf.symbol(n)[0]), size=elf.symbol(n)[1],
                                 sha256=sha(elf.code(n))) for n in EXECUTED},
+                event_path_fragments=[dict(start=hex(lo), end_exclusive=hex(hi),
+                                           sha256=sha(images[0][elf.offset(lo):elf.offset(lo) + hi - lo]))
+                                      for lo, hi in EVENT_FRAGMENTS],
+                model_counts={'conditional-seeded-function-model': 18 * len(images),
+                              'event3-separate-zeroed-helper': 2 * len(images)},
                 omitted_subsystems=list(OMITTED), cases=cases)
 
 

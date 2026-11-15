@@ -74,6 +74,22 @@
       "sha256": "935fab3e412a233369fa4d15d6b63ef46569053ce4be8b7988d55dbd15a1d540"
     }
   },
+  "event_path_fragments": [
+    {
+      "start": "0x4afc20",
+      "end_exclusive": "0x4afc42",
+      "sha256": "4494ba6302c34388ca08aed4b55f8d9ddcde7df8c72e44c29e034e08178d7251"
+    },
+    {
+      "start": "0x4afcdf",
+      "end_exclusive": "0x4afd42",
+      "sha256": "a3f676ae251cb815bd4b50c2a16afb9c5a8b008907d80f001876891ce4c7f22e"
+    }
+  ],
+  "model_counts": {
+    "conditional-seeded-function-model": 36,
+    "event3-separate-zeroed-helper": 4
+  },
   "omitted_subsystems": [
     "DebugPrint",
     "RtbtWriteModemRegister",
@@ -104,6 +120,7 @@
         "le_flag": 0,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x3290001d",
@@ -253,6 +270,7 @@
         "le_flag": 0,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -532,6 +550,7 @@
         "le_flag": 0,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -818,6 +837,7 @@
         "le_flag": 0,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x3290001d",
@@ -1110,6 +1130,7 @@
         "le_flag": 1,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 1,
         "asic_word": "0x3290001d",
@@ -1373,6 +1394,7 @@
         "le_flag": 1,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -1652,6 +1674,7 @@
         "le_flag": 1,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 1,
         "asic_word": "0x32900003",
@@ -2052,6 +2075,7 @@
         "le_flag": 1,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 1,
         "asic_word": "0x3290001d",
@@ -2458,6 +2482,7 @@
         "le_flag": 0,
         "asic_word": "0x32900002"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -2827,6 +2852,7 @@
         "le_flag": 0,
         "asic_word": "0x32900002"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900002",
@@ -3209,6 +3235,7 @@
         "le_flag": 0,
         "asic_word": "0x32900003"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -3597,6 +3624,7 @@
         "le_flag": 0,
         "asic_word": "0x32900003"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -3998,6 +4026,7 @@
         "le_flag": 0,
         "asic_word": "0x32900010"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -4386,6 +4415,7 @@
         "le_flag": 0,
         "asic_word": "0x32900010"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900010",
@@ -4787,6 +4817,7 @@
         "le_flag": 0,
         "asic_word": "0x32900011"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -5194,6 +5225,7 @@
         "le_flag": 0,
         "asic_word": "0x32900011"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 1,
         "asic_word": "0x32900011",
@@ -5728,6 +5760,7 @@
         "le_flag": 0,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -6135,6 +6168,7 @@
         "le_flag": 0,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 1,
         "asic_word": "0x3290001d",
@@ -6669,6 +6703,7 @@
         "le_flag": 0,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x3290001d",
@@ -6818,6 +6853,7 @@
         "le_flag": 0,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -7097,6 +7133,7 @@
         "le_flag": 0,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -7383,6 +7420,7 @@
         "le_flag": 0,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x3290001d",
@@ -7675,6 +7713,7 @@
         "le_flag": 1,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 1,
         "asic_word": "0x3290001d",
@@ -7938,6 +7977,7 @@
         "le_flag": 1,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -8217,6 +8257,7 @@
         "le_flag": 1,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 1,
         "asic_word": "0x32900003",
@@ -8617,6 +8658,7 @@
         "le_flag": 1,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 1,
         "asic_word": "0x3290001d",
@@ -9023,6 +9065,7 @@
         "le_flag": 0,
         "asic_word": "0x32900002"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -9392,6 +9435,7 @@
         "le_flag": 0,
         "asic_word": "0x32900002"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900002",
@@ -9774,6 +9818,7 @@
         "le_flag": 0,
         "asic_word": "0x32900003"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -10162,6 +10207,7 @@
         "le_flag": 0,
         "asic_word": "0x32900003"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -10563,6 +10609,7 @@
         "le_flag": 0,
         "asic_word": "0x32900010"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -10951,6 +10998,7 @@
         "le_flag": 0,
         "asic_word": "0x32900010"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900010",
@@ -11352,6 +11400,7 @@
         "le_flag": 0,
         "asic_word": "0x32900011"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -11759,6 +11808,7 @@
         "le_flag": 0,
         "asic_word": "0x32900011"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 1,
         "asic_word": "0x32900011",
@@ -12293,6 +12343,7 @@
         "le_flag": 0,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 0,
         "asic_word": "0x32900003",
@@ -12700,6 +12751,7 @@
         "le_flag": 0,
         "asic_word": "0x3290001d"
       },
+      "model_class": "conditional-seeded-function-model",
       "initialized": {
         "le_flag": 1,
         "asic_word": "0x3290001d",
@@ -13224,6 +13276,1384 @@
         }
       ],
       "on_air_reception": null
+    },
+    {
+      "helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+      "guest_image_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+      "variant": "original",
+      "mode": "event3-zeroed-helper",
+      "synthetic_seed": {
+        "le_flag": 0,
+        "asic_word": "0x0"
+      },
+      "model_class": "event3-separate-zeroed-helper",
+      "initialized": {
+        "le_flag": 0,
+        "asic_word": "0x32900003",
+        "hci_version": 4,
+        "lmp_version": 4,
+        "lmp_features": "ff ff 8f fe 9b ff 59 83",
+        "le_features": "00 00 00 00 00 00 00 00",
+        "commands_pointer": "0x4d7220",
+        "supported_commands": "ff ff ff 03 fe ff ff ff ff ff ff ff f3 0f e8 ff 3f f7 8f ff 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+      },
+      "dispatch": {
+        "return_status": 12,
+        "events": []
+      },
+      "patches": [],
+      "executed_entries": [
+        "RtbtCoreThread:event-dispatch",
+        "RtbtCoreThread:INIT_COREINIT_EVENT",
+        "BT_Initialise",
+        "BTCFG_Initialise",
+        "LECFG_Initialise",
+        "Dispatch_Le_Control_Command"
+      ],
+      "instruction_count": 469,
+      "stubs": [
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d9ad4"
+          ]
+        },
+        {
+          "name": "ral_mem_alloc",
+          "arguments": [
+            "0x200",
+            "0x1",
+            "0x4d9ad4"
+          ],
+          "synthetic_allocation": "0x10035000"
+        },
+        {
+          "name": "ral_mem_alloc",
+          "arguments": [
+            "0x3f",
+            "0x1",
+            "0x10000000"
+          ],
+          "synthetic_allocation": "0x10036000"
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d746a"
+          ]
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d748a"
+          ]
+        },
+        {
+          "name": "BTSTS_Initialise",
+          "arguments": [
+            "0x1002eb4c",
+            "0x1",
+            "0x4d748a"
+          ]
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d73c0"
+          ]
+        },
+        {
+          "name": "RtlFillMemory",
+          "arguments": [
+            "0x1002e828",
+            "0x0",
+            "0x258"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002e850",
+            "0x4d73d8",
+            "0x24"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002e948",
+            "0x4d73fc",
+            "0x2"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002ea38",
+            "0x4d72a8",
+            "0x8"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002ea40",
+            "0x4d72c0",
+            "0x8"
+          ]
+        },
+        {
+          "name": "Bth_EEPROM_READ16",
+          "arguments": [
+            "0x10000000",
+            "0x1a",
+            "0x8"
+          ],
+          "synthetic_return": 4352
+        },
+        {
+          "name": "Bth_EEPROM_READ16",
+          "arguments": [
+            "0x10000000",
+            "0x1c",
+            "0x8"
+          ],
+          "synthetic_return": 13090
+        },
+        {
+          "name": "Bth_EEPROM_READ16",
+          "arguments": [
+            "0x10000000",
+            "0x1e",
+            "0x8"
+          ],
+          "synthetic_return": 21828
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002ea60",
+            "0x2001fe70",
+            "0x6"
+          ]
+        },
+        {
+          "name": "LCCMD_SetLocalBDAddrRequest",
+          "arguments": [
+            "0x10000000",
+            "0x1002ea60",
+            "0x1002ea60"
+          ]
+        },
+        {
+          "name": "UDM_ComputeSR",
+          "arguments": [
+            "0x12",
+            "0x800",
+            "0x800"
+          ]
+        },
+        {
+          "name": "LCCMD_SetSRModeRequest",
+          "arguments": [
+            "0x10000000",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "LCCMD_SetClassOfDeviceRequest",
+          "arguments": [
+            "0x10000000",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "LESTS_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "LC_Initialise",
+          "arguments": [
+            "0x10007760",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "QUEUE_Initialise",
+          "arguments": [
+            "0x10011cf8",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "TRAHCI_Initialise",
+          "arguments": [
+            "0x1002e710",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "HCI_Initialise",
+          "arguments": [
+            "0x1002e6d8",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "LM_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "LL_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "MCU_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "RADIO_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "BTCoex_Initialize",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "Codec_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d7492"
+          ]
+        }
+      ],
+      "on_air_reception": null,
+      "event_path": {
+        "event_number": 3,
+        "kernel_state_transferred": false,
+        "helper_adapter_initialization": "zeroed; no ASIC word or LE flag seed",
+        "actual_guest_ranges": [
+          [
+            "0x4afc20",
+            "0x4afc42"
+          ],
+          [
+            "0x4afcdf",
+            "0x4afd42"
+          ]
+        ],
+        "stop_before_sync_ioctl": "0x4afd42",
+        "snapshots": [
+          {
+            "stage": "before_direct_BT_Initialise",
+            "pc": "0x4afd3d",
+            "adapter_pointer": "0x10000000",
+            "asic_word": "0x0",
+            "le_flag": 0
+          },
+          {
+            "stage": "before_capability_configuration",
+            "pc": "0x4a3916",
+            "adapter_pointer": "0x10000000",
+            "asic_word": "0x32900003",
+            "le_flag": 0
+          },
+          {
+            "stage": "after_BT_Initialise_before_SYNC",
+            "pc": "0x4afd42",
+            "adapter_pointer": "0x10000000",
+            "asic_word": "0x32900003",
+            "le_flag": 0
+          }
+        ]
+      }
+    },
+    {
+      "helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+      "guest_image_sha256": "3922a8eaa883ce58de402dc3273c6475d81957c2623cdf049f2b419e69b2775a",
+      "variant": "keep-asic-and-le",
+      "mode": "event3-zeroed-helper",
+      "synthetic_seed": {
+        "le_flag": 0,
+        "asic_word": "0x0"
+      },
+      "model_class": "event3-separate-zeroed-helper",
+      "initialized": {
+        "le_flag": 0,
+        "asic_word": "0x0",
+        "hci_version": 4,
+        "lmp_version": 4,
+        "lmp_features": "ff ff 8f fe 9b ff 59 83",
+        "le_features": "00 00 00 00 00 00 00 00",
+        "commands_pointer": "0x4d7220",
+        "supported_commands": "ff ff ff 03 fe ff ff ff ff ff ff ff f3 0f e8 ff 3f f7 8f ff 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+      },
+      "dispatch": {
+        "return_status": 12,
+        "events": []
+      },
+      "patches": [
+        {
+          "address": "0x4a38a6",
+          "file_offset": "0xa38a6",
+          "before": "48 c7 40 20 03 00 90 32",
+          "after": "90 90 90 90 90 90 90 90"
+        },
+        {
+          "address": "0x4a38f6",
+          "file_offset": "0xa38f6",
+          "before": "c6 80 6d ec 02 00 00",
+          "after": "90 90 90 90 90 90 90"
+        }
+      ],
+      "executed_entries": [
+        "RtbtCoreThread:event-dispatch",
+        "RtbtCoreThread:INIT_COREINIT_EVENT",
+        "BT_Initialise",
+        "BTCFG_Initialise",
+        "LECFG_Initialise",
+        "Dispatch_Le_Control_Command"
+      ],
+      "instruction_count": 482,
+      "stubs": [
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d9ad4"
+          ]
+        },
+        {
+          "name": "ral_mem_alloc",
+          "arguments": [
+            "0x200",
+            "0x1",
+            "0x4d9ad4"
+          ],
+          "synthetic_allocation": "0x10035000"
+        },
+        {
+          "name": "ral_mem_alloc",
+          "arguments": [
+            "0x3f",
+            "0x1",
+            "0x10000000"
+          ],
+          "synthetic_allocation": "0x10036000"
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d746a"
+          ]
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d748a"
+          ]
+        },
+        {
+          "name": "BTSTS_Initialise",
+          "arguments": [
+            "0x1002eb4c",
+            "0x1",
+            "0x4d748a"
+          ]
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d73c0"
+          ]
+        },
+        {
+          "name": "RtlFillMemory",
+          "arguments": [
+            "0x1002e828",
+            "0x0",
+            "0x258"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002e850",
+            "0x4d73d8",
+            "0x24"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002e948",
+            "0x4d73fc",
+            "0x2"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002ea38",
+            "0x4d72a8",
+            "0x8"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002ea40",
+            "0x4d72c0",
+            "0x8"
+          ]
+        },
+        {
+          "name": "Bth_EEPROM_READ16",
+          "arguments": [
+            "0x10000000",
+            "0x1a",
+            "0x8"
+          ],
+          "synthetic_return": 4352
+        },
+        {
+          "name": "Bth_EEPROM_READ16",
+          "arguments": [
+            "0x10000000",
+            "0x1c",
+            "0x8"
+          ],
+          "synthetic_return": 13090
+        },
+        {
+          "name": "Bth_EEPROM_READ16",
+          "arguments": [
+            "0x10000000",
+            "0x1e",
+            "0x8"
+          ],
+          "synthetic_return": 21828
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002ea60",
+            "0x2001fe70",
+            "0x6"
+          ]
+        },
+        {
+          "name": "LCCMD_SetLocalBDAddrRequest",
+          "arguments": [
+            "0x10000000",
+            "0x1002ea60",
+            "0x1002ea60"
+          ]
+        },
+        {
+          "name": "UDM_ComputeSR",
+          "arguments": [
+            "0x12",
+            "0x800",
+            "0x800"
+          ]
+        },
+        {
+          "name": "LCCMD_SetSRModeRequest",
+          "arguments": [
+            "0x10000000",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "LCCMD_SetClassOfDeviceRequest",
+          "arguments": [
+            "0x10000000",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "LESTS_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "LC_Initialise",
+          "arguments": [
+            "0x10007760",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "QUEUE_Initialise",
+          "arguments": [
+            "0x10011cf8",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "TRAHCI_Initialise",
+          "arguments": [
+            "0x1002e710",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "HCI_Initialise",
+          "arguments": [
+            "0x1002e6d8",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "LM_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "LL_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "MCU_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "RADIO_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "BTCoex_Initialize",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "Codec_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d7492"
+          ]
+        }
+      ],
+      "on_air_reception": null,
+      "event_path": {
+        "event_number": 3,
+        "kernel_state_transferred": false,
+        "helper_adapter_initialization": "zeroed; no ASIC word or LE flag seed",
+        "actual_guest_ranges": [
+          [
+            "0x4afc20",
+            "0x4afc42"
+          ],
+          [
+            "0x4afcdf",
+            "0x4afd42"
+          ]
+        ],
+        "stop_before_sync_ioctl": "0x4afd42",
+        "snapshots": [
+          {
+            "stage": "before_direct_BT_Initialise",
+            "pc": "0x4afd3d",
+            "adapter_pointer": "0x10000000",
+            "asic_word": "0x0",
+            "le_flag": 0
+          },
+          {
+            "stage": "before_capability_configuration",
+            "pc": "0x4a3916",
+            "adapter_pointer": "0x10000000",
+            "asic_word": "0x0",
+            "le_flag": 0
+          },
+          {
+            "stage": "after_BT_Initialise_before_SYNC",
+            "pc": "0x4afd42",
+            "adapter_pointer": "0x10000000",
+            "asic_word": "0x0",
+            "le_flag": 0
+          }
+        ]
+      }
+    },
+    {
+      "helper_sha256": "ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706",
+      "guest_image_sha256": "ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706",
+      "variant": "original",
+      "mode": "event3-zeroed-helper",
+      "synthetic_seed": {
+        "le_flag": 0,
+        "asic_word": "0x0"
+      },
+      "model_class": "event3-separate-zeroed-helper",
+      "initialized": {
+        "le_flag": 0,
+        "asic_word": "0x32900003",
+        "hci_version": 4,
+        "lmp_version": 4,
+        "lmp_features": "ff ff 8f fe 9b ff 59 83",
+        "le_features": "00 00 00 00 00 00 00 00",
+        "commands_pointer": "0x4d7220",
+        "supported_commands": "ff ff ff 03 fe ff ff ff ff ff ff ff f3 0f e8 ff 3f f7 8f ff 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+      },
+      "dispatch": {
+        "return_status": 12,
+        "events": []
+      },
+      "patches": [],
+      "executed_entries": [
+        "RtbtCoreThread:event-dispatch",
+        "RtbtCoreThread:INIT_COREINIT_EVENT",
+        "BT_Initialise",
+        "BTCFG_Initialise",
+        "LECFG_Initialise",
+        "Dispatch_Le_Control_Command"
+      ],
+      "instruction_count": 469,
+      "stubs": [
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d9ad4"
+          ]
+        },
+        {
+          "name": "ral_mem_alloc",
+          "arguments": [
+            "0x200",
+            "0x1",
+            "0x4d9ad4"
+          ],
+          "synthetic_allocation": "0x10035000"
+        },
+        {
+          "name": "ral_mem_alloc",
+          "arguments": [
+            "0x3f",
+            "0x1",
+            "0x10000000"
+          ],
+          "synthetic_allocation": "0x10036000"
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d746a"
+          ]
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d748a"
+          ]
+        },
+        {
+          "name": "BTSTS_Initialise",
+          "arguments": [
+            "0x1002eb4c",
+            "0x1",
+            "0x4d748a"
+          ]
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d73c0"
+          ]
+        },
+        {
+          "name": "RtlFillMemory",
+          "arguments": [
+            "0x1002e828",
+            "0x0",
+            "0x258"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002e850",
+            "0x4d73d8",
+            "0x24"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002e948",
+            "0x4d73fc",
+            "0x2"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002ea38",
+            "0x4d72a8",
+            "0x8"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002ea40",
+            "0x4d72c0",
+            "0x8"
+          ]
+        },
+        {
+          "name": "Bth_EEPROM_READ16",
+          "arguments": [
+            "0x10000000",
+            "0x1a",
+            "0x8"
+          ],
+          "synthetic_return": 4352
+        },
+        {
+          "name": "Bth_EEPROM_READ16",
+          "arguments": [
+            "0x10000000",
+            "0x1c",
+            "0x8"
+          ],
+          "synthetic_return": 13090
+        },
+        {
+          "name": "Bth_EEPROM_READ16",
+          "arguments": [
+            "0x10000000",
+            "0x1e",
+            "0x8"
+          ],
+          "synthetic_return": 21828
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002ea60",
+            "0x2001fe70",
+            "0x6"
+          ]
+        },
+        {
+          "name": "LCCMD_SetLocalBDAddrRequest",
+          "arguments": [
+            "0x10000000",
+            "0x1002ea60",
+            "0x1002ea60"
+          ]
+        },
+        {
+          "name": "UDM_ComputeSR",
+          "arguments": [
+            "0x12",
+            "0x800",
+            "0x800"
+          ]
+        },
+        {
+          "name": "LCCMD_SetSRModeRequest",
+          "arguments": [
+            "0x10000000",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "LCCMD_SetClassOfDeviceRequest",
+          "arguments": [
+            "0x10000000",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "LESTS_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "LC_Initialise",
+          "arguments": [
+            "0x10007760",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "QUEUE_Initialise",
+          "arguments": [
+            "0x10011cf8",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "TRAHCI_Initialise",
+          "arguments": [
+            "0x1002e710",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "HCI_Initialise",
+          "arguments": [
+            "0x1002e6d8",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "LM_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "LL_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "MCU_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "RADIO_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "BTCoex_Initialize",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "Codec_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d7492"
+          ]
+        }
+      ],
+      "on_air_reception": null,
+      "event_path": {
+        "event_number": 3,
+        "kernel_state_transferred": false,
+        "helper_adapter_initialization": "zeroed; no ASIC word or LE flag seed",
+        "actual_guest_ranges": [
+          [
+            "0x4afc20",
+            "0x4afc42"
+          ],
+          [
+            "0x4afcdf",
+            "0x4afd42"
+          ]
+        ],
+        "stop_before_sync_ioctl": "0x4afd42",
+        "snapshots": [
+          {
+            "stage": "before_direct_BT_Initialise",
+            "pc": "0x4afd3d",
+            "adapter_pointer": "0x10000000",
+            "asic_word": "0x0",
+            "le_flag": 0
+          },
+          {
+            "stage": "before_capability_configuration",
+            "pc": "0x4a3916",
+            "adapter_pointer": "0x10000000",
+            "asic_word": "0x32900003",
+            "le_flag": 0
+          },
+          {
+            "stage": "after_BT_Initialise_before_SYNC",
+            "pc": "0x4afd42",
+            "adapter_pointer": "0x10000000",
+            "asic_word": "0x32900003",
+            "le_flag": 0
+          }
+        ]
+      }
+    },
+    {
+      "helper_sha256": "ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706",
+      "guest_image_sha256": "28a1dca390fd596264c8afb4ef9c07522563266ccb0bf543ba41d1a426c783d5",
+      "variant": "keep-asic-and-le",
+      "mode": "event3-zeroed-helper",
+      "synthetic_seed": {
+        "le_flag": 0,
+        "asic_word": "0x0"
+      },
+      "model_class": "event3-separate-zeroed-helper",
+      "initialized": {
+        "le_flag": 0,
+        "asic_word": "0x0",
+        "hci_version": 4,
+        "lmp_version": 4,
+        "lmp_features": "ff ff 8f fe 9b ff 59 83",
+        "le_features": "00 00 00 00 00 00 00 00",
+        "commands_pointer": "0x4d7220",
+        "supported_commands": "ff ff ff 03 fe ff ff ff ff ff ff ff f3 0f e8 ff 3f f7 8f ff 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+      },
+      "dispatch": {
+        "return_status": 12,
+        "events": []
+      },
+      "patches": [
+        {
+          "address": "0x4a38a6",
+          "file_offset": "0xa38a6",
+          "before": "48 c7 40 20 03 00 90 32",
+          "after": "90 90 90 90 90 90 90 90"
+        },
+        {
+          "address": "0x4a38f6",
+          "file_offset": "0xa38f6",
+          "before": "c6 80 6d ec 02 00 00",
+          "after": "90 90 90 90 90 90 90"
+        }
+      ],
+      "executed_entries": [
+        "RtbtCoreThread:event-dispatch",
+        "RtbtCoreThread:INIT_COREINIT_EVENT",
+        "BT_Initialise",
+        "BTCFG_Initialise",
+        "LECFG_Initialise",
+        "Dispatch_Le_Control_Command"
+      ],
+      "instruction_count": 482,
+      "stubs": [
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d9ad4"
+          ]
+        },
+        {
+          "name": "ral_mem_alloc",
+          "arguments": [
+            "0x200",
+            "0x1",
+            "0x4d9ad4"
+          ],
+          "synthetic_allocation": "0x10035000"
+        },
+        {
+          "name": "ral_mem_alloc",
+          "arguments": [
+            "0x3f",
+            "0x1",
+            "0x10000000"
+          ],
+          "synthetic_allocation": "0x10036000"
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d746a"
+          ]
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d748a"
+          ]
+        },
+        {
+          "name": "BTSTS_Initialise",
+          "arguments": [
+            "0x1002eb4c",
+            "0x1",
+            "0x4d748a"
+          ]
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d73c0"
+          ]
+        },
+        {
+          "name": "RtlFillMemory",
+          "arguments": [
+            "0x1002e828",
+            "0x0",
+            "0x258"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002e850",
+            "0x4d73d8",
+            "0x24"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002e948",
+            "0x4d73fc",
+            "0x2"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002ea38",
+            "0x4d72a8",
+            "0x8"
+          ]
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002ea40",
+            "0x4d72c0",
+            "0x8"
+          ]
+        },
+        {
+          "name": "Bth_EEPROM_READ16",
+          "arguments": [
+            "0x10000000",
+            "0x1a",
+            "0x8"
+          ],
+          "synthetic_return": 4352
+        },
+        {
+          "name": "Bth_EEPROM_READ16",
+          "arguments": [
+            "0x10000000",
+            "0x1c",
+            "0x8"
+          ],
+          "synthetic_return": 13090
+        },
+        {
+          "name": "Bth_EEPROM_READ16",
+          "arguments": [
+            "0x10000000",
+            "0x1e",
+            "0x8"
+          ],
+          "synthetic_return": 21828
+        },
+        {
+          "name": "RtlCopyMemory",
+          "arguments": [
+            "0x1002ea60",
+            "0x2001fe70",
+            "0x6"
+          ]
+        },
+        {
+          "name": "LCCMD_SetLocalBDAddrRequest",
+          "arguments": [
+            "0x10000000",
+            "0x1002ea60",
+            "0x1002ea60"
+          ]
+        },
+        {
+          "name": "UDM_ComputeSR",
+          "arguments": [
+            "0x12",
+            "0x800",
+            "0x800"
+          ]
+        },
+        {
+          "name": "LCCMD_SetSRModeRequest",
+          "arguments": [
+            "0x10000000",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "LCCMD_SetClassOfDeviceRequest",
+          "arguments": [
+            "0x10000000",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "LESTS_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "LC_Initialise",
+          "arguments": [
+            "0x10007760",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "name": "QUEUE_Initialise",
+          "arguments": [
+            "0x10011cf8",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "TRAHCI_Initialise",
+          "arguments": [
+            "0x1002e710",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "HCI_Initialise",
+          "arguments": [
+            "0x1002e6d8",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "LM_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "LL_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "MCU_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "RADIO_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "BTCoex_Initialize",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "Codec_Initialise",
+          "arguments": [
+            "0x10000000",
+            "0x10007718",
+            "0x10007718"
+          ]
+        },
+        {
+          "name": "DebugPrint",
+          "arguments": [
+            "0x5",
+            "0x1",
+            "0x4d7492"
+          ]
+        }
+      ],
+      "on_air_reception": null,
+      "event_path": {
+        "event_number": 3,
+        "kernel_state_transferred": false,
+        "helper_adapter_initialization": "zeroed; no ASIC word or LE flag seed",
+        "actual_guest_ranges": [
+          [
+            "0x4afc20",
+            "0x4afc42"
+          ],
+          [
+            "0x4afcdf",
+            "0x4afd42"
+          ]
+        ],
+        "stop_before_sync_ioctl": "0x4afd42",
+        "snapshots": [
+          {
+            "stage": "before_direct_BT_Initialise",
+            "pc": "0x4afd3d",
+            "adapter_pointer": "0x10000000",
+            "asic_word": "0x0",
+            "le_flag": 0
+          },
+          {
+            "stage": "before_capability_configuration",
+            "pc": "0x4a3916",
+            "adapter_pointer": "0x10000000",
+            "asic_word": "0x0",
+            "le_flag": 0
+          },
+          {
+            "stage": "after_BT_Initialise_before_SYNC",
+            "pc": "0x4afd42",
+            "adapter_pointer": "0x10000000",
+            "asic_word": "0x0",
+            "le_flag": 0
+          }
+        ]
+      }
     }
   ]
 }

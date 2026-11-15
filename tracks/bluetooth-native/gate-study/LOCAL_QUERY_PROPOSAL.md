@@ -1,77 +1,99 @@
-# Proposed coordinator gate: preserve ASIC state, then local queries only
+# Proposed coordinator gate: explicit measured-state import
 
-**Proposal only. Nothing in this document has been run.** The offline matrix
-supports a host-software gate explanation. A candidate helper is not established
-as safe or functional on the physical controller by this isolated emulation.
+The two-NOP preservation proposal is superseded. On the actual event-3 path,
+the helper starts with a separate zeroed adapter; the kernel's ASIC word and LE
+decision are not transferred. [The corrected event experiment](EVENT_PATH.md)
+shows that both original and two-NOP variants keep LE disabled on this path.
+The original 36 seeded cases remain conditional function models.
 
-## Before any hardware session
+This study implements no bridge and runs no hardware session. The following is
+an explicitly different, separately reviewed coordinator experiment: read the
+actual register through the original helper's existing descriptor, then import
+that word and the vendor-derived flag into the helper before capability setup.
+This changes running helper data. It must not be called preservation or evidence
+that these fields were already shared with the kernel.
 
-1. Review the two original assignments and the guest-only substitutions in
-   `candidate-instructions.json`. Prefer the two-field candidate when the goal is
-   to preserve both ASIC version and its derived LE decision. It must not replace
-   a zero flag with one or alter supported-feature/command tables to advertise LE.
-2. Complete a static review of the newly reachable native initialization paths,
-   especially `RADIO_Initialise`, MCU, link layer, queues and coexistence. Those
-   were stubbed in this study. Enabled `LECFG_Initialise` already attempts three
-   register writes at `0x90c`, `0x910` and `0x924`; this is a hardware change before
-   any information query is sent.
-3. Prepare a private, temporary candidate from the exact reviewed original hash.
-   Keep firmware bytes unchanged and record the candidate's full SHA-256, exact
-   instruction preimages/replacements, source pin and tools. No candidate binary
-   is produced by this study. Do not substitute the 2014 firmware-only helper as
-   though it changed this host gate.
-4. Add a reviewed observation method that records the in-memory ASIC word and LE
-   flag just after `BthInitializeAsic`, and again before `BTCFG_Initialise`, without
-   adding register writes or substituting synthetic values. The prior helper's
-   `DebugPrint` implementation does not print these diagnostics. The original
-   `0x32900003` overwrite is not an observation of hardware revision.
-5. Update the coordinator's trial preparation to accept only that separately
-   reviewed candidate hash. The original trial script intentionally validates
-   the original helper hash and must not be bypassed silently. All modifications
-   and instrumented paths need review before scheduling.
+## Fixed observation and intervention boundaries
 
-## One scheduled temporary session
+Use the original pinned helper SHA-256
+`3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b`,
+unchanged code, capability tables and embedded firmware. Retain the prior reviewed
+kernel-module build. Record all tools, input hashes, process identity and timing.
+
+At hardware breakpoint `0x4a3916`, immediately before `BTCFG_Initialise`:
+
+1. Validate the exact helper PID, start ticks and executable hash. Read the saved
+   adapter pointer at `rbp-0x18`, cross-check `$rdi`, and verify both field ranges
+   belong to writable mappings. Require the saved caller return at `rbp+8` to
+   equal `0x4afd42`, identifying the direct event-3 call. A pointer from a different
+   frame is not interchangeable with this one.
+2. Record and require the original pre-intervention state: eight-byte word
+   `0x32900003` at adapter offset `0x20`, byte flag `0` at offset `0x2ec6d`.
+3. Duplicate the existing helper descriptor with `pidfd_getfd`; do not reopen
+   `/dev/rtbth`, which has one-opener semantics and HCI attach/detach effects.
+   Validate the inherited common lock, module, PCI identity, descriptor and helper
+   hash. Perform one READ32 of offset `0x300`, close the duplicate, and retain the
+   raw value and interpreted family/revision. Do not call inferior functions.
+4. Require the reviewed actual word `0x32900015`; derive flag 1 from the vendor
+   family/revision rule. Write only the zero-extended eight-byte word and one-byte
+   flag at those two offsets, recording exact before/after bytes and readback.
+   This imports a measurement; setting a literal flag without its checked
+   measurement would be a different experiment. Unexpected input stops the trial.
+
+Continue to `0x4afd42`, after `BT_Initialise` returns but before its event SYNC
+ioctl. The adapter pointer is now saved at `rbp-0x38` in `RtbtCoreThread`.
+Require the same pointer, word and flag, then detach promptly. These two points
+bracket capability, LE, MCU, radio, coexistence and codec initialization. They do
+not establish that every other hardware-derived field is correct or shared.
+
+The kernel event handler waits only `HZ` (one second) for SYNC, at
+`rtbth_core_us.c:409`. The second breakpoint is still before that acknowledgment.
+Record instrumentation elapsed time and inspect kernel timeout/error logs.
+First-stop-to-detach time excludes earlier kernel/setup latency and cannot prove
+the kernel deadline was met. Existing firmware-load error propagation and timer
+limitations remain; successful local replies cannot establish initialization or
+RF health.
+
+After detach, independently cross-check the ASIC register through the existing
+helper descriptor and validate the same PID/start ticks/hash before queries.
+Keep the two register reads distinct in provenance. No third read, repeated load,
+retry or additional intervention is implied by this proposal.
+
+## Session envelope and interpretation
 
 The coordinator owns the exclusive common-directory `rt3290-hardware.lock`
-through preflight, setup, query, recovery and final state verification. Preserve
-the active USB network connection and the disconnected/managed internal NIC.
-Use the original pinned firmware and the same reviewed kernel-module build so
-that state preservation is the intended variable. Record that comparisons across
-separate runs still have uncontrolled timing/device-state variation.
+through preflight, setup, intervention, queries, recovery and final verification.
+Preserve the active USB network connection and disconnected/managed internal
+NIC. Use a new run directory and retain HCI capture from before controller setup.
+HCI startup can issue setup commands and hardware initialization enables DMA;
+this is not a proof of RF silence.
 
-Use the existing preflight and recovery envelope with a bounded helper PID,
-`btmon` capture and a new run directory. Record actual pre-configuration ASIC
-word/flag before interpreting version or command responses. Stop if the ASIC word
-is invalid (`0` or `0xffffffff`), does not match a reviewed chip family/revision,
-or the captured state is ambiguous. A zero ASIC-derived LE flag remains zero.
+The imported flag makes additional native paths reachable. LE configuration
+writes `0x90c=0`, `0x910=0`, `0x924=1`; RF initialization can write
+`0x954=0x000c0004`. The offline model intercepts those configuration writes and
+stubs RF/MCU/link-layer work. It does not validate the old firmware's LE ABI,
+hardware timers, coexistence arbitration, queued events or radio behavior.
 
-Issue only Read Local Version Information (`0x1001`), Read Local Supported
-Commands (`0x1002`), Read Local Supported Features (`0x1003`) and, if the preceding
-state and LE bits warrant it, LE Read Local Supported Features (`0x2003`). Keep
-exact Command Complete/Command Status bytes, statuses, timeouts and opcode
-matching. Do not issue inquiry, scan, advertising-enable, pairing, connection,
-Direct Test Mode, transmit or firmware-upgrade commands.
+Following successful readback and detach, issue only the four existing local
+information reads: `0x1001`, `0x1002`, `0x1003`, `0x2003`. Keep exact matched
+Command Complete/Command Status bytes, statuses, errors and timestamps. No
+inquiry, scanning, advertising-enable, pairing, connection, test-mode, transmit
+or firmware-upgrade command is part of this experiment.
 
-Use controller feature octet 4 bit 6, supported-command octet 25 bit 2 and the
-successful `0x2003` result as separate observations. Supported Commands itself
-has no assigned bitmap bit: octet 14 bit 4 is reserved in the
-[Bluetooth HCI specification, section 6.27](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/host-controller-interface/host-controller-interface-functional-specification.html).
-A successful `0x1002` response establishes that read works. Version alone does
-not prove optional capability support, and table changes do not prove RF behavior.
+Assess LMP feature octet 4 bit 6, supported-command octet 25 bit 2, scan-command
+bits 26/2 and 26/3, and the successful `0x2003` response separately. Read Local
+Supported Commands itself has no assigned command-bitmap bit. A successful
+`0x1002` response establishes that read works; version and software table
+selection establish no RF reception.
 
-## Interpret and recover
+If the imported fields survive and LE replies succeed, the result supports
+running software exposure after an explicit measured-state import. It does not
+validate the rejected NOP candidate, unmodified-helper LE support, firmware
+health or on-air BLE operation. On unexpected state, initialization error,
+timeout, crash, unsolicited activity or recovery mismatch, stop without retrying
+and preserve evidence.
 
-- ASIC-derived flag 0 retained, BR/EDR tables and LE command refused: confirms the
-  state-preserving candidate does not force LE; investigate the hardware gate
-  separately.
-- ASIC-derived flag 1 retained, LE tables and successful `0x2003`: validates a
-  change in what the running helper exposes. RF reception remains unverified.
-- Initialization errors, timeouts, crash, unexpected hardware state or new
-  unsolicited activity: stop without retrying and preserve the failed evidence.
-
-Perform the existing orderly HCI close, targeted helper shutdown, ordinary module
-removal, temporary-node cleanup and before/after checks. Never force unload.
-Resolve any failure before releasing the hardware for other tracks. This study
-adds no boot configuration, system installation, persistent firmware change or
-automatic repeated trial. A known-beacon passive-reception experiment would be a
-separate later gate; it is outside this proposal.
+Use the existing targeted helper shutdown, ordinary module removal, temporary
+node cleanup and eight before/after checks; never force unload. Resolve any
+recovery failure before other hardware work. A known-beacon passive-reception
+experiment is a separate later gate.

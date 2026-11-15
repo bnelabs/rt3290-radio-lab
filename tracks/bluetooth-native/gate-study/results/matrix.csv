@@ -1,37 +1,41 @@
-helper_sha256,mode,variant,synthetic_seed_flag,synthetic_seed_asic,final_flag,final_asic,hci_version,dispatch_status,synthetic_return_parameters,instructions
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,tables-only,original,0,0x3290001d,0,0x3290001d,4,12,,310
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BT_Initialise,original,0,0x3290001d,0,0x32900003,4,12,,448
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BT_Initialise,keep-le,0,0x3290001d,0,0x32900003,4,12,,454
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BT_Initialise,keep-asic-and-le,0,0x3290001d,0,0x3290001d,4,12,,461
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,tables-only,original,1,0x3290001d,1,0x3290001d,6,0,00 01 00 00 00 00 00 00 00,534
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BT_Initialise,original,1,0x3290001d,0,0x32900003,4,12,,448
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BT_Initialise,keep-le,1,0x3290001d,1,0x32900003,6,0,00 01 00 00 00 00 00 00 00,678
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BT_Initialise,keep-asic-and-le,1,0x3290001d,1,0x3290001d,6,0,00 01 00 00 00 00 00 00 00,685
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,original,0,0x32900002,0,0x32900003,4,12,,616
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,keep-asic-and-le,0,0x32900002,0,0x32900002,4,12,,629
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,original,0,0x32900003,0,0x32900003,4,12,,661
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,keep-asic-and-le,0,0x32900003,0,0x32900003,4,12,,674
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,original,0,0x32900010,0,0x32900003,4,12,,661
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,keep-asic-and-le,0,0x32900010,0,0x32900010,4,12,,674
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,original,0,0x32900011,0,0x32900003,4,12,,700
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,keep-asic-and-le,0,0x32900011,1,0x32900011,6,0,00 01 00 00 00 00 00 00 00,937
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,original,0,0x3290001d,0,0x32900003,4,12,,700
-3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,keep-asic-and-le,0,0x3290001d,1,0x3290001d,6,0,00 01 00 00 00 00 00 00 00,937
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,tables-only,original,0,0x3290001d,0,0x3290001d,4,12,,310
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BT_Initialise,original,0,0x3290001d,0,0x32900003,4,12,,448
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BT_Initialise,keep-le,0,0x3290001d,0,0x32900003,4,12,,454
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BT_Initialise,keep-asic-and-le,0,0x3290001d,0,0x3290001d,4,12,,461
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,tables-only,original,1,0x3290001d,1,0x3290001d,6,0,00 01 00 00 00 00 00 00 00,534
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BT_Initialise,original,1,0x3290001d,0,0x32900003,4,12,,448
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BT_Initialise,keep-le,1,0x3290001d,1,0x32900003,6,0,00 01 00 00 00 00 00 00 00,678
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BT_Initialise,keep-asic-and-le,1,0x3290001d,1,0x3290001d,6,0,00 01 00 00 00 00 00 00 00,685
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,original,0,0x32900002,0,0x32900003,4,12,,616
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,keep-asic-and-le,0,0x32900002,0,0x32900002,4,12,,629
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,original,0,0x32900003,0,0x32900003,4,12,,661
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,keep-asic-and-le,0,0x32900003,0,0x32900003,4,12,,674
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,original,0,0x32900010,0,0x32900003,4,12,,661
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,keep-asic-and-le,0,0x32900010,0,0x32900010,4,12,,674
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,original,0,0x32900011,0,0x32900003,4,12,,700
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,keep-asic-and-le,0,0x32900011,1,0x32900011,6,0,00 01 00 00 00 00 00 00 00,937
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,original,0,0x3290001d,0,0x32900003,4,12,,700
-ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,keep-asic-and-le,0,0x3290001d,1,0x3290001d,6,0,00 01 00 00 00 00 00 00 00,937
+helper_sha256,mode,variant,synthetic_seed_flag,synthetic_seed_asic,final_flag,final_asic,hci_version,dispatch_status,synthetic_return_parameters,instructions,model_class
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,tables-only,original,0,0x3290001d,0,0x3290001d,4,12,,310,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BT_Initialise,original,0,0x3290001d,0,0x32900003,4,12,,448,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BT_Initialise,keep-le,0,0x3290001d,0,0x32900003,4,12,,454,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BT_Initialise,keep-asic-and-le,0,0x3290001d,0,0x3290001d,4,12,,461,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,tables-only,original,1,0x3290001d,1,0x3290001d,6,0,00 01 00 00 00 00 00 00 00,534,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BT_Initialise,original,1,0x3290001d,0,0x32900003,4,12,,448,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BT_Initialise,keep-le,1,0x3290001d,1,0x32900003,6,0,00 01 00 00 00 00 00 00 00,678,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BT_Initialise,keep-asic-and-le,1,0x3290001d,1,0x3290001d,6,0,00 01 00 00 00 00 00 00 00,685,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,original,0,0x32900002,0,0x32900003,4,12,,616,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,keep-asic-and-le,0,0x32900002,0,0x32900002,4,12,,629,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,original,0,0x32900003,0,0x32900003,4,12,,661,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,keep-asic-and-le,0,0x32900003,0,0x32900003,4,12,,674,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,original,0,0x32900010,0,0x32900003,4,12,,661,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,keep-asic-and-le,0,0x32900010,0,0x32900010,4,12,,674,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,original,0,0x32900011,0,0x32900003,4,12,,700,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,keep-asic-and-le,0,0x32900011,1,0x32900011,6,0,00 01 00 00 00 00 00 00 00,937,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,original,0,0x3290001d,0,0x32900003,4,12,,700,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,BthInitializeAdapter,keep-asic-and-le,0,0x3290001d,1,0x3290001d,6,0,00 01 00 00 00 00 00 00 00,937,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,tables-only,original,0,0x3290001d,0,0x3290001d,4,12,,310,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BT_Initialise,original,0,0x3290001d,0,0x32900003,4,12,,448,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BT_Initialise,keep-le,0,0x3290001d,0,0x32900003,4,12,,454,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BT_Initialise,keep-asic-and-le,0,0x3290001d,0,0x3290001d,4,12,,461,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,tables-only,original,1,0x3290001d,1,0x3290001d,6,0,00 01 00 00 00 00 00 00 00,534,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BT_Initialise,original,1,0x3290001d,0,0x32900003,4,12,,448,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BT_Initialise,keep-le,1,0x3290001d,1,0x32900003,6,0,00 01 00 00 00 00 00 00 00,678,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BT_Initialise,keep-asic-and-le,1,0x3290001d,1,0x3290001d,6,0,00 01 00 00 00 00 00 00 00,685,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,original,0,0x32900002,0,0x32900003,4,12,,616,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,keep-asic-and-le,0,0x32900002,0,0x32900002,4,12,,629,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,original,0,0x32900003,0,0x32900003,4,12,,661,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,keep-asic-and-le,0,0x32900003,0,0x32900003,4,12,,674,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,original,0,0x32900010,0,0x32900003,4,12,,661,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,keep-asic-and-le,0,0x32900010,0,0x32900010,4,12,,674,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,original,0,0x32900011,0,0x32900003,4,12,,700,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,keep-asic-and-le,0,0x32900011,1,0x32900011,6,0,00 01 00 00 00 00 00 00 00,937,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,original,0,0x3290001d,0,0x32900003,4,12,,700,conditional-seeded-function-model
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,BthInitializeAdapter,keep-asic-and-le,0,0x3290001d,1,0x3290001d,6,0,00 01 00 00 00 00 00 00 00,937,conditional-seeded-function-model
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,event3-zeroed-helper,original,0,0x0,0,0x32900003,4,12,,469,event3-separate-zeroed-helper
+3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b,event3-zeroed-helper,keep-asic-and-le,0,0x0,0,0x0,4,12,,482,event3-separate-zeroed-helper
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,event3-zeroed-helper,original,0,0x0,0,0x32900003,4,12,,469,event3-separate-zeroed-helper
+ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706,event3-zeroed-helper,keep-asic-and-le,0,0x0,0,0x0,4,12,,482,event3-separate-zeroed-helper
