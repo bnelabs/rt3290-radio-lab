@@ -5,26 +5,25 @@ separate task, worktree, branch, and evidence folder. First passes use read-only
 hardware inspection and offline work. Shared-radio experiments are scheduled
 centrally under [the stream rules](STREAM_RULES.md).
 
-All nine initial passes have been delivered as separate draft PRs. The
-coordinator reran **165 focused tests** across the latest track versions,
-including the Bluetooth live-follow-up and register-observer regressions.
-Another **16 tests** cover the separate offline Bluetooth gate study, for
-**181 passing tests** across these versions. Detailed code and evidence are
-published in the linked PRs; this branch maintains their registry.
+All nine initial passes have been delivered as separate draft PRs. Later streams
+add a debugger-free Bluetooth bridge, an owned-phone BLE message service, and
+active Wi-Fi service experiments. [Active uses and their validation gates](../ACTIVE_USE_CASES.md)
+separate working components from complete applications. Current source revisions,
+focused test counts and live results are recorded in [the registry](streams.json).
 
 | Completed pass | Result | Draft PR |
 | --- | --- | --- |
-| Native Bluetooth | Temporary measured-state import exposes LE; ten advertising reports received in a ten-second passive window; recovery passed | [#11](https://github.com/bnelabs/rt3290-radio-lab/pull/11) |
+| Native Bluetooth | Debugger-free measured-state import receives 13 advertising reports in ten seconds; three telemetry advertising cycles accepted; recovery passed | [#11](https://github.com/bnelabs/rt3290-radio-lab/pull/11) |
 | Raw BLE | Published-vector validator and synthetic receiver; bounded search of three recorded buffers found no accepted frame | [#8](https://github.com/bnelabs/rt3290-radio-lab/pull/8) |
 | Zigbee / Thread | Standard chip/frame validator and coherent synthetic waveform reference; raw-radio reception untested | [#10](https://github.com/bnelabs/rt3290-radio-lab/pull/10) |
 | Proprietary GFSK | Bounded ESB parser checked against published vectors and an independent decoder | [#5](https://github.com/bnelabs/rt3290-radio-lab/pull/5) |
 | Other spectra | All 21 old tuning trials reconciled; chip-specific constraints and separate USB bands documented | [#7](https://github.com/bnelabs/rt3290-radio-lab/pull/7) |
-| Sampling | Word-local dependence persists across controls; 23 address-order models do not resolve timing/layout | [#12](https://github.com/bnelabs/rt3290-radio-lab/pull/12) |
+| Sampling | Known-reference synthetic controls retain rate/order aliases; a deferred single-trigger joint calibration backend is under review | [#12](https://github.com/bnelabs/rt3290-radio-lab/pull/12) |
 | Wi-Fi diagnostics | Auditor checks 82 saved windows and exposes counter, FCS-policy and comparison limits | [#6](https://github.com/bnelabs/rt3290-radio-lab/pull/6) |
-| Sensing | Read-only observables and offline VHT parser; 31 integrity-checked reports in a published reference capture | [#9](https://github.com/bnelabs/rt3290-radio-lab/pull/9) |
+| Sensing | Owned iPhone 1 MiB Wi-Fi roundtrip and Internet-sharing check PASS with Cellular Data off; 29 recovery checks pass | [#9](https://github.com/bnelabs/rt3290-radio-lab/pull/9) |
 | Backscatter | Known-message validator and timing model; external tag/exciter requirements specified | [#13](https://github.com/bnelabs/rt3290-radio-lab/pull/13) |
 
-The [verified passive BLE result](https://github.com/bnelabs/rt3290-radio-lab/blob/b3a84f5a63c80574913f3fb9b4aa65efcad77c56/tracks/bluetooth-native/PASSIVE_BLE.md)
+The earlier [verified passive BLE result](https://github.com/bnelabs/rt3290-radio-lab/blob/b3a84f5a63c80574913f3fb9b4aa65efcad77c56/tracks/bluetooth-native/PASSIVE_BLE.md)
 is **ten advertising reports in a ten-second window**, with reported RSSI from
 **−85 to −64 dBm**. Ten distinct reported addresses are not a physical device
 count. Parameter setup, scan enable and disable all succeeded; BlueZ's separate
@@ -35,9 +34,9 @@ broadcast details remain local; the public evidence contains aggregates and hash
 This uses an explicit temporary import of measured ASIC version `0x32900015`
 and its vendor-derived LE flag into the original helper's adapter memory. The
 original helper file/firmware stays unchanged. It exposes the Bluetooth 4.0
-profile and successful LE information replies. A permanent driver/helper fix,
-controlled-message comparison, independent RF CRC, range and reliability are
-still unverified. An earlier import-only trial recorded a USB AP roam of unknown
+profile and successful LE information replies. A later process-local bridge removes the debugger requirement and repeats receive
+and advertising control successfully. A permanent installation, controlled-message
+comparison, independent RF CRC, range and reliability are still unverified. An earlier import-only trial recorded a USB AP roam of unknown
 cause; final-state recovery does not establish uninterrupted connectivity.
 
 The initial two-instruction candidate stopped safely after exposing a wrong
@@ -50,11 +49,12 @@ requires observed idle state before setting passive parameters.
 
 | Practical use | Evidence and remaining work |
 | --- | --- |
-| Passive BLE activity and signal summaries | Ten live reports; packet-type/length counts and RSSI summary available in the temporary lab setup |
-| Debugging known beacons and advertised sensor values | Receive path demonstrated; needs a known transmitter/message and format-specific parsing |
-| Wi-Fi channel/activity and receive-health diagnostics | Existing utilities plus auditor for 82 saved measurement windows |
-| Coarse proximity or location comparisons | RSSI is observable; controlled repeated measurements and calibration still needed |
-| Zigbee/Thread, proprietary telemetry, other bands, backscatter and spatial sensing | Offline tools and constraints documented; live protocol results still unverified |
+| Offline wireless file exchange | Owned iPhone completed a 1 MiB browser roundtrip with the expected SHA-256 |
+| Travel-router Internet sharing | Owned iPhone Internet check passed with Cellular Data off and matching bidirectional forwarding counters |
+| Laptop battery/thermal beacon | Real measurements encoded into BTHome updates; controller accepts commands; exact external reception remains unverified |
+| BLE message/control channel | Separate bounded GATT service with tested protocol and Linux ABI; owned-phone write/read exchange remains a live gate |
+| Wi-Fi diagnostics | Existing utilities plus auditor for 82 saved measurement windows |
+| Zigbee/Thread, proprietary telemetry, other bands, backscatter and spatial sensing | Offline tools and constraints documented; live results still unverified |
 
 The common Wi-Fi-side raw-capture gate remains independent sample-clock, layout
 and RF-reference calibration. Native BLE reception does not establish these

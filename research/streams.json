@@ -69,49 +69,64 @@
           "coordinator_validation": "22 native-track tests rerun; all 12 saved trial-file hashes and observer hash verified; measured value and all eight recovery checks verified."
         }
       },
-      "current_focused_tests_passed": 43,
+      "current_focused_tests_passed": 59,
       "latest_verified_followup": {
-        "commit": "b3a84f5a63c80574913f3fb9b4aa65efcad77c56",
-        "report_url": "https://github.com/bnelabs/rt3290-radio-lab/blob/b3a84f5a63c80574913f3fb9b4aa65efcad77c56/tracks/bluetooth-native/PASSIVE_BLE.md",
-        "evidence_path": "tracks/bluetooth-native/evidence/passive-ble-002",
-        "result": "opportunistic native BLE advertising reports received",
+        "commit": "67e12aaa6411a693b96eeb282786e22836ad7021",
+        "tool_commit": "356a601405fbf9978183b3d24c2dd9d3208da4b6",
+        "report_url": "https://github.com/bnelabs/rt3290-radio-lab/blob/67e12aaa6411a693b96eeb282786e22836ad7021/tracks/bluetooth-native/BRIDGE_UTILITY.md",
+        "evidence_path": "tracks/bluetooth-native/evidence/bridge-utility-001",
+        "result": "debugger-free native BLE receive plus accepted telemetry advertising cycles",
+        "debugger_used": false,
         "temporary_measured_state_import_used": true,
         "original_helper_file_and_firmware_unchanged": true,
-        "permanent_driver_helper_fix_installed": false,
-        "advertising_reports_in_window": 10,
-        "distinct_reported_addresses": 10,
+        "permanent_installation": false,
+        "advertising_reports_in_window": 13,
+        "distinct_reported_addresses": 11,
         "address_count_is_not_physical_device_count": true,
-        "receive_window_seconds": 10.000831941000797,
+        "receive_window_seconds": 10.000532403999387,
         "RSSI_dbm_range": [
-          -85,
-          -64
+          -91,
+          -39
         ],
-        "parameter_enable_disable_statuses": [
-          0,
-          0,
-          0
-        ],
-        "all_eight_recovery_checks_passed": true,
         "independent_BlueZ_decoding_agrees": true,
+        "beacon_updates": 3,
+        "all_11_beacon_commands_status_zero": true,
+        "independent_receiver_confirmed_transmitted_payload": false,
         "controlled_transmitter": false,
-        "independent_over_air_CRC_checked": false,
-        "USB_roam_during_this_trial": false,
-        "HCI_failure_or_sync_timeout_logged": false,
+        "all_eight_recovery_checks_passed": true,
+        "USB_roam_during_trial_observed": false,
+        "HCI_failure_or_sync_timeout_during_trial_logged": false,
         "raw_third_party_broadcasts_published": false,
-        "coordinator_validation": "43 native tests pass; live artifact hashes verified; BlueZ decoder agrees with report count and RSSI; final recovery verified.",
-        "related_evidence": [
-          "tracks/bluetooth-native/evidence/preserve-query-001",
-          "tracks/bluetooth-native/evidence/import-query-001",
-          "tracks/bluetooth-native/evidence/passive-ble-001"
-        ],
-        "earlier_import_trial_USB_roam": "Observed in import-query-001, cause unknown; final connected-state recovery is not uninterrupted connectivity."
+        "bridge": {
+          "branch": "research/stream-bluetooth-bridge",
+          "commit": "fcc35ab08b83a0b4830c4bcebbb8b7ed7b53ba2a",
+          "pull_request": "https://github.com/bnelabs/rt3290-radio-lab/pull/15",
+          "focused_tests_passed": 8,
+          "inert_preload_cases": 15
+        }
       },
       "practical_uses_verified": [
         "passive BLE advertising activity counts",
         "legacy advertisement type and data-length statistics",
         "reported BLE signal-level summaries"
       ],
-      "next_gate": "Replace diagnostic debugger import with a reproducible state-transfer implementation; controlled transmitter tests before range, reliability or sensor-value claims."
+      "next_gate": "Owned receiver observes exact advertised values; owned phone completes GATT write/read exchange. No permanent installation.",
+      "message_service_followup": {
+        "commit": "aae6ece",
+        "report_url": "https://github.com/bnelabs/rt3290-radio-lab/blob/research/stream-bluetooth-native/tracks/bluetooth-native/CONSOLE_TRIAL.md",
+        "console_branch": "research/stream-bluetooth-console",
+        "console_commit": "5f1bf3a1d39e06fe720d71378c268c72b5b6c6c3",
+        "console_pull_request": "https://github.com/bnelabs/rt3290-radio-lab/pull/16",
+        "console_focused_tests_passed": 26,
+        "kernel_initial_settings": "0x81",
+        "kernel_SetLE_success_verified": true,
+        "kernel_final_settings": "0x281",
+        "ATT_listener_hardware_gate_passed": true,
+        "connectable_service_start_stop_passed": true,
+        "owned_phone_write_read_verified": false,
+        "all_eight_recovery_checks_passed": true,
+        "phone_trial_in_progress": "bridge-console-001"
+      }
     },
     {
       "id": "ble-waveform",
@@ -179,6 +194,16 @@
         "synthetic_combinations": 384,
         "live_reception_demonstrated": false,
         "next_gate": "Calibrated sample format and clock, plus a known cooperating nRF24 transmitter."
+      },
+      "current_focused_tests_passed": 15,
+      "phase2": {
+        "commit": "37b7cc5db99feaf60bd85f247fb17c69b28cca1d",
+        "report": "tracks/proprietary-gfsk/NATIVE_BT_AUDIT.md",
+        "source_pins_checked": 32,
+        "functions_traced": 14,
+        "registers_checked": 10,
+        "live_hardware": false,
+        "result": "Native BLE receive boundary identified; ordinary scan is not a general ESB/GFSK modem. Known owned valid/CRC-flipped source is still needed."
       }
     },
     {
@@ -222,6 +247,34 @@
         "sample_clock_measured_hz": null,
         "physical_layout_verified": false,
         "next_gate": "Independent timed RF reference with known offsets and marker chronology."
+      },
+      "current_focused_tests_passed": 68,
+      "phase2": {
+        "commit": "a6dc7caf8516247623806b27cb6b74fb3d9e7977",
+        "focused_tests_passed": 31,
+        "synthetic_controls": 14,
+        "synthetic_positive_controls": 6,
+        "synthetic_negative_controls": 8,
+        "old_buffers_with_known_reference_fit": 0,
+        "live_known_RF_reference": false,
+        "result": "5/10 Mword rate/order aliases retained; existing captures do not resolve clock/layout."
+      },
+      "phase3": {
+        "commit": "abb31bb71e4c88a9cc338ec67d2b77d2f0c03e0a",
+        "focused_tests_passed": 46,
+        "live_backend_executed": false,
+        "result": "Executable simulated joint lifecycle and force-READ32 module patch built; ADC v4 live sequence correctly refused. Deferred v5 successor in development."
+      },
+      "deferred_capture_followup": {
+        "commit": "00c2401677617609ede8358f850f83da1f0b17ef",
+        "report": "tracks/sampling/DEFERRED_CAPTURE.md",
+        "focused_tests_passed": 68,
+        "actual_C_trigger_cases_under_UBSan": 13,
+        "lifecycle_fault_boundaries": 18,
+        "live_backend_implemented": true,
+        "live_backend_executed": false,
+        "sealed_bundle_manifest_sha256": "0a3df469d8b964a59fd9dd40746b33c6145fdf2ecfb8051ffae432be6ca39637",
+        "result": "Deferred single-shot v5, physical post-helper stop readback and one-owner live adapter built/tested offline; OFF-first live gate pending."
       }
     },
     {
@@ -265,6 +318,24 @@
         "new_local_feedback_capture_performed": false,
         "motion_or_spatial_sensing_demonstrated": false,
         "next_gate": "Separate idle monitor adapter for a known sounding/feedback exchange; controlled labeled sensing measurements later."
+      },
+      "current_focused_tests_passed": 43,
+      "active_service_followup": {
+        "commit": "e5e2657",
+        "branch": "research/stream-sensing",
+        "report_url": "https://github.com/bnelabs/rt3290-radio-lab/blob/research/stream-sensing/tracks/sensing/LIVE_AP.md",
+        "completed_AP_trials": 5,
+        "owned_phone_trial": "ap-client-004",
+        "actual_iPhone_1MiB_roundtrip_hash_passed": true,
+        "associated_station_count": 1,
+        "forwarded_outbound_packets": 2212,
+        "forwarded_established_inbound_packets": 4193,
+        "browser_external_fetch_reported": true,
+        "user_confirmed_File_and_Internet_PASS_with_Cellular_Data_off": true,
+        "all_29_final_recovery_checks_passed": true,
+        "scope": "One owned iPhone diagnostic transfer and Internet sharing check; no throughput/reliability/two-client isolation claim.",
+        "USB_roams_during_longer_trial_observed": true,
+        "uninterrupted_association_claimed": false
       }
     },
     {
@@ -290,12 +361,15 @@
   ],
   "progress": {
     "first_passes_completed": 9,
-    "coordinator_rerun_latest_track_tests": 165,
+    "coordinator_rerun_latest_track_tests": 265,
     "shared_preserved_evidence_files_verified": 165,
     "integration": "Track code and evidence remain in separate draft PRs.",
     "additional_offline_gate_tests": 16,
-    "coordinator_rerun_tests_including_gate_study": 181,
-    "latest_hardware_result": "Ten native BLE advertising reports during a ten-second passive window; temporary measured-state import; recovery passed.",
-    "bluetooth_trials_recorded": 6
+    "coordinator_rerun_tests_including_gate_study": 315,
+    "latest_hardware_result": "Owned iPhone 1MiB file roundtrip and Internet sharing PASS with Cellular Data off; 29 recovery checks pass. Native BLE listener and connectable service setup pass; phone ATT exchange in progress.",
+    "bluetooth_trials_recorded": 10,
+    "additional_offline_bridge_tests": 8,
+    "test_versions_note": "Latest nine track suites plus gate16, bridge8 and console26; counts pin exact revisions above.",
+    "additional_offline_console_tests": 26
   }
 }
