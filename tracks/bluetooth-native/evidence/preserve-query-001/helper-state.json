@@ -1,0 +1,12 @@
+{
+  "evidence_class": "bounded-live-helper-state-observation",
+  "adapter_field_writes": false,
+  "inferior_function_calls": false,
+  "requested_breakpoint_type": "hardware",
+  "observations": [],
+  "detached": false,
+  "helper_pid": 96779,
+  "process_start_ticks": 2412465,
+  "helper_sha256": "3922a8eaa883ce58de402dc3273c6475d81957c2623cdf049f2b419e69b2775a",
+  "error": "Unexpected debugger stop or helper identity change"
+}

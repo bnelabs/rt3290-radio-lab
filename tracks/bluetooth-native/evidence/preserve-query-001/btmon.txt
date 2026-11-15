@@ -1,0 +1,10 @@
+Bluetooth monitor ver 5.72
+btmon[96762]: = Note: Linux version 6.8.0-149-generic (x86_64)         0.877784
+btmon[96762]: = Note: Bluetooth subsystem version 2.22                 0.877789
+= New Index: 00:00:00:00:00:00 (Primary,PCI,hci0)               [hci0] 1.537996
+= Open Index: 00:00:00:00:00:00                                 [hci0] 1.540854
+< HCI Command: Reset (0x03|0x0003) plen 0                    #1 [hci0] 1.541172
+hciconfig[96794]: @ RAW Open: hc.. (privileged) version 2.22  {0x0001} 1.615469
+hciconfig[96794]: @ RAW Close: hciconfig                      {0x0001} 1.615746
+= Close Index: 00:00:00:00:00:00                                [hci0] 3.542401
+= Delete Index: 00:00:00:00:00:00                               [hci0] 3.548440

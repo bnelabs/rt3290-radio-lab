@@ -1,0 +1,10 @@
+
+Program stopped.
+0x00007cd1b2367530 in _start () from /lib64/ld-linux-x86-64.so.2
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint -8, 0x00000000004a3916 in BT_Initialise ()
+
+Program terminated with signal SIGTERM, Terminated.
+The program no longer exists.

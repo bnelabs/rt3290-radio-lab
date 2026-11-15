@@ -25,8 +25,8 @@ preserve_state=0
 if [[ $# == 4 && $4 == --observe-asic ]]; then
     observe_asic=1
 elif [[ $# == 4 && $4 == --preserve-asic-and-le ]]; then
-    observe_asic=1
-    preserve_state=1
+    echo 'Archived candidate: event3 bypasses helper ASIC initialization; see CANDIDATE_TRIAL.md' >&2
+    exit 2
 elif [[ $# != 3 ]]; then
     echo 'Need build report, new trial name and one reviewed optional mode' >&2; exit 2
 fi

@@ -1,5 +1,19 @@
 # State-preserving local-query experiment
 
+**Archived failed experiment:** `preserve-query-001` reached `0x4a3916` before
+`0x4ad316` and stopped before capability setup. All eight recovery checks passed.
+No adapter fields, ASIC register or explicit local query were captured.
+[The saved evidence](evidence/preserve-query-001/) preserves this failure.
+
+The live path receives kernel event 3 and calls `BT_Initialise` directly at
+`0x4afd3d`. It bypasses the helper's ASIC initializer. The kernel makes its own
+ASIC decision but transfers only a four-byte event, not its adapter fields.
+The helper zeros its separate allocation. Removing two assignments cannot
+preserve a kernel decision the helper never received. The earlier seeded
+offline model exercises a different caller and is conditional evidence only.
+Do not rerun this candidate as a BLE fix. The remaining sections record the
+original preparation and assumptions for review, not a validated live procedure.
+
 This candidate removes only the two unconditional assignments documented in
 [the original trial](LIVE_QUERY.md). Its full SHA-256 is
 `3922a8eaa883ce58de402dc3273c6475d81957c2623cdf049f2b419e69b2775a`.
@@ -22,9 +36,9 @@ consistent with the vendor revision comparison. Pointer-derived addresses are
 checked against writable process mappings. No heap scan, inferior function call
 or adapter-field write is used. GDB manages process startup and its own loader/
 thread machinery. Stops affect timing, so this is an instrumented experiment.
-The original four local queries are issued only after successful observation
-and debugger detach. One independent ASIC register READ32 then cross-checks the
-register separately. The module and embedded firmware remain the prior versions.
+The original procedure schedules a separate ASIC register READ32 after debugger
+detach and before the four explicit local queries. None of those steps was
+reached in this failed trial. The module and embedded firmware remain the prior versions.
 
 ## Reviewed additional initialization
 
