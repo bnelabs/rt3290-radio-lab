@@ -6,13 +6,15 @@ hardware inspection and offline work. Shared-radio experiments are scheduled
 centrally under [the stream rules](STREAM_RULES.md).
 
 All nine initial passes have been delivered as separate draft PRs. The
-coordinator reran **136 focused tests** across the latest track versions,
-including the Bluetooth live-follow-up regressions. Detailed code and evidence
-are published in the linked PRs; this branch maintains their registry.
+coordinator reran **144 focused tests** across the latest track versions,
+including the Bluetooth live-follow-up and register-observer regressions.
+Another **13 tests** cover the separate offline Bluetooth gate study, for
+**157 passing tests** across these versions. Detailed code and evidence are
+published in the linked PRs; this branch maintains their registry.
 
 | Completed pass | Result | Draft PR |
 | --- | --- | --- |
-| Native Bluetooth | Compatible module build; temporary controller answered three local queries; LE query rejected and all recovery checks passed | [#11](https://github.com/bnelabs/rt3290-radio-lab/pull/11) |
+| Native Bluetooth | Temporary controller answered three local queries; measured ASIC revision passes vendor LE check, but original helper disables LE; recovery passed | [#11](https://github.com/bnelabs/rt3290-radio-lab/pull/11) |
 | Raw BLE | Published-vector validator and synthetic receiver; bounded search of three recorded buffers found no accepted frame | [#8](https://github.com/bnelabs/rt3290-radio-lab/pull/8) |
 | Zigbee / Thread | Standard chip/frame validator and coherent synthetic waveform reference; raw-radio reception untested | [#10](https://github.com/bnelabs/rt3290-radio-lab/pull/10) |
 | Proprietary GFSK | Bounded ESB parser checked against published vectors and an independent decoder | [#5](https://github.com/bnelabs/rt3290-radio-lab/pull/5) |
@@ -25,9 +27,16 @@ are published in the linked PRs; this branch maintains their registry.
 The coordinator's first live Bluetooth trial exposed a **Bluetooth 2.1** profile
 through the original helper, with no LE support exposed. Three local information
 reads succeeded; the LE feature query returned Command Disallowed. All eight
-baseline recovery checks passed. An unconditional helper-side LE-flag clear is
-now being validated offline; the result does not establish the silicon's LE
-limit. See [the recorded trial](https://github.com/bnelabs/rt3290-radio-lab/blob/6720faa775f8e582739ef42f6e076a9a9f21f41f/tracks/bluetooth-native/LIVE_QUERY.md).
+baseline recovery checks passed. The helper's unconditional LE-flag clear was
+then [validated offline](https://github.com/bnelabs/rt3290-radio-lab/pull/14)
+in 36 emulated cases with hardware paths stubbed.
+
+A second original-helper trial
+[measured the Bluetooth ASIC register](https://github.com/bnelabs/rt3290-radio-lab/blob/a945aaf01929111f7c38d382fbb3dcbc17dd9286/tracks/bluetooth-native/ASIC_QUERY.md)
+as **`0x32900015`**, above the vendor source's LE revision threshold `0x0011`.
+The original helper still rejected the LE query, and all eight recovery checks
+passed again. This supports a state-preserving software experiment; no patched
+helper or physical BLE operation has been demonstrated.
 
 No new on-air Bluetooth/BLE/Zigbee reception, out-of-band reception, continuous
 raw stream or spatial sensing result is established. The common raw-capture

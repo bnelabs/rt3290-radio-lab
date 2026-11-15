@@ -35,7 +35,7 @@
         "le_feature_query_status": "Command Disallowed (0x0c)",
         "all_eight_recovery_checks_passed": true,
         "on_air_bluetooth_or_ble_demonstrated": false,
-        "physical_asic_version_observed": null,
+        "physical_asic_version_observed": "0x32900015",
         "software_le_gate_followup": {
           "status": "offline_study_verified",
           "branch": "research/stream-bluetooth-gate",
@@ -47,7 +47,24 @@
           "coordinator_validation": "13 focused tests and independent 36-case validator rerun successfully.",
           "hardware_paths_stubbed": true,
           "native_patched_helper_executed": false,
-          "next_gate": "Read genuine ASIC-derived state and review newly reachable initialization before a native candidate trial."
+          "next_gate": "Review a bounded state-preserving local-HCI trial for measured revision 0x0015; record ASIC-derived adapter state and newly reachable initialization before execution. Working on-air BLE remains a separate known-beacon gate."
+        },
+        "asic_observation": {
+          "status": "live_register_measurement_verified",
+          "commit": "a945aaf01929111f7c38d382fbb3dcbc17dd9286",
+          "tool_commit": "6f6db8f7add21c05f79912b58917dd1c3d680660",
+          "evidence_path": "tracks/bluetooth-native/evidence/asic-query-001",
+          "report_url": "https://github.com/bnelabs/rt3290-radio-lab/blob/a945aaf01929111f7c38d382fbb3dcbc17dd9286/tracks/bluetooth-native/ASIC_QUERY.md",
+          "register_offset": "0x300",
+          "hardware_version_word": "0x32900015",
+          "source_le_revision_threshold": "0x0011",
+          "source_eligibility_check_passes": true,
+          "helper_modified": false,
+          "version_register_reads_requested_by_observer": 1,
+          "focused_tests_passed": 22,
+          "all_eight_recovery_checks_passed": true,
+          "on_air_ble_reception_demonstrated": false,
+          "coordinator_validation": "22 native-track tests rerun; all 12 saved trial-file hashes and observer hash verified; measured value and all eight recovery checks verified."
         }
       }
     },
@@ -228,8 +245,10 @@
   ],
   "progress": {
     "first_passes_completed": 9,
-    "coordinator_rerun_latest_track_tests": 136,
+    "coordinator_rerun_latest_track_tests": 144,
     "shared_preserved_evidence_files_verified": 165,
-    "integration": "Track code and evidence remain in separate draft PRs."
+    "integration": "Track code and evidence remain in separate draft PRs.",
+    "additional_offline_gate_tests": 13,
+    "coordinator_rerun_tests_including_gate_study": 157
   }
 }
