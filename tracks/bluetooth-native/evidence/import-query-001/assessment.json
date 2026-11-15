@@ -1,0 +1,28 @@
+{
+  "evidence_class": "live-measured-state-import-local-HCI",
+  "trial": "import-query-001",
+  "tool_commit": "f940e1449494113507a8492ff134fec6e50032d9",
+  "original_helper_file_and_firmware_unchanged": true,
+  "temporary_adapter_fields_explicitly_written": {
+    "0x20": {
+      "bytes": 8,
+      "value": "0x32900015"
+    },
+    "0x2ec6d": {
+      "bytes": 1,
+      "value": 1,
+      "derivation": "vendor ASIC revision threshold comparison"
+    }
+  },
+  "successful_explicit_queries": 4,
+  "exposed_hci_profile": "Bluetooth 4.0",
+  "le_feature_status": 0,
+  "le_features": "01 00 00 00 00 00 00 00",
+  "all_eight_recovery_checks_passed": true,
+  "on_air_BLE_reception_demonstrated": false,
+  "kernel_trial_contains_HCI_failed_or_sync_timeout": false,
+  "usb_wifi_roam_observed": true,
+  "usb_roam_causality": "Unknown; final inventory returned connected but does not establish uninterrupted connectivity.",
+  "kernel_excerpt_selection": "From last Bluetooth core initialization, excluding USB Wi-Fi lines containing AP identifiers; full original tail stays local.",
+  "kernel_tail_source_sha256": "c09bd1a20266872ee07944225de01fccaf97766266a97ad210fd2a2facc6de2f"
+}

@@ -1,0 +1,20 @@
+{
+  "tool_commit": "f940e1449494113507a8492ff134fec6e50032d9",
+  "files_sha256": {
+    "coordinator_trial.sh": "0850cc3ec5db9f71fa0156368bb753e92c301a98455bb07aee15187a9031c47c",
+    "query_controller.py": "2d07306dbd9535f0a820d88a74d3d824317e401b8e97e7ac5e43a33a11d61acc",
+    "hci_features.py": "697d7987ca8027640e779bb0c184722549eba0256d4929b46575c0c59f2257d9",
+    "preflight.py": "52b0a2a7dbb08139d77c535a9e267adc937fe837172cec58780526a13b101edb",
+    "observe_asic.py": "df5cd4b5392060cb73498d3d5999aa2939848a928ec587a5a43f60944c99a23a",
+    "sources.json": "d25a61add312f463d3b580561296c3fe4f40209d3270d6921c5d0787489cbe0d",
+    "compat-6.8.0-149.patch": "d7bbb74907fe488431f0592408693cb489e8892d750e981b1eae40fe2d5867f2",
+    ".cache/loimu/tools/rtbt": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+    "helper_candidate.py": "03ca6e602a114fb136fa65906e9adffdec236d2449db0178e89a01ebfc9ed480",
+    "trace_helper.py": "eda6c0d240e5530b3b573bda731b5c553278f2e736913c0db45d1a3e884e76be",
+    "trace_import.py": "14b0656d878cf7dbb920f58a9aefdef63857e6614060940440a1d8b91e44cc66"
+  },
+  "scope": "one temporary load and local queries",
+  "asic_reads_requested": 2,
+  "state_preserving_candidate": false,
+  "measured_state_import": true
+}

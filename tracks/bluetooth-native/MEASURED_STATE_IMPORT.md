@@ -48,3 +48,24 @@ sudo -n bash tracks/bluetooth-native/coordinator_trial.sh --execute \
 The existing temporary-load, exact-PID cleanup and eight-check recovery envelope
 applies. No automatic retry, forced unload or persistent installation is used.
 Known-beacon reception remains a separate later experiment.
+
+## First live result
+
+`import-query-001` completed successfully. The original fields were observed as
+`0x32900003` / flag 0; the version register returned `0x32900015`. The explicit
+eight-plus-one-byte import was verified before configuration and after native
+initialization. All four local query statuses were zero. HCI and LMP version
+bytes were 6 (Bluetooth 4.0); LE feature bytes were `01 00 00 00 00 00 00 00`,
+and the reported LE/scan command bits were set.
+
+The first-stop-to-detach instrumentation interval was about 109 ms. The saved
+kernel trial excerpt contains no HCI failure or synchronization-timeout message;
+this is not full firmware/timing validation. All eight recovery checks passed.
+The USB Wi-Fi log recorded a roam between access points during the trial, of
+unknown cause. Final connected-state equality does not mean uninterrupted
+connectivity. The original full kernel tail remains local; the published excerpt
+omits unrelated USB AP identifiers and records that selection in the assessment.
+
+[The hashed live evidence](evidence/import-query-001/) establishes exposed local
+LE functionality after a diagnostic state import. It does not establish BLE
+advertisement reception or a production driver/helper fix.
