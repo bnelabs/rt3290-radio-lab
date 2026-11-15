@@ -26,6 +26,24 @@ The newer-image fork is a different experiment and is not substituted. Starting
 this helper initializes hardware and uploads its existing embedded firmware; it
 is not a read-only action. No firmware-upgrade tool is part of this procedure.
 
+## Optional single ASIC-version observation
+
+The coordinator can append `--observe-asic` to the original-helper invocation.
+After normal HCI bring-up, `observe_asic.py` duplicates the helper's existing
+`/dev/rtbth` file description with `pidfd_getfd` and issues only READ32 ioctl
+`0xc0046b02` for offset `0x300`. It does not reopen the device, write a register,
+alter the helper, or enable LE. The duplicate is closed before ordinary cleanup.
+An error stops the trial through the same recovery trap.
+
+Pinned `rt3298_iomap.h` defines this as `ASIC_VER_CSR`: high 16 bits are family,
+low 16 bits are revision. The source's LE threshold is `0x0011`; this is a
+source-defined eligibility rule, not a proof of BLE operation. Invalid words
+`0`, `0xffffffff`, and unknown families are rejected and retained in the output.
+The observer validates root/x86-64, the common lock descriptor, PCI/driver identity,
+the original helper hash and character device before reading. It emits
+`asic-register.json` in the unique trial directory. Its default path prints a
+plan; unit tests use synthetic words and mocked descriptors.
+
 ## Preconditions and invocation
 
 The operator should have local recovery access and finish or stop all other

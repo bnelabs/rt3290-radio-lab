@@ -12,10 +12,18 @@ Coordinator invocation after scheduling and review:
 Holds the shared hardware lock across preflight, temporary load, four local HCI
 queries, cleanup and final inventory. Uses the original pinned loimu helper.
 No discovery, pairing or advertising test is included. Read COORDINATOR.md first.
+An optional final --observe-asic performs one reviewed version-register READ32
+through a duplicate of the original helper's already-open descriptor.
 PLAN
     exit 0
 fi
-[[ $# == 3 && $EUID == 0 ]] || { echo 'Need root, build report path and a new trial name' >&2; exit 2; }
+[[ $EUID == 0 ]] || { echo 'Need root, build report path and a new trial name' >&2; exit 2; }
+observe_asic=0
+if [[ $# == 4 && $4 == --observe-asic ]]; then
+    observe_asic=1
+elif [[ $# != 3 ]]; then
+    echo 'Need build report, new trial name and optional --observe-asic' >&2; exit 2
+fi
 [[ $3 =~ ^[A-Za-z0-9_-]+$ ]] || { echo 'Invalid trial name' >&2; exit 2; }
 [[ $(uname -r) == 6.8.0-149-generic ]] || { echo 'Kernel changed; rebuild and review' >&2; exit 2; }
 build_report=$2
@@ -43,14 +51,14 @@ mkdir -p "$track_dir/runs"
 trial_dir="$track_dir/runs/$3"
 mkdir -m 700 "$trial_dir"  # Never overwrite an earlier trial.
 cp -- "$build_report" "$trial_dir/build.json"
-python3 - "$track_dir" "$trial_dir" <<'PY_META'
+python3 - "$track_dir" "$trial_dir" "$observe_asic" <<'PY_META'
 import hashlib,json,sys,subprocess
 from pathlib import Path
-track, trial = map(Path, sys.argv[1:])
-files=['coordinator_trial.sh','query_controller.py','hci_features.py','preflight.py','sources.json','compat-6.8.0-149.patch','.cache/loimu/tools/rtbt']
+track, trial = map(Path, sys.argv[1:3])
+files=['coordinator_trial.sh','query_controller.py','hci_features.py','preflight.py','observe_asic.py','sources.json','compat-6.8.0-149.patch','.cache/loimu/tools/rtbt']
 sha={f:hashlib.sha256((track/f).read_bytes()).hexdigest() for f in files}
 revision=subprocess.check_output(['git','-c','safe.directory='+str(track.parent.parent),'-C',str(track),'rev-parse','HEAD'],text=True).strip()
-(trial/'provenance.json').write_text(json.dumps({'tool_commit':revision,'files_sha256':sha,'scope':'one temporary load and local queries only'},indent=2)+'\n')
+(trial/'provenance.json').write_text(json.dumps({'tool_commit':revision,'files_sha256':sha,'scope':'one temporary load and local queries', 'single_asic_read_requested':sys.argv[3]=='1'},indent=2)+'\n')
 PY_META
 python3 "$track_dir/preflight.py" --output "$trial_dir/before.json"
 python3 - "$trial_dir/before.json" <<'PY'
@@ -156,5 +164,9 @@ for path in /sys/class/rfkill/rfkill*; do
     rfkill unblock "${path##*rfkill}"
 done
 timeout -k 2 8 hciconfig "$hci" up
+if [[ $observe_asic == 1 ]]; then
+    python3 "$track_dir/observe_asic.py" --execute --helper-pid "$helper_pid" \
+        --lock-fd 9 --output "$trial_dir/asic-register.json"
+fi
 python3 "$track_dir/query_controller.py" --execute --controller "$hci" --output "$trial_dir/queries.json"
 # EXIT trap performs recovery and verifies the disconnected internal NIC and USB link.
