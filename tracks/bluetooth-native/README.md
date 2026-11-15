@@ -38,7 +38,7 @@ The [second temporary trial](ASIC_QUERY.md) measured ASIC version `0x32900015`,
 which passes the vendor source's LE revision check. The original helper still
 disabled LE, and all eight recovery checks passed. At that stage the observer
 and existing tools had 22 passing tests. The latest native suite has 43 passing
-tests at that stage; the current suite has 53 passing tests, including the
+tests at that stage; the current suite has 59 passing tests, including the
 [telemetry publisher](BTHOME_BEACON.md).
 
 Four pinned upstream/fork builds fail on the installed Ubuntu 6.8 headers. A

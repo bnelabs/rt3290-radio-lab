@@ -21,6 +21,8 @@ Alternative --passive-ble adds one ten-second passive listen after that procedur
 Alternative --bthome-beacon publishes three bounded nonconnectable telemetry updates.
 Alternative --bridge-utility /absolute/path/to/tracks/bluetooth-bridge replaces
 debugger import with the pinned process-local bridge, then tests RX and telemetry.
+Alternative --bridge-listener BRIDGE_DIR CONSOLE_DIR tests an LE ATT listener.
+Alternative --bridge-console BRIDGE_DIR CONSOLE_DIR offers a bounded text service.
 PLAN
     exit 0
 fi
@@ -32,6 +34,9 @@ passive_ble=0
 bthome_beacon=0
 use_bridge=0
 bridge_dir=
+use_console=0
+listen_preflight=0
+console_dir=
 if [[ $# == 4 && $4 == --observe-asic ]]; then
     observe_asic=1
 elif [[ $# == 4 && $4 == --preserve-asic-and-le ]]; then
@@ -51,12 +56,26 @@ elif [[ $# == 4 && $4 == --bthome-beacon ]]; then
     preserve_state=1
     import_state=1
     bthome_beacon=1
-elif [[ $# == 5 && $4 == --bridge-utility ]]; then
+elif [[ $# == 5 && $4 == --bridge-utility || $# == 6 && ( $4 == --bridge-console || $4 == --bridge-listener ) ]]; then
     observe_asic=1
     preserve_state=1
     import_state=1
-    passive_ble=1
-    bthome_beacon=1
+    if [[ $4 == --bridge-utility ]]; then
+        passive_ble=1
+        bthome_beacon=1
+    else
+        use_console=1
+        [[ $4 != --bridge-listener ]] || listen_preflight=1
+        console_dir=$(realpath -- "$6")
+        python3 - "$console_dir" <<'PY_CONSOLE_PIN'
+import subprocess,sys
+from pathlib import Path
+p=Path(sys.argv[1]);repo=p.parent.parent
+revision=subprocess.check_output(['git','-c','safe.directory='+str(repo),'-C',str(p),'rev-parse','HEAD'],text=True).strip()
+assert revision=='6dad0e6bcff1164e7449aad70fd16e54bc055a2c', 'Console revision requires coordinator review'
+subprocess.run(['git','-c','safe.directory='+str(repo),'-C',str(repo),'diff','--quiet','HEAD','--','tracks/bluetooth-console'],check=True)
+PY_CONSOLE_PIN
+    fi
     use_bridge=1
     bridge_dir=$(realpath -- "$5")
     python3 - "$bridge_dir" <<'PY_BRIDGE'
@@ -113,7 +132,7 @@ mkdir -p "$track_dir/runs"
 trial_dir="$track_dir/runs/$3"
 mkdir -m 700 "$trial_dir"  # Never overwrite an earlier trial.
 cp -- "$build_report" "$trial_dir/build.json"
-python3 - "$track_dir" "$trial_dir" "$observe_asic" "$preserve_state" "$import_state" "$passive_ble" "$bthome_beacon" "$use_bridge" "$bridge_dir" <<'PY_META'
+python3 - "$track_dir" "$trial_dir" "$observe_asic" "$preserve_state" "$import_state" "$passive_ble" "$bthome_beacon" "$use_bridge" "$bridge_dir" "$use_console" "$console_dir" "$listen_preflight" <<'PY_META'
 import hashlib,json,sys,subprocess
 from pathlib import Path
 track, trial = map(Path, sys.argv[1:3])
@@ -137,6 +156,13 @@ if sys.argv[8]=='1':
     data['debugger_used']=False
     data['bridge_source_commit']='fcc35ab08b83a0b4830c4bcebbb8b7ed7b53ba2a'
     data['bridge_files_sha256']={f:hashlib.sha256((bridge/f).read_bytes()).hexdigest() for f in ['launch.py','report.py','build.py','preload.c','policy.h','.cache/bridge.so','.cache/bridge.json']}
+    (trial/'provenance.json').write_text(json.dumps(data,indent=2)+'\n')
+if sys.argv[10]=='1':
+    console=Path(sys.argv[11]);data=json.loads((trial/'provenance.json').read_text())
+    data['console_source_commit']=subprocess.check_output(['git','-c','safe.directory='+str(console.parent.parent),'-C',str(console),'rev-parse','HEAD'],text=True).strip()
+    data['console_files_sha256']={f:hashlib.sha256((console/f).read_bytes()).hexdigest() for f in ['server.py','att.py','linux_bt.py']}
+    data['console_listen_preflight_only']=sys.argv[12]=='1'
+    data['files_sha256']['kernel_le.py']=hashlib.sha256((track/'kernel_le.py').read_bytes()).hexdigest()
     (trial/'provenance.json').write_text(json.dumps(data,indent=2)+'\n')
 if sys.argv[4]=='1' and sys.argv[5]=='0':
     (trial/'candidate-preparation.json').write_bytes((track/'.cache/candidate-preparation.json').read_bytes())
@@ -370,5 +396,38 @@ if [[ $bthome_beacon == 1 ]]; then
     python3 "$track_dir/bthome_beacon.py" --execute --controller "$hci" \
         --queries "$trial_dir/queries.json" --state "$trial_dir/helper-state.json" \
         --output "$trial_dir/beacon-summary.json" --lock-fd 9
+fi
+if [[ $use_console == 1 ]]; then
+    # Kernel LE policy is distinct from the helper's reported LE capabilities.
+    # Read it first; set LE only if absent, on this temporary controller only.
+    python3 - "$console_dir" "$hci" "$trial_dir" "$track_dir" <<'PY_KERNEL_LE'
+import json,subprocess,sys
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+from linux_bt import NativeABI,read_mgmt_info,sockaddr_hci
+sys.path.insert(0,sys.argv[4])
+from kernel_le import set_le_once
+index=int(sys.argv[2][3:]);trial=Path(sys.argv[3]);abi=NativeABI()
+def info():
+    value=read_mgmt_info(index,abi)
+    return dict(public_address=':'.join(f'{b:02X}' for b in value['address'][::-1]),supported_settings=value['supported_settings'],current_settings=value['current_settings'])
+before=info();(trial/'kernel-le-before-private.json').write_text(json.dumps(before,indent=2)+'\n')
+assert before['supported_settings'] & (1<<9) and before['current_settings'] & 1
+changed=not bool(before['current_settings'] & (1<<9))
+if changed:
+    result=set_le_once(index,abi,sockaddr_hci)
+    (trial/'kernel-le-enable-private.json').write_text(json.dumps(result,indent=2)+'\n')
+after=info();assert after['current_settings'] & ((1<<9)|1)==((1<<9)|1)
+assert after['public_address']==before['public_address']
+(trial/'kernel-le-summary.json').write_text(json.dumps(dict(before_settings=hex(before['current_settings']),after_settings=hex(after['current_settings']),temporary_SetLE_requested=changed,LE_enabled=True,restoration='Temporary controller and module teardown'),indent=2)+'\n')
+(trial/'console-public-address-private.txt').write_text(after['public_address']+'\n')
+PY_KERNEL_LE
+    console_args=()
+    if [[ $listen_preflight == 1 ]]; then console_args+=(--listen-preflight --seconds 10); fi
+    python3 "$console_dir/server.py" --execute --controller "$hci" \
+        --address "$(cat "$trial_dir/console-public-address-private.txt")" \
+        --queries "$trial_dir/queries.json" --state "$trial_dir/helper-state.json" \
+        --journal "$trial_dir/console-journal-private.jsonl" \
+        --summary "$trial_dir/console-summary.json" "${console_args[@]}"
 fi
 # EXIT trap performs recovery and verifies the disconnected internal NIC and USB link.
