@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "path": "after.json",
+      "bytes": 3059,
+      "sha256": "bc0bc9a0e59862f7291ae7edfe17c4683c5f07056c509e25eb00b18375049ebc"
+    },
+    {
+      "path": "assessment.json",
+      "bytes": 1026,
+      "sha256": "c8fd5f4c2c33549600bdb8b78e5d94b51d73e407aad38cd0076f529b859dbb2a"
+    },
+    {
+      "path": "before.json",
+      "bytes": 3059,
+      "sha256": "7231e599a22b7c17eaddf13049ee9871d6942e408001b1514a8c07f29266c6c0"
+    },
+    {
+      "path": "btmon.txt",
+      "bytes": 747,
+      "sha256": "394359d8c8d1f47748cfb16fd2fa3a214c7bd5b350343b3ee10fe2a894257642"
+    },
+    {
+      "path": "build.json",
+      "bytes": 1547,
+      "sha256": "f0be0804c0ebd250754315cdf7c29739fefe611c0d67b7cdd662a86f175c03ea"
+    },
+    {
+      "path": "candidate-preparation.json",
+      "bytes": 691,
+      "sha256": "026dabf5d21eda3346c8da0a5376ddc2f7cb6988dd1db9cf044846f1de297e11"
+    },
+    {
+      "path": "hci.btsnoop",
+      "bytes": 359,
+      "sha256": "5f664528947d9cf8fad8a369ba0e0064584c4ed809c3ce0cf42a1dd67927577e"
+    },
+    {
+      "path": "helper-identity.json",
+      "bytes": 147,
+      "sha256": "9667886d03a07b38ba435bb647d357be9656328de97013ada24c189d65ef085c"
+    },
+    {
+      "path": "helper-state.json",
+      "bytes": 428,
+      "sha256": "058bfc697dec15790da0a706dd4ff7521828fc0bd51eb99a825d10b60d1bef87"
+    },
+    {
+      "path": "kernel-trial.txt",
+      "bytes": 1642,
+      "sha256": "b8598c91ef5405e13cef79f1121219d7be54cd32cea151ac5e5a0013c9d08e00"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 1360,
+      "sha256": "a3ec75ab60a8e25ea3dd279aa7841aa64a37d3b711e64d4b53cfe66bddf41936"
+    },
+    {
+      "path": "recovery.json",
+      "bytes": 260,
+      "sha256": "fabc1b507e1da3832c9ecf8bcb03492cc75eace32e049c39805fa2ed26ea155b"
+    },
+    {
+      "path": "rtbt.log",
+      "bytes": 342,
+      "sha256": "fdc5a147cc0e8c0d0d7bc6303b20994832909df053ce03dbdc61f0b73f0f7f61"
+    }
+  ]
+}

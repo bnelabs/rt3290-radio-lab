@@ -1,0 +1,23 @@
+{
+  "evidence_class": "offline-candidate-preflight",
+  "focused_tests_passed": 31,
+  "syntax_check_passed": true,
+  "diff_check_passed": true,
+  "inert_gdb_positive_fixture_passed": true,
+  "inert_gdb_inconsistent_flag_termination_passed": true,
+  "native_helper_executed": false,
+  "radio_hardware_accessed": false,
+  "candidate_sha256": "3922a8eaa883ce58de402dc3273c6475d81957c2623cdf049f2b419e69b2775a",
+  "source_span_bytes_replaced": 15,
+  "actual_differing_bytes": 14,
+  "files_sha256": {
+    "helper_candidate.py": "03ca6e602a114fb136fa65906e9adffdec236d2449db0178e89a01ebfc9ed480",
+    "trace_helper.py": "b117bcdd43b781ecf751ef277c967f5f4ae7cfe527c0a75621db644314768949",
+    "check_trace_fixture.py": "909ea7f1eaf91e688267acea45fabc7710392b90feff1ddab20da221b644f343",
+    "coordinator_trial.sh": "64ad3aeb37c511125c51142c9995bdcdaee339f568f7d796655b16a43c01a0d5",
+    "observe_asic.py": "df5cd4b5392060cb73498d3d5999aa2939848a928ec587a5a43f60944c99a23a",
+    "tests/test_candidate.py": "02025e94b873cf9271f355708dbc53a5cfb1167627a1394d59423f084081eb83",
+    "CANDIDATE_TRIAL.md": "587ff77d3152fd4a390c0fee694ab7606fe9c5f67d1d97424ecc5f1c8d9c6598"
+  },
+  "identity_publication": "closed temporary file atomically linked without overwrite"
+}

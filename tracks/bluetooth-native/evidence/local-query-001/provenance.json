@@ -1,0 +1,13 @@
+{
+  "tool_commit": "d0978b0d4d3db20c970fe0637ad9df61df4eae46",
+  "files_sha256": {
+    "coordinator_trial.sh": "67f158966a2aab353da28b10559a04bce8e125ae9a34f7e81e0c0843f48f3498",
+    "query_controller.py": "2d07306dbd9535f0a820d88a74d3d824317e401b8e97e7ac5e43a33a11d61acc",
+    "hci_features.py": "db85ef1da4118c2652a661d48de0f161a9040ebc47419bc9ad43b33a4ab46794",
+    "preflight.py": "52b0a2a7dbb08139d77c535a9e267adc937fe837172cec58780526a13b101edb",
+    "sources.json": "d25a61add312f463d3b580561296c3fe4f40209d3270d6921c5d0787489cbe0d",
+    "compat-6.8.0-149.patch": "d7bbb74907fe488431f0592408693cb489e8892d750e981b1eae40fe2d5867f2",
+    ".cache/loimu/tools/rtbt": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b"
+  },
+  "scope": "one temporary load and local queries only"
+}

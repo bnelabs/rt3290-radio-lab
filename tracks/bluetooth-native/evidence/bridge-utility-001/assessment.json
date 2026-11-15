@@ -1,0 +1,20 @@
+{
+  "evidence_class": "live-debugger-free-measured-state-import-receive-and-advertise-controls",
+  "trial_exit_status": 0,
+  "debugger_used": false,
+  "completed_import_epochs": 1,
+  "hardware_asic_word": "0x32900015",
+  "HCI_profile": "Bluetooth 4.0",
+  "passive_reports": 13,
+  "distinct_reported_addresses": 11,
+  "address_count_is_not_physical_device_count": true,
+  "receive_window_seconds": 10.000532403999387,
+  "all_11_beacon_commands_status_zero": true,
+  "beacon_payload_updates": 3,
+  "independent_RF_receiver_confirmed_transmitted_payload": false,
+  "all_eight_recovery_checks_passed": true,
+  "original_helper_file_and_firmware_unchanged": true,
+  "permanent_installation": false,
+  "raw_third_party_broadcasts_published": false,
+  "limitation": "Live reception and transmit command path verified; external reception of these transmitted payloads and two-way BLE connections remain unverified."
+}

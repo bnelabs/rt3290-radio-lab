@@ -1,0 +1,470 @@
+make: Entering directory '/usr/src/linux-headers-6.8.0-149-generic'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  You are using:           gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  CC [M]  /home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_main.o
+  CC [M]  /home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.o
+  CC [M]  /home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_pci.o
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:36:5: warning: no previous prototype for ‘BthInitializeAdapter’ [-Wmissing-prototypes]
+   36 | int BthInitializeAdapter(IN RTBTH_ADAPTER *pAd)
+      |     ^~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:117:6: warning: no previous prototype for ‘eFusePhysicalReadRegisters’ [-Wmissing-prototypes]
+  117 | VOID eFusePhysicalReadRegisters(
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:167:7: warning: no previous prototype for ‘eFuseReadRegisters’ [-Wmissing-prototypes]
+  167 | UCHAR eFuseReadRegisters(
+      |       ^~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:228:6: warning: no previous prototype for ‘eFuseReadPhysical’ [-Wmissing-prototypes]
+  228 | VOID eFuseReadPhysical(
+      |      ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:248:10: warning: no previous prototype for ‘eFuseRead’ [-Wmissing-prototypes]
+  248 | NTSTATUS eFuseRead(
+      |          ^~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:267:6: warning: no previous prototype for ‘eFusePhysicalWriteRegisters’ [-Wmissing-prototypes]
+  267 | VOID eFusePhysicalWriteRegisters(
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:378:6: warning: no previous prototype for ‘eFuseWritePhysical’ [-Wmissing-prototypes]
+  378 | VOID eFuseWritePhysical(
+      |      ^~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:400:10: warning: no previous prototype for ‘eFuseWriteRegisters’ [-Wmissing-prototypes]
+  400 | NTSTATUS eFuseWriteRegisters(
+      |          ^~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:650:10: warning: no previous prototype for ‘eFuseWrite’ [-Wmissing-prototypes]
+  650 | NTSTATUS eFuseWrite(
+      |          ^~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:670:6: warning: no previous prototype for ‘RaiseClock’ [-Wmissing-prototypes]
+  670 | VOID RaiseClock(
+      |      ^~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:679:6: warning: no previous prototype for ‘LowerClock’ [-Wmissing-prototypes]
+  679 | VOID LowerClock(
+      |      ^~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:688:8: warning: no previous prototype for ‘ShiftInBits’ [-Wmissing-prototypes]
+  688 | USHORT ShiftInBits(
+      |        ^~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:714:6: warning: no previous prototype for ‘ShiftOutBits’ [-Wmissing-prototypes]
+  714 | VOID ShiftOutBits(
+      |      ^~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:744:6: warning: no previous prototype for ‘EEpromCleanup’ [-Wmissing-prototypes]
+  744 | VOID EEpromCleanup(
+      |      ^~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:758:6: warning: no previous prototype for ‘EWEN’ [-Wmissing-prototypes]
+  758 | VOID EWEN(
+      |      ^~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:781:6: warning: no previous prototype for ‘EWDS’ [-Wmissing-prototypes]
+  781 | VOID EWDS(
+      |      ^~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:804:5: warning: no previous prototype for ‘rtbt_prom_read16’ [-Wmissing-prototypes]
+  804 | int rtbt_prom_read16(
+      |     ^~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:836:5: warning: no previous prototype for ‘rtbt_prom_write16’ [-Wmissing-prototypes]
+  836 | int rtbt_prom_write16(
+      |     ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:876:8: warning: no previous prototype for ‘Bth_EEPROM_READ16’ [-Wmissing-prototypes]
+  876 | USHORT Bth_EEPROM_READ16(
+      |        ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:916:6: warning: no previous prototype for ‘Bth_EEPROM_WRITE16’ [-Wmissing-prototypes]
+  916 | VOID Bth_EEPROM_WRITE16(
+      |      ^~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:955:6: warning: no previous prototype for ‘dump_mac_reg’ [-Wmissing-prototypes]
+  955 | VOID dump_mac_reg(IN RTBTH_ADAPTER *pAd)
+      |      ^~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:972:6: warning: no previous prototype for ‘BthInitializePrerequire’ [-Wmissing-prototypes]
+  972 | void BthInitializePrerequire(IN RTBTH_ADAPTER *pAd)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:1438:6: warning: no previous prototype for ‘BthShutdown’ [-Wmissing-prototypes]
+ 1438 | VOID BthShutdown(
+      |      ^~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:1624:5: warning: no previous prototype for ‘rtbth_rx_packet’ [-Wmissing-prototypes]
+ 1624 | int rtbth_rx_packet(void *pdata, RXBI_STRUC rxbi, void *buf, unsigned int len){
+      |     ^~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:1661:5: warning: no previous prototype for ‘rtbth_bz_hci_send’ [-Wmissing-prototypes]
+ 1661 | int rtbth_bz_hci_send(void *pdata, void *buf, unsigned long len){
+      |     ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:1689:5: warning: no previous prototype for ‘rtbth_bz_acl_send’ [-Wmissing-prototypes]
+ 1689 | int rtbth_bz_acl_send(void *pdata, void *buf, unsigned long len){
+      |     ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_init.c:1715:5: warning: no previous prototype for ‘rtbth_bz_sco_send’ [-Wmissing-prototypes]
+ 1715 | int rtbth_bz_sco_send(void *pdata, void *buf, unsigned long len){
+      |     ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_pci.c:324:1: warning: no previous prototype for ‘BthIsr’ [-Wmissing-prototypes]
+  324 | BthIsr(int irq, void *dev_instance)
+      | ^~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_pci.c:765:10: warning: no previous prototype for ‘BthInitTxRingByIdx’ [-Wmissing-prototypes]
+  765 | NTSTATUS BthInitTxRingByIdx(
+      |          ^~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_pci.c:1103:6: warning: no previous prototype for ‘BthFreeRfd’ [-Wmissing-prototypes]
+ 1103 | VOID BthFreeRfd(IN RTBTH_ADAPTER *pAd)
+      |      ^~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_pci.c:1299:1: warning: no previous prototype for ‘BthRxPacket’ [-Wmissing-prototypes]
+ 1299 | BthRxPacket(
+      | ^~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_pci.c:1454:1: warning: no previous prototype for ‘BthHandleTxRingDmaDoneInterrupt’ [-Wmissing-prototypes]
+ 1454 | BthHandleTxRingDmaDoneInterrupt(
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  CC [M]  /home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_bluez.o
+  CC [M]  /home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.o
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_bluez.c:51:5: warning: no previous prototype for ‘rtbt_hci_dev_flush’ [-Wmissing-prototypes]
+   51 | int rtbt_hci_dev_flush(struct hci_dev *hdev)
+      |     ^~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_bluez.c:61:5: warning: no previous prototype for ‘rtbt_hci_dev_send’ [-Wmissing-prototypes]
+   61 | int rtbt_hci_dev_send(struct hci_dev *hdev, struct sk_buff *skb)
+      |     ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_bluez.c:136:5: warning: no previous prototype for ‘rtbt_hci_dev_receive’ [-Wmissing-prototypes]
+  136 | int rtbt_hci_dev_receive(void *bt_dev, int pkt_type, char *buf, int len)
+      |     ^~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_bluez.c:184:5: warning: no previous prototype for ‘rtbt_hci_dev_open’ [-Wmissing-prototypes]
+  184 | int rtbt_hci_dev_open(struct hci_dev *hdev)
+      |     ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_bluez.c:211:5: warning: no previous prototype for ‘rtbt_hci_dev_close’ [-Wmissing-prototypes]
+  211 | int rtbt_hci_dev_close(struct hci_dev *hdev)
+      |     ^~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_bluez.c: In function ‘rtbt_hps_iface_init’:
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_bluez.c:320:21: error: ‘struct hci_dev’ has no member named ‘dev_type’
+  320 |                 hdev->dev_type = HCI_PRIMARY;
+      |                     ^~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_bluez.c:320:34: error: ‘HCI_PRIMARY’ undeclared (first use in this function); did you mean ‘HCI_PRIVACY’?
+  320 |                 hdev->dev_type = HCI_PRIMARY;
+      |                                  ^~~~~~~~~~~
+      |                                  HCI_PRIVACY
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_bluez.c:320:34: note: each undeclared identifier is reported only once for each function it appears in
+make[2]: *** [scripts/Makefile.build:243: /home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_bluez.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:99:8: warning: no previous prototype for ‘osal_op_get_id’ [-Wmissing-prototypes]
+   99 | UINT32 osal_op_get_id(P_OSAL_OP pOp)
+      |        ^~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:103:5: warning: no previous prototype for ‘osal_unsleepable_lock_init’ [-Wmissing-prototypes]
+  103 | int osal_unsleepable_lock_init (P_OSAL_UNSLEEPABLE_LOCK pUSL)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:108:5: warning: no previous prototype for ‘osal_lock_unsleepable_lock’ [-Wmissing-prototypes]
+  108 | int osal_lock_unsleepable_lock (P_OSAL_UNSLEEPABLE_LOCK pUSL)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:113:5: warning: no previous prototype for ‘osal_unlock_unsleepable_lock’ [-Wmissing-prototypes]
+  113 | int osal_unlock_unsleepable_lock (P_OSAL_UNSLEEPABLE_LOCK pUSL)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:119:12: warning: no previous prototype for ‘osal_unsleepable_lock_deinit’ [-Wmissing-prototypes]
+  119 | extern int osal_unsleepable_lock_deinit (P_OSAL_UNSLEEPABLE_LOCK pUSL)
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:292:5: warning: no previous prototype for ‘osal_event_init’ [-Wmissing-prototypes]
+  292 | int osal_event_init (
+      |     ^~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:301:5: warning: no previous prototype for ‘osal_wait_for_event’ [-Wmissing-prototypes]
+  301 | int osal_wait_for_event(
+      |     ^~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:310:5: warning: no previous prototype for ‘osal_wait_for_event_timeout’ [-Wmissing-prototypes]
+  310 | int osal_wait_for_event_timeout(
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:319:5: warning: no previous prototype for ‘osal_trigger_event’ [-Wmissing-prototypes]
+  319 | int osal_trigger_event(
+      |     ^~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:329:1: warning: no previous prototype for ‘osal_event_deinit’ [-Wmissing-prototypes]
+  329 | osal_event_deinit (
+      | ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:336:5: warning: no previous prototype for ‘osal_op_is_wait_for_signal’ [-Wmissing-prototypes]
+  336 | int osal_op_is_wait_for_signal(P_OSAL_OP pOp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:341:6: warning: no previous prototype for ‘osal_op_raise_signal’ [-Wmissing-prototypes]
+  341 | void osal_op_raise_signal(P_OSAL_OP pOp, int result)
+      |      ^~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:481:11: warning: no previous prototype for ‘_rtbth_us_get_free_op’ [-Wmissing-prototypes]
+  481 | P_OSAL_OP _rtbth_us_get_free_op (RTBTH_ADAPTER *pAd){
+      |           ^~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:496:5: warning: no previous prototype for ‘_rtbth_us_put_act_op’ [-Wmissing-prototypes]
+  496 | int _rtbth_us_put_act_op (RTBTH_ADAPTER *pAd, P_OSAL_OP pOp)
+      |     ^~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:755:9: warning: no previous prototype for ‘rtbth_us_read’ [-Wmissing-prototypes]
+  755 | ssize_t rtbth_us_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos){
+      |         ^~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:873:9: warning: no previous prototype for ‘rtbth_us_write’ [-Wmissing-prototypes]
+  873 | ssize_t rtbth_us_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos){
+      |         ^~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:902:1: warning: no previous prototype for ‘MCU_Read_Memory’ [-Wmissing-prototypes]
+  902 | MCU_Read_Memory(
+      | ^~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:938:1: warning: no previous prototype for ‘MCU_Write_Memory’ [-Wmissing-prototypes]
+  938 | MCU_Write_Memory(
+      | ^~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:977:1: warning: no previous prototype for ‘PDMA_Transmit_TxRing’ [-Wmissing-prototypes]
+  977 | PDMA_Transmit_TxRing(
+      | ^~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1051:1: warning: no previous prototype for ‘PDMA_Reset_TxRing’ [-Wmissing-prototypes]
+ 1051 | PDMA_Reset_TxRing(
+      | ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1118:1: warning: no previous prototype for ‘PDMA_Is_TxRing_Empty’ [-Wmissing-prototypes]
+ 1118 | PDMA_Is_TxRing_Empty(
+      | ^~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1171:1: warning: no previous prototype for ‘PDMA_Get_Txring_Freeno’ [-Wmissing-prototypes]
+ 1171 | PDMA_Get_Txring_Freeno(
+      | ^~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1185:6: warning: no previous prototype for ‘rtbth_us_pci32_write’ [-Wmissing-prototypes]
+ 1185 | void rtbth_us_pci32_write(unsigned long addr, unsigned int val){
+      |      ^~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1189:6: warning: no previous prototype for ‘rtbth_us_pci32_read’ [-Wmissing-prototypes]
+ 1189 | void rtbth_us_pci32_read(unsigned long addr, unsigned int *pval){
+      |      ^~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1193:6: warning: no previous prototype for ‘rtbth_us_mcu_write’ [-Wmissing-prototypes]
+ 1193 | void rtbth_us_mcu_write(unsigned long addr, unsigned char *buf, unsigned short len){
+      |      ^~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1197:6: warning: no previous prototype for ‘rtbth_us_mcu_read’ [-Wmissing-prototypes]
+ 1197 | void rtbth_us_mcu_read(unsigned long addr, unsigned char *buf, unsigned short len){
+      |      ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1201:6: warning: no previous prototype for ‘rtbth_us_bb_write’ [-Wmissing-prototypes]
+ 1201 | void rtbth_us_bb_write(unsigned char id, unsigned char val){
+      |      ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1205:6: warning: no previous prototype for ‘rtbth_us_bb_read’ [-Wmissing-prototypes]
+ 1205 | void rtbth_us_bb_read(unsigned char id, unsigned char *pval){
+      |      ^~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1209:6: warning: no previous prototype for ‘rtbth_us_rf_write’ [-Wmissing-prototypes]
+ 1209 | void rtbth_us_rf_write(unsigned char id, unsigned char val){
+      |      ^~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1213:6: warning: no previous prototype for ‘rtbth_us_rf_read’ [-Wmissing-prototypes]
+ 1213 | void rtbth_us_rf_read(unsigned char id, unsigned char *pval){
+      |      ^~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1217:6: warning: no previous prototype for ‘rtbth_us_txring_tick’ [-Wmissing-prototypes]
+ 1217 | void rtbth_us_txring_tick(struct rtbth_tx_ctrl *tx_ctrl, unsigned char *buf){
+      |      ^~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1223:15: warning: no previous prototype for ‘rtbth_us_txring_isempty’ [-Wmissing-prototypes]
+ 1223 | unsigned char rtbth_us_txring_isempty(unsigned char idx){
+      |               ^~~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1227:14: warning: no previous prototype for ‘rtbth_us_txring_free_cnt’ [-Wmissing-prototypes]
+ 1227 | unsigned int rtbth_us_txring_free_cnt(unsigned char idx){
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1231:5: warning: no previous prototype for ‘_rtbt_hci_dev_receive’ [-Wmissing-prototypes]
+ 1231 | int _rtbt_hci_dev_receive(void *bt_dev, int pkt_type, unsigned char *buf, int len){
+      |     ^~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1236:9: warning: no previous prototype for ‘rtbth_us_unlocked_ioctl’ [-Wmissing-prototypes]
+ 1236 | long    rtbth_us_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg){
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1894:14: warning: no previous prototype for ‘rtbth_us_poll’ [-Wmissing-prototypes]
+ 1894 | unsigned int rtbth_us_poll(struct file *filp, poll_table *wait){
+      |              ^~~~~~~~~~~~~
+In file included from /home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/include/rt_linux.h:49,
+                 from /home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:27:
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c: In function ‘rtbth_us_read’:
+./include/linux/kfifo.h:588:1: warning: ignoring return value of ‘__kfifo_uint_must_check_helper’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  588 | __kfifo_uint_must_check_helper( \
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  589 | ({ \
+      | ~~~~
+  590 |         typeof((fifo) + 1) __tmp = (fifo); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  591 |         typeof(__tmp->ptr) __buf = (buf); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  592 |         unsigned long __n = (n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  593 |         const size_t __recsize = sizeof(*__tmp->rectype); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  594 |         struct __kfifo *__kfifo = &__tmp->kfifo; \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  595 |         (__recsize) ?\
+      |         ~~~~~~~~~~~~~~
+  596 |         __kfifo_out_r(__kfifo, __buf, __n, __recsize) : \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  597 |         __kfifo_out(__kfifo, __buf, __n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  598 | }) \
+      | ~~~~
+  599 | )
+      | ~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:768:17: note: in expansion of macro ‘kfifo_out’
+  768 |                 kfifo_out(gpAd->evt_fifo, &evt, sizeof(RTBTH_EVENT_T));
+      |                 ^~~~~~~~~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c: In function ‘rtbth_us_unlocked_ioctl’:
+./include/linux/kfifo.h:588:1: warning: ignoring return value of ‘__kfifo_uint_must_check_helper’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  588 | __kfifo_uint_must_check_helper( \
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  589 | ({ \
+      | ~~~~
+  590 |         typeof((fifo) + 1) __tmp = (fifo); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  591 |         typeof(__tmp->ptr) __buf = (buf); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  592 |         unsigned long __n = (n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  593 |         const size_t __recsize = sizeof(*__tmp->rectype); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  594 |         struct __kfifo *__kfifo = &__tmp->kfifo; \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  595 |         (__recsize) ?\
+      |         ~~~~~~~~~~~~~~
+  596 |         __kfifo_out_r(__kfifo, __buf, __n, __recsize) : \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  597 |         __kfifo_out(__kfifo, __buf, __n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  598 | }) \
+      | ~~~~
+  599 | )
+      | ~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1568:21: note: in expansion of macro ‘kfifo_out’
+ 1568 |                     kfifo_out(fifo, &chk[0] , sizeof(chk));
+      |                     ^~~~~~~~~
+./include/linux/kfifo.h:588:1: warning: ignoring return value of ‘__kfifo_uint_must_check_helper’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  588 | __kfifo_uint_must_check_helper( \
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  589 | ({ \
+      | ~~~~
+  590 |         typeof((fifo) + 1) __tmp = (fifo); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  591 |         typeof(__tmp->ptr) __buf = (buf); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  592 |         unsigned long __n = (n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  593 |         const size_t __recsize = sizeof(*__tmp->rectype); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  594 |         struct __kfifo *__kfifo = &__tmp->kfifo; \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  595 |         (__recsize) ?\
+      |         ~~~~~~~~~~~~~~
+  596 |         __kfifo_out_r(__kfifo, __buf, __n, __recsize) : \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  597 |         __kfifo_out(__kfifo, __buf, __n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  598 | }) \
+      | ~~~~
+  599 | )
+      | ~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1575:21: note: in expansion of macro ‘kfifo_out’
+ 1575 |                     kfifo_out(fifo, &len, sizeof(unsigned long));
+      |                     ^~~~~~~~~
+./include/linux/kfifo.h:588:1: warning: ignoring return value of ‘__kfifo_uint_must_check_helper’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  588 | __kfifo_uint_must_check_helper( \
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  589 | ({ \
+      | ~~~~
+  590 |         typeof((fifo) + 1) __tmp = (fifo); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  591 |         typeof(__tmp->ptr) __buf = (buf); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  592 |         unsigned long __n = (n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  593 |         const size_t __recsize = sizeof(*__tmp->rectype); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  594 |         struct __kfifo *__kfifo = &__tmp->kfifo; \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  595 |         (__recsize) ?\
+      |         ~~~~~~~~~~~~~~
+  596 |         __kfifo_out_r(__kfifo, __buf, __n, __recsize) : \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  597 |         __kfifo_out(__kfifo, __buf, __n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  598 | }) \
+      | ~~~~
+  599 | )
+      | ~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1582:21: note: in expansion of macro ‘kfifo_out’
+ 1582 |                     kfifo_out(fifo, buf, len);
+      |                     ^~~~~~~~~
+./include/linux/kfifo.h:588:1: warning: ignoring return value of ‘__kfifo_uint_must_check_helper’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  588 | __kfifo_uint_must_check_helper( \
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  589 | ({ \
+      | ~~~~
+  590 |         typeof((fifo) + 1) __tmp = (fifo); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  591 |         typeof(__tmp->ptr) __buf = (buf); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  592 |         unsigned long __n = (n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  593 |         const size_t __recsize = sizeof(*__tmp->rectype); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  594 |         struct __kfifo *__kfifo = &__tmp->kfifo; \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  595 |         (__recsize) ?\
+      |         ~~~~~~~~~~~~~~
+  596 |         __kfifo_out_r(__kfifo, __buf, __n, __recsize) : \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  597 |         __kfifo_out(__kfifo, __buf, __n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  598 | }) \
+      | ~~~~
+  599 | )
+      | ~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1725:21: note: in expansion of macro ‘kfifo_out’
+ 1725 |                     kfifo_out(fifo, &chk[0] , sizeof(chk));
+      |                     ^~~~~~~~~
+./include/linux/kfifo.h:588:1: warning: ignoring return value of ‘__kfifo_uint_must_check_helper’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  588 | __kfifo_uint_must_check_helper( \
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  589 | ({ \
+      | ~~~~
+  590 |         typeof((fifo) + 1) __tmp = (fifo); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  591 |         typeof(__tmp->ptr) __buf = (buf); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  592 |         unsigned long __n = (n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  593 |         const size_t __recsize = sizeof(*__tmp->rectype); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  594 |         struct __kfifo *__kfifo = &__tmp->kfifo; \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  595 |         (__recsize) ?\
+      |         ~~~~~~~~~~~~~~
+  596 |         __kfifo_out_r(__kfifo, __buf, __n, __recsize) : \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  597 |         __kfifo_out(__kfifo, __buf, __n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  598 | }) \
+      | ~~~~
+  599 | )
+      | ~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1732:21: note: in expansion of macro ‘kfifo_out’
+ 1732 |                     kfifo_out(fifo, &rxbi, sizeof(rxbi));
+      |                     ^~~~~~~~~
+./include/linux/kfifo.h:588:1: warning: ignoring return value of ‘__kfifo_uint_must_check_helper’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  588 | __kfifo_uint_must_check_helper( \
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  589 | ({ \
+      | ~~~~
+  590 |         typeof((fifo) + 1) __tmp = (fifo); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  591 |         typeof(__tmp->ptr) __buf = (buf); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  592 |         unsigned long __n = (n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  593 |         const size_t __recsize = sizeof(*__tmp->rectype); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  594 |         struct __kfifo *__kfifo = &__tmp->kfifo; \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  595 |         (__recsize) ?\
+      |         ~~~~~~~~~~~~~~
+  596 |         __kfifo_out_r(__kfifo, __buf, __n, __recsize) : \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  597 |         __kfifo_out(__kfifo, __buf, __n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  598 | }) \
+      | ~~~~
+  599 | )
+      | ~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1733:21: note: in expansion of macro ‘kfifo_out’
+ 1733 |                     kfifo_out(fifo, &pkt_len, sizeof(pkt_len));
+      |                     ^~~~~~~~~
+./include/linux/kfifo.h:588:1: warning: ignoring return value of ‘__kfifo_uint_must_check_helper’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  588 | __kfifo_uint_must_check_helper( \
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  589 | ({ \
+      | ~~~~
+  590 |         typeof((fifo) + 1) __tmp = (fifo); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  591 |         typeof(__tmp->ptr) __buf = (buf); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  592 |         unsigned long __n = (n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  593 |         const size_t __recsize = sizeof(*__tmp->rectype); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  594 |         struct __kfifo *__kfifo = &__tmp->kfifo; \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  595 |         (__recsize) ?\
+      |         ~~~~~~~~~~~~~~
+  596 |         __kfifo_out_r(__kfifo, __buf, __n, __recsize) : \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  597 |         __kfifo_out(__kfifo, __buf, __n); \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  598 | }) \
+      | ~~~~
+  599 | )
+      | ~
+/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth_core_us.c:1741:21: note: in expansion of macro ‘kfifo_out’
+ 1741 |                     kfifo_out(fifo, buf, pkt_len);
+      |                     ^~~~~~~~~
+make[1]: *** [/usr/src/linux-headers-6.8.0-149-generic/Makefile:1946: /home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu] Error 2
+make: *** [Makefile:240: __sub-make] Error 2
+make: Leaving directory '/usr/src/linux-headers-6.8.0-149-generic'

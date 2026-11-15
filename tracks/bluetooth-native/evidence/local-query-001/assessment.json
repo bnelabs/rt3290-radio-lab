@@ -1,0 +1,39 @@
+{
+  "evidence_class": "coordinated-live-local-HCI-exchange",
+  "date": "2026-11-15",
+  "trial": "local-query-001",
+  "tool_commit": "d0978b0d4d3db20c970fe0637ad9df61df4eae46",
+  "trial_script_exit_code": 1,
+  "exit_code_reason": "LE feature query returned Command Status 0x0c; recovery succeeded.",
+  "helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "module_sha256": "89b81bd95398dd03eeb23334af675c21ca7a31b1289329da269d12a8556eecb2",
+  "local_hci_exchange_demonstrated": true,
+  "successful_query_opcodes": [
+    "0x1001",
+    "0x1002",
+    "0x1003"
+  ],
+  "hci_version": 4,
+  "hci_version_display": "Bluetooth 2.1",
+  "manufacturer_id": 91,
+  "lmp_le_controller_bit": false,
+  "le_read_local_features_command_status": "0x0c",
+  "known_on_air_bluetooth_connection_demonstrated": false,
+  "ble_advertisement_reception_demonstrated": false,
+  "hardware_asic_version_observed": null,
+  "sample_clock_hz": null,
+  "rf_transmissions_measured": null,
+  "inquiry_scan_advertising_or_pairing_requested": false,
+  "recovered": true,
+  "limitations": [
+    "Local feature replies are assembled by the vendor helper.",
+    "The original queries.json preserves its pre-correction interpretation of the reserved command-bitmap bit; decoded.json is the corrected offline interpretation.",
+    "A restored final network state does not independently measure continuous connectivity.",
+    "The result does not establish that the silicon lacks LE."
+  ],
+  "kernel_excerpt": {
+    "original_local_path": "runs/local-query-001/kernel-tail.txt",
+    "original_sha256": "8433628d707f72488079f1f85dfe8170ff792730e5daafe737c0480e666d307f",
+    "selection": "Keep timestamped lines with boot time >= final rtbt_pci_probe timestamp minus one second."
+  }
+}

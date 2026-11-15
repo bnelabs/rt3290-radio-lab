@@ -1,0 +1,27 @@
+[24667.294723] Bluetooth: Core ver 2.22
+[24667.294805] NET: Registered PF_BLUETOOTH protocol family
+[24667.294810] Bluetooth: HCI device and connection manager initialized
+[24667.294820] Bluetooth: HCI socket layer initialized
+[24667.294826] Bluetooth: L2CAP socket layer initialized
+[24667.294843] Bluetooth: SCO socket layer initialized
+[24667.307268] Bluetooth: RTBT_Tb: vendor=0x1814, device=0x3298
+[24667.307284] Bluetooth: RTBT_Tb: vendor=0x0, device=0x0
+[24667.307290] Bluetooth: DynamicAlloc pci_device_id table at 0x00000000b840bc0e with size 80
+[24667.307296] Bluetooth: RTBT_Tb: vendor=0x1814, device=0x3298
+[24667.307300] Bluetooth: Convert: vendor=0x1814, device=0x3298
+[24667.307304] Bluetooth: RTBT_Tb: vendor=0x0, device=0x0
+[24667.307308] Bluetooth: pci_device_id: vendor=0x1814, device=0x3298
+[24667.307533] Bluetooth: rtbt_pci_probe(): PCI Dev(0000:02:00.1) get resource at 0xf0200000,VA 0xffffcf5d88560000,IRQ 16.
+[24667.307550] Bluetooth: call dev_ops->dev_ctrl_init!
+[24667.307585] Bluetooth: call dev_ops->dev_resource_init!
+[24667.308461] RX_Base_PTR0(0x180)= 0xa64e0000
+[24667.308557] RX_Base_PTR1(0x190)= 0x280
+[24667.881696] rtbt_hps_iface_attach ok
+[24667.882109] Bluetooth: RtmpOSIRQRequest(): request_irq (IRQ=16)done, isr_handler=0xffffffffc2971170!
+[24669.123380] RTBTH_IOCDMAC: dmac.dmac_op=0
+[24669.125950] RTBTH_IOCDMAC: dmac.dmac_op=1
+[24669.795884] Bluetooth: rtbt_hci_dev_flush(dev=0xffff89508202a000)
+[24673.178185] rtbt_hps_iface_detach ok
+[24673.284729] Bluetooth: rtbt_hps_iface_deinit(): hciDev=0x0000000015d725f2
+[24673.285483] Bluetooth: remove rtbt_pci_driver done!
+[24673.425013] NET: Unregistered PF_BLUETOOTH protocol family

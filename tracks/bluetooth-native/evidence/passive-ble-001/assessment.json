@@ -1,0 +1,13 @@
+{
+  "evidence_class": "passive-listen-precondition-rejection",
+  "tool_commit": "2b26ea347ddcdeb66cccc324ab20a098b931b51b",
+  "trial_exit_status": 1,
+  "scan_enable_requested": false,
+  "scan_parameters_requested": false,
+  "receive_window_entered": false,
+  "first_scan_disable_status": "0x0c Command Disallowed",
+  "all_eight_recovery_checks_passed": true,
+  "usb_roam_observed": false,
+  "on_air_BLE_reception_demonstrated": false,
+  "interpretation": "No actual reception test occurred. Static state machine rejects idle-disable but this first attempt did not observe scan flags/link and cannot uniquely identify that state."
+}

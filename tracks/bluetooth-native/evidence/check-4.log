@@ -1,0 +1,1 @@
+{"execute": false, "hci_socket_opened": false, "opcodes": ["0x1001", "0x1002", "0x1003", "0x2003"], "prerequisite": "Coordinator holds the shared lock across setup, query and recovery."}

@@ -1,0 +1,23 @@
+{
+  "evidence_class": "offline-passive-listen-preflight",
+  "native_track_tests_passed": 43,
+  "syntax_and_diff_checks_passed": true,
+  "passive_scan_type": 0,
+  "duration_seconds": 10,
+  "scan_interval_ms": 100,
+  "scan_window_ms": 30,
+  "synthetic_report_parser_tested": true,
+  "active_scan_and_unrelated_command_rejection_tested": true,
+  "names_addresses_payloads_omitted_from_public_summary": true,
+  "radio_hardware_accessed_by_this_preflight": false,
+  "files_sha256": {
+    "passive_ble.py": "923fdc5c9c550fa8559cf5d21b124a3087ee274284215a523ada9d6ca44200e8",
+    "tests/test_passive.py": "e1883a79d1b07dfd579d381b40e7b446e6bb20951ab088000658b61cbedffc78",
+    "coordinator_trial.sh": "9be06189d72baa002f9929779f4867cf6156d86c04964a23f0c8d2bf5ea7d957",
+    "PASSIVE_BLE.md": "0f2266f288a53b49c17bf2a048df01218028e094a68aeb4f2042e25f108c490f",
+    "trace_helper.py": "e945de58c8b4ed6f4ac976490b665a9b59c3ebd7f56b012bcf1e0a0082d47fca"
+  },
+  "strict_status_only_completions_tested": true,
+  "report_counting_phases_separate": true,
+  "fresh_idle_words_and_link_observation_required": true
+}

@@ -1,0 +1,106 @@
+BT_Initialise overwrite and table setup
+
+tracks/bluetooth-native/.cache/loimu/tools/rtbt:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004a3880 <BT_Initialise+0xc2>:
+  4a3880:	00 00                	add    BYTE PTR [rax],al
+  4a3882:	e8 c9 e4 00 00       	call   4b1d50 <DebugPrint>
+  4a3887:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a388b:	c6 40 29 01          	mov    BYTE PTR [rax+0x29],0x1
+  4a388f:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a3893:	c6 40 28 a0          	mov    BYTE PTR [rax+0x28],0xa0
+  4a3897:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a389b:	c6 80 08 ec 02 00 01 	mov    BYTE PTR [rax+0x2ec08],0x1
+  4a38a2:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a38a6:	48 c7 40 20 03 00 90 	mov    QWORD PTR [rax+0x20],0x32900003
+  4a38ad:	32
+  4a38ae:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a38b2:	c7 80 00 ec 02 00 07 	mov    DWORD PTR [rax+0x2ec00],0xfe010307
+  4a38b9:	03 01 fe
+  4a38bc:	c7 80 04 ec 02 00 00 	mov    DWORD PTR [rax+0x2ec04],0x0
+  4a38c3:	00 00 00
+  4a38c6:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a38ca:	c6 80 0a ec 02 00 01 	mov    BYTE PTR [rax+0x2ec0a],0x1
+  4a38d1:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a38d5:	c6 80 0b ec 02 00 01 	mov    BYTE PTR [rax+0x2ec0b],0x1
+  4a38dc:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a38e0:	c6 80 09 ec 02 00 01 	mov    BYTE PTR [rax+0x2ec09],0x1
+  4a38e7:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a38eb:	c6 80 6c ec 02 00 01 	mov    BYTE PTR [rax+0x2ec6c],0x1
+  4a38f2:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a38f6:	c6 80 6d ec 02 00 00 	mov    BYTE PTR [rax+0x2ec6d],0x0
+  4a38fd:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a3901:	48 05 4c eb 02 00    	add    rax,0x2eb4c
+  4a3907:	48 89 c7             	mov    rdi,rax
+  4a390a:	e8 38 27 00 00       	call   4a6047 <BTSTS_Initialise>
+  4a390f:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a3913:	48 89 c7             	mov    rdi,rax
+  4a3916:	e8 71 e8 ff ff       	call   4a218c <BTCFG_Initialise>
+  4a391b:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a391f:	48 89 c7             	mov    rdi,rax
+  4a3922:	e8 65 20 00 00       	call   4a598c <LESTS_Initialise>
+  4a3927:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a392b:	48 89 c7             	mov    rdi,rax
+  4a392e:	e8 1f 0c 00 00       	call   4a4552 <LECFG_Initialise>
+  4a3933:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a3937:	48 05 60 77 00 00    	add    rax,0x7760
+  4a393d:	48 89 c7             	mov    rdi,rax
+
+BthInitializeAdapter call order
+
+tracks/bluetooth-native/.cache/loimu/tools/rtbt:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004ad2f0 <BthInitializeAdapter+0x10>:
+  4ad2f0:	00 be 01 00 00 00    	add    BYTE PTR [rsi+0x1],bh
+  4ad2f6:	bf 05 00 00 00       	mov    edi,0x5
+  4ad2fb:	b8 00 00 00 00       	mov    eax,0x0
+  4ad300:	e8 4b 4a 00 00       	call   4b1d50 <DebugPrint>
+  4ad305:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  4ad309:	48 89 c7             	mov    rdi,rax
+  4ad30c:	b8 00 00 00 00       	mov    eax,0x0
+  4ad311:	e8 9a dc f5 ff       	call   40afb0 <BthInitializeAsic>
+  4ad316:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  4ad31a:	48 89 c7             	mov    rdi,rax
+  4ad31d:	e8 9c 64 ff ff       	call   4a37be <BT_Initialise>
+  4ad322:	ba 2a 90 4d 00       	mov    edx,0x4d902a
+  4ad327:	be 01 00 00 00       	mov    esi,0x1
+  4ad32c:	bf                   	.byte 0xbf
+  4ad32d:	05                   	.byte 0x5
+	...
+
+LE dispatch gate
+
+tracks/bluetooth-native/.cache/loimu/tools/rtbt:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000040eec0 <Dispatch_Le_Control_Command+0x45>:
+  40eec0:	8d 70 18             	lea    esi,[rax+0x18]
+  40eec3:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  40eec7:	48 8d 55 f8          	lea    rdx,[rbp-0x8]
+  40eecb:	b9 01 00 00 00       	mov    ecx,0x1
+  40eed0:	48 89 c7             	mov    rdi,rax
+  40eed3:	e8 1d ff ff ff       	call   40edf5 <write_du>
+  40eed8:	48 8b 85 48 ff ff ff 	mov    rax,QWORD PTR [rbp-0xb8]
+  40eedf:	0f b6 80 6d ec 02 00 	movzx  eax,BYTE PTR [rax+0x2ec6d]
+  40eee6:	84 c0                	test   al,al
+  40eee8:	75 0a                	jne    40eef4 <Dispatch_Le_Control_Command+0x79>
+  40eeea:	b8 0c 00 00 00       	mov    eax,0xc
+  40eeef:	e9 a0 00 00 00       	jmp    40ef94 <Dispatch_Le_Control_Command+0x119>
+  40eef4:	66 83 7d fe 1f       	cmp    WORD PTR [rbp-0x2],0x1f
+  40eef9:	76 0a                	jbe    40ef05 <Dispatch_Le_Control_Command+0x8a>
+  40eefb:	b8 01 00 00 00       	mov    eax,0x1
+  40ef00:	e9 8f 00 00 00       	jmp    40ef94 <Dispatch_Le_Control_Command+0x119>
+  40ef05:	0f b7 45 fe          	movzx  eax,WORD PTR [rbp-0x2]
+  40ef09:	48 98                	cdqe
+  40ef0b:	48                   	rex.W
+  40ef0c:	8b                   	.byte 0x8b
+  40ef0d:	04 c5                	add    al,0xc5
+  40ef0f:	20                   	.byte 0x20

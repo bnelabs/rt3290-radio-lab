@@ -1,0 +1,18 @@
+{
+  "evidence_class": "live-LE-listener-and-bounded-connectable-service-controls",
+  "trial_exit_status": 0,
+  "kernel_initial_settings": "0x81",
+  "kernel_final_settings": "0x281",
+  "MGMT_SetLE_exact_success_verified": true,
+  "listener_ready": true,
+  "advertising_enabled": true,
+  "advertising_disabled": true,
+  "all_advertising_command_statuses_zero": true,
+  "owned_phone_connected": false,
+  "two_way_phone_message_verified": false,
+  "all_eight_recovery_checks_passed": true,
+  "USB_roam_during_trial_observed": false,
+  "HCI_failure_or_sync_timeout_during_trial_logged": false,
+  "kernel_interval_start_monotonic_seconds": 32456.16,
+  "limitation": "Listener and controller service setup verified; no independent phone reception or two-way ATT exchange."
+}

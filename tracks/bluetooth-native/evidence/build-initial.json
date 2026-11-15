@@ -1,0 +1,65 @@
+{
+  "observed_at": "2026-11-15T10:03:43.211625+03:00",
+  "builds": [
+    {
+      "name": "loimu",
+      "commit": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "command": [
+        "make",
+        "-C",
+        "/lib/modules/6.8.0-149-generic/build",
+        "M=/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu",
+        "-j2",
+        "modules"
+      ],
+      "exit_code": 2,
+      "log": "tracks/bluetooth-native/evidence/loimu-build.log",
+      "log_sha256": "64f6fe268e5a42f9f2a9a2bf7876c0d3b4de7d0883af0ce215de58c2cfca9db5"
+    },
+    {
+      "name": "joquers",
+      "commit": "8205c174eb3c29d5cff185431430e6f1ebd558a8",
+      "command": [
+        "make",
+        "-C",
+        "/lib/modules/6.8.0-149-generic/build",
+        "M=/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/joquers",
+        "-j2",
+        "modules"
+      ],
+      "exit_code": 2,
+      "log": "tracks/bluetooth-native/evidence/joquers-build.log",
+      "log_sha256": "1faeedd950c541b16832b7eb6781199a3dbf7309238666d03df83b5bad6ec291"
+    },
+    {
+      "name": "florescu-theodor-n4h",
+      "commit": "ccdb20ef878d5514d300308252c447ae119715f9",
+      "command": [
+        "make",
+        "-C",
+        "/lib/modules/6.8.0-149-generic/build",
+        "M=/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/florescu-theodor-n4h",
+        "-j2",
+        "modules"
+      ],
+      "exit_code": 2,
+      "log": "tracks/bluetooth-native/evidence/florescu-theodor-n4h-build.log",
+      "log_sha256": "e91553ccc824b16f41328975578d447e9cfa4f76cdcf5489ea78194ae9447cfc"
+    },
+    {
+      "name": "umbertozappi",
+      "commit": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "command": [
+        "make",
+        "-C",
+        "/lib/modules/6.8.0-149-generic/build",
+        "M=/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/umbertozappi",
+        "-j2",
+        "modules"
+      ],
+      "exit_code": 2,
+      "log": "tracks/bluetooth-native/evidence/umbertozappi-build.log",
+      "log_sha256": "01ff8cf2e09b69ad8855a91936a972d5c65644c70fb9dc54f1ad44d897e042af"
+    }
+  ]
+}

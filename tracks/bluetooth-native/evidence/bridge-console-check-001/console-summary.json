@@ -1,0 +1,50 @@
+{
+  "evidence_class": "bounded-LE-ATT-text-console",
+  "service_uuid": "7a329000-4b1e-4a7d-9c52-000000000001",
+  "characteristic_uuid": "7a329000-4b1e-4a7d-9c52-000000000002",
+  "device_name": "RT3-Lab",
+  "overall_limit_seconds": 15,
+  "setup_succeeded": true,
+  "listener_ready": true,
+  "advertising_enable_succeeded": true,
+  "accepted_ATT_channel": false,
+  "matching_peripheral_connection": false,
+  "advertising_ended_by_connection": false,
+  "explicit_advertising_disable_succeeded": true,
+  "owned_disconnect_confirmed": false,
+  "phone_confirmed_response": false,
+  "payloads_and_peer_identifiers_omitted": true,
+  "management_info_read": true,
+  "kernel_current_settings": "0x281",
+  "kernel_supported_settings": "0x1beff",
+  "kernel_LE_enabled": true,
+  "kernel_powered": true,
+  "advertising_parameters_configured": true,
+  "no_client_before_deadline": true,
+  "hci_command_statuses": [
+    {
+      "opcode": "0x2006",
+      "status": 0
+    },
+    {
+      "opcode": "0x2008",
+      "status": 0
+    },
+    {
+      "opcode": "0x2009",
+      "status": 0
+    },
+    {
+      "opcode": "0x200a",
+      "status": 0
+    },
+    {
+      "opcode": "0x200a",
+      "status": 0
+    }
+  ],
+  "elapsed_seconds": 9.020679855999333,
+  "private_journal_records": 12,
+  "private_journal_incomplete": false,
+  "private_journal_sha256": "65b3fe5dbc975ffbd4e257c55f6c8ecc184429bb1359e77a8a8de34f44b6a688"
+}

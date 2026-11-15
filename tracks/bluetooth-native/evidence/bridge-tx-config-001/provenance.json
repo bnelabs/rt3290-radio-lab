@@ -1,0 +1,36 @@
+{
+  "tool_commit": "a0e1b457679b4b81ae0c2fcfc5675d3d968b9ee9",
+  "files_sha256": {
+    "coordinator_trial.sh": "c76695d7a60e03fa32f280aa1cf3cb5793905f704279eaab79f26804e0ea3b44",
+    "query_controller.py": "2d07306dbd9535f0a820d88a74d3d824317e401b8e97e7ac5e43a33a11d61acc",
+    "hci_features.py": "697d7987ca8027640e779bb0c184722549eba0256d4929b46575c0c59f2257d9",
+    "preflight.py": "52b0a2a7dbb08139d77c535a9e267adc937fe837172cec58780526a13b101edb",
+    "observe_asic.py": "df5cd4b5392060cb73498d3d5999aa2939848a928ec587a5a43f60944c99a23a",
+    "sources.json": "d25a61add312f463d3b580561296c3fe4f40209d3270d6921c5d0787489cbe0d",
+    "compat-6.8.0-149.patch": "d7bbb74907fe488431f0592408693cb489e8892d750e981b1eae40fe2d5867f2",
+    ".cache/loimu/tools/rtbt": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+    "passive_ble.py": "923fdc5c9c550fa8559cf5d21b124a3087ee274284215a523ada9d6ca44200e8",
+    "bthome_beacon.py": "90e48ae57f45c7c6fe06317056d20d0d5ad129425e0a198d0e7f8f50443e4a74",
+    "helper_candidate.py": "03ca6e602a114fb136fa65906e9adffdec236d2449db0178e89a01ebfc9ed480",
+    "trace_helper.py": "e945de58c8b4ed6f4ac976490b665a9b59c3ebd7f56b012bcf1e0a0082d47fca",
+    "trace_import.py": "14b0656d878cf7dbb920f58a9aefdef63857e6614060940440a1d8b91e44cc66"
+  },
+  "scope": "one temporary load and one selected capability experiment",
+  "asic_reads_requested": 2,
+  "state_preserving_candidate": false,
+  "measured_state_import": true,
+  "passive_ble_listen_requested": true,
+  "bthome_beacon_requested": true,
+  "raw_HCI_trace_contains_third_party_broadcasts": true,
+  "debugger_used": false,
+  "bridge_source_commit": "fcc35ab08b83a0b4830c4bcebbb8b7ed7b53ba2a",
+  "bridge_files_sha256": {
+    "launch.py": "e4638d92dc1666e94cd99d8879b22ce0eac1aefe4512cd31ae1133037c4a4128",
+    "report.py": "4cfd89659f2a85619d0f5f301837d2d62fa94e19dc8339eb1d3dcbeb84e7dd7b",
+    "build.py": "c11feb642088a7fee7b5cf349ab5f9f57d6cf7b980b11d5a910e667136ddfa8b",
+    "preload.c": "792acde5e60b2316e39608a91d21d95090a2b5b1e4ece8f906a43fa5fd0fd182",
+    "policy.h": "873b2057b55a24121bb8d2ebd4dae1fa11ddf8827a10b1155b5889e319b2e61e",
+    ".cache/bridge.so": "a0aa3a243f668531fc575997f9087488291b621f6577f2d19dbd48544eb72c6b",
+    ".cache/bridge.json": "f324a202f8913121797ff33fc979c14e2a0c190352ce94d0ac1dab6eeb3fcc12"
+  }
+}

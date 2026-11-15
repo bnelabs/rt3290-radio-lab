@@ -1,0 +1,11 @@
+{
+  "independent_BlueZ_report_count": 5,
+  "independent_BlueZ_RSSI_range": [
+    -84,
+    -38
+  ],
+  "summary_agrees": true,
+  "kernel_interval_start_monotonic_seconds": 35454.79,
+  "USB_roam_during_trial_observed": false,
+  "HCI_failure_or_sync_timeout_during_trial_logged": false
+}

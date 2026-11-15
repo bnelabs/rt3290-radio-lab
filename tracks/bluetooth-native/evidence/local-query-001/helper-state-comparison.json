@@ -1,0 +1,20 @@
+{
+  "evidence_kind": "static-binary-versus-live-reply-comparison",
+  "original_helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "newer_helper_sha256": "ffb56e6f3950ec0368e4d4bf492cf7f6964c12fe9054d4671b49530c7be7a706",
+  "captured_queries_sha256": "af014011e0b0e4a57cfc62e934ea0990c9bc6a73a04e54d1b818c65089456623",
+  "core21_commands_file_offset": "0xd7220",
+  "core21_commands_equal_live_reply": true,
+  "core21_features_file_offset": "0xd72a8",
+  "core21_features_equal_live_reply": true,
+  "newer_helper_same_length": true,
+  "replacement_interval": [
+    "0xf4320",
+    "0xfe31b"
+  ],
+  "byte_changes": 39797,
+  "identical_before_replacement": true,
+  "identical_after_replacement": true,
+  "actual_asic_word_observed": null,
+  "limitation": "Static control-flow and data match; no emulation, hardware LE execution or new firmware trial."
+}

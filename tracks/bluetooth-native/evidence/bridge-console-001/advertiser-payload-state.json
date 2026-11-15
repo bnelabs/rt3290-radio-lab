@@ -1,0 +1,10 @@
+{
+  "advertising_data_length": 30,
+  "advertising_data_matches_expected_name_and_service": true,
+  "advertising_data_sha256": "dd23492a586cec236f6bb9b93051f1164acfcbb426ed30d6ea6fc788a4ee2752",
+  "link_allocated_byte": 1,
+  "MCU_link_index": 24,
+  "advertiser_context_status_byte": 1,
+  "read_only_process_memory_observation": true,
+  "independent_RF_reception_verified": false
+}

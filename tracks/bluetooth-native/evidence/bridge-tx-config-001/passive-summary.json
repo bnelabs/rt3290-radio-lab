@@ -1,0 +1,53 @@
+{
+  "evidence_class": "live-opportunistic-passive-LE-listen",
+  "observed_at": "2026-11-15T19:19:14.669144+03:00",
+  "scan_type": 0,
+  "interval_ms": 100,
+  "window_ms": 30,
+  "requested_receive_window_seconds": 10,
+  "counting_scope": "All command waits plus receive window, with separate phase counts",
+  "initial_scan_idle_observed": true,
+  "command_responses": [
+    {
+      "opcode": "0x200b",
+      "parameters": "00 a0 00 30 00 00 00",
+      "response": "04 0e 04 01 0b 20 00"
+    },
+    {
+      "opcode": "0x200c",
+      "parameters": "01 01",
+      "response": "04 0e 04 01 0c 20 00"
+    },
+    {
+      "opcode": "0x200c",
+      "parameters": "00 01",
+      "response": "04 0e 04 01 0c 20 00"
+    }
+  ],
+  "scan_disable_succeeded": true,
+  "actual_receive_window_seconds": 10.0041981760005,
+  "enable_attempt_to_disable_complete_seconds": 10.04745964200265,
+  "advertising_reports": 5,
+  "distinct_reported_addresses": 5,
+  "address_count_is_not_physical_device_count": true,
+  "event_type_counts": {
+    "0": 5
+  },
+  "data_length_counts": {
+    "19": 1,
+    "18": 2,
+    "17": 2
+  },
+  "malformed_events": 0,
+  "report_counts_by_phase": {
+    "receive_window": 5
+  },
+  "receive_window_advertising_reports": 5,
+  "rssi_dbm_range": [
+    -84,
+    -38
+  ],
+  "names_addresses_and_payloads_omitted": true,
+  "controlled_transmitter": false,
+  "independent_RF_CRC_checked": false
+}

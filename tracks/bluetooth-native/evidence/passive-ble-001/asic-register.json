@@ -1,0 +1,18 @@
+{
+  "evidence_class": "coordinated-live-single-register-read",
+  "observed_at": "2026-11-15T16:28:32.506772+03:00",
+  "register_offset": "0x300",
+  "ioctl": "0xc0046b02",
+  "device_reopened": false,
+  "register_write_ioctl_used": false,
+  "asic_gate_is_not_rf_verification": true,
+  "helper_pid": 104031,
+  "helper_descriptor": 3,
+  "helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "raw_read32_value": "0x32900015",
+  "asic_version_register_word": "0x32900015",
+  "family": "0x3290",
+  "revision": "0x0015",
+  "vendor_asic_gate_allows_le": true,
+  "le_radio_functionality_verified": false
+}

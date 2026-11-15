@@ -1,0 +1,14 @@
+{
+  "evidence_class": "read-only-own-helper-advertiser-state",
+  "monotonic_seconds": 33508.053172729,
+  "active_word": "0x1",
+  "pending_word": "0x0",
+  "advertiser_link_present": true,
+  "interval_min_units_625us": 160,
+  "interval_max_units_625us": 240,
+  "advertising_type": 0,
+  "channel_map": 7,
+  "process_identity_verified": true,
+  "memory_writes": false,
+  "RF_transmission_verified": false
+}

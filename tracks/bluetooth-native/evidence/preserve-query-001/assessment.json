@@ -1,0 +1,15 @@
+{
+  "evidence_class": "failed-instrumented-candidate-trial",
+  "trial": "preserve-query-001",
+  "tool_commit": "65daf9d8d263cf0b25b4c1b58d07b090a6b3162b",
+  "result": "Stopped at unexpected first breakpoint 0x4a3916 before capability initialization; exact helper terminated with SIGTERM.",
+  "explicit_local_queries_performed": false,
+  "asic_read_performed": false,
+  "adapter_fields_observed": false,
+  "all_eight_recovery_checks_passed": true,
+  "on_air_ble_demonstrated": false,
+  "explanation": "Actual kernel event3 invokes helper BT_Initialise directly, bypassing helper BthInitializeAsic. Kernel and helper have separate adapters; event carries no ASIC state. The earlier seeded adapter emulation does not reproduce this path.",
+  "expected_zero_helper_state": "Static code expectation only, not captured in this trial.",
+  "kernel_excerpt_selection": "From last Bluetooth core initialization through final cleanup.",
+  "kernel_tail_source_sha256": "889b486225fa9f93917011238e740e34553ded76c552d42279cafc4c01c19960"
+}

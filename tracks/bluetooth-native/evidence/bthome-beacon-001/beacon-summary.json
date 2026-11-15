@@ -1,0 +1,116 @@
+{
+  "evidence_class": "bounded-live-BTHome-telemetry-publisher",
+  "observed_at": "2026-11-15T17:04:56.696594+03:00",
+  "nonconnectable": true,
+  "nonscannable": true,
+  "protocol": "BTHome v2",
+  "command_responses": [
+    {
+      "opcode": "0x2005",
+      "parameters": "eb ef 34 36 87 dd",
+      "response": "04 0e 04 01 05 20 00"
+    },
+    {
+      "opcode": "0x2006",
+      "parameters": "20 03 30 03 03 01 00 00 00 00 00 00 00 07 00",
+      "response": "04 0e 04 01 06 20 00"
+    },
+    {
+      "opcode": "0x2008",
+      "parameters": "1b 02 01 02 0b 09 52 54 33 32 39 30 2d 4c 61 62 0b 16 d2 fc 40 00 00 01 64 02 14 1e 00 00 00 00",
+      "response": "04 0e 04 01 08 20 00"
+    },
+    {
+      "opcode": "0x200a",
+      "parameters": "01",
+      "response": "04 0e 04 01 0a 20 00"
+    },
+    {
+      "opcode": "0x200a",
+      "parameters": "00",
+      "response": "04 0e 04 01 0a 20 00"
+    },
+    {
+      "opcode": "0x2008",
+      "parameters": "1b 02 01 02 0b 09 52 54 33 32 39 30 2d 4c 61 62 0b 16 d2 fc 40 00 01 01 64 02 72 1d 00 00 00 00",
+      "response": "04 0e 04 01 08 20 00"
+    },
+    {
+      "opcode": "0x200a",
+      "parameters": "01",
+      "response": "04 0e 04 01 0a 20 00"
+    },
+    {
+      "opcode": "0x200a",
+      "parameters": "00",
+      "response": "04 0e 04 01 0a 20 00"
+    },
+    {
+      "opcode": "0x2008",
+      "parameters": "1b 02 01 02 0b 09 52 54 33 32 39 30 2d 4c 61 62 0b 16 d2 fc 40 00 02 01 64 02 39 1c 00 00 00 00",
+      "response": "04 0e 04 01 08 20 00"
+    },
+    {
+      "opcode": "0x200a",
+      "parameters": "01",
+      "response": "04 0e 04 01 0a 20 00"
+    },
+    {
+      "opcode": "0x200a",
+      "parameters": "00",
+      "response": "04 0e 04 01 0a 20 00"
+    }
+  ],
+  "updates": [
+    {
+      "measured": {
+        "battery_percent": 100,
+        "battery_source": "/sys/class/power_supply/BAT0/capacity",
+        "temperature_centi_c": 7700,
+        "temperature_source": "/sys/class/hwmon/hwmon3/temp1_input",
+        "temperature_description": "System-reported CPU control temperature, not room temperature"
+      },
+      "payload": "02 01 02 0b 09 52 54 33 32 39 30 2d 4c 61 62 0b 16 d2 fc 40 00 00 01 64 02 14 1e",
+      "decoded": {
+        "packet_id": 0,
+        "battery_percent": 100,
+        "temperature_centi_c": 7700
+      },
+      "enabled_seconds": 2.0002897919985116
+    },
+    {
+      "measured": {
+        "battery_percent": 100,
+        "battery_source": "/sys/class/power_supply/BAT0/capacity",
+        "temperature_centi_c": 7538,
+        "temperature_source": "/sys/class/hwmon/hwmon3/temp1_input",
+        "temperature_description": "System-reported CPU control temperature, not room temperature"
+      },
+      "payload": "02 01 02 0b 09 52 54 33 32 39 30 2d 4c 61 62 0b 16 d2 fc 40 00 01 01 64 02 72 1d",
+      "decoded": {
+        "packet_id": 1,
+        "battery_percent": 100,
+        "temperature_centi_c": 7538
+      },
+      "enabled_seconds": 2.00018002899742
+    },
+    {
+      "measured": {
+        "battery_percent": 100,
+        "battery_source": "/sys/class/power_supply/BAT0/capacity",
+        "temperature_centi_c": 7225,
+        "temperature_source": "/sys/class/hwmon/hwmon3/temp1_input",
+        "temperature_description": "System-reported CPU control temperature, not room temperature"
+      },
+      "payload": "02 01 02 0b 09 52 54 33 32 39 30 2d 4c 61 62 0b 16 d2 fc 40 00 02 01 64 02 39 1c",
+      "decoded": {
+        "packet_id": 2,
+        "battery_percent": 100,
+        "temperature_centi_c": 7225
+      },
+      "enabled_seconds": 2.0001472330004617
+    }
+  ],
+  "advertising_disable_succeeded": true,
+  "independent_receiver_confirmed": false
+}

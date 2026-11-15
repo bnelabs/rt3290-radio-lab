@@ -1,0 +1,4 @@
+.cache/
+
+# Coordinator live-run outputs (not produced in the first pass)
+runs/

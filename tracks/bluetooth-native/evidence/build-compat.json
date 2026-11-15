@@ -1,0 +1,16 @@
+{
+  "command": [
+    "make",
+    "-C",
+    "/lib/modules/6.8.0-149-generic/build",
+    "M=/home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu",
+    "-j2",
+    "modules"
+  ],
+  "exit_code": 0,
+  "log": "tracks/bluetooth-native/evidence/loimu-compat-build.log",
+  "log_sha256": "814b3661798a18e3f794070e6415eecdb5d247ccf6648f371187a922c83d1e9a",
+  "module_sha256": "909dcdc6183d730aa22cdce31f9b14d28857a3fa25903ec738ffefdab0f9a113",
+  "module_size": 2596512,
+  "modinfo": "filename:       /home/komedihp/.codex/worktrees/cceb/rt3290-radio-lab/tracks/bluetooth-native/.cache/loimu/rtbth.ko\nversion:        3.9.8\nlicense:        GPL\ndescription:    Support for Ralink Bluetooth RT3290 Cards\nauthor:         Ralink Tech.\nsrcversion:     1A3ABCEAF1D18BBCE3E6FF4\nalias:          pci:v00001814d00003298sv*sd*bc*sc*i*\ndepends:        bluetooth\nretpoline:      Y\nname:           rtbth\nvermagic:       6.8.0-149-generic SMP preempt mod_unload modversions \n"
+}

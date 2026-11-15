@@ -1,0 +1,16 @@
+{
+  "evidence_class": "offline-measured-state-import-preflight",
+  "focused_tests_passed": 33,
+  "inert_gdb_import_with_mocked_register_passed": true,
+  "native_helper_executed": false,
+  "radio_hardware_accessed": false,
+  "original_helper_file_unchanged": true,
+  "field_import_explicitly_writes_8_plus_1_bytes": true,
+  "files_sha256": {
+    "trace_helper.py": "eda6c0d240e5530b3b573bda731b5c553278f2e736913c0db45d1a3e884e76be",
+    "trace_import.py": "14b0656d878cf7dbb920f58a9aefdef63857e6614060940440a1d8b91e44cc66",
+    "coordinator_trial.sh": "0850cc3ec5db9f71fa0156368bb753e92c301a98455bb07aee15187a9031c47c",
+    "observe_asic.py": "df5cd4b5392060cb73498d3d5999aa2939848a928ec587a5a43f60944c99a23a",
+    "MEASURED_STATE_IMPORT.md": "1af0f67457219b4de4dbee27ce9d71fbb141010187739fd81acc1ec755fa60ee"
+  }
+}

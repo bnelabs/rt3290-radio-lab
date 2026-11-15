@@ -1,0 +1,47 @@
+{
+  "rtbt.log": {
+    "bytes": 1053,
+    "sha256": "9c4f3b036e4fed93f2b3b934c410c3e649273dca4c0f15bd555c6dcf142f0f25",
+    "publication": "local ignored run only"
+  },
+  "console-public-address-private.txt": {
+    "bytes": 18,
+    "sha256": "905b174966b58c08d05726a77b71f9f04a5be327fe91542f86cb79237b27f09f",
+    "publication": "local ignored run only"
+  },
+  "btmon.txt": {
+    "bytes": 41654,
+    "sha256": "bcd93fc22cdd631ec8c6ca4045aa90f92cbf12ade1acf7f2a3d7d326520d229d",
+    "publication": "local ignored run only"
+  },
+  "kernel-le-enable-private.json": {
+    "bytes": 108,
+    "sha256": "5a57f7ecf46554a2bc10437acc7262274f6c1726846d962440afa22d73418aff",
+    "publication": "local ignored run only"
+  },
+  "kernel-tail.txt": {
+    "bytes": 15128,
+    "sha256": "aae4c17a1d766c1b340660ffa30a3636f9b215ee9c6b6f7239ced7b69375a122",
+    "publication": "local ignored run only"
+  },
+  "hci.btsnoop": {
+    "bytes": 4830,
+    "sha256": "699b0707bf6877b6fac76c8bbf6772bdb442f06280167372fadd1e146f7193c5",
+    "publication": "local ignored run only"
+  },
+  "bridge.jsonl": {
+    "bytes": 2207,
+    "sha256": "e4ff1a1450d4c2bb3626d8cd9112496cfb65f6ccfd01bd612f970c1a7bf3affb",
+    "publication": "local ignored run only"
+  },
+  "kernel-le-before-private.json": {
+    "bytes": 103,
+    "sha256": "d9df808a163390ec541f4606ba5d92ef4f77b00838895b597e6574a23e148ab0",
+    "publication": "local ignored run only"
+  },
+  "console-journal-private.jsonl": {
+    "bytes": 712,
+    "sha256": "4164fd28233d939d8882edebed1bedd3707379d9051a9ca8f5308ddb24f0492c",
+    "publication": "local ignored run only"
+  }
+}

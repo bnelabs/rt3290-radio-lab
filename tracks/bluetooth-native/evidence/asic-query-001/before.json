@@ -1,0 +1,116 @@
+{
+  "observed_at": "2026-11-15T11:08:42.310611+03:00",
+  "evidence_class": "read-only-host-observation",
+  "read_only": true,
+  "kernel": "6.8.0-149-generic",
+  "machine": "x86_64",
+  "pci": [
+    {
+      "bdf": "0000:02:00.0",
+      "vendor": "0x1814",
+      "device": "0x3290",
+      "class": "0x028000",
+      "revision": "0x00",
+      "enable": "1",
+      "subsystem_vendor": "0x103c",
+      "subsystem_device": "0x18ec",
+      "driver": "rt2800pci",
+      "runtime_status": "active"
+    },
+    {
+      "bdf": "0000:02:00.1",
+      "vendor": "0x1814",
+      "device": "0x3298",
+      "class": "0x0d1100",
+      "revision": "0x00",
+      "enable": "0",
+      "subsystem_vendor": "0x103c",
+      "subsystem_device": "0x18ec",
+      "driver": null,
+      "runtime_status": "active"
+    }
+  ],
+  "hci_controllers": [],
+  "rfkill": [
+    {
+      "name": "phy0",
+      "type": "wlan",
+      "soft": "0",
+      "hard": "0"
+    },
+    {
+      "name": "phy4",
+      "type": "wlan",
+      "soft": "0",
+      "hard": "0"
+    }
+  ],
+  "modules": {
+    "rtbth": false,
+    "bluetooth": false,
+    "rt2800pci": true,
+    "rt3290_capture": false
+  },
+  "headers": {
+    "path": "/lib/modules/6.8.0-149-generic/build",
+    "present": true,
+    "include/generated/utsrelease.h_sha256": "a07a4b6b7e0dacb71e18b56b1836df862229b8ea53e1df574a926afc4dc3d913",
+    "Module.symvers_sha256": "f71713619ea6cf43cc837b16c874ec3bd80e714abf5c1a52843d494e580b8371"
+  },
+  "rtbth_installed_metadata": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "modinfo: ERROR: Module rtbth not found."
+  },
+  "tools": {
+    "make": "/usr/bin/make",
+    "gcc": "/usr/bin/gcc",
+    "git": "/usr/bin/git",
+    "readelf": "/usr/bin/readelf",
+    "objdump": "/usr/bin/objdump",
+    "nm": "/usr/bin/nm",
+    "modinfo": "/usr/sbin/modinfo",
+    "insmod": "/usr/sbin/insmod",
+    "rmmod": "/usr/sbin/rmmod",
+    "btmon": "/usr/bin/btmon",
+    "hcitool": "/usr/bin/hcitool",
+    "hciconfig": "/usr/bin/hciconfig",
+    "btmgmt": "/usr/bin/btmgmt",
+    "rfkill": "/usr/sbin/rfkill"
+  },
+  "bluez_package": {
+    "exit_code": 0,
+    "stdout": "5.72-0ubuntu5.8",
+    "stderr": ""
+  },
+  "secure_boot": {
+    "exit_code": 0,
+    "stdout": "SecureBoot disabled",
+    "stderr": ""
+  },
+  "bluetooth_service_active": {
+    "exit_code": 3,
+    "stdout": "inactive",
+    "stderr": ""
+  },
+  "network_devices": {
+    "exit_code": 0,
+    "stdout": "wlxd03745071a6d:wifi:connected\nlo:loopback:connected (externally)\nwlo1:wifi:disconnected\np2p-dev-wlxd03745071a6d:wifi-p2p:disconnected\neno1:ethernet:unavailable",
+    "stderr": ""
+  },
+  "internal_wifi_state": {
+    "exit_code": 0,
+    "stdout": "30 (disconnected)\nyes",
+    "stderr": ""
+  },
+  "rtbth_node_exists": false,
+  "hci_version": null,
+  "le_supported": null,
+  "le_advertisement_reception": null,
+  "live_hci_queries_performed": false,
+  "limitations": [
+    "Sysfs PCI revision is not the helper ASIC-version register.",
+    "A module build is not an HCI or RF test.",
+    "Hardware mutations require the coordinator lock and recovery plan."
+  ]
+}

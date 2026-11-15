@@ -1,0 +1,21 @@
+{
+  "evidence_class": "coordinated-live-ASIC-version-observation",
+  "date": "2026-11-15",
+  "trial": "asic-query-001",
+  "tool_commit": "6f6db8f7add21c05f79912b58917dd1c3d680660",
+  "hardware_version_word": "0x32900015",
+  "ASIC_family": "0x3290",
+  "ASIC_revision": "0x0015",
+  "source_LE_threshold": "0x0011",
+  "source_eligibility_check_passes": true,
+  "helper_modified": false,
+  "register_write_ioctl_used_by_observer": false,
+  "version_register_reads_requested_by_observer": 1,
+  "le_hci_query_status": "Command Disallowed (0x0c)",
+  "trial_exit_status": 1,
+  "exit_status_reason": "Original helper still rejects LE local feature query; baseline recovery passed.",
+  "all_eight_recovery_checks_passed": true,
+  "on_air_BLE_reception_demonstrated": false,
+  "comparison_limit": "Register value was read after original-helper startup; no pre-override adapter-memory snapshot was made.",
+  "kernel_excerpt_source_sha256": "1cf3563d4606ae9e26d62fd2d567030d856a5fd35351e024463421b93cdbb6d5"
+}

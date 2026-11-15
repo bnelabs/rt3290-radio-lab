@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "path": "after.json",
+      "bytes": 3059,
+      "sha256": "d083756c288086396e0e557f86b807bbc1a30b32dd11f3c73aee83f666195e31"
+    },
+    {
+      "path": "asic-import-register.json",
+      "bytes": 350,
+      "sha256": "0155f9e1a03149fe8cfb862369d94a5f9b196ca2c3bbd6bb82d643997b3af274"
+    },
+    {
+      "path": "asic-register.json",
+      "bytes": 629,
+      "sha256": "78ff83edde8cb45491423810cad351329edb922f1f2803dbb40a5f50ea59f446"
+    },
+    {
+      "path": "assessment.json",
+      "bytes": 632,
+      "sha256": "80205909577fdccfdda7ec8ed45c9a6bb035ca59082be25c424adf4fd62d043f"
+    },
+    {
+      "path": "before.json",
+      "bytes": 3059,
+      "sha256": "ec3a2c95ce48e42520eac9eca5920d369500ca5b7c41132ca6676ffdd1e2459d"
+    },
+    {
+      "path": "build.json",
+      "bytes": 1547,
+      "sha256": "f0be0804c0ebd250754315cdf7c29739fefe611c0d67b7cdd662a86f175c03ea"
+    },
+    {
+      "path": "helper-identity.json",
+      "bytes": 148,
+      "sha256": "d47a64e6f128ddd7e020ec6ed0b947c94121103df5c95fec967d0898def6b43a"
+    },
+    {
+      "path": "helper-state.json",
+      "bytes": 1194,
+      "sha256": "9748646b48b1b6631db9a6f95ba0575d58e176793c9697cb355d620282e93c80"
+    },
+    {
+      "path": "passive-summary.json",
+      "bytes": 949,
+      "sha256": "44f4295535603c5868f8caf5e19b8cdbc62574d94909b6ca73a0c62a8bcc83d2"
+    },
+    {
+      "path": "private-recording-hashes.json",
+      "bytes": 680,
+      "sha256": "255547424701bf18b1e3ca04b0886de481aa2890370b914007f58774447af2a6"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 1475,
+      "sha256": "7698ae8350861caad8e7ee0c6ba8862cfde84449ef1aece2b48547ec110a6532"
+    },
+    {
+      "path": "queries.json",
+      "bytes": 2915,
+      "sha256": "5bb615128dbcbd820a8b478cdbb3d8a9f13bd0d315310dcdde648167ee059411"
+    },
+    {
+      "path": "recovery.json",
+      "bytes": 260,
+      "sha256": "fabc1b507e1da3832c9ecf8bcb03492cc75eace32e049c39805fa2ed26ea155b"
+    }
+  ]
+}
