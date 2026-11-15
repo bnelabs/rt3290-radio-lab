@@ -18,6 +18,10 @@ power indices. It identifies a hardcoded EEPROM format and a separate timer
 fallback without proposing a state patch. The latest suite has 21 passing tests;
 all prior result artifacts are retained unchanged.
 
+[The plan-default TX observer](OBSERVER.md) can read bounded configuration from
+the coordinator's existing verified helper. It was tested offline only; the
+latest suite has 28 passing tests. Execution requires the inherited FD 9 lock.
+
 [The findings](FINDINGS.md) separate documented protocol behavior, software
 validation, recorded capture inventory, and conditional bandwidth/timing models.
 [The cooperating experiment](EXPERIMENT.md) specifies the transmitter, reception
