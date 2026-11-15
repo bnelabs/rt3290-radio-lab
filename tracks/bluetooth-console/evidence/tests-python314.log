@@ -1,0 +1,31 @@
+test_le_public_fixed_cid_sockaddr_bytes (test_console.ABITests.test_le_public_fixed_cid_sockaddr_bytes) ... ok
+test_management_info_and_kernel_le_precondition (test_console.ABITests.test_management_info_and_kernel_le_precondition) ... ok
+test_management_rejects_truncation_and_error (test_console.ABITests.test_management_rejects_truncation_and_error) ... ok
+test_no_socket_open_in_default_plan (test_console.ABITests.test_no_socket_open_in_default_plan) ... ok
+test_uuid_and_advertising_payload_byte_order (test_console.ABITests.test_uuid_and_advertising_payload_byte_order) ... ok
+test_128bit_characteristic_declaration (test_console.ATTTests.test_128bit_characteristic_declaration) ... ok
+test_blob_read_of_bounded_long_value (test_console.ATTTests.test_blob_read_of_bounded_long_value) ... ok
+test_commands_responses_and_long_write_procedures_do_not_execute (test_console.ATTTests.test_commands_responses_and_long_write_procedures_do_not_execute) ... ok
+test_default_and_negotiated_mtu (test_console.ATTTests.test_default_and_negotiated_mtu) ... ok
+test_find_information_and_find_service_by_value (test_console.ATTTests.test_find_information_and_find_service_by_value) ... ok
+test_malformed_requests_never_exceed_mtu (test_console.ATTTests.test_malformed_requests_never_exceed_mtu) ... ok
+test_ping_and_fresh_nonce_readback (test_console.ATTTests.test_ping_and_fresh_nonce_readback) ... ok
+test_primary_service_discovery_paginates_uuid_width (test_console.ATTTests.test_primary_service_discovery_paginates_uuid_width) ... ok
+test_readonly_invalid_utf8_control_and_oversize_writes (test_console.ATTTests.test_readonly_invalid_utf8_control_and_oversize_writes) ... ok
+test_unknown_handle_and_invalid_ranges (test_console.ATTTests.test_unknown_handle_and_invalid_ranges) ... ok
+test_failed_enable_still_attempts_disable_and_records_failure (test_console.RuntimeFixtures.test_failed_enable_still_attempts_disable_and_records_failure) ... ok
+test_kernel_le_off_stops_before_listener_and_advertising (test_console.RuntimeFixtures.test_kernel_le_off_stops_before_listener_and_advertising) ... ok
+test_listen_preflight_never_opens_hci_advertising_socket (test_console.RuntimeFixtures.test_listen_preflight_never_opens_hci_advertising_socket) ... ok
+test_no_client_path_disables_advertising_and_closes_sockets (test_console.RuntimeFixtures.test_no_client_path_disables_advertising_and_closes_sockets) ... ok
+test_bad_or_oversize_completions_are_stop_conditions (test_console.TransportTests.test_bad_or_oversize_completions_are_stop_conditions) ... ok
+test_bounded_serving_records_nonce_exchange_without_phone_claim (test_console.TransportTests.test_bounded_serving_records_nonce_exchange_without_phone_claim) ... ok
+test_expired_deadline_does_not_send (test_console.TransportTests.test_expired_deadline_does_not_send) ... ok
+test_hci_fixed_command_and_completion (test_console.TransportTests.test_hci_fixed_command_and_completion) ... ok
+test_matching_peripheral_connection_and_owned_disconnect (test_console.TransportTests.test_matching_peripheral_connection_and_owned_disconnect) ... ok
+test_request_cap_and_private_journal_bound (test_console.TransportTests.test_request_cap_and_private_journal_bound) ... ok
+test_unapproved_hci_commands_rejected_before_send (test_console.TransportTests.test_unapproved_hci_commands_rejected_before_send) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.084s
+
+OK

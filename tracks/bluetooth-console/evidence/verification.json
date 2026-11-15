@@ -1,0 +1,56 @@
+{
+  "evidence_class": "offline-only",
+  "live_Bluetooth_sockets_opened": false,
+  "native_helper_executed": false,
+  "hardware_accessed": false,
+  "packages_installed": false,
+  "versions": {
+    "/usr/bin/python3": {
+      "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "AF_BLUETOOTH": 31,
+      "BTPROTO_L2CAP": 0
+    },
+    "python3": {
+      "version": "3.14.7 (main, Aug  5 2026, 10:29:49) [GCC 13.3.0]",
+      "AF_BLUETOOTH": null,
+      "BTPROTO_L2CAP": null
+    }
+  },
+  "tests_per_runtime": 26,
+  "tests_passed": true,
+  "native_layout_probe": {
+    "sockaddr_l2_size": 14,
+    "address_offset": 4,
+    "cid_offset": 10,
+    "address_type_offset": 12,
+    "sockaddr_hci_size": 6
+  },
+  "preserved_evidence_verifier": "Verified 165 evidence files, 4 legacy/control runs, and 12 isolated captures.\nVerified 5 passive observatory sessions.\nVerified 21 RF tuning probes (15 completed snapshots); no new-band reception inferred.",
+  "live_gates": {
+    "kernel_LE_setup": false,
+    "listener_bind": false,
+    "advertising": false,
+    "phone_connected": false,
+    "phone_nonce_write": false,
+    "phone_matching_readback": false,
+    "recovery": false
+  },
+  "checks": [
+    "pure ATT protocol tests",
+    "native byte encoders",
+    "exact MGMT/HCI parsing",
+    "strict HCI allowlist and deadlines",
+    "mocked listener and advertising cleanup",
+    "sanitized flushed readiness events",
+    "private journal record/byte bounds",
+    "PLAN with socket.socket forbidden",
+    "Python byte compilation",
+    "inert C layout compilation"
+  ],
+  "limitations": [
+    "No native ABI bind against a controller",
+    "No helper transport or HCI commands executed",
+    "No owned phone readback",
+    "C alignment probe transcribes public field types rather than compiling kernel headers"
+  ]
+}
