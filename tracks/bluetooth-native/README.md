@@ -2,13 +2,13 @@
 
 Uses covered: Ordinary Bluetooth and native LE advertising.
 
-**Latest verified result:** [a ten-second passive BLE listen](PASSIVE_BLE.md)
-delivered ten advertising reports after an explicit temporary measured-state
-import into the original helper. BlueZ independently decoded the same count and
-RSSI range; all eight recovery checks passed. Raw third-party broadcast details
-remain local. No permanent driver fix or controlled transmitter validation is
-claimed. The earlier two-instruction candidate is archived after exposing a
-missing kernel/helper state transfer.
+**Latest verified result:** [the debugger-free bridge trial](BRIDGE_UTILITY.md)
+received 13 BLE advertising reports in ten seconds, then completed three BTHome
+telemetry advertising cycles. BlueZ independently decoded the receive count and
+RSSI range; all eight recovery checks passed. The process-local bridge replaces
+the diagnostic debugger import while leaving the original helper file and
+firmware unchanged. External reception of these transmitted payloads and
+two-way BLE connections remain unverified. Raw third-party broadcasts stay local.
 
 ## First pass
 
@@ -38,7 +38,8 @@ The [second temporary trial](ASIC_QUERY.md) measured ASIC version `0x32900015`,
 which passes the vendor source's LE revision check. The original helper still
 disabled LE, and all eight recovery checks passed. At that stage the observer
 and existing tools had 22 passing tests. The latest native suite has 43 passing
-tests; the later passive reception result is linked above.
+tests at that stage; the current suite has 53 passing tests, including the
+[telemetry publisher](BTHOME_BEACON.md).
 
 Four pinned upstream/fork builds fail on the installed Ubuntu 6.8 headers. A
 minimal compatibility patch builds successfully, including a fresh reproduction.

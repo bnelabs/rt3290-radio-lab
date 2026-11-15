@@ -50,3 +50,7 @@ All eight recovery checks passed, with no USB roam or HCI/sync failure logged.
 encoding path. Independent RF reception of these transmitted payloads remains
 unverified. The prior passive test established receive operation separately.
 The native track now has 53 passing focused tests, including ten publisher tests.
+
+The later [debugger-free bridge trial](BRIDGE_UTILITY.md) repeated all three
+advertising cycles successfully after a passive receive test. External reception
+of the transmitted payloads remains the next gate in both trials.

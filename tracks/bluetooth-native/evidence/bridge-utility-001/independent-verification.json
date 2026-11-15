@@ -1,0 +1,12 @@
+{
+  "independent_BlueZ_text_report_count": 13,
+  "independent_BlueZ_RSSI_range": [
+    -91,
+    -39
+  ],
+  "summary_agrees": true,
+  "kernel_filter_start_monotonic_seconds": 30795.34,
+  "kernel_filter_basis": "helper process start; historical entries in tail excluded",
+  "USB_roam_during_trial_observed": false,
+  "HCI_failed_or_sync_timeout_during_trial_logged": false
+}
