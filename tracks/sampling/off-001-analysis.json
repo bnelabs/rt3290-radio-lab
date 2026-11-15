@@ -1,0 +1,311 @@
+{
+  "trial": "off-001",
+  "private_trial_directory": "tracks/sampling/.cache/live-trials/off-001",
+  "private_directory_mode": "0o700",
+  "result": {
+    "schema": "rt3290-deferred-joint-v5",
+    "configuration": {
+      "wifi_channel": 6,
+      "rf_channel": 17,
+      "payload_length": 0,
+      "payload_pattern": 0,
+      "source_window_ms": 50,
+      "control_off": true
+    },
+    "success": false,
+    "recovered": true,
+    "errors": [
+      {
+        "stage": "experiment",
+        "error": "StageFailure: v5 capture/stop/PCI status failed; BT cleanup precedes restore"
+      }
+    ],
+    "manual_recovery_required": false,
+    "source_disable_readback": {
+      "bt_fun_ctrl": "0xfe000206",
+      "BT_EN_clear": true,
+      "BT_RF_EN_set": true,
+      "physical_RF_silence_verified": false,
+      "PCI_enable_count_used_as_stop_proof": false
+    },
+    "build_bundle_manifest_sha256": "0a3df469d8b964a59fd9dd40746b33c6145fdf2ecfb8051ffae432be6ca39637"
+  },
+  "header": [
+    1379086905,
+    5,
+    32768,
+    1,
+    20971520,
+    20971520,
+    12,
+    101,
+    3712,
+    30724,
+    0,
+    4,
+    0,
+    1,
+    2050,
+    3,
+    4851699,
+    4851699,
+    16,
+    16,
+    0,
+    2890,
+    0,
+    0,
+    0,
+    192,
+    192,
+    64,
+    8,
+    0,
+    0,
+    0,
+    1,
+    5,
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "capture_worker_returncode": 1,
+  "recovery_checks": {
+    "pci": true,
+    "modules": true,
+    "hci_controllers": true,
+    "internal_wifi_state": true,
+    "network_devices": true,
+    "rtbth_node_exists": true,
+    "bluetooth_service_active": true,
+    "v5_module": true,
+    "aux_modules": true,
+    "routes": true,
+    "physical_network_devices": true,
+    "rfkill_physical": true,
+    "addresses": true
+  },
+  "after_bytes": 32768,
+  "after_all_zero": true,
+  "private_files": {
+    "after.bin": {
+      "bytes": 32768,
+      "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479"
+    },
+    "after.json": {
+      "bytes": 7338,
+      "sha256": "04b68966ae0a2fba367151b0d71c17bc338153c2446ed8f072dbc3e2950a668e"
+    },
+    "before.bin": {
+      "bytes": 32768,
+      "sha256": "dfc54d6feff175604ceb61baee9e1b45f68cf8f08b0118a14bd035581c6f4c3a"
+    },
+    "before.json": {
+      "bytes": 7338,
+      "sha256": "a398567bdb1186c8cfcc5df699558aabf909bbbed35f0a87427ea8b6526cde06"
+    },
+    "bridge.jsonl": {
+      "bytes": 2207,
+      "sha256": "a7e53b560633b53ee9ee6c9ee320a3633d2f54f803a23da9cdcd1100f7d3cbcb"
+    },
+    "capture-worker.log": {
+      "bytes": 221,
+      "sha256": "aa1a08905e3818b7317f787ae33f5598920f7b541753426ba856ba3cdaed43a9"
+    },
+    "coordinator-provenance.json": {
+      "bytes": 297,
+      "sha256": "453863095ec33d10864149caedda640022faee9b260fdf8a532f32aa3473ad86"
+    },
+    "events.jsonl": {
+      "bytes": 155855,
+      "sha256": "b1ad452ce4fae0a9cc3398b9abbc4e6a1de08a3f542d0121e5b9d90d2e9ae1f3"
+    },
+    "helper-state.json": {
+      "bytes": 1291,
+      "sha256": "2ae53e05b05f9e11e77baa3d0222cb02b8ffd4264ca9571b3df7fff1900a162f"
+    },
+    "kernel-command-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-10.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-10.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-11.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-11.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-2.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-3.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-3.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-4.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-4.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-5.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-5.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-6.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-6.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-7.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-7.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-8.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-8.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-9.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kernel-command-9.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "network-events.log": {
+      "bytes": 2047,
+      "sha256": "e4709d3e11ea10ccd696df0d18684b408c9f429639adb82045e2471aaf285452"
+    },
+    "result.json": {
+      "bytes": 160655,
+      "sha256": "16f10cba950f768093b8d59ed6b7079663f458ebfca69240d9c615ad5245ed44"
+    },
+    "rtbt.log": {
+      "bytes": 1173,
+      "sha256": "3f555ac47661c0aa03b0bc2429618d16f63a8b7a20ae505ba7c1464e9c75e497"
+    },
+    "snapshot.bin": {
+      "bytes": 65728,
+      "sha256": "a5508caf9ffda4862adbdaebf322c19e8396d9507a497844f4c755797d6bf152"
+    }
+  },
+  "private_manifest_sha256": "9824110bed2529556c80da850b48f646d879b1169e19a9547d572d2d6ee1312f",
+  "schema": "rt3290-off-001-failure-analysis-v1",
+  "analyzed_utc": "2026-11-15T16:08:00.972068+00:00",
+  "analysis_kind": "read_only_analysis_of_root_coordinator_trial",
+  "analyst_hardware_actions": false,
+  "actual_capture_started": false,
+  "after_is_valid_ADC_capture": false,
+  "gate": "pre_capture_control_guard_EBUSY",
+  "capture_poll_timeout": false,
+  "new_PCI_status_bits": 0,
+  "post_helper_exit_EN_zero_verified": true,
+  "off_control_successful": false,
+  "ON_permitted": false,
+  "BT_interference_proven": false,
+  "offending_guard_register": "unknown: old helper did not record fresh DMA/IRQ/MAC",
+  "firmware_wake_restores_MAC_hypothesis": "source-plausible alternative; not observed in OFF001",
+  "historical_source_commit": "00c2401677617609ede8358f850f83da1f0b17ef",
+  "historical_guard_path": "tracks/sampling/deferred_trigger.h:43-47",
+  "named_baseline_check_count": 13,
+  "observations": {
+    "errno": 16,
+    "trigger_core_us": 4,
+    "CAP_initial": 20971520,
+    "CAP_final": 20971520,
+    "capture_completed": 0,
+    "stop_verified": 0,
+    "PCI_before": 16,
+    "PCI_after": 16,
+    "attempts": 1,
+    "state": 5
+  },
+  "source_audit": [
+    {
+      "purpose": "loimu PCI/BAR mapping",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "local_source_sha256": "ab6b50fd842f11bb90b552011f4a8f3d9e2840802a760ff0c1adf9b825ddda7d",
+      "local_cache_path": "tracks/sampling/.cache/phase2/rtbth-dkms/rtbth_core_pci.c"
+    },
+    {
+      "purpose": "loimu CSR access",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "local_source_sha256": "bb1b9bd3bc422751ece0a10d2d04d1186d23dd3f39c1196fd378c2a3adf68a52",
+      "local_cache_path": "tracks/sampling/.cache/phase2/rtbth-dkms/include/rtbt_pci.h"
+    },
+    {
+      "purpose": "loimu BT register offsets",
+      "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+      "local_source_sha256": "71ff521c1a2e3daa773c44b21703f7714ab2e4bd38dd370974e4a3b9d15e57c9",
+      "local_cache_path": "tracks/sampling/.cache/phase2/rtbth-dkms/include/rt3298_iomap.h"
+    },
+    {
+      "purpose": "Linux explicit suspend/resume",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "local_source_sha256": "78f0219215dcf32714bdd72f8ce38043f1cac86fed29d24afae19cf37c6d1c2d",
+      "local_cache_path": "tracks/sampling/.cache/phase2/rt2x00dev.c"
+    },
+    {
+      "purpose": "Linux PCI PM callback",
+      "revision": "e8f897f4afef0031fe618a8e94127a0934896aba",
+      "local_source_sha256": "d2c6f6b6edaaed5f73b21d6928e535b59bcbaff6e688693291a6d4fa1ee9c367",
+      "local_cache_path": "tracks/sampling/.cache/rt2x00pci.c"
+    }
+  ],
+  "root_reported_BAR0_ranges": {
+    "0000:02:00.0": "f0210000..f021ffff",
+    "0000:02:00.1": "f0200000..f020ffff",
+    "provenance": "root coordinator read-only report; not agent hardware inventory"
+  }
+}

@@ -63,7 +63,7 @@
 -	}
 -}
 +#include "deferred_trigger.h"
-@@ -73,10 +29,31 @@
+@@ -73,10 +29,42 @@
 -
 -static void write_reg(void __iomem *base, u32 off, u32 value)
 -{
@@ -84,6 +84,17 @@
 +static DEFINE_MUTEX(session_lock);
 +static struct dentry *directory;
 +static struct kobject *control;
++static const struct lab_io capture_io;
++
++static void save_guard(const struct lab_guard *g, unsigned int first, u32 valid_bit)
++{
++	snapshot->header[first] = cpu_to_le32(g->dma);
++	snapshot->header[first + 1] = cpu_to_le32(g->irq);
++	snapshot->header[first + 2] = cpu_to_le32(g->mac);
++	snapshot->header[first + 3] = cpu_to_le32(g->cap);
++	if (g->observed)
++		snapshot->header[47] = cpu_to_le32(le32_to_cpu(snapshot->header[47]) | valid_bit);
++}
 +
 +static void write_reg(void __iomem *b, u32 off, u32 value)
 +{
@@ -105,16 +116,16 @@
 +
 +static int read_tuning(void __iomem *b, u32 *packed)
 +{
-@@ -84 +61,2 @@
+@@ -84 +72,2 @@
 -	int i, ret;
 +	int ret, i;
 +	static const u8 regs[] = {8, 9, 11};
-@@ -86,2 +64,2 @@
+@@ -86,2 +75,2 @@
 -	for (i = 0; i < ARRAY_SIZE(registers); i++) {
 -		ret = readl_poll_timeout(base + 0x0500, value, !(value & BIT(17)), 50, 10000);
 +	for (i = 0; i < ARRAY_SIZE(regs); i++) {
 +		ret = read_rf(b, regs[i], &value);
-@@ -90,6 +68 @@
+@@ -90,6 +79 @@
 -		/* Read request only: WRITE bit16 is deliberately zero. */
 -		write_reg(base, 0x0500, BIT(17) | (registers[i] << 8));
 -		ret = readl_poll_timeout(base + 0x0500, value, !(value & BIT(17)), 50, 10000);
@@ -122,7 +133,7 @@
 -			return ret;
 -		*packed |= (value & 0xff) << (i * 8);
 +		*packed |= value << (i * 8);
-@@ -100,12 +73 @@
+@@ -100,12 +84 @@
 -static int read_rf_byte(void __iomem *base, u8 reg, u32 *value)
 -{
 -	int ret = readl_poll_timeout(base + 0x0500, *value, !(*value & BIT(17)), 50, 10000);
@@ -136,7 +147,7 @@
 -
 -static int read_bbp_byte(void __iomem *base, u8 reg, u32 *value)
 +static int read_bbp(u8 reg, u32 *value)
-@@ -122,52 +84,2 @@
+@@ -122,52 +95,2 @@
 -/* Narrow write allowlist: synthesizer N/K, its normal calibration request,
 - * and disabling/restoring the one transmit chain. Never change RF11 divider. */
 -static int write_probe_rf_byte(void __iomem *base, u8 reg, u8 byte)
@@ -191,9 +202,9 @@
 -	struct pci_dev *pdev;
 +static int prepare_idle(void)
 +{
-@@ -176 +87,0 @@
+@@ -176 +98,0 @@
 -	void *priv;
-@@ -179,23 +90,21 @@
+@@ -179,23 +101,22 @@
 -	u16 pci_command, pci_status_before, pci_status_after;
 -	void __iomem *base;
 -	u32 dma, irq, pbf, mac, cap, value, wake_status = 0xff, rf_before, rf_after, bbp3;
@@ -222,6 +233,7 @@
 +	u16 command, pci_status;
 +	int ret = -ENODEV, i;
 +	bool net_locked = false, wiphy_locked = false;
++	struct lab_guard post_wake = {0}, prepared = {0};
 +	target = pci_get_domain_bus_and_slot(0, 2, PCI_DEVFN(0, 0));
 +	if (!target)
 +		return ret;
@@ -238,26 +250,26 @@
 +	if (!hw || !hw->priv)
 +		goto out;
 +	prepared_hw = hw;
-@@ -203 +111,0 @@
+@@ -203 +123,0 @@
 -	/* Cross-check BTF layout before dereferencing either mutex. */
-@@ -205,4 +113,2 @@
+@@ -205,4 +125,2 @@
 -	    *(u16 *)(priv + RT_OFF_CHIP) != 0x3290) {
 -		ret = -EINVAL;
 -		goto put_device;
 -	}
 +	    *(u16 *)(priv + RT_OFF_CHIP) != 0x3290)
 +		goto out;
-@@ -210,4 +116,2 @@
+@@ -210,4 +128,2 @@
 -	if (!base || (readl(base + 0x1000) >> 16) != 0x3290) {
 -		ret = -ENODEV;
 -		goto put_device;
 -	}
 +	if (!base || (readl(base + 0x1000) >> 16) != 0x3290)
 +		goto out;
-@@ -218 +122 @@
+@@ -218 +134 @@
 -	network_locked = true;
 +	net_locked = true;
-@@ -223,7 +127,3 @@
+@@ -223,7 +139,3 @@
 -		goto put_device;
 -	}
 -	if (mutex_lock_interruptible(conf)) {
@@ -268,15 +280,15 @@
 +		goto out;
 +	}
 +	mutex_lock(conf);
-@@ -233,3 +133 @@
+@@ -233,3 +145 @@
 -	    !test_bit(0, flags) || !test_bit(3, flags) ||
 -	    !test_bit(4, flags) || test_bit(5, flags)) {
 -		mutex_unlock(conf);
 +	    !test_bit(0, flags) || !test_bit(3, flags) || !test_bit(4, flags) || test_bit(5, flags)) {
-@@ -237 +135 @@
+@@ -237 +147 @@
 -		goto put_device;
 +		goto unlock_conf;
-@@ -242,2 +140,15 @@
+@@ -242,2 +152,15 @@
 -	if (ret || pci_read_config_word(pdev, PCI_STATUS, &pci_status_before)) {
 -		mutex_unlock(conf);
 +	if (ret || (rf_before & 0xffff) != 0x07f3 || ((rf_before >> 16) & 3) != 2) {
@@ -294,7 +306,7 @@
 +		goto unlock_conf;
 +	}
 +	if (pci_read_config_word(target, PCI_STATUS, &pci_status)) {
-@@ -245,11 +156 @@
+@@ -245,11 +168 @@
 -		goto put_device;
 -	}
 -	dma = readl(base + DMA_CFG);
@@ -307,14 +319,14 @@
 -		ret = -EBUSY;
 -		goto put_device;
 +		goto unlock_conf;
-@@ -258,2 +159 @@
+@@ -258,2 +171 @@
 -	/* Close the sole active monitor through the NETWORK CORE. This performs
 -	 * normal mac80211/driver stop serialization, not an out-of-band callback. */
 +	/* The same network-core/native stop+suspend contract as v4, now BEFORE BT. */
-@@ -262 +162 @@
+@@ -262 +174 @@
 -	wireless_locked = true;
 +	wiphy_locked = true;
-@@ -265,10 +165,6 @@
+@@ -265,10 +177,6 @@
 -		goto put_device; /* Another active interface: no hardware takeover. */
 -	}
 -	quiesced = true;
@@ -331,7 +343,7 @@
 +	write_reg(base, LAB_DMA, dma & ~5U);
 +	pci_clear_master(target);
 +	if (pci_read_config_word(target, PCI_COMMAND, &command) || (command & PCI_COMMAND_MASTER)) {
-@@ -276,7 +172,5 @@
+@@ -276,7 +184,5 @@
 -		goto leave_stopped;
 -	}
 -	ret = readl_poll_timeout(base + DMA_CFG, value, !(value & 0x0a), 100, 100000);
@@ -344,10 +356,10 @@
 +	ret = readl_poll_timeout(base + LAB_DMA, value, !(value & 0x0a), 100, 100000);
 +	if (ret)
 +		goto out;
-@@ -285 +179 @@
+@@ -285 +191 @@
 -		goto leave_stopped;
 +		goto out;
-@@ -288,5 +182,2 @@
+@@ -288,5 +194,2 @@
 -		goto leave_stopped;
 -	}
 -	/* Driver register helpers deliberately refuse PRESENT=0. Use the exact
@@ -355,13 +367,13 @@
 -	 * physically blocked. Token 3 is checked for an explicit wake response. */
 +		goto out;
 +	}
-@@ -295 +186 @@
+@@ -295 +198 @@
 -		goto leave_stopped;
 +		goto out;
-@@ -302 +193 @@
+@@ -302 +205 @@
 -		goto leave_stopped;
 +		goto out;
-@@ -305,4 +196,3 @@
+@@ -305,4 +208,3 @@
 -		((value >> 16) & 0xff) == 3 || ((value >> 24) & 0xff) == 3,
 -		100, 100000);
 -	if (ret)
@@ -369,10 +381,10 @@
 +		((value >> 16) & 0xff) == 3 || ((value >> 24) & 0xff) == 3, 100, 100000);
 +	if (ret)
 +		goto out;
-@@ -310 +200 @@
+@@ -310 +212 @@
 -		if (((value >> (i * 8)) & 0xff) == 3)
 +		if (((value >> (8 * i)) & 0xff) == 3)
-@@ -312,4 +202,4 @@
+@@ -312,4 +214,4 @@
 -	ret = readl_poll_timeout(base + 0x701c, wake_status,
 -		((wake_status >> (i * 8)) & 0xff) != 0xff, 100, 100000);
 -	wake_status = (wake_status >> (i * 8)) & 0xff;
@@ -381,7 +393,7 @@
 +		((wake >> (8 * i)) & 0xff) != 0xff, 100, 100000);
 +	wake = (wake >> (8 * i)) & 0xff;
 +	if (ret || (wake != 1 && wake != 2)) {
-@@ -317,9 +207,8 @@
+@@ -317,9 +219,15 @@
 -		goto leave_stopped;
 -	}
 -	write_reg(base, IRQ_MASK, 0);
@@ -393,16 +405,23 @@
 -	    (pci_command & PCI_COMMAND_MASTER)) {
 +		goto out;
 +	}
++	/* Firmware wake may restore MAC as well as DMA. Observe BEFORE correction.
++	 * BT is still absent; repeat only the RX/TX-disable part of native quiesce.
++	 * No post-BT trigger or cleanup path calls this helper.
++	 */
++	lab_sample_guard(&post_wake, &capture_io);
++	save_guard(&post_wake, 35, BIT(0));
++	lab_quiesce_mac_idle(&capture_io);
 +	write_reg(base, LAB_IRQ, 0);
 +	write_reg(base, LAB_DMA, readl(base + LAB_DMA) & ~5U);
 +	ret = readl_poll_timeout(base + LAB_DMA, value, !(value & 0x0a), 100, 100000);
 +	if (ret)
 +		goto out;
 +	if (pci_read_config_word(target, PCI_COMMAND, &command) || (command & PCI_COMMAND_MASTER)) {
-@@ -327 +216 @@
+@@ -327 +235 @@
 -		goto leave_stopped;
 +		goto out;
-@@ -330,11 +219,29 @@
+@@ -330,11 +238,29 @@
 -	if (ret)
 -		goto leave_stopped;
 -	if (probe_mhz) {
@@ -443,7 +462,7 @@
 +	snapshot->header[24] = cpu_to_le32(value);
 +	for (i = 0; i < 3; i++) {
 +		ret = read_bbp(i == 0 ? 3 : i == 1 ? 4 : 31, &value);
-@@ -342,160 +249,16 @@
+@@ -342,160 +268,22 @@
 -			goto leave_stopped;
 -		ret = read_rf_byte(base, 3, &rf3);
 -		if (ret)
@@ -611,7 +630,13 @@
 +	write_reg(base, 0x0400, pbf | BIT(14));
 +	for (i = 0; i < LAB_BYTES / 4; i++)
 +		snapshot->before[i] = cpu_to_le32(readl(base + 0x8000 + i * 4));
-+	session.mac = mac;
++	lab_sample_guard(&prepared, &capture_io);
++	save_guard(&prepared, 39, BIT(1));
++	if (prepared.reason) {
++		ret = -EBUSY; /* Dirty preparation MUST fail before Bluetooth starts. */
++		goto out;
++	}
++	session.mac = prepared.mac;
 +	session.cap = cap;
 +	ret = 0;
 +	goto out;
@@ -620,17 +645,22 @@
 +out:
 +	/* No register, RF, PBF, PHY or driver restoration on ANY init failure. */
 +	if (wiphy_locked)
-@@ -505 +268 @@
+@@ -505 +293 @@
 -	if (network_locked)
 +	if (net_locked)
-@@ -507,2 +270 @@
+@@ -507,8 +295,24 @@
 -	device_unlock(&pdev->dev);
 -	pci_dev_put(pdev);
-+	device_unlock(&target->dev);
-@@ -512,3 +274,19 @@
+-	return ret;
+-}
+-
 -static int capture_open(struct inode *inode, struct file *file)
 -{
 -	struct snapshot *s;
++	device_unlock(&target->dev);
++	return ret;
++}
++
 +static unsigned int trigger_read(void *unused, unsigned int reg) { return readl(base + reg); }
 +static void trigger_write(void *unused, unsigned int reg, unsigned int value) { write_reg(base, reg, value); }
 +static int trigger_poll(void *unused, unsigned int *value)
@@ -642,15 +672,16 @@
 +	for (i = 0; i < LAB_BYTES / 4; i++)
 +		snapshot->after[i] = cpu_to_le32(readl(base + 0x8000 + i * 4));
 +}
++static const struct lab_io capture_io = { .read = trigger_read, .write = trigger_write,
++	.poll_stopped = trigger_poll, .delay20 = trigger_delay, .copy_after = trigger_copy };
 +
 +static ssize_t trigger_store(struct kobject *kobj, struct kobj_attribute *attr,
 +			     const char *buf, size_t count)
 +{
-+	static const struct lab_io io = { .read = trigger_read, .write = trigger_write,
-+		.poll_stopped = trigger_poll, .delay20 = trigger_delay, .copy_after = trigger_copy };
 +	ktime_t start;
++	u64 entry_ns = ktime_get_ns();
 +	u16 command, status;
-@@ -518,2 +296,70 @@
+@@ -518,2 +322,109 @@
 -	s = kvzalloc(sizeof(*s), GFP_KERNEL);
 -	if (!s)
 +	if (!sysfs_streq(buf, "1"))
@@ -662,6 +693,8 @@
 +		ret = -EALREADY;
 +		goto unlock;
 +	}
++	snapshot->header[29] = cpu_to_le32((u32)entry_ns);
++	snapshot->header[30] = cpu_to_le32((u32)(entry_ns >> 32));
 +	device_lock(&target->dev);
 +	if (!target->dev.driver || strcmp(target->dev.driver->name, "rt2800pci") ||
 +	    pci_get_drvdata(target) != prepared_hw ||
@@ -672,7 +705,8 @@
 +		goto unlock_device;
 +	}
 +	start = ktime_get();
-+	ret = lab_trigger_once(&session, &io);
++	ret = lab_trigger_once(&session, &capture_io);
++	save_guard(&session.guard, 43, BIT(2));
 +	snapshot->header[5] = cpu_to_le32(readl(base + LAB_CAP));
 +	snapshot->header[10] = cpu_to_le32(session.completed);
 +	snapshot->header[11] = cpu_to_le32(ktime_us_delta(ktime_get(), start));
@@ -701,7 +735,43 @@
 +}
 +static struct kobj_attribute trigger_attribute = __ATTR(trigger, 0200, NULL, trigger_store);
 +static struct kobj_attribute status_attribute = __ATTR(status, 0400, status_show, NULL);
-+static struct attribute *attributes[] = { &trigger_attribute.attr, &status_attribute.attr, NULL };
++
++static ssize_t guard_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
++{
++	struct lab_guard g = {0};
++	struct ieee80211_hw *hw;
++	unsigned long flags;
++	u16 command;
++	ssize_t ret = -ENODATA;
++	if (!capable(CAP_SYS_RAWIO))
++		return -EPERM;
++	if (!try_module_get(THIS_MODULE))
++		return -ENODEV;
++	mutex_lock(&session_lock);
++	if (!target || !base || le32_to_cpu(snapshot->header[0]) != 0x52333239)
++		goto unlock;
++	device_lock(&target->dev);
++	hw = pci_get_drvdata(target);
++	if (!target->dev.driver || strcmp(target->dev.driver->name, "rt2800pci") ||
++	    hw != prepared_hw || pci_read_config_word(target, PCI_COMMAND, &command)) {
++		ret = -ENODEV;
++		goto unlock_device;
++	}
++	lab_sample_guard(&g, &capture_io);
++	flags = READ_ONCE(*(unsigned long *)(hw->priv + RT_OFF_FLAGS));
++	/* Fixed READ-ONLY controls. Do not read W1C interrupt status or RF/BBP CSR. */
++	ret = sysfs_emit(buf, "version=1 state=%u dma=0x%08x irq=0x%08x mac=0x%08x cap=0x%08x reason=0x%x pci_command=0x%x flags=0x%lx pbf=0x%08x wlan=0x%08x sample_ns=%lld\n",
++		session.state, g.dma, g.irq, g.mac, g.cap, g.reason, command, flags,
++		readl(base + 0x0400), readl(base + 0x0080), ktime_to_ns(ktime_get()));
++unlock_device:
++	device_unlock(&target->dev);
++unlock:
++	mutex_unlock(&session_lock);
++	module_put(THIS_MODULE);
++	return ret;
++}
++static struct kobj_attribute guard_attribute = __ATTR(guard, 0400, guard_show, NULL);
++static struct attribute *attributes[] = { &trigger_attribute.attr, &status_attribute.attr, &guard_attribute.attr, NULL };
 +static const struct attribute_group attribute_group = { .attrs = attributes };
 +
 +static ssize_t snapshot_read(struct file *file, char __user *out, size_t count, loff_t *pos)
@@ -723,7 +793,7 @@
 +	int ret;
 +	snapshot = kvzalloc(sizeof(*snapshot), GFP_KERNEL);
 +	if (!snapshot)
-@@ -521,8 +367,15 @@
+@@ -521,8 +432,16 @@
 -	if (mutex_lock_interruptible(&snapshot_lock)) {
 -		kvfree(s);
 -		return -EINTR;
@@ -732,6 +802,7 @@
 -	last_status.failure_code = cpu_to_le32(ret < 0 ? -ret : ret);
 -	memcpy(last_status.header, s->header, sizeof(s->header));
 -	mutex_unlock(&snapshot_lock);
++	snapshot->header[20] = cpu_to_le32(1); /* Guard-diagnostics layout v1. */
 +	directory = debugfs_create_dir("rt3290_capture_v5", NULL);
 +	if (IS_ERR(directory)) {
 +		ret = PTR_ERR(directory);
@@ -747,7 +818,7 @@
 +		goto remove_debugfs;
 +	}
 +	ret = sysfs_create_group(control, &attribute_group);
-@@ -530,4 +383,9 @@
+@@ -530,4 +449,11 @@
 -		kvfree(s);
 -		return ret;
 -	}
@@ -759,9 +830,11 @@
 +	ret = prepare_idle();
 +	session.error = ret;
 +	session.state = ret ? LAB_FAILED : LAB_READY;
++	snapshot->header[33] = cpu_to_le32(session.state);
++	snapshot->header[34] = cpu_to_le32(-session.error);
 +	/* Keep diagnostics/module ownership on prepare failure; no auto restore. */
 +	pr_info("rt3290_capture_v5: prepare=%d state=%u; BT must stop before unload/rebind\n", ret, session.state);
-@@ -535,37 +393,5 @@
+@@ -535,37 +461,5 @@
 -}
 -
 -static ssize_t capture_read(struct file *file, char __user *out, size_t len, loff_t *pos)
@@ -804,13 +877,13 @@
 +free_snapshot:
 +	kvfree(snapshot);
 +	return ret;
-@@ -575,0 +402,5 @@
+@@ -575,0 +470,5 @@
 +	/* sysfs removal drains active callbacks; snapshot .owner pins open readers.
 +	 * This path performs ZERO MMIO or driver callbacks. BT shutdown precedes it.
 +	 */
 +	sysfs_remove_group(control, &attribute_group);
 +	kobject_put(control);
-@@ -577,3 +408,6 @@
+@@ -577,3 +476,6 @@
 -	pr_info("rt3290_capture_lab: helper unloaded\n");
 -}
 -
@@ -820,6 +893,6 @@
 +		pci_dev_put(target);
 +	kvfree(snapshot);
 +}
-@@ -583 +417 @@
+@@ -583 +485 @@
 -MODULE_DESCRIPTION("Temporary serialized RT3290 receiver snapshot experiment");
 +MODULE_DESCRIPTION("RT3290 v5 prepare-idle / root-trigger-once deferred receive capture");

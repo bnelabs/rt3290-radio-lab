@@ -1,0 +1,216 @@
+{
+  "schema": "rt3290-v5-guard-diagnostics-verification-v1",
+  "verified_utc": "2026-11-15T16:10:13.457924+00:00",
+  "parent_sampling_commit": "00c2401677617609ede8358f850f83da1f0b17ef",
+  "unittest_count": 72,
+  "test_log": "test_common_clock_error_cancels_out_of_word_symbol_ratio (test_bt_reference.CalibrationTests.test_common_clock_error_cancels_out_of_word_symbol_ratio) ... ok\ntest_decimated_valid_packet_does_not_uniquely_identify_rate_or_order (test_bt_reference.CalibrationTests.test_decimated_valid_packet_does_not_uniquely_identify_rate_or_order) ... ok\ntest_fft_correlation_matches_direct_centered_calculation (test_bt_reference.CalibrationTests.test_fft_correlation_matches_direct_centered_calculation) ... ok\ntest_fractional_lane_spacing_cfo_conjugation_and_exact_crc (test_bt_reference.CalibrationTests.test_fractional_lane_spacing_cfo_conjugation_and_exact_crc) ... ok\ntest_high_correlation_does_not_accept_damaged_crc_or_wrong_payload (test_bt_reference.CalibrationTests.test_high_correlation_does_not_accept_damaged_crc_or_wrong_payload) ... ok\ntest_no_decode_from_tone_am_envelope_frozen_noise_or_shuffle (test_bt_reference.CalibrationTests.test_no_decode_from_tone_am_envelope_frozen_noise_or_shuffle) ... ok\ntest_recovers_inverse_address_order_and_pair_reversal (test_bt_reference.CalibrationTests.test_recovers_inverse_address_order_and_pair_reversal) ... ok\ntest_refined_nominal_clock_ratio_on_distinct_advertisement (test_bt_reference.CalibrationTests.test_refined_nominal_clock_ratio_on_distinct_advertisement) ... ok\ntest_search_bounds_and_partial_word_rejection (test_bt_reference.CalibrationTests.test_search_bounds_and_partial_word_rejection) ... ok\ntest_fresh_open_conflicts_but_duplicated_description_reuses_lock (test_bt_reference.CoordinatorLockContractTests.test_fresh_open_conflicts_but_duplicated_description_reuses_lock) ... ok\ntest_dtm_prbs_prefix_period_and_sync (test_bt_reference.ProtocolReferenceTests.test_dtm_prbs_prefix_period_and_sync) ... ok\ntest_framing_crc_and_known_payload_are_separate_gates (test_bt_reference.ProtocolReferenceTests.test_framing_crc_and_known_payload_are_separate_gates) ... ok\ntest_independent_bluetooth_sig_complete_advertising_vector (test_bt_reference.ProtocolReferenceTests.test_independent_bluetooth_sig_complete_advertising_vector) ... ok\ntest_independent_whitening_prefixes_and_involution (test_bt_reference.ProtocolReferenceTests.test_independent_whitening_prefixes_and_involution) ... ok\ntest_plan_contains_bounded_legacy_commands_without_transport (test_bt_reference.ProtocolReferenceTests.test_plan_contains_bounded_legacy_commands_without_transport) ... ok\ntest_saved_command_bitmap_is_capability_only_and_exactly_framed (test_bt_reference.ProtocolReferenceTests.test_saved_command_bitmap_is_capability_only_and_exactly_framed) ... ok\ntest_actual_kernel_trigger_core_fault_matrix_under_UBSan (test_deferred_capture.ActualCTriggerTests.test_actual_kernel_trigger_core_fault_matrix_under_UBSan) ... ok\ntest_ON_requires_real_recovered_OFF_control_from_exact_build (test_deferred_capture.LiveAdapterOfflineTests.test_ON_requires_real_recovered_OFF_control_from_exact_build) ... ok\ntest_actual_child_expired_deadline_never_opens_trigger (test_deferred_capture.LiveAdapterOfflineTests.test_actual_child_expired_deadline_never_opens_trigger) ... ok\ntest_actual_child_writes_exact_one_and_LF_to_ordinary_file (test_deferred_capture.LiveAdapterOfflineTests.test_actual_child_writes_exact_one_and_LF_to_ordinary_file) ... ok\ntest_actual_rebind_child_writes_exact_BDF_to_ordinary_files (test_deferred_capture.LiveAdapterOfflineTests.test_actual_rebind_child_writes_exact_BDF_to_ordinary_files) ... ok\ntest_decode_v5_exact_length_version_and_one_trigger (test_deferred_capture.LiveAdapterOfflineTests.test_decode_v5_exact_length_version_and_one_trigger) ... ok\ntest_dirty_idle_diagnostic_aborts_before_bluetooth_and_performs_no_write (test_deferred_capture.LiveAdapterOfflineTests.test_dirty_idle_diagnostic_aborts_before_bluetooth_and_performs_no_write) ... ok\ntest_expired_source_deadline_prevents_trigger_worker (test_deferred_capture.LiveAdapterOfflineTests.test_expired_source_deadline_prevents_trigger_worker) ... ok\ntest_failed_preparation_snapshot_saved_before_READY_assertion (test_deferred_capture.LiveAdapterOfflineTests.test_failed_preparation_snapshot_saved_before_READY_assertion) ... ok\ntest_fixed_readonly_guard_parser_preserves_hex_values_and_time (test_deferred_capture.LiveAdapterOfflineTests.test_fixed_readonly_guard_parser_preserves_hex_values_and_time) ... ok\ntest_hci_parser_ignores_async_truncated_and_wrong_opcode (test_deferred_capture.LiveAdapterOfflineTests.test_hci_parser_ignores_async_truncated_and_wrong_opcode) ... ok\ntest_hci_rejections_raise_without_retry (test_deferred_capture.LiveAdapterOfflineTests.test_hci_rejections_raise_without_retry) ... ok\ntest_kernel_unload_has_no_MMIO_or_resume_call (test_deferred_capture.LiveAdapterOfflineTests.test_kernel_unload_has_no_MMIO_or_resume_call) ... ok\ntest_pending_control_worker_cannot_produce_final_stop_proof (test_deferred_capture.LiveAdapterOfflineTests.test_pending_control_worker_cannot_produce_final_stop_proof) ... ok\ntest_phy_rename_requires_same_physical_parent_and_unchanged_flags (test_deferred_capture.LiveAdapterOfflineTests.test_phy_rename_requires_same_physical_parent_and_unchanged_flags) ... ok\ntest_socket_close_alone_is_not_controller_down (test_deferred_capture.LiveAdapterOfflineTests.test_socket_close_alone_is_not_controller_down) ... ok\ntest_stuck_kernel_down_worker_withholds_modules_and_is_not_killed (test_deferred_capture.LiveAdapterOfflineTests.test_stuck_kernel_down_worker_withholds_modules_and_is_not_killed) ... ok\ntest_stuck_sysfs_worker_is_not_killed_or_treated_as_returned (test_deferred_capture.LiveAdapterOfflineTests.test_stuck_sysfs_worker_is_not_killed_or_treated_as_returned) ... ok\ntest_testend_transport_closed_does_not_claim_successful_reply (test_deferred_capture.LiveAdapterOfflineTests.test_testend_transport_closed_does_not_claim_successful_reply) ... ok\ntest_three_guard_phases_distinguish_unobserved_from_observed_zero (test_deferred_capture.LiveAdapterOfflineTests.test_three_guard_phases_distinguish_unobserved_from_observed_zero) ... ok\ntest_bad_control_or_legacy_shadow_gate_prevents_rebind (test_joint_coordinator.JointLifecycleTests.test_bad_control_or_legacy_shadow_gate_prevents_rebind) ... ok\ntest_capture_preparation_failure_before_bt_needs_no_fake_bt_stop_proof (test_joint_coordinator.JointLifecycleTests.test_capture_preparation_failure_before_bt_needs_no_fake_bt_stop_proof) ... ok\ntest_every_fault_boundary_preserves_stop_and_restore_order (test_joint_coordinator.JointLifecycleTests.test_every_fault_boundary_preserves_stop_and_restore_order) ... ok\ntest_failed_hci_close_cannot_be_replaced_by_module_or_enable_state (test_joint_coordinator.JointLifecycleTests.test_failed_hci_close_cannot_be_replaced_by_module_or_enable_state) ... ok\ntest_failed_helper_exit_never_accepts_earlier_en_zero (test_joint_coordinator.JointLifecycleTests.test_failed_helper_exit_never_accepts_earlier_en_zero) ... ok\ntest_helper_observer_worker_and_module_failures_each_withhold_rebind (test_joint_coordinator.JointLifecycleTests.test_helper_observer_worker_and_module_failures_each_withhold_rebind) ... ok\ntest_interrupt_recovery_runs_same_shutdown_order (test_joint_coordinator.JointLifecycleTests.test_interrupt_recovery_runs_same_shutdown_order) ... ok\ntest_invalid_lock_prevents_even_baseline_collection (test_joint_coordinator.JointLifecycleTests.test_invalid_lock_prevents_even_baseline_collection) ... ok\ntest_late_helper_mutation_is_observed_by_postexit_proof (test_joint_coordinator.JointLifecycleTests.test_late_helper_mutation_is_observed_by_postexit_proof) ... ok\ntest_no_unreviewed_rf_packet_or_capture_configuration (test_joint_coordinator.JointLifecycleTests.test_no_unreviewed_rf_packet_or_capture_configuration) ... ok\ntest_normal_sequence_prepare_idle_one_on_then_bt_off_before_v5_unload (test_joint_coordinator.JointLifecycleTests.test_normal_sequence_prepare_idle_one_on_then_bt_off_before_v5_unload) ... ok\ntest_partial_transmit_start_failure_still_attempts_all_source_cleanup (test_joint_coordinator.JointLifecycleTests.test_partial_transmit_start_failure_still_attempts_all_source_cleanup) ... ok\ntest_stop_error_does_not_skip_hci_close_and_source_readback (test_joint_coordinator.JointLifecycleTests.test_stop_error_does_not_skip_hci_close_and_source_readback) ... ok\ntest_stuck_capture_keeps_capture_module_and_wifi_unrebound (test_joint_coordinator.JointLifecycleTests.test_stuck_capture_keeps_capture_module_and_wifi_unrebound) ... ok\ntest_watchdog_closes_function_while_capture_is_slow (test_joint_coordinator.JointLifecycleTests.test_watchdog_closes_function_while_capture_is_slow) ... ok\ntest_default_plan_bound_channel6_and_deferred_one_shot (test_joint_coordinator.SourceAndProofTests.test_default_plan_bound_channel6_and_deferred_one_shot) ... ok\ntest_execute_requires_explicit_bundle_and_output_before_live_adapter (test_joint_coordinator.SourceAndProofTests.test_execute_requires_explicit_bundle_and_output_before_live_adapter) ... ok\ntest_off_control_uses_one_trigger_and_no_dtm_command (test_joint_coordinator.SourceAndProofTests.test_off_control_uses_one_trigger_and_no_dtm_command) ... ok\ntest_prepare_failure_never_starts_bt_and_unloads_before_resume (test_joint_coordinator.SourceAndProofTests.test_prepare_failure_never_starts_bt_and_unloads_before_resume) ... ok\ntest_stop_proof_requires_identity_and_en_zero_but_not_rf_en_zero (test_joint_coordinator.SourceAndProofTests.test_stop_proof_requires_identity_and_en_zero_but_not_rf_en_zero) ... ok\ntest_trigger_failure_returns_without_restore_then_bt_stop_before_unload (test_joint_coordinator.SourceAndProofTests.test_trigger_failure_returns_without_restore_then_bt_stop_before_unload) ... ok\ntest_reference_files_have_timed_unique_marker_and_looping_tones (test_sampling.KnownReferenceTests.test_reference_files_have_timed_unique_marker_and_looping_tones) ... ok\ntest_rejects_frozen_and_noise (test_sampling.KnownReferenceTests.test_rejects_frozen_and_noise) ... ok\ntest_rejects_inconsistent_lane_rates (test_sampling.KnownReferenceTests.test_rejects_inconsistent_lane_rates) ... ok\ntest_rejects_insufficient_distinct_offsets_and_ambiguous_bound (test_sampling.KnownReferenceTests.test_rejects_insufficient_distinct_offsets_and_ambiguous_bound) ... ok\ntest_uniform_gapped_duplicate_and_spectral_inversion (test_sampling.KnownReferenceTests.test_uniform_gapped_duplicate_and_spectral_inversion) ... ok\ntest_controls_separate_order_from_within_word_dependence (test_sampling.LayoutDiscriminatorTests.test_controls_separate_order_from_within_word_dependence) ... ok\ntest_every_address_order_is_bijective (test_sampling.LayoutDiscriminatorTests.test_every_address_order_is_bijective) ... ok\ntest_frozen_data_has_no_valid_score (test_sampling.LayoutDiscriminatorTests.test_frozen_data_has_no_valid_score) ... ok\ntest_gain_phase_and_dc_invariance (test_sampling.LayoutDiscriminatorTests.test_gain_phase_and_dc_invariance) ... ok\ntest_gapped_and_shared_models_both_create_asymmetry (test_sampling.LayoutDiscriminatorTests.test_gapped_and_shared_models_both_create_asymmetry) ... ok\ntest_lag_sign_and_nonwrapping_edges (test_sampling.LayoutDiscriminatorTests.test_lag_sign_and_nonwrapping_edges) ... ok\ntest_recovers_synthetic_memory_interleave (test_sampling.LayoutDiscriminatorTests.test_recovers_synthetic_memory_interleave) ... ok\ntest_reject_partial_words (test_sampling.LayoutDiscriminatorTests.test_reject_partial_words) ... ok\ntest_resource_arithmetic_has_no_claimed_clock (test_sampling.LayoutDiscriminatorTests.test_resource_arithmetic_has_no_claimed_clock) ... ok\ntest_signed_lane_definition (test_sampling.LayoutDiscriminatorTests.test_signed_lane_definition) ... ok\n\n----------------------------------------------------------------------\nRan 72 tests in 5.194s\n\nOK\n",
+  "actual_C_trigger_preparation_cases_UBSan": 15,
+  "shared_evidence_verification": {
+    "returncode": 0,
+    "stdout": "Verified 165 evidence files, 4 legacy/control runs, and 12 isolated captures.\nVerified 5 passive observatory sessions.\nVerified 21 RF tuning probes (15 completed snapshots); no new-band reception inferred.\n",
+    "stderr": ""
+  },
+  "sealed_bundle": {
+    "schema": "rt3290-deferred-v5-build-v1",
+    "bundle": "/home/komedihp/.codex/worktrees/29b5/rt3290-radio-lab/tracks/sampling/.cache/deferred-v5-6nzj3ljc",
+    "kernel": "6.8.0-149-generic",
+    "source_sha256": {
+      "locked-capture/rt3290_capture.c": "bd74934c36cbf0116fb2d357c48d2232ab74d60ab6e1246bc8931bea4b522c22",
+      "tracks/sampling/deferred-v5.patch": "289ae56a7a5ac2487a958174ea8faa86a201f12ab9b45723b967e06db3fa4ca6",
+      "tracks/sampling/rt3290_capture_v5.c": "ab646ffea2b445b2ba4924cd9040957d615df14841cbba2ff7f19f8206285d25",
+      "tracks/sampling/deferred_trigger.h": "02e3c91f30e2badac43c018eafe66a2ac210dece32159f4aa74f65781ba4620f",
+      "locked-capture/offsets.h": "1e0f1119a5d1a95734efd46066cac5916f4bfa1aab2458ad23a6162698ef2e0e",
+      "locked-capture/btf-offsets.json": "441ab06e540a98f99e8b8974db72412045135a4df4b929eb12fd2a4e1b2f4b42"
+    },
+    "bridge_revision": "fcc35ab08b83a0b4830c4bcebbb8b7ed7b53ba2a",
+    "preflight_source_revision": "356a601405fbf9978183b3d24c2dd9d3208da4b6",
+    "built": true,
+    "hardware_accessed": false,
+    "native_helper_executed": false,
+    "module_installed_or_loaded": false,
+    "debugger_used": false,
+    "capture_build_exit_code": 0,
+    "capture_module_sha256": "66221b5c5702ac8cdcb57007d871b39334004e9c079f0e001afcaa812c84a771",
+    "bundle_files_sha256": {
+      "bridge/.cache/bridge.json": "bdda6164219a22a3e34bdea773ce284db3d52c03e6a647ab52cd380f5d9f9505",
+      "bridge/.cache/bridge.so": "480ab699655f27ebd84fa6f83449074c25200bec62e81ea9804c2592de7a5e00",
+      "bridge/build.py": "c11feb642088a7fee7b5cf349ab5f9f57d6cf7b980b11d5a910e667136ddfa8b",
+      "bridge/launch.py": "e4638d92dc1666e94cd99d8879b22ce0eac1aefe4512cd31ae1133037c4a4128",
+      "bridge/policy.h": "873b2057b55a24121bb8d2ebd4dae1fa11ddf8827a10b1155b5889e319b2e61e",
+      "bridge/preload.c": "792acde5e60b2316e39608a91d21d95090a2b5b1e4ece8f906a43fa5fd0fd182",
+      "bridge/report.py": "4cfd89659f2a85619d0f5f301837d2d62fa94e19dc8339eb1d3dcbeb84e7dd7b",
+      "bt-build.json": "255eebaeca643159625aa8794be0e99ecd9bc2b9acf3c723b15f74dc1d77090c",
+      "capture/Makefile": "b5abbd2a9125600d3735c7b550ec5403f078103471959aab3566a307ea15e702",
+      "capture/Module.symvers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capture/btf-offsets.json": "441ab06e540a98f99e8b8974db72412045135a4df4b929eb12fd2a4e1b2f4b42",
+      "capture/deferred_trigger.h": "02e3c91f30e2badac43c018eafe66a2ac210dece32159f4aa74f65781ba4620f",
+      "capture/modules.order": "a7a6b77d0eaafd49b33a5e210eda796e9e62c18ce4f4a5244db95a413cc8cd7a",
+      "capture/offsets.h": "1e0f1119a5d1a95734efd46066cac5916f4bfa1aab2458ad23a6162698ef2e0e",
+      "capture/rt3290_capture_v5.c": "ab646ffea2b445b2ba4924cd9040957d615df14841cbba2ff7f19f8206285d25",
+      "capture/rt3290_capture_v5.ko": "66221b5c5702ac8cdcb57007d871b39334004e9c079f0e001afcaa812c84a771",
+      "capture/rt3290_capture_v5.mod": "a7a6b77d0eaafd49b33a5e210eda796e9e62c18ce4f4a5244db95a413cc8cd7a",
+      "capture/rt3290_capture_v5.mod.c": "75d035e76dabd89094950ba5721a98699dbf1464ede9fa58cc3f905a6589aebb",
+      "capture/rt3290_capture_v5.mod.o": "f11cdb1ba0f69e3f0d9771db4edc921789f1167c1b620053ce2f4aab069e9ff7",
+      "capture/rt3290_capture_v5.o": "8de1d80b95d0c544e2da1dd0ef2c0086a50f31b45ff067a5f5bd77be23df82a6",
+      "capture-build.log": "90126f6aec78095789c50dc3b78c873fdf875248e48e9fbdd6133de52b41f776",
+      "preflight.py": "52b0a2a7dbb08139d77c535a9e267adc937fe837172cec58780526a13b101edb",
+      "rtbt": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b"
+    },
+    "runtime_source_sha256": {
+      "joint_coordinator.py": "8681956b008fb1de93dbb36d38bbdaa07a91eefcda0b27dedebc9c9d8fd8fc85",
+      "joint_live.py": "624486011ff58b191daa109811ccbc9f94a1df703d462ad3ea6ccea6501a1830",
+      "prepare_v5_build.py": "a1789518f7310197dcbc26f3171df5cf44e3a0fb6cd4182dcef97a03b21e2494",
+      "prepare_joint_build.py": "415e494779cd93e0ab03250378e427505f54f6ca9ffdc0df965042cf65cb6c84",
+      "bt-stop-force-read.patch": "40275cb83ffd92617ecb8f8838aaa26593dee311525af4bc112973103719359a"
+    }
+  },
+  "sealed_bundle_sha256": "b26039613825a30ce2242d1b764d36db7c8ba4d3bbe6c52f2c3f4d5e29cd1574",
+  "BT_build": {
+    "schema": "rt3290-joint-stop-module-build-v1",
+    "revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+    "compat": true,
+    "build_directory": "/home/komedihp/.codex/worktrees/29b5/rt3290-radio-lab/tracks/sampling/.cache/joint-stop-cxpyxipw",
+    "build_requested": true,
+    "exit_code": 0,
+    "stop_readback_patch_sha256": "40275cb83ffd92617ecb8f8838aaa26593dee311525af4bc112973103719359a",
+    "compat_patch_revision": "b3a84f5a63c80574913f3fb9b4aa65efcad77c56",
+    "compat_patch_sha256": "d7bbb74907fe488431f0592408693cb489e8892d750e981b1eae40fe2d5867f2",
+    "before_source_sha256": {
+      "rtbth_core_us.c": "140e1251383dfe25ea232ba2618c74cc2e6c81363e3341f887555bb893a0e6fc",
+      "rtbth_core_bluez.c": "68ad7ab295ce3a990ec794c2214b25d8a9da74c23b9f8eb2116747fa3d6899f2"
+    },
+    "after_source_sha256": {
+      "rtbth_core_us.c": "520fc7851df9fba705ec8a960cd57b5e0fc8e61d00442c4a0cfd4cc4822877ce",
+      "rtbth_core_bluez.c": "58487970ff8fc25fcf065cdf2ed13f74c190e9a013ef561dfd218dfae6180bc8"
+    },
+    "fixed_force_read_offsets": [
+      "0x300",
+      "0x3c0"
+    ],
+    "register_write_paths_changed": false,
+    "module_installed_or_loaded": false,
+    "native_helper_executed": false,
+    "hardware_stop_verified": false,
+    "build_log_sha256": "3bc0477bc13d1e2fb4aa483edc1b936a4a1d7103d426546d1e36ba08ef88c803",
+    "module_sha256": "13a6c9d302fbda6df561f35ab90e01ed5a655de3dc91441e50ba6aac8aba2fa8"
+  },
+  "bridge_build": {
+    "evidence_class": "offline-production-preload-build",
+    "original_helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+    "library_sha256": "480ab699655f27ebd84fa6f83449074c25200bec62e81ea9804c2592de7a5e00",
+    "fixture_build": false,
+    "native_helper_executed": false,
+    "hardware_accessed": false,
+    "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "command": [
+      "cc",
+      "-std=gnu11",
+      "-O2",
+      "-g",
+      "-fPIC",
+      "-shared",
+      "-fno-builtin",
+      "-fno-omit-frame-pointer",
+      "-fno-optimize-sibling-calls",
+      "-fno-tree-loop-distribute-patterns",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wl,-z,relro,-z,now,-z,noexecstack",
+      "-Wl,--no-undefined",
+      "-o",
+      "/home/komedihp/.codex/worktrees/29b5/rt3290-radio-lab/tracks/sampling/.cache/deferred-v5-6nzj3ljc/bridge/.cache/bridge.so",
+      "/home/komedihp/.codex/worktrees/29b5/rt3290-radio-lab/tracks/sampling/.cache/deferred-v5-6nzj3ljc/bridge/preload.c"
+    ],
+    "source_sha256": {
+      "preload.c": "792acde5e60b2316e39608a91d21d95090a2b5b1e4ece8f906a43fa5fd0fd182",
+      "policy.h": "873b2057b55a24121bb8d2ebd4dae1fa11ddf8827a10b1155b5889e319b2e61e"
+    }
+  },
+  "capture_build_log": "make: Entering directory '/usr/src/linux-headers-6.8.0-149-generic'\n  CC [M]  /home/komedihp/.codex/worktrees/29b5/rt3290-radio-lab/tracks/sampling/.cache/deferred-v5-6nzj3ljc/capture/rt3290_capture_v5.o\n  MODPOST /home/komedihp/.codex/worktrees/29b5/rt3290-radio-lab/tracks/sampling/.cache/deferred-v5-6nzj3ljc/capture/Module.symvers\n  CC [M]  /home/komedihp/.codex/worktrees/29b5/rt3290-radio-lab/tracks/sampling/.cache/deferred-v5-6nzj3ljc/capture/rt3290_capture_v5.mod.o\n  LD [M]  /home/komedihp/.codex/worktrees/29b5/rt3290-radio-lab/tracks/sampling/.cache/deferred-v5-6nzj3ljc/capture/rt3290_capture_v5.ko\n  BTF [M] /home/komedihp/.codex/worktrees/29b5/rt3290-radio-lab/tracks/sampling/.cache/deferred-v5-6nzj3ljc/capture/rt3290_capture_v5.ko\nmake: Leaving directory '/usr/src/linux-headers-6.8.0-149-generic'\nwarning: the compiler differs from the one used to build the kernel\n  The kernel was built by: x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\n  You are using:           gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nSkipping BTF generation for /home/komedihp/.codex/worktrees/29b5/rt3290-radio-lab/tracks/sampling/.cache/deferred-v5-6nzj3ljc/capture/rt3290_capture_v5.ko due to unavailability of vmlinux\n",
+  "OFF_001_aggregate_sha256": "951698a23af760e07c052cfcfabdff45efc580ac788bb988674894e389552c92",
+  "private_OFF_001_manifest_sha256": "9824110bed2529556c80da850b48f646d879b1169e19a9547d572d2d6ee1312f",
+  "historical_unchanged_files_sha256": {
+    "tracks/sampling/.gitignore": "2d39a6a834f03921e0507d0932e50c27938f2daaa44ae142c00bdc4e63898750",
+    "tracks/sampling/BT_REFERENCE.md": "7fd34544723549bd3dc90513334cf22a91374af382da257c1bd716688f48c532",
+    "tracks/sampling/DEFERRED_CAPTURE.md": "1cb729b968479c0fd1e355ff437a1f4c5e02cb2951c3d588ba28be37b78c7685",
+    "tracks/sampling/EXPERIMENT.md": "52d6359478ec3fa0cce88dc9c55988d97f74deae5d2dafe0c08e4f603c025094",
+    "tracks/sampling/JOINT_COORDINATOR.md": "e4cc71c67d7b2da66890eade957ef464987fe50cbb1094f3ab65879cb33c71ba",
+    "tracks/sampling/README.md": "3eab36c9c7a27cf8cd9189adce51bc55461ff869763c5cfc79b08a62fc7a9af9",
+    "tracks/sampling/REPORT.md": "ceb16cfc81e112ad70cff7bf440d78a5591c79354fede952d3d30b2eae8035e7",
+    "tracks/sampling/analyze.py": "ef00dad71dfbdf42efdab77bd3b3ba742ec9e10e68c6181867956c7fe7b4c5a9",
+    "tracks/sampling/analyze_bt_reference.py": "52474273c2c9ca4495131c9feca697b7d9e48a7fe44a2021c4a1e79ff7d97ec4",
+    "tracks/sampling/bt-reference-results.json": "152bb8b72bc2c031c77e57b477cb570af6d4ea95ff215caa9c42624663484bee",
+    "tracks/sampling/bt-reference-sources.json": "4481dfca9fb639e1f66fe976e4087c8ea9909c3da5116ca6051673c61a4c7618",
+    "tracks/sampling/bt-reference-verification.json": "001c62c0dbf705fee552d15d4e03c934e999428733272d70f5ff04d674278a60",
+    "tracks/sampling/bt-stop-force-read.patch": "40275cb83ffd92617ecb8f8838aaa26593dee311525af4bc112973103719359a",
+    "tracks/sampling/bt_calibrate.py": "78c38000e9494693ff03c86d523a4949900d035175e79daa43a48722018fc35f",
+    "tracks/sampling/bt_reference.py": "ea3b26a41bd2d0e11667ae74ed274e6dca01cc3ea32aec879ccebb519a9edcbc",
+    "tracks/sampling/coordinator-one-shot.sh": "a9d466fb1de0b3a7cc9409d5b2cd13c275ae3cac274c74d835665d43a51be60f",
+    "tracks/sampling/fit_reference.py": "f9f22bef20dce6f2cbc0d4aadc241d5dc86034184b3ce02f27edefd67a9f3176",
+    "tracks/sampling/joint-source-gates.json": "bd27cce86a118298e6eb7ce160606a12371b82761dc3c3150442ccb5ec8695e0",
+    "tracks/sampling/joint-verification.json": "57fc40a368bd56a26b11419c002d1d0f68dcf5b3ecd6abdab8a43b532af6326d",
+    "tracks/sampling/joint_coordinator.py": "8681956b008fb1de93dbb36d38bbdaa07a91eefcda0b27dedebc9c9d8fd8fc85",
+    "tracks/sampling/prepare_experiment.py": "745103781a29baaabc7594a8ff950cf381d05b91fabce926d09f7b9921f43ca1",
+    "tracks/sampling/prepare_joint_build.py": "415e494779cd93e0ab03250378e427505f54f6ca9ffdc0df965042cf65cb6c84",
+    "tracks/sampling/prepare_v5_build.py": "a1789518f7310197dcbc26f3171df5cf44e3a0fb6cd4182dcef97a03b21e2494",
+    "tracks/sampling/reference_waveform.py": "f934f01437f25ee0841c602a076fcf38a09d3ff27fe3904fe41ccf9639d1fb0b",
+    "tracks/sampling/requirements.txt": "18594d2c584337ab07c9d8ce86826e9bb3339a0ef72611fb213c659f89972d77",
+    "tracks/sampling/results.json": "6d13e1264888b9f16877f8d2b8a3b5075be1d68131fc971cf3388147f8e6d423",
+    "tracks/sampling/sampling_models.py": "5870a66ed1e894a76773490bc19c0240d1f1873ed841c30ae32194a06393b886",
+    "tracks/sampling/sources.json": "7b377e592c24b4bffb972626eda06bccf6c66e363d526e4f685cd38472f22798",
+    "tracks/sampling/tests/test_bt_reference.py": "ddf75305c12068831b56b7458334968f67cd180ea6172ef23f4ce7eb46398fd4",
+    "tracks/sampling/tests/test_joint_coordinator.py": "9ca6c39cc678b77e320ea41af21920e5848e83530dbaf8c8236f1ca1293c27b9",
+    "tracks/sampling/tests/test_sampling.py": "e4dffc0bb9c9a6be3ba557c53f242cccd0e4d60778b7464ac6b2b9aef8c905f3",
+    "tracks/sampling/v5-verification.json": "7c52da7809a91ec252bcdf328c9ebe716116b22b57a7a3e397e3a3a72e4d66d9",
+    "tracks/sampling/verification.json": "4d22946f1d0dc71ec0e41b089c8ee225d71032fd7598733423e6467a5fb24958"
+  },
+  "changes": {
+    "strict_trigger_guard_weakened": false,
+    "guard_reads_all_four_before_predicate": true,
+    "prep_only_current_MAC_RX_TX_disable_after_wake": true,
+    "postwake_finalprepare_entry_tuples": [
+      [
+        35,
+        38
+      ],
+      [
+        39,
+        42
+      ],
+      [
+        43,
+        46
+      ]
+    ],
+    "validity_mask_word": 47,
+    "layout_version_word": 20,
+    "layout_version": 1,
+    "kernel_entry_monotonic_ns_words": [
+      29,
+      30
+    ],
+    "failed_prepare_snapshot_saved_before_READY_assert": true,
+    "status_ABI_changed": false
+  },
+  "live_agent_hardware_actions": false,
+  "hardware_inventory_by_agent": false,
+  "native_radio_helper_executed_by_agent": false,
+  "module_installed_or_loaded_by_agent": false,
+  "OFF_001_actual_capture_started": false,
+  "OFF_001_BT_interference_proven": false,
+  "instrumented_helper_hardware_tested": false,
+  "ON_ready_claimed": false,
+  "ON_requires_OFF_success_and_meaningful_timing_review": true,
+  "TX_window_extended": false,
+  "artifact_sha256": {
+    "deferred-v5.patch": "289ae56a7a5ac2487a958174ea8faa86a201f12ab9b45723b967e06db3fa4ca6",
+    "deferred_trigger.h": "02e3c91f30e2badac43c018eafe66a2ac210dece32159f4aa74f65781ba4620f",
+    "joint_live.py": "624486011ff58b191daa109811ccbc9f94a1df703d462ad3ea6ccea6501a1830",
+    "rt3290_capture_v5.c": "ab646ffea2b445b2ba4924cd9040957d615df14841cbba2ff7f19f8206285d25",
+    "tests/deferred_trigger_host.c": "0ff4104286cc0692364165108a9bdb2968ba0c5bf04883662ddac54312238a08",
+    "tests/test_deferred_capture.py": "a658ee6ca2dc2ef55339dd2e7c4c2c2ab41d0bb329ab511669dd4dea551d748c",
+    "OFF_001_ANALYSIS.md": "bc2ce9d94e21c143efdf205862d0e8548cacd354fd7732daa2958734d6efabdf",
+    "off-001-analysis.json": "951698a23af760e07c052cfcfabdff45efc580ac788bb988674894e389552c92"
+  }
+}

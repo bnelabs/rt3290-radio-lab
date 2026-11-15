@@ -29,11 +29,15 @@ BT = Path('/sys/bus/pci/devices/0000:02:00.1')
 CONTROL = Path('/sys/kernel/rt3290_capture_v5')
 READ32 = 0xc0046b02
 CAPTURE_CHILD = '\n'.join([
-    'import sys,time',
+    'import sys,time,json',
     'from pathlib import Path',
     'deadline=int(sys.argv[1])',
+    "print(json.dumps(dict(phase='child_before_write',monotonic_ns=time.monotonic_ns())),flush=True)",
     "if deadline and time.monotonic_ns()>=deadline: raise SystemExit('source deadline expired before trigger')",
-    'Path(sys.argv[2]).write_bytes(bytes([49,10]))',
+    'try:',
+    '    Path(sys.argv[2]).write_bytes(bytes([49,10]))',
+    'finally:',
+    "    print(json.dumps(dict(phase='child_after_write',monotonic_ns=time.monotonic_ns())),flush=True)",
 ])
 REBIND_CHILD = '\n'.join([
     'import sys',
@@ -98,6 +102,30 @@ def decode_v5(raw):
     if header[:3] != (0x52333239,5,32768) or header[32] != 1:
         raise ValueError('Expected one consumed v5 trigger')
     return header,raw[192:192+32768],raw[192+32768:]
+
+
+def guard_reasons(dma,irq,mac):
+    return ([name for name,active in [('DMA_enable',dma&5),('DMA_busy',dma&10),
+                                      ('IRQ_mask',irq),('MAC_RX_TX',mac&12)] if active])
+
+
+def guard_diagnostics(header):
+    if header[20]!=1:return dict(available=False,reason='historical helper has no fresh guard readbacks')
+    result=dict(available=True,layout_version=1,validity_mask=header[47],stages={},
+                kernel_store_entry_ns=(header[29]|(header[30]<<32)) or None)
+    for name,first,bit in [('postwake_before_clear',35,1),('final_prepared_BT_idle',39,2),('trigger_entry',43,4)]:
+        observed=bool(header[47]&bit)
+        values=header[first:first+4]
+        result['stages'][name]=dict(observed=observed,**(dict(zip(('dma','irq','mac','cap'),values)) if observed else {}))
+        if observed:result['stages'][name]['unsafe_reasons']=guard_reasons(*values[:3])
+    return result
+
+
+def parse_guard_text(raw):
+    result={key:int(value,0) for key,value in (field.split('=',1) for field in raw.split())}
+    required={'version','state','dma','irq','mac','cap','reason','pci_command','flags','pbf','wlan','sample_ns'}
+    if set(result)!=required or result['version']!=1:raise ValueError('Unexpected fixed read-only guard ABI')
+    return result
 
 
 def validate_off_evidence(report,bundle_sha):
@@ -248,8 +276,29 @@ class LiveBackend:
     def capture_prepare_idle(self):
         self.v5_attempted=True
         self.command('insmod',str(self.bundle/'capture/rt3290_capture_v5.ko'),timeout=20)
-        status=self.capture_status();self.event('capture_prepare_idle',status=status,wifi_stays_bound=True)
+        status=self.capture_status()
+        # Save diagnostics BEFORE asserting READY: failed preparation will be
+        # unloaded/rebound later and its header would otherwise be lost.
+        raw=Path('/sys/kernel/debug/rt3290_capture_v5/snapshot').read_bytes()
+        (self.output/'prepared-snapshot.bin').write_bytes(raw)
+        header=struct.unpack_from('<48I',raw)
+        self.event('capture_prepare_idle',status=status,wifi_stays_bound=True,
+                   prepared_header=list(header),guard_diagnostics=guard_diagnostics(header),actual_ADC_capture=False)
         if status!=dict(state=2,error=0,attempts=0,completed=0,stop_verified=0):raise StageFailure('v5 preparation failed; do not start Bluetooth')
+        self.record_guard('prepared_BT_idle',strict_prepare=True)
+
+    def record_guard(self,stage,strict_prepare=False):
+        try:
+            raw=(CONTROL/'guard').read_text()
+            values=parse_guard_text(raw)
+        except (OSError,ValueError) as error:
+            self.event('read_only_guard',stage=stage,error=str(error),register_writes=False)
+            if strict_prepare:raise StageFailure('Cannot verify idle prepared controls') from error
+            return
+        self.event('read_only_guard',stage=stage,registers=values,register_writes=False,
+                   unsafe_reasons=guard_reasons(values['dma'],values['irq'],values['mac']))
+        if strict_prepare and values['reason']:
+            raise StageFailure('Prepared controls already unsafe BEFORE Bluetooth startup')
 
     def bluetooth_start_idle_bridge(self):
         # Replace stock-radio-active preflight with the EXPLICIT v5 prepared stage.
@@ -286,6 +335,7 @@ class LiveBackend:
         self.sock.setsockopt(0,2,struct.pack('@IIIH2x',1<<4,(1<<14)|(1<<15),0,0))
         self.sock.bind((int(self.hci[3:]),))
         self.event('bluetooth_start_idle_bridge',capture_stage='bound_v5_prepared',debugger_used=False)
+        self.record_guard('after_BT_initialization')
 
     def wait_existing_control_fd_ready(self):
         # Sysfs HCI publication can precede completion of the helper's open(2).
@@ -364,6 +414,7 @@ class LiveBackend:
             raise StageFailure('Source deadline already fired before trigger; no capture/retry')
         # Keep parent OUTSIDE the kernel write. Never kill a possibly active worker.
         log=(self.output/'capture-worker.log').open('wb')
+        self.event('capture_worker_spawn_requested',deadline_monotonic_ns=self.source_deadline_ns if label=='ON' else None)
         self.capture_worker=subprocess.Popen(['python3','-c',CAPTURE_CHILD,str(self.source_deadline_ns if label=='ON' else 0),str(CONTROL/'trigger')],stdout=log,stderr=subprocess.STDOUT,pass_fds=(9,))
         log.close();self.event('capture_'+label,pid=self.capture_worker.pid,trigger_attempt=1)
         try:rc=self.capture_worker.wait(timeout=3)
@@ -372,8 +423,11 @@ class LiveBackend:
         (self.output/'snapshot.bin').write_bytes(raw)
         header,before,after=decode_v5(raw)
         (self.output/'before.bin').write_bytes(before);(self.output/'after.bin').write_bytes(after)
-        status=self.capture_status();self.event('capture_returned_'+label,returncode=rc,status=status,header=list(header))
-        if rc or not header[10] or not header[12] or header[19]&~header[18]:raise StageFailure('v5 capture/stop/PCI status failed; BT cleanup precedes restore')
+        status=self.capture_status();self.event('capture_returned_'+label,returncode=rc,status=status,header=list(header),
+            guard_diagnostics=guard_diagnostics(header),new_PCI_status_bits=header[19]&~header[18],
+            after_contains_completed_ADC_capture=bool(header[10]))
+        if rc or not header[10] or not header[12] or header[19]&~header[18]:
+            raise StageFailure(f'v5 rejected: errno={header[34]} completed={header[10]} stop={header[12]} newPCI=0x{header[19]&~header[18]:x}; see guard_diagnostics')
         return dict(label=label,header=list(header),after_sha256=hashlib.sha256(after).hexdigest(),CRC_decode_claimed=False)
 
     def test_end(self,frame,reason):
@@ -440,6 +494,7 @@ class LiveBackend:
         for module in ('ecdh_generic','ecc'):
             if not self.baseline_record['aux_modules'][module] and Path('/sys/module',module).exists():self.command('rmmod',module)
         self.event('bluetooth_module_shutdown')
+        self.record_guard('after_BT_modules_off')
 
     def capture_module_unload(self):
         if Path('/sys/module/rtbth').exists():raise StageFailure('BT module must be off before v5 unload')

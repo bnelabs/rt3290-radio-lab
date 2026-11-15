@@ -16,10 +16,14 @@
 #define LAB_TRIGGER (1U << 29)
 
 enum lab_state { LAB_NEW, LAB_PREPARING, LAB_READY, LAB_RUNNING, LAB_DONE, LAB_FAILED };
+struct lab_guard {
+	unsigned int dma, irq, mac, cap, reason, observed;
+};
 struct lab_trigger {
 	enum lab_state state;
 	unsigned int mac, cap, attempts, completed, stop_verified;
 	int error;
+	struct lab_guard guard;
 };
 struct lab_io {
 	void *opaque;
@@ -29,6 +33,24 @@ struct lab_io {
 	void (*delay20)(void *);
 	void (*copy_after)(void *);
 };
+
+static void lab_sample_guard(struct lab_guard *g, const struct lab_io *io)
+{
+	/* Read ALL controls, even if the first is unsafe. No short-circuit loss. */
+	g->dma = io->read(io->opaque, LAB_DMA);
+	g->irq = io->read(io->opaque, LAB_IRQ);
+	g->mac = io->read(io->opaque, LAB_MAC);
+	g->cap = io->read(io->opaque, LAB_CAP);
+	g->reason = ((g->dma & 5U) ? 1U : 0U) | ((g->dma & 10U) ? 2U : 0U) |
+		    (g->irq ? 4U : 0U) | ((g->mac & (LAB_RX | LAB_TX)) ? 8U : 0U);
+	g->observed = 1;
+}
+
+static void lab_quiesce_mac_idle(const struct lab_io *io)
+{
+	/* Preparation ONLY, while BT is absent. Never used by trigger/cleanup. */
+	io->write(io->opaque, LAB_MAC, io->read(io->opaque, LAB_MAC) & ~0x0cU);
+}
 
 static int lab_trigger_once(struct lab_trigger *s, const struct lab_io *io)
 {
@@ -40,9 +62,8 @@ static int lab_trigger_once(struct lab_trigger *s, const struct lab_io *io)
 	s->attempts++;
 	s->state = LAB_RUNNING;
 	s->completed = s->stop_verified = 0;
-	value = io->read(io->opaque, LAB_DMA);
-	if (value & 0x0fU || io->read(io->opaque, LAB_IRQ) ||
-	    (io->read(io->opaque, LAB_MAC) & (LAB_RX | LAB_TX))) {
+	lab_sample_guard(&s->guard, io);
+	if (s->guard.reason) {
 		ret = -EBUSY;
 		goto failed_without_enable;
 	}

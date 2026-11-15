@@ -8,16 +8,17 @@
 struct fake {
 	unsigned int dma, irq, mac, cap, writes, copies, polls, delay;
 	unsigned int regs[16], vals[16];
+	unsigned int reads[4];
 	int capture_timeout, stop_timeout;
 };
 static unsigned int rd(void *opaque, unsigned int reg)
 {
 	struct fake *f = opaque;
 	switch (reg) {
-	case LAB_DMA: return f->dma;
-	case LAB_IRQ: return f->irq;
-	case LAB_MAC: return f->mac;
-	case LAB_CAP: return f->cap;
+	case LAB_DMA: f->reads[0]++; return f->dma;
+	case LAB_IRQ: f->reads[1]++; return f->irq;
+	case LAB_MAC: f->reads[2]++; return f->mac;
+	case LAB_CAP: f->reads[3]++; return f->cap;
 	default: assert(0); return 0;
 	}
 }
@@ -74,6 +75,9 @@ int main(void)
 		struct lab_trigger s = { .state = LAB_READY };
 		assert(lab_trigger_once(&s, &io) == -EBUSY);
 		assert(s.state == LAB_FAILED && s.attempts == 1 && !f.writes && !f.copies);
+		assert(s.guard.observed && s.guard.dma == f.dma && s.guard.irq == f.irq &&
+		       s.guard.mac == f.mac && s.guard.cap == f.cap);
+		for (int i = 0; i < 4; i++) assert(f.reads[i] == 1);
 		assert(lab_trigger_once(&s, &io) == -EALREADY);
 	}
 	for (int state = LAB_NEW; state <= LAB_FAILED; state++) {
@@ -84,6 +88,21 @@ int main(void)
 		assert(lab_trigger_once(&s, &io) == -EALREADY);
 		assert(!f.writes && !s.attempts);
 	}
-	puts("13 actual-C trigger cases passed: success, capture/stop timeouts, unsafe preconditions, wrong states; retries forbidden; no restore or TX/DMA/IRQ enable.");
+	{
+		struct fake f = { .mac = 0xa500000c };
+		struct lab_io io = { &f, rd, wr, poll, delay, copy };
+		struct lab_guard post_wake = {0}, prepared = {0};
+		lab_sample_guard(&post_wake, &io);
+		assert(post_wake.mac == 0xa500000c && post_wake.reason == 8);
+		lab_quiesce_mac_idle(&io);
+		lab_sample_guard(&prepared, &io);
+		assert(prepared.mac == 0xa5000000 && prepared.reason == 0 && f.writes == 1);
+		/* Model later re-enable AFTER preparation. Trigger MUST NOT clear it. */
+		f.mac |= LAB_RX | LAB_TX;
+		struct lab_trigger s = { .state = LAB_READY, .mac = prepared.mac };
+		assert(lab_trigger_once(&s, &io) == -EBUSY);
+		assert(s.guard.mac == 0xa500000c && s.guard.reason == 8 && f.writes == 1);
+	}
+	puts("15 actual-C trigger/preparation cases passed: complete diagnostic reads, idle-only RX/TX clear preserving other bits, strict late-state rejection, timeouts, no retry or post-BT busy clearing.");
 	return 0;
 }

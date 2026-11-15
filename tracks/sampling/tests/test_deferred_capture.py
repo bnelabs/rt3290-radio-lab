@@ -12,7 +12,8 @@ from unittest.mock import patch
 HERE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(HERE))
 from joint_coordinator import DTM_START_H4, DTM_END_H4, StageFailure
-from joint_live import CAPTURE_CHILD, REBIND_CHILD, LiveBackend, compare_rfkill, decode_v5, validate_off_evidence
+from joint_live import (CAPTURE_CHILD, REBIND_CHILD, LiveBackend, compare_rfkill,
+                        decode_v5, guard_diagnostics, parse_guard_text, validate_off_evidence)
 
 
 class ActualCTriggerTests(unittest.TestCase):
@@ -23,7 +24,7 @@ class ActualCTriggerTests(unittest.TestCase):
                    '-I',str(HERE),str(HERE/'tests/deferred_trigger_host.c'),'-o',str(executable)]
             subprocess.run(build,text=True,capture_output=True,check=True)
             result=subprocess.run([str(executable)],text=True,capture_output=True,check=True)
-            self.assertIn('13 actual-C trigger cases passed',result.stdout)
+            self.assertIn('15 actual-C trigger/preparation cases passed',result.stdout)
             self.assertEqual(result.stderr,'')
 
 
@@ -44,6 +45,43 @@ def adapter():
 
 
 class LiveAdapterOfflineTests(unittest.TestCase):
+    def test_three_guard_phases_distinguish_unobserved_from_observed_zero(self):
+        h=[0]*48
+        self.assertFalse(guard_diagnostics(h)['available'])
+        h[20]=1;h[47]=3;h[35:39]=[5,0,12,0x1400000];h[39:43]=[0,0,0,0x1400000]
+        d=guard_diagnostics(h)
+        self.assertEqual(d['stages']['postwake_before_clear']['unsafe_reasons'],['DMA_enable','MAC_RX_TX'])
+        self.assertEqual(d['stages']['final_prepared_BT_idle']['unsafe_reasons'],[])
+        self.assertFalse(d['stages']['trigger_entry']['observed'])
+        self.assertNotIn('dma',d['stages']['trigger_entry'])
+        h[47]=7;h[43:47]=[0,0,8,0x1400000]
+        self.assertEqual(guard_diagnostics(h)['stages']['trigger_entry']['unsafe_reasons'],['MAC_RX_TX'])
+
+    def test_fixed_readonly_guard_parser_preserves_hex_values_and_time(self):
+        raw='version=1 state=2 dma=0x60 irq=0x0 mac=0x0 cap=0x1400000 reason=0x0 pci_command=0x3 flags=0x802 pbf=0x4e80 wlan=0x123 sample_ns=123456'
+        p=parse_guard_text(raw)
+        self.assertEqual(p['dma'],0x60);self.assertEqual(p['pci_command'],3);self.assertEqual(p['sample_ns'],123456)
+        with self.assertRaises(ValueError):parse_guard_text(raw.replace('version=1','version=2'))
+
+    def test_failed_preparation_snapshot_saved_before_READY_assertion(self):
+        a=adapter();a.v5_attempted=False;a.bundle=Path('/ordinary-fake-bundle')
+        a.command=lambda *args,**kw:None
+        a.capture_status=lambda:dict(state=5,error=-16,attempts=0,completed=0,stop_verified=0)
+        h=[0]*48;h[20]=1;h[47]=3;h[39:43]=[0,0,12,0];raw=struct.pack('<48I',*h)+bytes(65536)
+        with tempfile.TemporaryDirectory(prefix='prepare-diagnostic-',dir=HERE/'.cache') as directory:
+            a.output=Path(directory)
+            with patch('joint_live.Path.read_bytes',return_value=raw):
+                with self.assertRaises(StageFailure):a.capture_prepare_idle()
+            self.assertEqual((a.output/'prepared-snapshot.bin').read_bytes(),raw)
+        self.assertEqual(a.events[-1]['status']['error'],-16)
+        self.assertEqual(a.events[-1]['guard_diagnostics']['stages']['final_prepared_BT_idle']['unsafe_reasons'],['MAC_RX_TX'])
+
+    def test_dirty_idle_diagnostic_aborts_before_bluetooth_and_performs_no_write(self):
+        a=adapter();raw='version=1 state=2 dma=0x60 irq=0x0 mac=0xc cap=0x1400000 reason=0x8 pci_command=0x3 flags=0x802 pbf=0x4e80 wlan=0x123 sample_ns=123456'
+        with patch('joint_live.Path.read_text',return_value=raw),patch('joint_live.Path.write_bytes') as write:
+            with self.assertRaises(StageFailure):a.record_guard('prepared_BT_idle',strict_prepare=True)
+            write.assert_not_called()
+        self.assertFalse(a.events[-1]['register_writes'])
     def test_phy_rename_requires_same_physical_parent_and_unchanged_flags(self):
         internal='/sys/devices/pci0000:00/0000:02:00.0/ieee80211/'
         usb='/sys/devices/pci0000:00/usb3/3-1/3-1:1.0/ieee80211/'
