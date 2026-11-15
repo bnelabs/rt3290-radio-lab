@@ -18,6 +18,8 @@ import stat
 import struct
 import subprocess
 
+from helper_candidate import CANDIDATE_SHA256
+
 HERE = Path(__file__).resolve().parent
 ORIGINAL_SHA256 = '3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b'
 PCI = Path('/sys/bus/pci/devices/0000:02:00.1')
@@ -71,7 +73,7 @@ def read_borrowed_version(pid, targetfd):
         os.close(pidfd)
 
 
-def observe(helper_pid, lock_fd):
+def observe(helper_pid, lock_fd, state_preserving=False):
     if os.geteuid() != 0 or platform.machine() != 'x86_64':
         raise ValueError('This reviewed ioctl ABI requires root on x86-64')
     repo = HERE.parent.parent
@@ -87,15 +89,16 @@ def observe(helper_pid, lock_fd):
         raise ValueError('Expected temporary rtbt driver is not bound')
     process = Path('/proc') / str(helper_pid)
     executable = process / 'exe'
-    if hashlib.sha256(executable.read_bytes()).hexdigest() != ORIGINAL_SHA256:
-        raise ValueError('Helper is not the reviewed original executable')
+    expected_sha = CANDIDATE_SHA256 if state_preserving else ORIGINAL_SHA256
+    if hashlib.sha256(executable.read_bytes()).hexdigest() != expected_sha:
+        raise ValueError('Helper is not the explicitly selected reviewed executable')
     descriptors = [int(p.name) for p in (process / 'fd').iterdir()
                    if p.resolve() == Path('/dev/rtbth')]
     if len(descriptors) != 1:
         raise ValueError('Expected exactly one existing /dev/rtbth descriptor')
     value = read_borrowed_version(helper_pid, descriptors[0])
     result = {'helper_pid': helper_pid, 'helper_descriptor': descriptors[0],
-              'helper_sha256': ORIGINAL_SHA256, 'raw_read32_value': f'0x{value:08x}'}
+              'helper_sha256': expected_sha, 'raw_read32_value': f'0x{value:08x}'}
     try:
         result.update(interpret(value))
     except ValueError as error:
@@ -109,6 +112,7 @@ def main():
     parser.add_argument('--helper-pid', type=int)
     parser.add_argument('--lock-fd', type=int)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--state-preserving-helper', action='store_true')
     args = parser.parse_args()
     if not args.execute:
         print(json.dumps({'execute': False, 'register_offset': hex(REGISTER),
@@ -124,7 +128,7 @@ def main():
                   'device_reopened': False, 'register_write_ioctl_used': False,
                   'asic_gate_is_not_rf_verification': True}
         try:
-            result.update(observe(args.helper_pid, args.lock_fd))
+            result.update(observe(args.helper_pid, args.lock_fd, args.state_preserving_helper))
         except (OSError, ValueError, subprocess.SubprocessError) as error:
             result['error'] = str(error)
         output.write(json.dumps(result, indent=2) + '\n')

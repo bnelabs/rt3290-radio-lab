@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "helper_executed": false,
+  "radio_hardware_accessed": false,
+  "target": "inert C fixture",
+  "source_sha256": "365bbcb0ff55d7441dfc4bd5306a3b0c1c0af5837854c78f86a29e7033073785",
+  "debugger_output": "\nProgram stopped.\n0x00007c24e5577530 in _start () from /lib64/ld-linux-x86-64.so.2\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint -7, 0x0000000000401112 in phases ()\n\nBreakpoint -8, 0x0000000000401113 in phases ()\n[Inferior 1 (process 93874) detached]\n",
+  "observation": {
+    "evidence_class": "bounded-live-helper-state-observation",
+    "adapter_field_writes": false,
+    "inferior_function_calls": false,
+    "requested_breakpoint_type": "hardware",
+    "observations": [
+      {
+        "stage": "fixture_first",
+        "pc": "0x401112",
+        "adapter_pointer": "0x404018",
+        "asic_word": "0x32900015",
+        "le_flag": 1
+      },
+      {
+        "stage": "fixture_second",
+        "pc": "0x401113",
+        "adapter_pointer": "0x404018",
+        "asic_word": "0x32900015",
+        "le_flag": 1
+      }
+    ],
+    "detached": true,
+    "helper_pid": 93874,
+    "process_start_ticks": 2377135,
+    "helper_sha256": "fb0c91c540962987fc535722b65b02776929bf58662f375f72be1bf9fd764e3e",
+    "state_preserved": true
+  }
+}

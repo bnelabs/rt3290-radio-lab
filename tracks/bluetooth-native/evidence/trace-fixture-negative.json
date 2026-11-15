@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "helper_executed": false,
+  "radio_hardware_accessed": false,
+  "target": "inert C fixture",
+  "rejected_flag_case": true,
+  "source_sha256": "c364b67d47f6a36101713ead41347f4666bd272c6ff3031248a724ac58e92ea3",
+  "debugger_output": "\nProgram stopped.\n0x00007153ba92f530 in _start () from /lib64/ld-linux-x86-64.so.2\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint -7, 0x0000000000401112 in phases ()\n\nProgram terminated with signal SIGTERM, Terminated.\nThe program no longer exists.\n",
+  "observation": {
+    "evidence_class": "bounded-live-helper-state-observation",
+    "adapter_field_writes": false,
+    "inferior_function_calls": false,
+    "requested_breakpoint_type": "hardware",
+    "observations": [],
+    "detached": false,
+    "helper_pid": 94529,
+    "process_start_ticks": 2386127,
+    "helper_sha256": "34d0a8991a9ab9c2b5e3e4d37db81d434b0931ace467a28443d85d510482b402",
+    "error": "Observed LE flag differs from the reviewed ASIC decision"
+  }
+}
