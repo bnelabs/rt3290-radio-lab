@@ -17,6 +17,7 @@ through a duplicate of the original helper's already-open descriptor.
 The archived --preserve-asic-and-le candidate is disabled after its failed trial.
 Alternative --import-asic-state explicitly imports measured ASIC state into the
 original helper before capability setup, then checks it after initialization.
+Alternative --passive-ble adds one ten-second passive listen after that procedure.
 PLAN
     exit 0
 fi
@@ -24,6 +25,7 @@ fi
 observe_asic=0
 preserve_state=0
 import_state=0
+passive_ble=0
 if [[ $# == 4 && $4 == --observe-asic ]]; then
     observe_asic=1
 elif [[ $# == 4 && $4 == --preserve-asic-and-le ]]; then
@@ -33,6 +35,11 @@ elif [[ $# == 4 && $4 == --import-asic-state ]]; then
     observe_asic=1
     preserve_state=1
     import_state=1
+elif [[ $# == 4 && $4 == --passive-ble ]]; then
+    observe_asic=1
+    preserve_state=1
+    import_state=1
+    passive_ble=1
 elif [[ $# != 3 ]]; then
     echo 'Need build report, new trial name and one reviewed optional mode' >&2; exit 2
 fi
@@ -78,11 +85,13 @@ mkdir -p "$track_dir/runs"
 trial_dir="$track_dir/runs/$3"
 mkdir -m 700 "$trial_dir"  # Never overwrite an earlier trial.
 cp -- "$build_report" "$trial_dir/build.json"
-python3 - "$track_dir" "$trial_dir" "$observe_asic" "$preserve_state" "$import_state" <<'PY_META'
+python3 - "$track_dir" "$trial_dir" "$observe_asic" "$preserve_state" "$import_state" "$passive_ble" <<'PY_META'
 import hashlib,json,sys,subprocess
 from pathlib import Path
 track, trial = map(Path, sys.argv[1:3])
 files=['coordinator_trial.sh','query_controller.py','hci_features.py','preflight.py','observe_asic.py','sources.json','compat-6.8.0-149.patch','.cache/loimu/tools/rtbt']
+if sys.argv[6]=='1':
+    files += ['passive_ble.py']
 if sys.argv[4]=='1':
     files += ['helper_candidate.py','trace_helper.py']
     if sys.argv[5]=='1':
@@ -91,7 +100,7 @@ if sys.argv[4]=='1':
         files += ['.cache/rtbt-keep-asic-and-le','.cache/candidate-preparation.json']
 sha={f:hashlib.sha256((track/f).read_bytes()).hexdigest() for f in files}
 revision=subprocess.check_output(['git','-c','safe.directory='+str(track.parent.parent),'-C',str(track),'rev-parse','HEAD'],text=True).strip()
-(trial/'provenance.json').write_text(json.dumps({'tool_commit':revision,'files_sha256':sha,'scope':'one temporary load and local queries', 'asic_reads_requested':2 if sys.argv[5]=='1' else int(sys.argv[3]),'state_preserving_candidate':sys.argv[4]=='1' and sys.argv[5]=='0','measured_state_import':sys.argv[5]=='1'},indent=2)+'\n')
+(trial/'provenance.json').write_text(json.dumps({'tool_commit':revision,'files_sha256':sha,'scope':'one temporary load, local queries and optional passive listen', 'asic_reads_requested':2 if sys.argv[5]=='1' else int(sys.argv[3]),'state_preserving_candidate':sys.argv[4]=='1' and sys.argv[5]=='0','measured_state_import':sys.argv[5]=='1','passive_ble_listen_requested':sys.argv[6]=='1','raw_HCI_trace_contains_third_party_broadcasts':sys.argv[6]=='1'},indent=2)+'\n')
 if sys.argv[4]=='1' and sys.argv[5]=='0':
     (trial/'candidate-preparation.json').write_bytes((track/'.cache/candidate-preparation.json').read_bytes())
 PY_META
@@ -302,4 +311,8 @@ assert hashlib.sha256((Path('/proc')/str(identity['helper_pid'])/'exe').read_byt
 PY_COMPARE
 fi
 python3 "$track_dir/query_controller.py" --execute --controller "$hci" --output "$trial_dir/queries.json"
+if [[ $passive_ble == 1 ]]; then
+    python3 "$track_dir/passive_ble.py" --execute --controller "$hci" \
+        --queries "$trial_dir/queries.json" --output "$trial_dir/passive-summary.json" --lock-fd 9
+fi
 # EXIT trap performs recovery and verifies the disconnected internal NIC and USB link.
