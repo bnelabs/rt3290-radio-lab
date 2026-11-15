@@ -132,6 +132,11 @@
       "sha256": "2a57bbc05491956faa759749f4b3be31084f0878aca84e0264b4ea9a94f4e0b9"
     },
     {
+      "path": "hardware/streams-baseline.json",
+      "bytes": 17896,
+      "sha256": "606b4e4f1168fbd3084497a3ac431d08f3a682f8cbb0886bd956352d866a9302"
+    },
+    {
       "path": "layout-results.png",
       "bytes": 282732,
       "sha256": "b9b0de0647ba4b1e226062806217213d7f23c42780dfa8a708ce1cee28727d31"

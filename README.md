@@ -5,6 +5,10 @@ Ralink RT3290. This repository contains the research notes, original tooling,
 recorded device-memory snapshots, recovery records, and offline signal analysis
 from a Linux Mint laptop investigation.
 
+**Research streams:** [nine independent capability tracks](research/README.md)
+cover Bluetooth, raw BLE, Zigbee/Thread, proprietary radios, other spectra,
+sampling, Wi-Fi diagnostics, sensing, and backscatter.
+
 **Latest investigation:** [sample layout and native precision](LAYOUT_RESEARCH.md)
 adds three fresh channel-six controls. Native captures contain small regions
 using additional byte precision, and all 29 completed receiver buffers show
