@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from hci_features import decode
-from passive_ble import PARAMETERS, Totals, command, parse_reports
+from passive_ble import PARAMETERS, Totals, command, parse_reports, validate_ready
 
 
 def report(event=0, data=b'\x02\x01\x06', address=b'\x01\x02\x03\x04\x05\x06', rssi=-65):
@@ -91,6 +91,15 @@ class PassiveTests(unittest.TestCase):
         self.assertTrue(result['le_hci_evidence_consistent'])
         self.assertEqual(result['responses']['read_local_version']['values']['hci_version'], 6)
         self.assertIsNone(result['le_advertisement_reception'])
+
+    def test_scan_requires_observed_fresh_idle_state(self):
+        path = Path(__file__).resolve().parents[1] / 'evidence/import-query-001/queries.json'
+        decoded = json.loads(path.read_text())['decoded']
+        good = dict(state_import_verified=True, post_initialization_scan_state=dict(field_0x2eb90=0, field_0x2eb94=0, field_0x2ebe0=0))
+        validate_ready(decoded, good)
+        for state in [{}, dict(good, state_import_verified=False), dict(good, post_initialization_scan_state=dict(field_0x2eb90=2, field_0x2eb94=0))]:
+            with self.assertRaises(ValueError):
+                validate_ready(decoded, state)
 
 
 if __name__ == '__main__':

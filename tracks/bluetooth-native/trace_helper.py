@@ -153,6 +153,13 @@ def run_gdb(mode='preserve'):
             breakpoints[index].delete()
             if index:
                 validate_pair(observed[0], observed[1])
+                if importing:
+                    pointer = int(state['adapter_pointer'], 16)
+                    running, pending = struct.unpack('<II', bytes(inferior.read_memory(pointer + 0x2eb90, 8)))
+                    link = struct.unpack('<Q', bytes(inferior.read_memory(pointer + 0x2ebe0, 8)))[0]
+                    report['post_initialization_scan_state'] = dict(field_0x2eb90=running, field_0x2eb94=pending, field_0x2ebe0=link)
+                    if running != 0 or pending != 0 or link != 0:
+                        raise ValueError('Fresh initialization did not leave reviewed idle scan state')
         gdb.execute('detach')
         report['first_stop_to_detach_seconds'] = time.monotonic() - first_stop_time
         report['detached'] = True

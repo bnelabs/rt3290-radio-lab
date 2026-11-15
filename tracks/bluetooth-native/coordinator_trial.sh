@@ -313,6 +313,7 @@ fi
 python3 "$track_dir/query_controller.py" --execute --controller "$hci" --output "$trial_dir/queries.json"
 if [[ $passive_ble == 1 ]]; then
     python3 "$track_dir/passive_ble.py" --execute --controller "$hci" \
-        --queries "$trial_dir/queries.json" --output "$trial_dir/passive-summary.json" --lock-fd 9
+        --queries "$trial_dir/queries.json" --state "$trial_dir/helper-state.json" \
+        --output "$trial_dir/passive-summary.json" --lock-fd 9
 fi
 # EXIT trap performs recovery and verifies the disconnected internal NIC and USB link.

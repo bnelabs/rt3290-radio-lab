@@ -30,6 +30,26 @@ command waits are counted separately by phase; actual window length and the
 enable-attempt-to-disable-completion interval are recorded. Overall totals can
 therefore include reports outside the requested ten-second receive window.
 
+## First attempt and corrected precondition
+
+`passive-ble-001` stopped on its first command: a redundant scan-disable returned
+`0x0c`. No parameter/enable command or receive window followed. All eight recovery
+checks passed; no HCI failure, sync timeout or USB roam was logged in that trial.
+
+Static tracing found the vendor state machine rejects disable while already
+idle: `LL_SetScanEnable` maps disable to event 2; `LLscan_StateHandler` requires
+scan activity bit 1 at adapter `+0x2eb90`, with no pending state at `+0x2eb94`.
+Fresh `LESTS_Initialise` sets both words to zero. This path returns `0x0c` before
+any MCU cancel request, without a host-LE-support check.
+Other invalid/pending states can return the same status. The first attempt did
+not record these scan-state fields, so its status alone does not prove idle.
+
+The revised procedure observes both words and scan-link pointer `+0x2ebe0` as zero at the post-initialization
+breakpoint, requires that evidence before device access, then starts with passive
+parameter setup. It still stops on every unexpected status and disables after
+any enable attempt. No failed status is ignored. This is a reviewed sequence
+correction, not an automatic repeat of the failed command.
+
 ```bash
 python3 tracks/bluetooth-native/passive_ble.py
 sudo -n bash tracks/bluetooth-native/coordinator_trial.sh --execute \

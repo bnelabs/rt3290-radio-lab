@@ -106,10 +106,15 @@ def command(sock, opcode, parameters, totals, responses):
     raise TimeoutError(f'No completion for {opcode:#x}')
 
 
-def collect(controller, queries, output, lock_fd):
-    decoded = json.loads(queries.read_text())['decoded']
+def validate_ready(decoded, state):
     if not (decoded['le_hci_evidence_consistent'] and decoded['advertised_commands']['le_set_scan_parameters'] and decoded['advertised_commands']['le_set_scan_enable']):
         raise ValueError('Successful local LE evidence is required first')
+    if not state.get('state_import_verified') or state.get('post_initialization_scan_state') != dict(field_0x2eb90=0, field_0x2eb94=0, field_0x2ebe0=0):
+        raise ValueError('Fresh, observed idle scan state is required')
+
+
+def collect(controller, queries, state_file, output, lock_fd):
+    validate_ready(json.loads(queries.read_text())['decoded'], json.loads(state_file.read_text()))
     repo = HERE.parent.parent
     common = Path(subprocess.check_output(['git', '-c', 'safe.directory=' + str(repo), '-C', str(repo),
         'rev-parse', '--path-format=absolute', '--git-common-dir'], text=True).strip())
@@ -125,6 +130,7 @@ def collect(controller, queries, output, lock_fd):
                   observed_at=datetime.datetime.now().astimezone().isoformat(),
                   scan_type=0, interval_ms=100, window_ms=30, requested_receive_window_seconds=10,
                   counting_scope='All command waits plus receive window, with separate phase counts',
+                  initial_scan_idle_observed=True,
                   command_responses=[], scan_disable_succeeded=False)
     try:
         with socket.socket(socket.AF_BLUETOOTH, socket.SOCK_RAW, socket.BTPROTO_HCI) as sock:
@@ -133,8 +139,6 @@ def collect(controller, queries, output, lock_fd):
             attempted = False
             enable_started = None
             try:
-                totals.phase = 'initial_disable_wait'
-                command(sock, 0x200c, b'\x00\x01', totals, result['command_responses'])
                 totals.phase = 'parameter_wait'
                 command(sock, 0x200b, PARAMETERS, totals, result['command_responses'])
                 attempted = True
@@ -172,6 +176,7 @@ def main():
     parser.add_argument('--execute', action='store_true')
     parser.add_argument('--controller', default='hci0')
     parser.add_argument('--queries', type=Path)
+    parser.add_argument('--state', type=Path)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--lock-fd', type=int, default=9)
     args = parser.parse_args()
@@ -179,9 +184,9 @@ def main():
         print(json.dumps(dict(execute=False, passive_scan_type=0, duration_seconds=10,
                               interval_ms=100, window_ms=30, published_data='aggregate only')))
         return
-    if os.geteuid() != 0 or not re.fullmatch('hci[0-9]+', args.controller) or args.queries is None or args.output is None:
+    if os.geteuid() != 0 or not re.fullmatch('hci[0-9]+', args.controller) or args.queries is None or args.state is None or args.output is None:
         parser.error('Root, controller, preceding query evidence and new output are required')
-    raise SystemExit(collect(args.controller, args.queries, args.output, args.lock_fd))
+    raise SystemExit(collect(args.controller, args.queries, args.state, args.output, args.lock_fd))
 
 
 if __name__ == '__main__':

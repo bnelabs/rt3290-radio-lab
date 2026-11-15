@@ -1,0 +1,11 @@
+{
+  "helper_pid": 104031,
+  "helper_descriptor": 3,
+  "helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "raw_read32_value": "0x32900015",
+  "asic_version_register_word": "0x32900015",
+  "family": "0x3290",
+  "revision": "0x0015",
+  "vendor_asic_gate_allows_le": true,
+  "le_radio_functionality_verified": false
+}
