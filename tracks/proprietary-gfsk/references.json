@@ -1,0 +1,37 @@
+{
+  "review_date": "2026-11-15",
+  "sources": [
+    {
+      "id": "nordic-nrf24l01plus-v1",
+      "title": "Nordic nRF24L01+ Product Specification, revision 1.0, September 2008",
+      "url": "https://devzone.nordicsemi.com/cfs-file/__key/communityserver-discussions-components-files/4/nRF24L01P_5F00_PS_5F00_v1.0.pdf",
+      "download_url": "https://cdn.sparkfun.com/assets/3/d/8/5/1/nRF24L01P_Product_Specification_1_0.pdf",
+      "cache_name": "nrf24-spec.pdf",
+      "sha256": "4dc3ed775dc49cd365ec95c677d1d010a43c8539614eb4b312211096ca0ddf7e",
+      "bytes": 1134034,
+      "sections": ["6.2-6.3 rates and RF channels", "7.3.1-7.3.5 packet and CRC", "7.9 legacy incompatibility", "8.3 SPI order", "9 register map"],
+      "note": "Manufacturer primary documentation; official PDF endpoint blocked direct download. Preserved hash identifies distributor-hosted copy. PDF stays ignored."
+    },
+    {
+      "id": "vad7-independent-examples",
+      "url": "https://github.com/vad7/nrf24scan/blob/8e80d21be30b279a617b5a9f9b7642ac3afb9548/nrf24_packet_decoder.py",
+      "download_url": "https://raw.githubusercontent.com/vad7/nrf24scan/8e80d21be30b279a617b5a9f9b7642ac3afb9548/nrf24_packet_decoder.py",
+      "commit": "8e80d21be30b279a617b5a9f9b7642ac3afb9548",
+      "git_blob": "d0ebc9c24844fbcfcb86b58bf90806442d2d3357",
+      "cache_name": "nrf24_packet_decoder.py",
+      "sha256": "63bc546afa0061ce54508a790626d9a538a4515617bfae61304f3debb4abf413",
+      "supports": "Independent published packet examples 1, 3 and 6. Hardware provenance unspecified; not Nordic certification vectors. Code is not incorporated."
+    },
+    {
+      "id": "independent-c-decoder",
+      "url": "https://github.com/kittennbfive/gr-nrf24-sniffer/blob/3a571768bc2e4969799d79c792b95758a96a007b/nrf-decoder.c",
+      "download_url": "https://raw.githubusercontent.com/kittennbfive/gr-nrf24-sniffer/3a571768bc2e4969799d79c792b95758a96a007b/nrf-decoder.c",
+      "commit": "3a571768bc2e4969799d79c792b95758a96a007b",
+      "git_blob": "56b92d1cb0a02837b66217cbbe8af06583c92c89",
+      "cache_name": "nrf-decoder.c",
+      "sha256": "94a1697a8a7faf97d1a6e0eba78e36d9d8716c848738b0da64a36f4d3c15e449",
+      "license": "AGPL-3.0-or-later; external source and executable remain ignored",
+      "supports": "Independent offline hard-bit decoder cross-check only. No GNU Radio flowgraph or radio is started."
+    }
+  ]
+}
