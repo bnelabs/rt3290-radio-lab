@@ -1,0 +1,996 @@
+{
+  "schema": "rt3290-quality-batch-v1",
+  "tool_sources": [
+    {
+      "path": "tracks/wifi-observatory/session_quality.py",
+      "bytes": 18767,
+      "sha256": "f4cd34c3706f01bd76596184493209ba33c551cde0a56747c9587062e49e7b0e"
+    },
+    {
+      "path": "radio_observatory.py",
+      "bytes": 15661,
+      "sha256": "6ef282e3f87fc723056c7684dbfbe91fc072b001558cf4c11372748675e6c389"
+    }
+  ],
+  "parameters": {
+    "wall_tolerance_ms": 5,
+    "wall_tolerance_fraction": 0.05,
+    "percent_rounding_tolerance": 0.000501,
+    "dwell_warning_ms_floor": 10,
+    "dwell_warning_fraction": 0.1,
+    "utc_overlap_tolerance_ms": 1
+  },
+  "sessions": [
+    {
+      "schema": "rt3290-session-quality-v1",
+      "issues": [
+        {
+          "code": "historical_or_unknown_fcs_policy",
+          "severity": "warning"
+        },
+        {
+          "code": "sequential_channel_comparison",
+          "severity": "warning"
+        }
+      ],
+      "error_count": 0,
+      "window_count": 6,
+      "expected_window_count": 6,
+      "declared_channels": [
+        1,
+        6,
+        11
+      ],
+      "declared_dwell_seconds": 1.0,
+      "declared_rounds": 2,
+      "valid_counter_window_count": 6,
+      "raw_counter_endpoint_verification": null,
+      "channels": [
+        {
+          "channel": 1,
+          "valid_windows": 2,
+          "active_ms": 2010,
+          "busy_ms": 184,
+          "median_busy_percent": 9.154229,
+          "pooled_busy_percent": 9.154229,
+          "minimum_busy_percent": 8.258706,
+          "maximum_busy_percent": 10.049751,
+          "utc_span_proxy_seconds": 6.481306,
+          "elapsed_window_sum_seconds": 2.0112
+        },
+        {
+          "channel": 6,
+          "valid_windows": 2,
+          "active_ms": 2009,
+          "busy_ms": 272,
+          "median_busy_percent": 13.539325,
+          "pooled_busy_percent": 13.539074,
+          "minimum_busy_percent": 13.034826,
+          "maximum_busy_percent": 14.043825,
+          "utc_span_proxy_seconds": 3.193622,
+          "elapsed_window_sum_seconds": 2.0086
+        },
+        {
+          "channel": 11,
+          "valid_windows": 2,
+          "active_ms": 2008,
+          "busy_ms": 285,
+          "median_busy_percent": 14.193227,
+          "pooled_busy_percent": 14.193227,
+          "minimum_busy_percent": 12.948207,
+          "maximum_busy_percent": 15.438247,
+          "utc_span_proxy_seconds": 3.193838,
+          "elapsed_window_sum_seconds": 2.0084
+        }
+      ],
+      "sweeps": [
+        {
+          "round_index": 0,
+          "order": [
+            1,
+            6,
+            11
+          ],
+          "ranking": [
+            {
+              "channel": 1,
+              "busy_percent": 8.258706
+            },
+            {
+              "channel": 6,
+              "busy_percent": 14.043825
+            },
+            {
+              "channel": 11,
+              "busy_percent": 15.438247
+            }
+          ],
+          "end_timestamp_skew_seconds": 2.188523
+        },
+        {
+          "round_index": 1,
+          "order": [
+            6,
+            11,
+            1
+          ],
+          "ranking": [
+            {
+              "channel": 1,
+              "busy_percent": 10.049751
+            },
+            {
+              "channel": 11,
+              "busy_percent": 12.948207
+            },
+            {
+              "channel": 6,
+              "busy_percent": 13.034826
+            }
+          ],
+          "end_timestamp_skew_seconds": 2.190349
+        }
+      ],
+      "windows": [
+        {
+          "index": 0,
+          "channel": 1,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 8.258706,
+          "active_minus_elapsed_ms": -1.6
+        },
+        {
+          "index": 1,
+          "channel": 6,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 14.043825,
+          "active_minus_elapsed_ms": -0.3
+        },
+        {
+          "index": 2,
+          "channel": 11,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 15.438247,
+          "active_minus_elapsed_ms": 0.0
+        },
+        {
+          "index": 3,
+          "channel": 6,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 13.034826,
+          "active_minus_elapsed_ms": 0.7
+        },
+        {
+          "index": 4,
+          "channel": 11,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 12.948207,
+          "active_minus_elapsed_ms": -0.4
+        },
+        {
+          "index": 5,
+          "channel": 1,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 10.049751,
+          "active_minus_elapsed_ms": 0.4
+        }
+      ],
+      "timing": {
+        "utc_span_proxy_seconds": 6.481306,
+        "elapsed_window_sum_seconds": 6.0282,
+        "outside_windows_proxy_seconds": 0.453106,
+        "note": "UTC end minus monotonic elapsed is approximate; counter-read boundaries, tuning and setup are not fully timestamped. Clock steps invalidate this proxy."
+      },
+      "packets": {
+        "received_records": 73,
+        "bad_fcs_flagged_records": 57,
+        "post_fix_count_policy": false,
+        "accounting_consistent": null,
+        "accepted_without_bad_fcs_flag_records": null,
+        "unparsed_records": null,
+        "bad_fcs_fraction_of_parsed_records": null,
+        "accepted_beacons": null,
+        "legacy_rate_histogram_mbps": null,
+        "legacy_rate_observed_windows": 0,
+        "beacon_airtime_observed_windows": 0,
+        "beacon_octet_airtime_lower_bound_us": null,
+        "independent_fcs_verification": null,
+        "note": "Absent BADFCS is driver-reported acceptance, not an independent checksum. Ratios describe delivered parsed records, not link loss. RSSI mixes good and bad-FCS records."
+      },
+      "followup": {
+        "present": false,
+        "launch_delay_seconds": null,
+        "supervisor_elapsed_seconds": null,
+        "alert_to_supervisor_return_seconds": null,
+        "capture_start_delay_seconds": null,
+        "burst_onset_delay_seconds": null,
+        "capture_completed": null,
+        "pipeline_test_threshold": null,
+        "note": "Launch follows alert and cleanup. Supervisor elapsed includes setup, capture and recovery; no capture-start or onset timestamp is available."
+      },
+      "interpretation": "Sequential CCA fractions are local observations, not throughput, source identity, causal effects or simultaneous wideband measurements.",
+      "input": {
+        "path": "sessions/survey-initial.json",
+        "bytes": 3654,
+        "sha256": "f88e41c0fe5468a0f33f37e80e68744362ad33376890dd6f2da909febe836ed5"
+      }
+    },
+    {
+      "schema": "rt3290-session-quality-v1",
+      "issues": [
+        {
+          "code": "historical_or_unknown_fcs_policy",
+          "severity": "warning"
+        },
+        {
+          "code": "sequential_channel_comparison",
+          "severity": "warning"
+        }
+      ],
+      "error_count": 0,
+      "window_count": 39,
+      "expected_window_count": 39,
+      "declared_channels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "declared_dwell_seconds": 0.5,
+      "declared_rounds": 3,
+      "valid_counter_window_count": 39,
+      "raw_counter_endpoint_verification": null,
+      "channels": [
+        {
+          "channel": 1,
+          "valid_windows": 3,
+          "active_ms": 1514,
+          "busy_ms": 132,
+          "median_busy_percent": 10.29703,
+          "pooled_busy_percent": 8.718626,
+          "minimum_busy_percent": 3.960396,
+          "maximum_busy_percent": 11.904762,
+          "utc_span_proxy_seconds": 22.546351,
+          "elapsed_window_sum_seconds": 1.5139
+        },
+        {
+          "channel": 2,
+          "valid_windows": 3,
+          "active_ms": 1515,
+          "busy_ms": 75,
+          "median_busy_percent": 4.356436,
+          "pooled_busy_percent": 4.950495,
+          "minimum_busy_percent": 3.168317,
+          "maximum_busy_percent": 7.326733,
+          "utc_span_proxy_seconds": 22.549025,
+          "elapsed_window_sum_seconds": 1.515
+        },
+        {
+          "channel": 3,
+          "valid_windows": 3,
+          "active_ms": 1513,
+          "busy_ms": 92,
+          "median_busy_percent": 4.752475,
+          "pooled_busy_percent": 6.080635,
+          "minimum_busy_percent": 4.554455,
+          "maximum_busy_percent": 8.946322,
+          "utc_span_proxy_seconds": 14.797137,
+          "elapsed_window_sum_seconds": 1.5128
+        },
+        {
+          "channel": 4,
+          "valid_windows": 3,
+          "active_ms": 1513,
+          "busy_ms": 195,
+          "median_busy_percent": 14.285714,
+          "pooled_busy_percent": 12.888301,
+          "minimum_busy_percent": 9.90099,
+          "maximum_busy_percent": 14.484127,
+          "utc_span_proxy_seconds": 14.797918,
+          "elapsed_window_sum_seconds": 1.5129
+        },
+        {
+          "channel": 5,
+          "valid_windows": 3,
+          "active_ms": 1513,
+          "busy_ms": 371,
+          "median_busy_percent": 22.619048,
+          "pooled_busy_percent": 24.52082,
+          "minimum_busy_percent": 19.60396,
+          "maximum_busy_percent": 31.349206,
+          "utc_span_proxy_seconds": 14.800334,
+          "elapsed_window_sum_seconds": 1.5143
+        },
+        {
+          "channel": 6,
+          "valid_windows": 3,
+          "active_ms": 1512,
+          "busy_ms": 227,
+          "median_busy_percent": 15.674603,
+          "pooled_busy_percent": 15.013228,
+          "minimum_busy_percent": 12.5,
+          "maximum_busy_percent": 16.865079,
+          "utc_span_proxy_seconds": 14.80141,
+          "elapsed_window_sum_seconds": 1.5119
+        },
+        {
+          "channel": 7,
+          "valid_windows": 3,
+          "active_ms": 1518,
+          "busy_ms": 71,
+          "median_busy_percent": 4.545455,
+          "pooled_busy_percent": 4.677207,
+          "minimum_busy_percent": 3.564356,
+          "maximum_busy_percent": 5.91716,
+          "utc_span_proxy_seconds": 14.804085,
+          "elapsed_window_sum_seconds": 1.5168
+        },
+        {
+          "channel": 8,
+          "valid_windows": 3,
+          "active_ms": 1514,
+          "busy_ms": 32,
+          "median_busy_percent": 2.178218,
+          "pooled_busy_percent": 2.113606,
+          "minimum_busy_percent": 1.984127,
+          "maximum_busy_percent": 2.178218,
+          "utc_span_proxy_seconds": 14.801524,
+          "elapsed_window_sum_seconds": 1.5138
+        },
+        {
+          "channel": 9,
+          "valid_windows": 3,
+          "active_ms": 1514,
+          "busy_ms": 159,
+          "median_busy_percent": 11.089109,
+          "pooled_busy_percent": 10.501982,
+          "minimum_busy_percent": 8.514851,
+          "maximum_busy_percent": 11.904762,
+          "utc_span_proxy_seconds": 14.802503,
+          "elapsed_window_sum_seconds": 1.5128
+        },
+        {
+          "channel": 10,
+          "valid_windows": 3,
+          "active_ms": 1513,
+          "busy_ms": 174,
+          "median_busy_percent": 11.507937,
+          "pooled_busy_percent": 11.50033,
+          "minimum_busy_percent": 10.49505,
+          "maximum_busy_percent": 12.5,
+          "utc_span_proxy_seconds": 14.804056,
+          "elapsed_window_sum_seconds": 1.5137
+        },
+        {
+          "channel": 11,
+          "valid_windows": 3,
+          "active_ms": 1512,
+          "busy_ms": 183,
+          "median_busy_percent": 12.127237,
+          "pooled_busy_percent": 12.103175,
+          "minimum_busy_percent": 11.881188,
+          "maximum_busy_percent": 12.301587,
+          "utc_span_proxy_seconds": 14.802882,
+          "elapsed_window_sum_seconds": 1.5122
+        },
+        {
+          "channel": 12,
+          "valid_windows": 3,
+          "active_ms": 1512,
+          "busy_ms": 155,
+          "median_busy_percent": 10.31746,
+          "pooled_busy_percent": 10.251323,
+          "minimum_busy_percent": 9.325397,
+          "maximum_busy_percent": 11.111111,
+          "utc_span_proxy_seconds": 14.803825,
+          "elapsed_window_sum_seconds": 1.5128
+        },
+        {
+          "channel": 13,
+          "valid_windows": 3,
+          "active_ms": 1513,
+          "busy_ms": 118,
+          "median_busy_percent": 7.738095,
+          "pooled_busy_percent": 7.799075,
+          "minimum_busy_percent": 7.524752,
+          "maximum_busy_percent": 8.134921,
+          "utc_span_proxy_seconds": 14.804038,
+          "elapsed_window_sum_seconds": 1.5136
+        }
+      ],
+      "sweeps": [
+        {
+          "round_index": 0,
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "ranking": [
+            {
+              "channel": 8,
+              "busy_percent": 2.178218
+            },
+            {
+              "channel": 2,
+              "busy_percent": 3.168317
+            },
+            {
+              "channel": 1,
+              "busy_percent": 3.960396
+            },
+            {
+              "channel": 7,
+              "busy_percent": 4.545455
+            },
+            {
+              "channel": 3,
+              "busy_percent": 4.752475
+            },
+            {
+              "channel": 13,
+              "busy_percent": 7.524752
+            },
+            {
+              "channel": 9,
+              "busy_percent": 8.514851
+            },
+            {
+              "channel": 4,
+              "busy_percent": 9.90099
+            },
+            {
+              "channel": 12,
+              "busy_percent": 10.31746
+            },
+            {
+              "channel": 10,
+              "busy_percent": 10.49505
+            },
+            {
+              "channel": 11,
+              "busy_percent": 11.881188
+            },
+            {
+              "channel": 6,
+              "busy_percent": 12.5
+            },
+            {
+              "channel": 5,
+              "busy_percent": 31.349206
+            }
+          ],
+          "end_timestamp_skew_seconds": 7.143959
+        },
+        {
+          "round_index": 1,
+          "order": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            1
+          ],
+          "ranking": [
+            {
+              "channel": 8,
+              "busy_percent": 1.984127
+            },
+            {
+              "channel": 7,
+              "busy_percent": 5.91716
+            },
+            {
+              "channel": 2,
+              "busy_percent": 7.326733
+            },
+            {
+              "channel": 13,
+              "busy_percent": 8.134921
+            },
+            {
+              "channel": 3,
+              "busy_percent": 8.946322
+            },
+            {
+              "channel": 12,
+              "busy_percent": 9.325397
+            },
+            {
+              "channel": 1,
+              "busy_percent": 11.904762
+            },
+            {
+              "channel": 9,
+              "busy_percent": 11.904762
+            },
+            {
+              "channel": 11,
+              "busy_percent": 12.301587
+            },
+            {
+              "channel": 10,
+              "busy_percent": 12.5
+            },
+            {
+              "channel": 4,
+              "busy_percent": 14.285714
+            },
+            {
+              "channel": 6,
+              "busy_percent": 16.865079
+            },
+            {
+              "channel": 5,
+              "busy_percent": 19.60396
+            }
+          ],
+          "end_timestamp_skew_seconds": 7.145865
+        },
+        {
+          "round_index": 2,
+          "order": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            1,
+            2
+          ],
+          "ranking": [
+            {
+              "channel": 8,
+              "busy_percent": 2.178218
+            },
+            {
+              "channel": 7,
+              "busy_percent": 3.564356
+            },
+            {
+              "channel": 2,
+              "busy_percent": 4.356436
+            },
+            {
+              "channel": 3,
+              "busy_percent": 4.554455
+            },
+            {
+              "channel": 13,
+              "busy_percent": 7.738095
+            },
+            {
+              "channel": 1,
+              "busy_percent": 10.29703
+            },
+            {
+              "channel": 9,
+              "busy_percent": 11.089109
+            },
+            {
+              "channel": 12,
+              "busy_percent": 11.111111
+            },
+            {
+              "channel": 10,
+              "busy_percent": 11.507937
+            },
+            {
+              "channel": 11,
+              "busy_percent": 12.127237
+            },
+            {
+              "channel": 4,
+              "busy_percent": 14.484127
+            },
+            {
+              "channel": 6,
+              "busy_percent": 15.674603
+            },
+            {
+              "channel": 5,
+              "busy_percent": 22.619048
+            }
+          ],
+          "end_timestamp_skew_seconds": 7.156808
+        }
+      ],
+      "windows": [
+        {
+          "index": 0,
+          "channel": 1,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 3.960396,
+          "active_minus_elapsed_ms": 0.5
+        },
+        {
+          "index": 1,
+          "channel": 2,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 3.168317,
+          "active_minus_elapsed_ms": 0.0
+        },
+        {
+          "index": 2,
+          "channel": 3,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 4.752475,
+          "active_minus_elapsed_ms": 0.5
+        },
+        {
+          "index": 3,
+          "channel": 4,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 9.90099,
+          "active_minus_elapsed_ms": 0.7
+        },
+        {
+          "index": 4,
+          "channel": 5,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 31.349206,
+          "active_minus_elapsed_ms": -0.3
+        },
+        {
+          "index": 5,
+          "channel": 6,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 12.5,
+          "active_minus_elapsed_ms": 0.1
+        },
+        {
+          "index": 6,
+          "channel": 7,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 4.545455,
+          "active_minus_elapsed_ms": -2.3
+        },
+        {
+          "index": 7,
+          "channel": 8,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 2.178218,
+          "active_minus_elapsed_ms": 0.1
+        },
+        {
+          "index": 8,
+          "channel": 9,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 8.514851,
+          "active_minus_elapsed_ms": 0.7
+        },
+        {
+          "index": 9,
+          "channel": 10,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 10.49505,
+          "active_minus_elapsed_ms": 0.3
+        },
+        {
+          "index": 10,
+          "channel": 11,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 11.881188,
+          "active_minus_elapsed_ms": 0.9
+        },
+        {
+          "index": 11,
+          "channel": 12,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 10.31746,
+          "active_minus_elapsed_ms": -0.2
+        },
+        {
+          "index": 12,
+          "channel": 13,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 7.524752,
+          "active_minus_elapsed_ms": 0.7
+        },
+        {
+          "index": 13,
+          "channel": 2,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 7.326733,
+          "active_minus_elapsed_ms": -0.5
+        },
+        {
+          "index": 14,
+          "channel": 3,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 8.946322,
+          "active_minus_elapsed_ms": -0.7
+        },
+        {
+          "index": 15,
+          "channel": 4,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 14.285714,
+          "active_minus_elapsed_ms": -0.2
+        },
+        {
+          "index": 16,
+          "channel": 5,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 19.60396,
+          "active_minus_elapsed_ms": -0.6
+        },
+        {
+          "index": 17,
+          "channel": 6,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 16.865079,
+          "active_minus_elapsed_ms": 0.0
+        },
+        {
+          "index": 18,
+          "channel": 7,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 5.91716,
+          "active_minus_elapsed_ms": 3.2
+        },
+        {
+          "index": 19,
+          "channel": 8,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 1.984127,
+          "active_minus_elapsed_ms": -0.2
+        },
+        {
+          "index": 20,
+          "channel": 9,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 11.904762,
+          "active_minus_elapsed_ms": -0.2
+        },
+        {
+          "index": 21,
+          "channel": 10,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 12.5,
+          "active_minus_elapsed_ms": -0.5
+        },
+        {
+          "index": 22,
+          "channel": 11,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 12.301587,
+          "active_minus_elapsed_ms": -0.4
+        },
+        {
+          "index": 23,
+          "channel": 12,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 9.325397,
+          "active_minus_elapsed_ms": -0.6
+        },
+        {
+          "index": 24,
+          "channel": 13,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 8.134921,
+          "active_minus_elapsed_ms": -0.7
+        },
+        {
+          "index": 25,
+          "channel": 1,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 11.904762,
+          "active_minus_elapsed_ms": -0.3
+        },
+        {
+          "index": 26,
+          "channel": 3,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 4.554455,
+          "active_minus_elapsed_ms": 0.4
+        },
+        {
+          "index": 27,
+          "channel": 4,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 14.484127,
+          "active_minus_elapsed_ms": -0.4
+        },
+        {
+          "index": 28,
+          "channel": 5,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 22.619048,
+          "active_minus_elapsed_ms": -0.4
+        },
+        {
+          "index": 29,
+          "channel": 6,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 15.674603,
+          "active_minus_elapsed_ms": 0.0
+        },
+        {
+          "index": 30,
+          "channel": 7,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 3.564356,
+          "active_minus_elapsed_ms": 0.3
+        },
+        {
+          "index": 31,
+          "channel": 8,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 2.178218,
+          "active_minus_elapsed_ms": 0.3
+        },
+        {
+          "index": 32,
+          "channel": 9,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 11.089109,
+          "active_minus_elapsed_ms": 0.7
+        },
+        {
+          "index": 33,
+          "channel": 10,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 11.507937,
+          "active_minus_elapsed_ms": -0.5
+        },
+        {
+          "index": 34,
+          "channel": 11,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 12.127237,
+          "active_minus_elapsed_ms": -0.7
+        },
+        {
+          "index": 35,
+          "channel": 12,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 11.111111,
+          "active_minus_elapsed_ms": 0.0
+        },
+        {
+          "index": 36,
+          "channel": 13,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 7.738095,
+          "active_minus_elapsed_ms": -0.6
+        },
+        {
+          "index": 37,
+          "channel": 1,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 10.29703,
+          "active_minus_elapsed_ms": -0.1
+        },
+        {
+          "index": 38,
+          "channel": 2,
+          "counter_interval_valid": true,
+          "recomputed_busy_percent": 4.356436,
+          "active_minus_elapsed_ms": 0.5
+        }
+      ],
+      "timing": {
+        "utc_span_proxy_seconds": 23.14284,
+        "elapsed_window_sum_seconds": 19.6765,
+        "outside_windows_proxy_seconds": 3.46634,
+        "note": "UTC end minus monotonic elapsed is approximate; counter-read boundaries, tuning and setup are not fully timestamped. Clock steps invalidate this proxy."
+      },
+      "packets": {
+        "received_records": 149,
+        "bad_fcs_flagged_records": 114,
+        "post_fix_count_policy": false,
+        "accounting_consistent": null,
+        "accepted_without_bad_fcs_flag_records": null,
+        "unparsed_records": null,
+        "bad_fcs_fraction_of_parsed_records": null,
+        "accepted_beacons": null,
+        "legacy_rate_histogram_mbps": null,
+        "legacy_rate_observed_windows": 0,
+        "beacon_airtime_observed_windows": 0,
+        "beacon_octet_airtime_lower_bound_us": null,
+        "independent_fcs_verification": null,
+        "note": "Absent BADFCS is driver-reported acceptance, not an independent checksum. Ratios describe delivered parsed records, not link loss. RSSI mixes good and bad-FCS records."
+      },
+      "followup": {
+        "present": false,
+        "launch_delay_seconds": null,
+        "supervisor_elapsed_seconds": null,
+        "alert_to_supervisor_return_seconds": null,
+        "capture_start_delay_seconds": null,
+        "burst_onset_delay_seconds": null,
+        "capture_completed": null,
+        "pipeline_test_threshold": null,
+        "note": "Launch follows alert and cleanup. Supervisor elapsed includes setup, capture and recovery; no capture-start or onset timestamp is available."
+      },
+      "interpretation": "Sequential CCA fractions are local observations, not throughput, source identity, causal effects or simultaneous wideband measurements.",
+      "input": {
+        "path": "sessions/band-survey.json",
+        "bytes": 17518,
+        "sha256": "26fa288680a733922db914cb46bf62cc6e2ec89f66e19aeabb12dd152ba7f508"
+      }
+    }
+  ],
+  "comparison": {
+    "schema": "rt3290-quality-comparison-v1",
+    "design_mismatches": [
+      "declared_channels",
+      "declared_dwell_seconds",
+      "declared_rounds"
+    ],
+    "input_error_counts": [
+      0,
+      0
+    ],
+    "channels_only_before": [],
+    "channels_only_after": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13
+    ],
+    "comparison": [
+      {
+        "channel": 1,
+        "before_valid_windows": 2,
+        "after_valid_windows": 3,
+        "median_delta_percentage_points": 1.142801,
+        "pooled_delta_percentage_points": -0.435603
+      },
+      {
+        "channel": 6,
+        "before_valid_windows": 2,
+        "after_valid_windows": 3,
+        "median_delta_percentage_points": 2.135278,
+        "pooled_delta_percentage_points": 1.474154
+      },
+      {
+        "channel": 11,
+        "before_valid_windows": 2,
+        "after_valid_windows": 3,
+        "median_delta_percentage_points": -2.06599,
+        "pooled_delta_percentage_points": -2.090052
+      }
+    ],
+    "interpretation": "Descriptive changes only. Check unequal dwell, order, coverage, time, receiver placement and environment; no causal or throughput conclusion."
+  }
+}

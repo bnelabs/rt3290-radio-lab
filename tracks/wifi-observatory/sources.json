@@ -1,0 +1,58 @@
+{
+  "note": "Pinned review evidence, not a claim that upstream v6.8 exactly matches Ubuntu kernel 6.8.0-149. Radiotap pages are unversioned and content-hashed at access. Third-party source copies stay ignored.",
+  "sources": [
+    {
+      "id": "linux-rt2800lib",
+      "revision": "v6.8",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/wireless/ralink/rt2x00/rt2800lib.c",
+      "local_name": "rt2800lib.c",
+      "bytes": 391308,
+      "sha256": "9da4e7acda4ffccc0a975d0775277baa09d440abc05089b3205a067d664e97af",
+      "anchors": [
+        "rt2800_update_survey (lines 1254-1263)",
+        "rt2800_config (lines 5685-5695)",
+        "rt2800_get_survey (lines 12280-12315)"
+      ],
+      "supports": "Driver accumulates idle/busy registers per channel, saves survey on channel switch, and reports (idle+busy)/1000 and busy/1000 as millisecond counters."
+    },
+    {
+      "id": "linux-cfg80211",
+      "revision": "v6.8",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/include/net/cfg80211.h",
+      "local_name": "cfg80211.h",
+      "bytes": 340131,
+      "sha256": "3fd991320c50ee9c88e4575edcd365df8a429809c5e73d6a6cabd8c807277590",
+      "anchors": [
+        "enum survey_info_flags (lines 1134-1160)",
+        "struct survey_info (lines 1163-1194)"
+      ],
+      "supports": "Active time is radio on-channel time in ms; busy time means primary channel sensed busy. Fields are optional and identified by filled bits."
+    },
+    {
+      "id": "radiotap-flags",
+      "revision": null,
+      "url": "https://radiotap.org/fields/Flags.html",
+      "local_name": "Flags.html",
+      "bytes": 2479,
+      "sha256": "f9104474d23a67ea565f5ef5b452f9f3a9ae43dc020cb0a80d252f0fe2556c36",
+      "accessed": "2026-11-15",
+      "anchors": [
+        "Flags field, masks 0x10, 0x20, 0x40"
+      ],
+      "supports": "FCS included, payload padding and failed FCS are distinct flags. No independent checksum validation is established by parsing these flags."
+    },
+    {
+      "id": "radiotap-rate",
+      "revision": null,
+      "url": "https://radiotap.org/fields/Rate.html",
+      "local_name": "Rate.html",
+      "bytes": 1371,
+      "sha256": "b7721f3db7a18776ab6b78b8d854dbed1332cc48fd379d820d5f38a8c041e23c",
+      "accessed": "2026-11-15",
+      "anchors": [
+        "Rate field bit 2, unit 500 Kbps"
+      ],
+      "supports": "Legacy Rate values use 500 Kbps units."
+    }
+  ]
+}
