@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "pci": true,
+    "hci_controllers": true,
+    "rfkill": true,
+    "modules": true,
+    "internal_wifi_state": true,
+    "network_devices": true,
+    "rtbth_node_exists": true,
+    "bluetooth_service_active": true
+  },
+  "recovered": true
+}

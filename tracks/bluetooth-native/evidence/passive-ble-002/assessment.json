@@ -1,0 +1,28 @@
+{
+  "evidence_class": "successful-opportunistic-passive-BLE-advertising-reception",
+  "tool_commit": "4c37a1b10fcf8d99625fed6834636c240b4c9a63",
+  "trial_exit_status": 0,
+  "original_helper_file_and_firmware_unchanged": true,
+  "temporary_measured_adapter_state_import_used": true,
+  "receive_window_entered": true,
+  "advertising_reports_in_window": 10,
+  "distinct_reported_addresses": 10,
+  "distinct_addresses_are_not_physical_device_count": true,
+  "RSSI_dbm_range": [
+    -85,
+    -64
+  ],
+  "parameter_enable_disable_statuses": [
+    0,
+    0,
+    0
+  ],
+  "all_eight_recovery_checks_passed": true,
+  "independent_BlueZ_decoding_agrees": true,
+  "independent_over_air_CRC_or_known_payload_validation": false,
+  "controlled_transmitter_available": false,
+  "usb_roam_observed": false,
+  "HCI_failure_or_sync_timeout_logged": false,
+  "raw_broadcast_identifiers_payloads_and_names_published": false,
+  "raw_local_recordings": "Ignored runs/passive-ble-002; hashes only in public evidence."
+}

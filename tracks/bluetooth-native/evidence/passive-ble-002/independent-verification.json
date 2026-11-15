@@ -1,0 +1,10 @@
+{
+  "independent_BlueZ_text_report_count": 10,
+  "independent_BlueZ_RSSI_range": [
+    -85,
+    -64
+  ],
+  "summary_agrees": true,
+  "usb_roam_observed": false,
+  "HCI_failed_or_sync_timeout_logged": false
+}

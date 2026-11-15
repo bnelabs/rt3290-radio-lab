@@ -25,6 +25,40 @@ counts. Device names, addresses and payloads are omitted. Full raw HCI/btmon
 recordings may contain third-party broadcasts and remain in ignored local runs;
 their hashes can be recorded without publishing their contents.
 
+## Verified reception result
+
+`passive-ble-002` completed the corrected procedure successfully. The original
+helper file and firmware were used, with the explicit temporary measured-state
+import. Both scan-state words and the scan-link pointer were observed as zero
+after initialization. Parameter setup, scan enable and scan disable all returned
+status zero.
+
+The receive window lasted **10.0008 seconds** and delivered **10 advertising
+reports**, all within that window. There were **10 distinct reported addresses**,
+which is not a physical device count. Five reports had legacy event type 0 and
+five type 3; advertising data lengths were 8–28 bytes. Reported RSSI ranged from
+**−85 to −64 dBm**. The parser rejected no malformed event.
+
+The separate BlueZ text decoder of the same recording also counted ten LE
+advertising report events, with the same RSSI range. This is independent parsing
+of one HCI recording, not an independent receiver, known-message comparison or
+RF CRC check. It establishes opportunistic native BLE advertising reception in
+this temporary lab setup. It does not establish arbitrary BLE connections,
+range, Bluetooth certification or a permanent driver fix.
+
+All eight baseline recovery checks passed. The trial kernel window logged no
+USB roam, HCI failure or sync timeout. These checks cover the recorded trial
+and final state; they do not validate all timing/firmware paths.
+[Published evidence](evidence/passive-ble-002/) contains the aggregate summary,
+local-query/state evidence, recovery and hashes of the private raw recordings.
+
+Useful applications now include passive advertisement counts, packet-type and
+length statistics, and coarse signal-level comparisons. Reading sensor values
+requires an understood advertising format; controlled range/proximity tests need
+a known transmitter. Wi-Fi diagnostics remain a separate established use case.
+Zigbee, continuous Wi-Fi-side I/Q, other RF bands and spatial sensing are not
+established by this Bluetooth result.
+
 The ten-second receive window begins after the enable completion. Reports during
 command waits are counted separately by phase; actual window length and the
 enable-attempt-to-disable-completion interval are recorded. Overall totals can

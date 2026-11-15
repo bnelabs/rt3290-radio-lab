@@ -1,0 +1,74 @@
+{
+  "files": [
+    {
+      "path": "after.json",
+      "bytes": 3059,
+      "sha256": "728d5bf412c5cf4340c64a6d083bcd997cd7b2faf8e2a5d403c2eae58ec5884c"
+    },
+    {
+      "path": "asic-import-register.json",
+      "bytes": 350,
+      "sha256": "649274cf5dad71e2120c39047bbe9c97d77d29821572289f4d62f63218872a73"
+    },
+    {
+      "path": "asic-register.json",
+      "bytes": 629,
+      "sha256": "85bdcd85959dd5c5ee8fcc38389d7c23db95c64a8bf92e4a4998836dafa49451"
+    },
+    {
+      "path": "assessment.json",
+      "bytes": 997,
+      "sha256": "a8e3cbc9bc2acf079c3fd594423b364b0c7004a82db96a2128f45486cc50908e"
+    },
+    {
+      "path": "before.json",
+      "bytes": 3059,
+      "sha256": "8e27ca27305cd0ba3c1cc2ddcf5813e2ad6c2073cf44ea82d7855968933d9ec5"
+    },
+    {
+      "path": "build.json",
+      "bytes": 1547,
+      "sha256": "f0be0804c0ebd250754315cdf7c29739fefe611c0d67b7cdd662a86f175c03ea"
+    },
+    {
+      "path": "helper-identity.json",
+      "bytes": 148,
+      "sha256": "1fc2c9260d50f98d9ba864a20d35f34582e772bc9ca8c1080fefdad6e1c6aeda"
+    },
+    {
+      "path": "helper-state.json",
+      "bytes": 1308,
+      "sha256": "ed93008c707c4d847a5088136803ab6e7dba7acd226bbfbe8b66e1e814dfd592"
+    },
+    {
+      "path": "independent-verification.json",
+      "bytes": 208,
+      "sha256": "9d0424373aad69c05208d843867d84e0be43400dbe693ac4133043d45e466d50"
+    },
+    {
+      "path": "passive-summary.json",
+      "bytes": 1434,
+      "sha256": "00f758deb8eb362f99b18691d51971f9c6820f86ab7b9a743a0260c8f6521fdc"
+    },
+    {
+      "path": "private-recording-hashes.json",
+      "bytes": 680,
+      "sha256": "fd0c0dc0d9d13a28cc3c98a436d6a4878f9c546dcabe5ea9fb6e96cdbfd03af2"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 1475,
+      "sha256": "fe1746922bee11103da68b18147e6fedda86d2d1e3ba519a4c3737f3cd6db0c8"
+    },
+    {
+      "path": "queries.json",
+      "bytes": 2915,
+      "sha256": "92875f302c3f7c8fe907e42791925bf58e79afc3aa3a9bbf2c4f73eddd908e00"
+    },
+    {
+      "path": "recovery.json",
+      "bytes": 260,
+      "sha256": "fabc1b507e1da3832c9ecf8bcb03492cc75eace32e049c39805fa2ed26ea155b"
+    }
+  ]
+}
