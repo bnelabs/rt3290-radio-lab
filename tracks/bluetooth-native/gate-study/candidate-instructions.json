@@ -1,0 +1,36 @@
+{
+  "source_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "applied_only_in_guest_memory": true,
+  "candidates": [
+    {
+      "variant": "keep-le",
+      "patches": [
+        {
+          "address": "0x4a38f6",
+          "file_offset": "0xa38f6",
+          "before": "c6 80 6d ec 02 00 00",
+          "after": "90 90 90 90 90 90 90"
+        }
+      ],
+      "guest_image_sha256": "e784d1274f612e0efb42ec2dcf2dd4043d91b4d4bc83ee42f24e8f1967d4e9c9"
+    },
+    {
+      "variant": "keep-asic-and-le",
+      "patches": [
+        {
+          "address": "0x4a38a6",
+          "file_offset": "0xa38a6",
+          "before": "48 c7 40 20 03 00 90 32",
+          "after": "90 90 90 90 90 90 90 90"
+        },
+        {
+          "address": "0x4a38f6",
+          "file_offset": "0xa38f6",
+          "before": "c6 80 6d ec 02 00 00",
+          "after": "90 90 90 90 90 90 90"
+        }
+      ],
+      "guest_image_sha256": "3922a8eaa883ce58de402dc3273c6475d81957c2623cdf049f2b419e69b2775a"
+    }
+  ]
+}

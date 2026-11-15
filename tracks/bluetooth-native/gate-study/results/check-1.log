@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "cases": 36,
+  "helpers": 2,
+  "native_helper_executed": false,
+  "hardware_accessed": false,
+  "input_sha256": "9dbf7fc9772d2fedb4a2104a04844d3d4c41ee4c1f0c20188e489a8fb850ec6d"
+}
