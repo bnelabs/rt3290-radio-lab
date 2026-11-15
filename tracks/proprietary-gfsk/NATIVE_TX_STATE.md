@@ -8,15 +8,16 @@ by this audit.
 
 Two narrower discrepancies remain: the helper hardcodes EEPROM **format version
 1** instead of using the kernel's stored version, and its private hardware-timer
-flag is not among the nine imported bytes. Their values/branches can be checked;
-neither is established as the cause of an unobserved advertisement. A correctly
+flag is not among the nine imported bytes. The coordinator subsequently observed
+helper format 1 and timer flag 0, as detailed below; neither is established as
+the cause of an unobserved advertisement. A correctly
 constructed payload, MCU start callback status zero and host active state do not
 measure transmit power or demonstrate reception. The reported phone response
 had uncertain overlap with the transmit window, so it is not a controlled RF
 negative result.
 
-This pass ran only offline source/disassembly checks and synthetic models. It
-performed no helper execution, process inspection, HCI/device access, hardware
+The original dependency audit ran only offline source/disassembly checks and
+synthetic models. It performed no helper execution, process inspection, HCI/device access, hardware
 inventory, transmission, calibration write or firmware change.
 
 ## Pinned evidence and scope
@@ -35,6 +36,55 @@ Private broadcast/console recordings were not opened.
 with exact instruction sites, two initial ELF power tables and seven kernel
 source anchors. `results/native-tx-audit.json` contains those checks and the
 synthetic branch examples. Earlier result artifacts remain unchanged.
+
+## Coordinator observation: bridge-tx-config-001
+
+The coordinator ran the plan-default observer's explicit execute mode during its
+existing locked native bridge-utility trial. This stream subsequently read only
+the two exported files and copied them byte-for-byte into
+[results/bridge-tx-config-001/](results/bridge-tx-config-001/).
+[The additive aggregate](results/native-tx-observation.json) pins both file
+hashes, observer commit `98b6bf737149237d8268da92638a00cdfcc5b830`, its matching
+source hash, the original helper hash, and the unchanged static audit/model.
+Both copies match the coordinator's public archive in
+[`b3f2078222c75d3d88aba18ebe8d5bd57bdc1098`](https://github.com/bnelabs/rt3290-radio-lab/tree/b3f2078222c75d3d88aba18ebe8d5bd57bdc1098/tracks/bluetooth-native/evidence/bridge-tx-config-001).
+
+| Field | Source prediction / original file | Observed process configuration |
+| --- | --- | --- |
+| RF version +0x28 | Initialized to 0xa0 | 0xa0 |
+| Helper EEPROM format +0x29 | Hardcoded 1 | 1; physical EEPROM version remains unknown |
+| EFUSE selection +0x2a | Derived from selector read | true; selector field only, no calibration-word/read-status observation |
+| Scan/test, ADV, initiator indices +0x2eb40..42 | Initialized to 3/3/3 | 3/3/3 |
+| Hardware-timer flag +0x2ec6e | Zero on the inspected event-3 path | 0; consistent with the implemented software fallback |
+| Selected power table | Class depends on calibration; original class-1 bytes 04 0c 1c 2c 3c | Class 1, **02 0d 1e 2f 3f** |
+| Index-3 table lookup | Original default code 0x2c | **0x2f (47)** for all three indices |
+
+All five observed table bytes differ from the original ELF defaults and are
+nonzero. This rules out an untouched default table or an all-zero table for
+this snapshot. The values are consistent with the audited nonzero-format
+class-1 override path; the observer did not read the underlying calibration
+words or their return status. It does not establish the physical EEPROM format
+or prove that the board's calibration was interpreted correctly.
+
+The observer verified the pinned executable, process identity, bridge adapter,
+memory mappings and inherited exclusive FD 9 lock, and required two matching
+snapshots. The wrapper obtained the helper's already-held FD through
+`pidfd_getfd`; it opened no new lock file. These checks bound the configuration
+observation but do not pause the helper or make an atomic controller snapshot.
+
+The observed software selection resolves one previous unknown: the helper's
+post-initialization table and index imply code **0x2f** at the pinned lookup.
+The observer did **not** read the live physical-link image, MCU power byte,
+timer latency, clock progression, antenna/PA state or RF output. **47 is a raw
+radio code, not 47 dBm.** No new state import, calibration replacement or gain
+increase follows from this result.
+
+The observer performed no writes or HCI/register/EEPROM/radio operations; the
+surrounding coordinator trial did perform native HCI/RF commands. The
+coordinator reported trial exit status 0, all eight recovery checks passed and
+the shared lock released. Those cleanup facts come from the coordinator's
+completion message, rather than either copied configuration artifact. On-air
+transmission remains unverified by these two artifacts.
 
 ## The path that actually executes
 
@@ -203,23 +253,22 @@ path or its radiated power.
 
 ## Concrete remaining evidence, without a proposed state patch
 
-The next useful record from a future coordinator-owned session would contain:
+The bounded software-configuration observation above completes the first gate
+for that run. The remaining useful records from a future coordinator-owned
+session would contain:
 
-1. After initialization: +0x28/+0x29/+0x2a, +0x2eb40..42, +0x2ec6c..6e,
-   the table pointer at 0x702598, and **only the bounded selected table bytes**.
-   Record raw codes without converting them to dBm.
-2. At link serialization: the actual logical/physical indices, physical-link
+1. At link serialization: the actual logical/physical indices, physical-link
    object +4, its 64-byte MCU image and image TxPwr byte +0x24. Compare that byte
    with the selected table at the recorded index. Correct advertising payload
    bytes do not substitute for this power-image comparison.
-3. The already measured kernel EEPROM version, if available from existing
+2. The already measured kernel EEPROM version, if available from existing
    evidence, compared with helper constant 1; calibration values/return status
    from that same initialization epoch rather than guessed replacements.
-4. Existing startup readbacks/errors for the XO/reference path and shared
+3. Existing startup readbacks/errors for the XO/reference path and shared
    compensation word, plus clock samples tied to the advertising interval.
    Separate process fields from hardware/MCU readbacks and from a calibrated RF
    observation.
-5. A receiver observation whose timestamps demonstrably overlap the bounded
+4. A receiver observation whose timestamps demonstrably overlap the bounded
    advertising window, before concluding that TX is absent.
 
 These are a prioritized evidence checklist, not authorization for this stream
@@ -236,5 +285,6 @@ python3 -m unittest discover -s tracks/proprietary-gfsk/tests -v
 
 The audit invokes only `nm` and `objdump`. Six new tests check literal EEPROM
 word vectors, blank/zero distinctions, class-selection branches, reference clamp
-boundaries, clock wrap and physical-versus-logical addressing. All 21 track tests
-pass. No assertion in these models claims a working TX, a failed TX or a fix.
+boundaries, clock wrap and physical-versus-logical addressing. That audit brought
+the suite to 21 tests; the observer adds seven checks, for 28 passing tests.
+No assertion in these models claims a working TX, a failed TX or a fix.

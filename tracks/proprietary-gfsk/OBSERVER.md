@@ -54,6 +54,23 @@ false. Matching repeated snapshots are a bounded consistency check, not a paused
 process or an atomic snapshot of all controller state. The observer does not
 read MCU memory or claim that a power byte was applied on air.
 
-This track tested the observer only with synthetic ELF/maps/memory/bridge/lock
-fixtures and its default plan. It did not execute against a live helper. The
-coordinator retains the existing session's hardware and recovery ownership.
+This track tested the observer with synthetic ELF/maps/memory/bridge/lock
+fixtures and its default plan. The coordinator subsequently executed the pinned
+observer commit `98b6bf737149237d8268da92638a00cdfcc5b830` in the existing native
+`bridge-tx-config-001` session. Its wrapper inherited the already-held helper
+FD 9 through `pidfd_getfd`, without opening another lock file. The observer's
+identity/mapping/lock guards passed and its repeated snapshots matched.
+
+The [redacted result](results/bridge-tx-config-001/tx-config.json) records RF
+version **0xa0**, helper EEPROM format **1**, EFUSE selection **true**, all three
+power indices **3**, hardware-timer flag **0**, and class-1 table
+**02 0d 1e 2f 3f**. Each selected code is **0x2f (47)**. The
+[tool provenance](results/bridge-tx-config-001/tx-config-tool-provenance.json)
+matches this observer's exact source hash. See the
+[source interpretation](NATIVE_TX_STATE.md#coordinator-observation-bridge-tx-config-001).
+
+The observer performed no target writes or HCI/register/EEPROM/radio operations.
+That statement applies to the observer; the surrounding coordinator trial did
+perform native HCI/RF commands. This stream accessed only the two exported
+files, and performed no live process or hardware access. The coordinator
+confirmed trial exit status 0, all eight recovery checks passed, and lock release.

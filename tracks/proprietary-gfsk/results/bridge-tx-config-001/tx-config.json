@@ -1,0 +1,33 @@
+{
+  "schema": "rtbt-readonly-tx-config-v1",
+  "evidence_kind": "live-read-only-process-configuration",
+  "helper_sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+  "source_revision": "dea896a66a21c713d4a0b77a0ebc45a891234f21",
+  "bridge_state_sha256": "a88d253cf5c8d5bb0698e77dd485d8b8fa3d1692867938747ba6ef8bba8bc5ef",
+  "identity_and_mapping_guards_passed": true,
+  "exclusive_inherited_fd9_verified": true,
+  "repeated_snapshot_equal": true,
+  "process_identifiers_included": false,
+  "target_memory_written": false,
+  "hci_register_eeprom_or_radio_operations": false,
+  "rf_transmission_verified": false,
+  "configuration": {
+    "rf_version_raw": 160,
+    "eeprom_format_version_raw": 1,
+    "use_efuse": true,
+    "power_indices": {
+      "scan_and_test": 3,
+      "advertising": 3,
+      "initiator": 3
+    },
+    "hardware_timer_flag_raw": 0,
+    "power_table_class": "class1",
+    "power_table_bytes_hex": "020d1e2f3f",
+    "selected_codes_raw": {
+      "scan_and_test": 47,
+      "advertising": 47,
+      "initiator": 47
+    },
+    "measured_power_dbm": null
+  }
+}

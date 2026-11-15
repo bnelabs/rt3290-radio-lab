@@ -15,12 +15,19 @@ CRC-error DMA delivery and complete ESB bits remain unproved. The follow-up has
 **LE transmit-state follow-up:** [the power/calibration dependency audit](NATIVE_TX_STATE.md)
 shows that event-3 initialization does run RT3290 RF setup and initializes LE
 power indices. It identifies a hardcoded EEPROM format and a separate timer
-fallback without proposing a state patch. The latest suite has 21 passing tests;
+fallback without proposing a state patch. That audit brought the suite to 21 tests;
 all prior result artifacts are retained unchanged.
 
 [The plan-default TX observer](OBSERVER.md) can read bounded configuration from
-the coordinator's existing verified helper. It was tested offline only; the
-latest suite has 28 passing tests. Execution requires the inherited FD 9 lock.
+the coordinator's existing verified helper. The coordinator subsequently ran it
+in `bridge-tx-config-001`: class-1 table **02 0d 1e 2f 3f**, all three indices
+**3**, selected raw code **0x2f (47)**. These are software configuration bytes,
+not dBm or proof of MCU application/on-air transmission. The
+[source-versus-observation report](NATIVE_TX_STATE.md#coordinator-observation-bridge-tx-config-001)
+and [aggregate](results/native-tx-observation.json) retain exact input/source
+hashes. This stream only read the two exported files; the coordinator owned the
+live trial and confirmed recovery. The latest suite has 28 passing tests.
+Observer execution requires the inherited FD 9 lock.
 
 [The findings](FINDINGS.md) separate documented protocol behavior, software
 validation, recorded capture inventory, and conditional bandwidth/timing models.
