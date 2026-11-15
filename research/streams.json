@@ -37,9 +37,17 @@
         "on_air_bluetooth_or_ble_demonstrated": false,
         "physical_asic_version_observed": null,
         "software_le_gate_followup": {
-          "status": "running_offline",
+          "status": "offline_study_verified",
           "branch": "research/stream-bluetooth-gate",
-          "task_id": "01a1de01-fad5-7d81-b273-1d47251e0d81"
+          "task_id": "01a1de01-fad5-7d81-b273-1d47251e0d81",
+          "commit": "961aab348eed877d00e8949d3a90d6f72f1ac56e",
+          "pull_request": "https://github.com/bnelabs/rt3290-radio-lab/pull/14",
+          "focused_tests_passed": 13,
+          "emulated_cases": 36,
+          "coordinator_validation": "13 focused tests and independent 36-case validator rerun successfully.",
+          "hardware_paths_stubbed": true,
+          "native_patched_helper_executed": false,
+          "next_gate": "Read genuine ASIC-derived state and review newly reachable initialization before a native candidate trial."
         }
       }
     },
