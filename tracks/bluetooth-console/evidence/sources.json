@@ -1,0 +1,108 @@
+{
+  "review_date": "2026-11-15",
+  "sources": [
+    {
+      "name": "python312-socket.c",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.12.3/Modules/socketmodule.c",
+      "sha256": "9fc87da4ef4fb0022482dbf37a86e82cc8131a20ec8017f18928f78dfd91e9c0",
+      "bytes": 258486,
+      "hash_scope": "decoded source bytes; cache not committed"
+    },
+    {
+      "name": "python314-socket.c",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.14.0/Modules/socketmodule.c",
+      "sha256": "729fef70a0c65df6870f47b50d88056dc1a68ca8372876443b5cf9b595d48e92",
+      "bytes": 269955,
+      "hash_scope": "decoded source bytes; cache not committed"
+    },
+    {
+      "name": "linux-l2cap_sock.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/net/bluetooth/l2cap_sock.c",
+      "sha256": "e1780f6c5500ec5534f8a1b17e186b15d5ef2c70380eb59293058cdf0dd0d4e8",
+      "bytes": 42719,
+      "hash_scope": "decoded source bytes; cache not committed"
+    },
+    {
+      "name": "linux-hci_core.c",
+      "url": "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux/+/refs/tags/v6.8/net/bluetooth/hci_core.c?format=TEXT",
+      "sha256": "be383026b1871df2bf1ee416735100a21e63e1f0b94cb1ddf7153b426bfb7466",
+      "bytes": 97214,
+      "hash_scope": "decoded source bytes; cache not committed"
+    },
+    {
+      "name": "linux-hci_conn.c",
+      "url": "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux/+/refs/tags/v6.8/net/bluetooth/hci_conn.c?format=TEXT",
+      "sha256": "c7caefcc1f1a1f9eb0e7b4010428995b623c4e8579bd11b06b175ecfe7b97db9",
+      "bytes": 75868,
+      "hash_scope": "decoded source bytes; cache not committed"
+    },
+    {
+      "name": "linux-mgmt.c",
+      "url": "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux/+/refs/tags/v6.8/net/bluetooth/mgmt.c?format=TEXT",
+      "sha256": "5b61123bac35a6592e7e58f337d870ab56a822707133cf1363b3685a4bf72f51",
+      "bytes": 271647,
+      "hash_scope": "decoded source bytes; cache not committed"
+    },
+    {
+      "name": "linux-l2cap_core.c",
+      "url": "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux/+/refs/tags/v6.8/net/bluetooth/l2cap_core.c?format=TEXT",
+      "sha256": "33950f905c62eba927be053d6c050ec54a6c6c5897cf453d9492cd2662313f9f",
+      "bytes": 207622,
+      "hash_scope": "decoded source bytes; cache not committed"
+    },
+    {
+      "name": "l2cap.h",
+      "path": "/usr/src/linux-headers-6.8.0-149/include/net/bluetooth/l2cap.h",
+      "url": "https://github.com/torvalds/linux/blob/v6.8/include/net/bluetooth/l2cap.h",
+      "sha256": "86b6091cbf4e5c67434c40559bad3aaafef9655f075764966ce1469dfa96c859",
+      "bytes": 24733,
+      "version": "installed Ubuntu 6.8.0-149 headers"
+    },
+    {
+      "name": "bluetooth.h",
+      "path": "/usr/src/linux-headers-6.8.0-149/include/net/bluetooth/bluetooth.h",
+      "url": "https://github.com/torvalds/linux/blob/v6.8/include/net/bluetooth/bluetooth.h",
+      "sha256": "06ad662f8fbea81ca8f919b2683a240def0bab300227d68fd455b819c4176467",
+      "bytes": 15342,
+      "version": "installed Ubuntu 6.8.0-149 headers"
+    },
+    {
+      "name": "mgmt.h",
+      "path": "/usr/src/linux-headers-6.8.0-149/include/net/bluetooth/mgmt.h",
+      "url": "https://github.com/torvalds/linux/blob/v6.8/include/net/bluetooth/mgmt.h",
+      "sha256": "fe2be104fea1b57f3d727837a926c56af5fced206f1f438b0cfd8e0cce8cdf05",
+      "bytes": 29580,
+      "version": "installed Ubuntu 6.8.0-149 headers"
+    },
+    {
+      "name": "hci.h",
+      "path": "/usr/src/linux-headers-6.8.0-149/include/net/bluetooth/hci.h",
+      "url": "https://github.com/torvalds/linux/blob/v6.8/include/net/bluetooth/hci.h",
+      "sha256": "7eb4f9a6c85fe4ae31861e0dfa93555ab7c8f9a6f8b4cc7f8f2487e358981357",
+      "bytes": 70592,
+      "version": "installed Ubuntu 6.8.0-149 headers"
+    },
+    {
+      "name": "hci_sock.h",
+      "path": "/usr/src/linux-headers-6.8.0-149/include/net/bluetooth/hci_sock.h",
+      "url": "https://github.com/torvalds/linux/blob/v6.8/include/net/bluetooth/hci_sock.h",
+      "sha256": "4ea1a5f8b38ddcaf78f75be155af8bd8928f55e18d7b18dfe1cb468075cc8143",
+      "bytes": 4000,
+      "version": "installed Ubuntu 6.8.0-149 headers"
+    },
+    {
+      "name": "bits/socket.h",
+      "path": "/usr/include/x86_64-linux-gnu/bits/socket.h",
+      "sha256": "0d54fcf79ed8111df5d3580eb4bb662b744f8ffae03206c624ebec84d43f0ea0",
+      "constant": "SOL_BLUETOOTH=274"
+    }
+  ],
+  "third_party_sources_committed": false,
+  "static_original_helper_review": {
+    "path": "tracks/bluetooth-native/.cache/loimu/tools/rtbt",
+    "sha256": "3d1276348a361fee862f2e34313ab6d9cc3664d209d10bf61ce06e3e9a4f585b",
+    "executed": false,
+    "scope": "advertiser host fields and MCU callback-status propagation",
+    "binary_committed": false
+  }
+}
